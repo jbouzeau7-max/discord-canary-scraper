@@ -1,11 +1,11 @@
 {
   "format": 2,
-  "scrapedAt": "2026-11-27T12:23:05.404Z",
+  "scrapedAt": "2026-11-29T08:16:19.325Z",
   "sourceRepo": "https://github.com/Wumpus-Central/discord-mobile-datamining.git",
-  "sourceCommit": "2643680b",
-  "sourceCommitFull": "2643680b5dbe6ad59726f6afd76866476e6c11d8",
-  "sourceMessage": "357.5 (357205) runtime",
-  "build": "357.5 (357205)",
+  "sourceCommit": "3f93fae8",
+  "sourceCommitFull": "3f93fae8c66b7bc4e3feb0df6c9c6881607ec23f",
+  "sourceMessage": "357.6 (357206) runtime",
+  "build": "357.6 (357206)",
   "experimentCount": 345,
   "stringCount": 9919,
   "routeCount": 1095,
@@ -17,8 +17,8 @@
       "categoryChanged": 0
     },
     "strings": {
-      "added": 47,
-      "removed": 2
+      "added": 0,
+      "removed": 0
     },
     "routes": {
       "added": 0,
@@ -352,7 +352,7 @@
       "variations": {
         "0": {
           "enabled": false,
-          "sortType": "Array"
+          "sortType": "isArray"
         },
         "1": {
           "enabled": true,
@@ -688,8 +688,8 @@
       "type": "user",
       "system": "apex",
       "defaultConfig": {
-        "timeoutMs": "HermesInternal",
-        "hidden": null
+        "timeoutMs": "JSON",
+        "hidden": "JSON"
       },
       "variations": {
         "1": {},
@@ -1513,7 +1513,7 @@
       "type": "user",
       "system": "apex",
       "defaultConfig": {
-        "keybindOverride": "top"
+        "keybindOverride": "isArray"
       },
       "variations": {
         "1": {},
