@@ -1,14 +1,14 @@
 # Rollouts user — couverture gist (v1)
 
-> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-11-30 17:45 UTC
+> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-11-30 18:00 UTC
 
 **Sémantique** : couvertures calculées exactement à partir des plages fournies par la source (0-10000), à 0,01 point près. Totaux par rôle = UNION des plages (un bucket appartient à un rôle s'il tombe dans l'union de ses plages). Quand la structure révèle plusieurs populations aplaties (drapeau `multi_population`) ou des rôles conflictuels/inconnus, l'agrégation est indéterminée (poids des populations absents du gist) : totaux principaux indisponibles, l'union est montrée en métrique secondaire étiquetée « projetée » (non pondérée). L'absence du drapeau ne prouve PAS une population unique — le gist n'en garde pas les frontières. Cohérent avec notre décodage wire apex (mêmes plages → mêmes nombres). Ce n'est ni une estimation statistique, ni la proportion de vrais utilisateurs éligibles, ni une mesure d'accès réel. Les expériences `guild` sont exclues (mesurées à part par le décodage wire apex).
 
-**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision 5cf27d27 · MAJ 2026-11-25T21:39:27Z · 1073 expériences au catalogue (343 user dont 171 avec données, 40 guild, 690 type inconnu, 262 sans données)
+**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision aa02b0a2 · MAJ 2026-11-30T18:00:12Z · 1075 expériences au catalogue (345 user dont 173 avec données, 40 guild, 690 type inconnu, 262 sans données)
 
-⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-11-shop-this-look-full-profile-button, 2026-11-norbs, 2026-11-notify-friends-on-custom-status-update, 2026-11-cti-new-presets, 2026-11-three-month-nitro-gifting-no-copy-change, 2026-11-game-stats-widget-skip-connect-modal, 2026-11-premium-group-continuation-40, 2026-11-phoenix-app-access, 2026-11-soundboard-upsells-brand-refresh, 2026-11-mobile-did-background-app-native…
+⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-11-mobile-orb-redemption-thru-orders, 2026-11-mana-global-banner, 2026-11-shop-this-look-full-profile-button, 2026-11-norbs, 2026-11-notify-friends-on-custom-status-update, 2026-11-cti-new-presets, 2026-11-three-month-nitro-gifting-no-copy-change, 2026-11-game-stats-widget-skip-connect-modal, 2026-11-premium-group-continuation-40, 2026-11-phoenix-app-access…
 
-## Expériences user avec données (171)
+## Expériences user avec données (173)
 
 | Expérience | Treatment | Control | Non éligible | Espace non décrit | Particularités |
 |---|---:|---:|---:|---:|---|
@@ -21,8 +21,9 @@
 | 2026-11-payment-element-accordion-layout | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
 | 2026-11-notify-friends-on-custom-status-update | **1,00 %** | 1,00 % | 0,00 % | 98,00 % | — |
 | 2026-11-norbs | **69,90 %** | 0,10 % | 0,00 % | 30,00 % | — |
-| 2026-11-mobile-orb-redemption-thru-orders | **25,00 %** | 0,00 % | 0,00 % | 75,00 % | — |
+| 2026-11-mobile-orb-redemption-thru-orders | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-mobile-did-background-app-native | **1,00 %** | 1,00 % | 0,00 % | 98,00 % | — |
+| 2026-11-mana-global-banner | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
 | 2026-11-game-stats-widget-skip-connect-modal | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
 | 2026-11-cti-new-presets | **20,00 %** | 20,00 % | 0,00 % | 60,00 % | — |
 | 2026-10-windows-playout-buffer-duration | **0,00 %** | 1,00 % | 0,00 % | 99,00 % | — |
@@ -30,7 +31,7 @@
 | 2026-10-user-profile-widget-suggestions | **64,50 %** | 33,50 % | 0,00 % | 2,00 % | — |
 | 2026-10-user-profile-mobile-save-prompt | **20,00 %** | 20,00 % | 0,00 % | 60,00 % | — |
 | 2026-10-summary-reminder-notif-re-revival | **20,00 %** | 20,00 % | 0,00 % | 60,00 % | — |
-| 2026-10-soundboard-new-sounds-badge | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
+| 2026-10-soundboard-new-sounds-badge | **50,00 %** | 0,00 % | 0,00 % | 50,00 % | — |
 | 2026-10-soundboard-mute-indicator | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
 | 2026-10-social-layer-storefront-mobile-multi-sku-embed | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-slayer-storefront-single-sku-wide-header | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -45,7 +46,7 @@
 | 2026-10-pinot-member | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-nitro-tab-remove-account-age-restriction | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-nitro-home-badge-directory | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
-| 2026-10-mobile-rtc-v2 | **0,00 %** | 45,00 % | 0,00 % | 55,00 % | — |
+| 2026-10-mobile-rtc-v2 | **30,00 %** | 15,00 % | 0,00 % | 55,00 % | — |
 | 2026-10-media-viewer-video-perf-android | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
 | 2026-10-media-viewer-improvements | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
 | 2026-10-media-viewer-entrance-jank | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
@@ -61,7 +62,7 @@
 | 2026-10-game-profiles-server-preview | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-game-exit-promo-rust | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-fractional-nitro-pricing | **20,00 %** | 10,00 % | 0,00 % | 70,00 % | — |
-| 2026-10-fix-soundboard-muting-iconography | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
+| 2026-10-fix-soundboard-muting-iconography | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-embedded-app-storage-access | **15,00 %** | 15,00 % | 0,00 % | 70,00 % | — |
 | 2026-10-desktop-tti-perf | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-desktop-general-perf | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
@@ -77,6 +78,7 @@
 | 2026-10-bounties-desktop-quest-bar | **1,00 %** | 0,00 % | 0,00 % | 99,00 % | — |
 | 2026-10-badge-directory-updates | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-avx512-entropy-histogram | **15,00 %** | 15,00 % | 0,00 % | 70,00 % | — |
+| 2026-10-app-store-consent-reinstate-endpoint | **10,00 %** | 0,00 % | 0,00 % | 90,00 % | — |
 | 2026-10-animated-shop-bundle-previews | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-android-stop-and-pause-video | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-android-seamless-pip | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -156,7 +158,7 @@
 | 2026-05-mobile-request-review-no-tti | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-05-dvp-for-attachments | **47,50 %** | 47,50 % | 0,00 % | 5,00 % | — |
 | 2026-05-av1-bitrate-tuning | **41,19 %** | 41,50 % | 0,00 % | 17,31 % | — |
-| 2026-04-safety-flows | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
+| 2026-04-safety-flows | **30,00 %** | 0,00 % | 0,00 % | 70,00 % | — |
 | 2026-04-one-day-fractional-nitro | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-04-browser-transceiver-padding-removal | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-03-nitro-acom-subscription | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -462,11 +464,15 @@
 - Variant 1 (treatment) : 69,90 % · plages 510 – 7500
 
 ### 2026-11-mobile-orb-redemption-thru-orders
-- Variant 1 (treatment) : 25,00 % · plages 0 – 2500
+- Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-11-mobile-did-background-app-native
 - Variant 0 (control) : 1,00 % · plages 0 – 100
 - Variant 1 (treatment) : 1,00 % · plages 100 – 200
+
+### 2026-11-mana-global-banner
+- Variant 0 (control) : 25,00 % · plages 0 – 1500 , 3000 – 4000
+- Variant 1 (treatment) : 25,00 % · plages 1500 – 3000 , 4000 – 5000
 
 ### 2026-11-game-stats-widget-skip-connect-modal
 - Variant 0 (control) : 10,00 % · plages 0 – 1000
@@ -500,8 +506,7 @@
 - Variant 1 (treatment) : 20,00 % · plages 100 – 200 , 600 – 1000 , 1500 – 2000 , 3000 – 4000
 
 ### 2026-10-soundboard-new-sounds-badge
-- Variant 0 (control) : 10,00 % · plages 0 – 100 , 200 – 1100
-- Variant 1 (treatment) : 10,00 % · plages 100 – 200 , 1100 – 2000
+- Variant 1 (treatment) : 50,00 % · plages 100 – 200 , 1100 – 6000
 
 ### 2026-10-soundboard-mute-indicator
 - Variant 0 (control) : 10,00 % · plages 0 – 100 , 200 – 1100
@@ -555,7 +560,9 @@
 - Variant 1 (treatment) : 50,00 % · plages 1500 – 3000 , 4000 – 5000 , 7500 – 10000
 
 ### 2026-10-mobile-rtc-v2
-- Variant 0 (control) : 45,00 % · plages 0 – 4500
+- Variant 0 (control) : 15,00 % · plages 0 – 1000 , 3000 – 3500
+- Variant 1 (treatment) : 15,00 % · plages 1000 – 2000 , 3500 – 4000
+- Variant 2 (treatment) : 15,00 % · plages 2000 – 3000 , 4000 – 4500
 
 ### 2026-10-media-viewer-video-perf-android
 - Variant 0 (control) : 10,00 % · plages 0 – 100 , 200 – 600 , 1000 – 1500
@@ -622,8 +629,7 @@
 - Variant 2 (treatment) : 10,00 % · plages 132 – 198 , 400 – 501 , 633 – 699 , 899 – 999 , 2333 – 3000
 
 ### 2026-10-fix-soundboard-muting-iconography
-- Variant 0 (control) : 10,00 % · plages 0 – 100 , 200 – 1100
-- Variant 1 (treatment) : 10,00 % · plages 100 – 200 , 1100 – 2000
+- Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-10-embedded-app-storage-access
 - Variant 0 (control) : 15,00 % · plages 0 – 1500
@@ -678,6 +684,9 @@
 ### 2026-10-avx512-entropy-histogram
 - Variant 0 (control) : 15,00 % · plages 0 – 500 , 1000 – 2000
 - Variant 1 (treatment) : 15,00 % · plages 500 – 1000 , 2000 – 3000
+
+### 2026-10-app-store-consent-reinstate-endpoint
+- Variant 1 (treatment) : 10,00 % · plages 0 – 1000
 
 ### 2026-10-animated-shop-bundle-previews
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
@@ -953,7 +962,7 @@
 - Variant 1 (treatment) : 41,19 % · plages 25 – 100 , 725 – 1300 , 2950 – 3950 , 7450 – 9919
 
 ### 2026-04-safety-flows
-- Variant 1 (treatment) : 100,00 % · plages 0 – 10000
+- Variant 1 (treatment) : 30,00 % · plages 0 – 3000
 
 ### 2026-04-one-day-fractional-nitro
 - Variant 0 (control) : 50,00 % · plages 0 – 50 , 100 – 300 , 500 – 750 , 1000 – 2000 , 3000 – 4000 , 5000 – 7500
