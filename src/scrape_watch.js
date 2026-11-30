@@ -77,6 +77,7 @@ async function readLocal() {
 /** Décision pure : faut-il lancer un scrape ? */
 function shouldScrape(local, remote) {
   if (!remote) return false;
+  if (remote.buildNumber && !local.buildNumber) return true;
   if (remote.buildNumber && local.buildNumber) {
     const delta = Number(remote.buildNumber) - Number(local.buildNumber);
     if (delta < 0) return false; // Un ancien edge a généralement aussi un autre hash.
@@ -164,7 +165,8 @@ async function main({ fetchImpl = fetch, scrape = scrapeOnce, watchMs = WATCH_MS
     return { ok: false, reason: 'startup-scrape-failed', code: startupCode };
   }
   let tick = 0;
-  let failStreak = 0;
+  let local = null;
+  let refreshAt = 0;
   let lastAttemptKey = null;
   let lastAttemptAt = 0;
   while (Date.now() - t0 < watchMs) {
@@ -177,7 +179,12 @@ async function main({ fetchImpl = fetch, scrape = scrapeOnce, watchMs = WATCH_MS
     ]);
     const remote = html || (hash ? { versionHash: hash, buildNumber: null } : null);
     if (remote && hash && !remote.versionHash) remote.versionHash = hash;
-    const local = await readLocal();
+    if (remote && (!local || Date.now() >= refreshAt)) {
+      await commitChain; // le rebase du commit peut modifier le snapshot local
+      if (commitFailureCode) return { ok: false, reason: 'commit-failed', code: commitFailureCode };
+      local = await readLocal();
+      refreshAt = Date.now() + 5000;
+    }
     if (shouldScrape(local, remote)) {
       const key = (remote.versionHash || '') + ':' + (remote.buildNumber || '');
       // Si le hash a changé mais que /app sert encore l'ancien build, index.js
@@ -186,12 +193,12 @@ async function main({ fetchImpl = fetch, scrape = scrapeOnce, watchMs = WATCH_MS
         lastAttemptKey = key;
         lastAttemptAt = Date.now();
         const code = await scrape(`remote ${remote.buildNumber || '?'} ${String(remote.versionHash || '').slice(0, 8)} vs local ${local.buildNumber} ${String(local.versionHash || '').slice(0, 8)}`);
-        failStreak = code === 0 ? 0 : failStreak + 1;
+        local = null; // relire après chaque scrape, même si le hash est identique
         if (code !== 0) {
           await commitChain;
           return { ok: false, reason: 'remote-scrape-failed', code };
         }
-        if (failStreak >= 3) await sleep(Math.min(60000, 5000 * failStreak));
+
       }
     }
     const wait = tickMs - (Date.now() - started);
