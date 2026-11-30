@@ -1,8 +1,8 @@
 {
-  "runId": "2026-11-30T23-12-52-766Z_682597_nsqpe5",
-  "buildNumber": "682597",
-  "updatedAt": "2026-11-30T23:12:52.766Z",
-  "count": 397,
+  "runId": "2026-11-30T23-30-47-476Z_682637_y94opb",
+  "buildNumber": "682637",
+  "updatedAt": "2026-11-30T23:30:47.476Z",
+  "count": 396,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -17944,53 +17944,6 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "77dc491f2bc20e182d4c22160d514e81b34a9ff48ebbfc1da0ec32599c7b9d7d"
-    },
-    {
-      "id": "2026-10-soundboard-new-sounds-badge",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "label": null,
-      "title": null,
-      "description": null,
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 1,
-      "raw": {
-        "id": "2026-10-soundboard-new-sounds-badge",
-        "type": "user",
-        "kind": "user",
-        "label": null,
-        "system": "apex",
-        "defaultConfig": {
-          "enabled": false
-        },
-        "variations": {
-          "1": {
-            "enabled": true
-          }
-        },
-        "variationCount": 1,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 50,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "f8858acacaf2b43381359d9b8e88faaa8d0e499607ace0383fb23aee40231b0a"
     },
     {
       "id": "2026-10-stage-unified-call",
