@@ -1,7 +1,7 @@
 {
-  "runId": "2026-11-30T03-59-36-873Z_681911_c5s0m5",
-  "buildNumber": "681911",
-  "updatedAt": "2026-11-30T03:59:36.873Z",
+  "runId": "2026-11-30T04-36-12-786Z_681917_z40tcl",
+  "buildNumber": "681917",
+  "updatedAt": "2026-11-30T04:36:12.786Z",
   "count": 396,
   "data": {
     "2021-02_staff_qc_debugging": {
@@ -3601,29 +3601,38 @@
       "type": "user",
       "kind": "user",
       "label": null,
-      "variationCount": 3,
+      "variationCount": 4,
       "variations": {
         "1": {
           "enabled": true,
-          "newTabExperience": "popout"
+          "newTabExperience": "popout",
+          "newTabPopoutRowStyle": "two_line"
         },
         "2": {
           "enabled": true,
-          "newTabExperience": "friends"
+          "newTabExperience": "friends",
+          "newTabPopoutRowStyle": "two_line"
         },
         "3": {
           "enabled": true,
-          "newTabExperience": "quickswitcher"
+          "newTabExperience": "quickswitcher",
+          "newTabPopoutRowStyle": "two_line"
+        },
+        "4": {
+          "enabled": true,
+          "newTabExperience": "popout",
+          "newTabPopoutRowStyle": "quickswitcher"
         }
       },
       "defaultConfig": {
         "enabled": false,
-        "newTabExperience": "popout"
+        "newTabExperience": "popout",
+        "newTabPopoutRowStyle": "two_line"
       },
       "system": "apex",
       "guildPercentage": null,
       "userPercentage": null,
-      "fp": "6a79eb3cd715334e4a7a8af6da74c1e78b1d23de43f1c63c0c550e68a8d3909e"
+      "fp": "fd93cf299f9ebfca19c5578e7523e6e98bfbe4d8f42b760381120b633f903968"
     },
     "2026-07-expressive-modal-v2": {
       "id": "2026-07-expressive-modal-v2",
