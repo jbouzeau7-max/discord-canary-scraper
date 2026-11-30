@@ -6,6 +6,8 @@
 - **Durabilité locale.** `writeJsonAtomic` / `writeFileAtomic` synchronisent le fichier avant le `rename` puis le répertoire : une coupure ne peut pas exposer un JSON vide à la place du dernier état valide. Les générations de staging abandonnées (`data/.state_staging/`, non versionné) sont purgées au run suivant.
 - **Collecte Webpack.** Les clés numériques `3` et `1e3` désignent deux chunks distincts. Le collecteur de scripts et le résolveur de la locale `en-US` utilisent la même table de correspondance.
 - **Notifications.** Dans la fenêtre de déduplication, un échec tardif ne remplace pas une livraison déjà confirmée. Une interruption entre l'acceptation du message par Discord et son enregistrement local reste ambiguë : la livraison exactement une fois n'est pas garantie.
+- **Verrou de déduplication.** Un verrou laissé par un run interrompu (propriétaire mort) est repris immédiatement ; un verrou détenu par un processus vivant n'est jamais cassé (réservation différée au run suivant). Un verrou illisible reste soumis au délai conservateur.
+- **Webhook du scrape.** `DISCORD_WEBHOOK_URL` et le `WEBHOOK_URL` historique sont résolus en une seule URL de run : un déploiement qui ne définit que la variable historique notifie et avance son état au lieu de rester bloqué sur `NOTIFY_CONFIG_ERROR`.
 - **Déclencheur Python.** Pour un build inchangé, le contrôle périodique respecte le délai de relance configuré. Les tests utilisent une horloge et un dispatch simulés ; ils ne publient aucun message.
 
 Aucune migration de données n'est nécessaire pour ces changements. Les tests de régression utilisent les fixtures et les états temporaires du dépôt, pas les webhooks de production.
