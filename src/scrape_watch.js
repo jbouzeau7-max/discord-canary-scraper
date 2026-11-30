@@ -166,6 +166,8 @@ async function main({ fetchImpl = fetch, scrape = scrapeOnce, watchMs = WATCH_MS
   }
   let tick = 0;
   let local = null;
+  let confirmed = null;
+  let retiredHash = null;
   let refreshAt = 0;
   let lastAttemptKey = null;
   let lastAttemptAt = 0;
@@ -183,9 +185,17 @@ async function main({ fetchImpl = fetch, scrape = scrapeOnce, watchMs = WATCH_MS
       await commitChain; // le rebase du commit peut modifier le snapshot local
       if (commitFailureCode) return { ok: false, reason: 'commit-failed', code: commitFailureCode };
       local = await readLocal();
+      if (local.versionHash && local.buildNumber) {
+        if (confirmed && Number(local.buildNumber) > Number(confirmed.buildNumber) && local.versionHash !== confirmed.versionHash) {
+          retiredHash = confirmed.versionHash;
+        }
+        confirmed = local;
+      }
       refreshAt = Date.now() + 5000;
     }
-    if (shouldScrape(local, remote)) {
+    // Un edge peut resservir le hash précédent. Le HTML numéroté reste prioritaire.
+    const staleHashOnly = remote && !remote.buildNumber && remote.versionHash === retiredHash;
+    if (!staleHashOnly && shouldScrape(local, remote)) {
       const key = (remote.versionHash || '') + ':' + (remote.buildNumber || '');
       // Si le hash a changé mais que /app sert encore l'ancien build, index.js
       // fait un FAST SKIP : on réessaie, mais pas plus d'une fois toutes les 4 s.
