@@ -46,15 +46,22 @@ async function removeStaleLock() {
   let owner;
   try {
     before = await fs.stat(LOCK_FILE);
-    if (Date.now() - before.mtimeMs <= LOCK_WAIT_MS * 2) return false;
   } catch {
     return false;
   }
   try { owner = await fs.readJson(LOCK_FILE); } catch { owner = null; }
 
+  const ownerPid = owner ? Number(owner.pid) : NaN;
+  const validOwner = Number.isSafeInteger(ownerPid) && ownerPid > 0;
   // A live process owns a valid lock even if its critical section is long.
-  // Legacy/malformed locks remain recoverable after the conservative age test.
-  if (owner && processIsAlive(Number(owner.pid))) return false;
+  if (validOwner && processIsAlive(ownerPid)) return false;
+  // Propriétaire mort (crash du run précédent) : le verrou est libérable
+  // immédiatement. Avant, il fallait attendre 2 × LOCK_WAIT_MS (16 s) : le
+  // run en cours épuisait son attente (8 s), rendait toutes ses réservations
+  // « unavailable » et différait ses notifications.
+  // Legacy/malformed locks (sans pid exploitable) restent soumis au délai
+  // conservateur.
+  if (!validOwner && Date.now() - before.mtimeMs <= LOCK_WAIT_MS * 2) return false;
   try {
     const current = await fs.stat(LOCK_FILE);
     if (current.dev !== before.dev || current.ino !== before.ino) return false;

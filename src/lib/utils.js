@@ -5,6 +5,28 @@
  * Prevents drift between scripts that previously each defined their own copy.
  */
 
+/**
+ * Compatibilité des noms de webhook : le `WEBHOOK_URL` historique (README,
+ * déclencheurs Python) alimente `DISCORD_WEBHOOK_URL`, la variable lue par le
+ * scrape et par la porte d'avancement d'état. Sans cela, un déploiement qui ne
+ * définit que `WEBHOOK_URL` ne notifiait rien et ne faisait jamais avancer
+ * l'état (`NOTIFY_CONFIG_ERROR` à chaque run).
+ * Appliqué au chargement de ce module, lui-même importé avant toute lecture de
+ * l'environnement par les entrypoints.
+ */
+function resolveWebhookUrl(env = process.env) {
+  for (const name of ['DISCORD_WEBHOOK_URL', 'WEBHOOK_URL']) {
+    const v = env && env[name];
+    if (typeof v === 'string' && v.trim()) return v.trim();
+  }
+  return '';
+}
+
+const RUNTIME_WEBHOOK_URL = resolveWebhookUrl();
+if (RUNTIME_WEBHOOK_URL && !String(process.env.DISCORD_WEBHOOK_URL || '').trim()) {
+  process.env.DISCORD_WEBHOOK_URL = RUNTIME_WEBHOOK_URL;
+}
+
 /** Default User-Agent for all HTTP requests to Discord. */
 const DEFAULT_UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
@@ -108,6 +130,7 @@ module.exports = {
   trimRecent,
   sleep,
   envNumber,
+  resolveWebhookUrl,
   redactSecrets,
   DEFAULT_UA,
   DEFAULT_BOT_NAME,
