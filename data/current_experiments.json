@@ -1,8 +1,8 @@
 {
-  "runId": "2026-11-30T17-52-56-377Z_682079_rz15es",
-  "buildNumber": "682079",
-  "updatedAt": "2026-11-30T17:52:56.377Z",
-  "count": 396,
+  "runId": "2026-11-30T17-55-23-875Z_682083_wtl312",
+  "buildNumber": "682083",
+  "updatedAt": "2026-11-30T17:55:23.875Z",
+  "count": 397,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -19088,6 +19088,58 @@
         "value": null
       },
       "fingerprint": "3e1216e91817221c2b655d0cd977ec92001924b4fbffb6552c6bec6c685fd213"
+    },
+    {
+      "id": "2026-11-embedded-app-platform-trace-detail",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 2,
+      "raw": {
+        "id": "2026-11-embedded-app-platform-trace-detail",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "enabled": false
+        },
+        "variations": {
+          "0": {
+            "enabled": false
+          },
+          "1": {
+            "enabled": true
+          }
+        },
+        "variationCount": 2,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "4526580dc74da3a02b239430ee84352085d9c8e266bba54945b557a8a84f26d3"
     },
     {
       "id": "2026-11-game-exit-promo-bloons",
