@@ -1,7 +1,7 @@
 {
-  "runId": "2026-11-30T18-01-44-508Z_682089_ksfrdt",
-  "buildNumber": "682089",
-  "scrapedAt": "2026-11-30T18:01:44.508Z",
+  "runId": "2026-11-30T18-14-18-214Z_682111_7q25h1",
+  "buildNumber": "682111",
+  "scrapedAt": "2026-11-30T18:14:18.214Z",
   "totals": {
     "all": 397,
     "legacy": 26,
@@ -2513,10 +2513,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 100,
+        "value": 30,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "9721563b287555d7e61a22cf1abb345f110580dfcd733c0c36f75820989c36ec"
+      "fingerprint": "fbf26321d7da734d694e7d1c697213dac0389419acd470e8a2fab4214b8731be"
     },
     {
       "id": "2026-04-server-boost-copy-1440p",
@@ -7146,10 +7146,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 10,
+        "value": 100,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "96ae855a5fca75a6d62e3e45182fd10e9ef18718f157864e15690a9b813fba97"
+      "fingerprint": "ab7eff48a2211447c6dfd5da1404811f44bf70936b9b0f7d1b5229c82cc92097"
     },
     {
       "id": "2026-10-fractional-nitro-pricing",
@@ -8081,10 +8081,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 10,
+        "value": 50,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "32dfba3192ffff54c955b7566563a1e6fa8612be439cdf3473b122c4cec42199"
+      "fingerprint": "f8858acacaf2b43381359d9b8e88faaa8d0e499607ace0383fb23aee40231b0a"
     },
     {
       "id": "2026-10-stage-unified-call",
@@ -8695,7 +8695,17 @@
         }
       },
       "variationCount": 2,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 25,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "802c2cdfc54db86a657e58bc93d71f401b490d2f9bfe4a5c668eff063cc4bd75"
     },
     {
       "id": "2026-11-multiquest-client",
