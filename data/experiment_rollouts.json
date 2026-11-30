@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-30T21:42:30.919Z",
+  "fetchedAt": "2026-11-30T21:49:13.119Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -343,20 +343,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        66.67
+        80
       ],
       "confidence": "low",
-      "samples": 2,
+      "samples": 1,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 2
+        "0": 1
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 2,
+      "fpSamples": 1,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 2
+        "0": 1
       }
     },
     {
@@ -3910,6 +3910,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-11-family-center-parent-age-assurance",
+      "hash": 3217860567,
+      "type": "user",
+      "title": "2026-11-family-center-parent-age-assurance",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-11-game-exit-promo-bloons",
       "hash": 1382843298,
       "type": "user",
@@ -4281,11 +4291,11 @@
     }
   ],
   "summary": {
-    "total": 400,
+    "total": 401,
     "guild": 43,
-    "user": 357,
+    "user": 358,
     "withPercentage": 8,
-    "withoutPercentage": 392,
+    "withoutPercentage": 393,
     "fullRollout": 5,
     "partial": 0,
     "notStarted": 2,
