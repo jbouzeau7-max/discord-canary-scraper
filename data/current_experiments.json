@@ -1,7 +1,7 @@
 {
-  "runId": "2026-11-30T21-46-36-273Z_682437_rkf3le",
-  "buildNumber": "682437",
-  "updatedAt": "2026-11-30T21:46:36.274Z",
+  "runId": "2026-11-30T21-50-59-777Z_682439_x77dq3",
+  "buildNumber": "682439",
+  "updatedAt": "2026-11-30T21:50:59.777Z",
   "count": 397,
   "experiments": [
     {
@@ -8530,18 +8530,13 @@
         },
         "3": {
           "enabled": true,
-          "newTabExperience": "quickswitcher",
-          "newTabPopoutRowStyle": "two_line"
-        },
-        "4": {
-          "enabled": true,
           "newTabExperience": "popout",
           "newTabPopoutRowStyle": "quickswitcher"
         }
       },
       "treatments": null,
       "variationSource": "variations",
-      "variationCount": 4,
+      "variationCount": 3,
       "raw": {
         "id": "2026-07-desktop-channel-tabs",
         "type": "user",
@@ -8566,16 +8561,11 @@
           },
           "3": {
             "enabled": true,
-            "newTabExperience": "quickswitcher",
-            "newTabPopoutRowStyle": "two_line"
-          },
-          "4": {
-            "enabled": true,
             "newTabExperience": "popout",
             "newTabPopoutRowStyle": "quickswitcher"
           }
         },
-        "variationCount": 4,
+        "variationCount": 3,
         "source": "discord"
       },
       "guildPercentage": {
@@ -8586,7 +8576,7 @@
         "status": "unknown",
         "value": null
       },
-      "fingerprint": "fd93cf299f9ebfca19c5578e7523e6e98bfbe4d8f42b760381120b633f903968"
+      "fingerprint": "6a79eb3cd715334e4a7a8af6da74c1e78b1d23de43f1c63c0c550e68a8d3909e"
     },
     {
       "id": "2026-07-expressive-modal-v2",
