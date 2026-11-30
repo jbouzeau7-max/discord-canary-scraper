@@ -11,17 +11,24 @@ async function awaitExpectedBuild(build, expected, opts = {}) {
   const delay = Math.max(1, opts.delayMs ?? 1500);
   let cur = build;
   let pause = Boolean(cur);
+  let nextDelay = delay;
   while (number(cur?.buildNumber) < want && Date.now() < deadline) {
     if (pause) {
-      await new Promise((r) => setTimeout(r, Math.min(delay, deadline - Date.now())));
+      await new Promise((r) => setTimeout(r, Math.min(nextDelay, deadline - Date.now())));
       if (Date.now() >= deadline) break;
     }
     pause = true;
+    nextDelay = delay;
     try {
       const next = await fetcher();
       if (number(next?.buildNumber) > number(cur?.buildNumber)) cur = next;
     } catch (e) {
       console.warn('EXPECTED_BUILD refetch', e.message);
+      if (e.retryAfterTooLong) break;
+      if (e.retryAfterMs > 0) {
+        nextDelay = Math.max(delay, e.retryAfterMs);
+        if (nextDelay >= deadline - Date.now()) break;
+      }
     }
   }
   return cur;
