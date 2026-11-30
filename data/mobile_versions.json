@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-11-30T18:49:41.297Z",
+  "scrapedAt": "2026-11-30T18:56:21.363Z",
   "channels": [
     {
       "platform": "ios",
@@ -14,7 +14,7 @@
       "source": "itunes_lookup",
       "storeUrl": "https://apps.apple.com/app/id985746746",
       "available": true,
-      "checkedAt": "2026-11-30T18:49:41.297Z"
+      "checkedAt": "2026-11-30T18:56:21.363Z"
     },
     {
       "platform": "ios",
@@ -36,13 +36,13 @@
       "platform": "android",
       "channel": "stable",
       "version": "355.10",
-      "build": "35501000490638",
-      "commit": "ee01cce44502aac3549444e8dd493ccb2f7578fa",
-      "releaseName": "discord_android@355.10.490638-0+35501000490638",
-      "source": "discord_ota_manifest",
+      "build": null,
+      "commit": null,
+      "releaseName": null,
+      "source": "store",
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
-      "checkedAt": "2026-11-30T18:49:41.297Z",
+      "checkedAt": "2026-11-30T18:56:21.363Z",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/51/1a/5c/511a5c6c-5bce-fa96-9bcd-5a7ebdda0b71/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
     },
     {
@@ -56,7 +56,7 @@
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
       "note": "Track-labeled on apkmirror",
-      "checkedAt": "2026-11-30T18:49:41.297Z",
+      "checkedAt": "2026-11-30T18:56:21.363Z",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/51/1a/5c/511a5c6c-5bce-fa96-9bcd-5a7ebdda0b71/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
     },
     {
@@ -70,7 +70,7 @@
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
       "note": "Track-labeled on datamining_commits",
-      "checkedAt": "2026-11-30T18:49:41.297Z",
+      "checkedAt": "2026-11-30T18:56:21.363Z",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/51/1a/5c/511a5c6c-5bce-fa96-9bcd-5a7ebdda0b71/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
     }
   ],
@@ -186,6 +186,12 @@
       }
     ],
     "android": [
+      {
+        "version": "356.11",
+        "build": "35601100491548",
+        "commit": "e26889714e3d616b4267890c985268be97c70bf2",
+        "releaseName": "discord_android@356.11.491548-0+35601100491548"
+      },
       {
         "version": "355.10",
         "build": "35501000490638",
@@ -507,7 +513,7 @@
       "build": "35301100485321"
     }
   ],
-  "previousScrapedAt": "2026-11-30T18:42:55.871Z",
+  "previousScrapedAt": "2026-11-30T18:49:41.297Z",
   "notifiedFingerprints": [
     "android|stable|353.11|35301100485321",
     "android|alpha|355.5",
