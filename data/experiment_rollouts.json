@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-01T18:15:22.357Z",
+  "fetchedAt": "2026-12-01T18:28:45.348Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -332,31 +332,6 @@
       }
     },
     {
-      "hash": 704914099,
-      "id": null,
-      "type": "user",
-      "title": "hash_704914099",
-      "percentage": 0,
-      "status": "insufficient_data",
-      "ci95": [
-        0,
-        66.67
-      ],
-      "confidence": "low",
-      "samples": 2,
-      "enrolled": 0,
-      "treatmentDistribution": {
-        "0": 2
-      },
-      "source": "fingerprint_sampling",
-      "note": "No local experiment ID match for this hash",
-      "fpSamples": 2,
-      "fpEnrolled": 0,
-      "fpTreatmentDist": {
-        "0": 2
-      }
-    },
-    {
       "hash": 4055210228,
       "id": null,
       "type": "user",
@@ -379,6 +354,31 @@
       "fpEnrolled": 0,
       "fpTreatmentDist": {
         "0": 50
+      }
+    },
+    {
+      "hash": 704914099,
+      "id": null,
+      "type": "user",
+      "title": "hash_704914099",
+      "percentage": 0,
+      "status": "insufficient_data",
+      "ci95": [
+        0,
+        57.14
+      ],
+      "confidence": "low",
+      "samples": 3,
+      "enrolled": 0,
+      "treatmentDistribution": {
+        "0": 3
+      },
+      "source": "fingerprint_sampling",
+      "note": "No local experiment ID match for this hash",
+      "fpSamples": 3,
+      "fpEnrolled": 0,
+      "fpTreatmentDist": {
+        "0": 3
       }
     },
     {
@@ -4062,6 +4062,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-11-per-server-profile-upsell-brand-refresh",
+      "hash": 3835430953,
+      "type": "user",
+      "title": "2026-11-per-server-profile-upsell-brand-refresh",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-11-premium-group-continuation-40",
       "hash": 656735440,
       "type": "user",
@@ -4152,6 +4162,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-11-server-cap-upsell-brand-refresh",
+      "hash": 3992166284,
+      "type": "user",
+      "title": "2026-11-server-cap-upsell-brand-refresh",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-11-shop-pdp-similar-items",
       "hash": 2934763390,
       "type": "user",
@@ -4222,10 +4242,30 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-11-super-react-upsell-brand-refresh",
+      "hash": 3560668208,
+      "type": "user",
+      "title": "2026-11-super-react-upsell-brand-refresh",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-11-three-month-nitro-gifting-no-copy-change",
       "hash": 2055744029,
       "type": "user",
       "title": "2026-11-three-month-nitro-gifting-no-copy-change",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
+      "id": "2026-11-video-background-tile-brand-refresh",
+      "hash": 2045374898,
+      "type": "user",
+      "title": "2026-11-video-background-tile-brand-refresh",
       "percentage": null,
       "status": "no_rollout_data",
       "source": "client_bundle",
@@ -4283,11 +4323,11 @@
     }
   ],
   "summary": {
-    "total": 398,
+    "total": 402,
     "guild": 42,
-    "user": 356,
+    "user": 360,
     "withPercentage": 8,
-    "withoutPercentage": 390,
+    "withoutPercentage": 394,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
