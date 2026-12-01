@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-01T20-33-26-108Z_683532_a5oix4",
-  "buildNumber": "683532",
-  "updatedAt": "2026-12-01T20:33:26.108Z",
-  "count": 400,
+  "runId": "2026-12-01T20-37-32-814Z_683536_g46efx",
+  "buildNumber": "683536",
+  "updatedAt": "2026-12-01T20:37:32.814Z",
+  "count": 401,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -21272,6 +21272,72 @@
         "value": null
       },
       "fingerprint": "88d12a5f57855535752431f64872958d6f227068faae2c5176b54b3b9c0830aa"
+    },
+    {
+      "id": "2026-12-account-popout-cleanup",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "enabled": false,
+        "hideActivity": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false,
+          "hideActivity": false
+        },
+        "1": {
+          "enabled": true,
+          "hideActivity": false
+        },
+        "2": {
+          "enabled": true,
+          "hideActivity": true
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 3,
+      "raw": {
+        "id": "2026-12-account-popout-cleanup",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "enabled": false,
+          "hideActivity": false
+        },
+        "variations": {
+          "0": {
+            "enabled": false,
+            "hideActivity": false
+          },
+          "1": {
+            "enabled": true,
+            "hideActivity": false
+          },
+          "2": {
+            "enabled": true,
+            "hideActivity": true
+          }
+        },
+        "variationCount": 3,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "0db04650f5fc1634ee7bcc2cddd6ba95cb8465d671a22e3ef12f45aad938445a"
     }
   ]
 }

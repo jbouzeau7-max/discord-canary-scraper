@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-01T20-33-26-108Z_683532_a5oix4",
-  "buildNumber": "683532",
-  "scrapedAt": "2026-12-01T20:33:26.108Z",
+  "runId": "2026-12-01T20-37-32-814Z_683536_g46efx",
+  "buildNumber": "683536",
+  "scrapedAt": "2026-12-01T20:37:32.814Z",
   "totals": {
-    "all": 400
+    "all": 401
   },
   "experiments": [
     {
@@ -9445,6 +9445,33 @@
         }
       },
       "variationCount": 2,
+      "source": "discord"
+    },
+    {
+      "id": "2026-12-account-popout-cleanup",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false,
+        "hideActivity": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false,
+          "hideActivity": false
+        },
+        "1": {
+          "enabled": true,
+          "hideActivity": false
+        },
+        "2": {
+          "enabled": true,
+          "hideActivity": true
+        }
+      },
+      "variationCount": 3,
       "source": "discord"
     }
   ]

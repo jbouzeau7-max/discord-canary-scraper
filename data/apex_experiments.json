@@ -6016,5 +6016,28 @@
       }
     },
     "label": null
+  },
+  {
+    "kind": "user",
+    "name": "2026-12-account-popout-cleanup",
+    "defaultConfig": {
+      "enabled": false,
+      "hideActivity": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "hideActivity": false
+      },
+      "1": {
+        "enabled": true,
+        "hideActivity": false
+      },
+      "2": {
+        "enabled": true,
+        "hideActivity": true
+      }
+    },
+    "label": null
   }
 ]
