@@ -4940,6 +4940,19 @@
   },
   {
     "kind": "user",
+    "name": "2026-10-timestamp-editor",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "1": {
+        "enabled": true
+      }
+    },
+    "label": null
+  },
+  {
+    "kind": "user",
     "name": "2026-10-uimanager-experiments",
     "defaultConfig": null,
     "variations": null,
