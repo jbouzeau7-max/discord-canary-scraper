@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-01T00:02:29.733Z",
+  "fetchedAt": "2026-12-01T00:09:04.699Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -1788,16 +1788,6 @@
       "status": "no_rollout_data",
       "source": "client_bundle",
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
-    },
-    {
-      "id": "2026-06-server-theme-apex-shadow",
-      "hash": 2092655299,
-      "type": "guild",
-      "title": "2026-06-server-theme-apex-shadow",
-      "percentage": null,
-      "status": "no_rollout_data",
-      "source": "client_bundle",
-      "note": "No rollout data found in the Discord API."
     },
     {
       "id": "2026-06-topical-navigation-guild",
@@ -4281,11 +4271,11 @@
     }
   ],
   "summary": {
-    "total": 400,
-    "guild": 43,
+    "total": 399,
+    "guild": 42,
     "user": 357,
     "withPercentage": 8,
-    "withoutPercentage": 392,
+    "withoutPercentage": 391,
     "fullRollout": 5,
     "partial": 0,
     "notStarted": 2,
