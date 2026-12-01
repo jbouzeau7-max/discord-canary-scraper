@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-01T00-06-15-327Z_682713_uj1pas",
-  "buildNumber": "682713",
-  "updatedAt": "2026-12-01T00:06:15.327Z",
-  "count": 396,
+  "runId": "2026-12-01T00-08-30-993Z_682717_10av9g",
+  "buildNumber": "682717",
+  "updatedAt": "2026-12-01T00:08:30.993Z",
+  "count": 395,
   "data": {
     "2021-02_staff_qc_debugging": {
       "id": "2021-02_staff_qc_debugging",
@@ -2139,31 +2139,23 @@
           "id": 0,
           "label": "Control",
           "enabled": false,
-          "inExperiment": true,
-          "gatesApex": false,
           "rollbackEnabled": false
         },
         "1": {
           "id": 1,
           "label": "Enable Server Theme",
           "enabled": true,
-          "inExperiment": true,
-          "gatesApex": false,
           "rollbackEnabled": false
         },
         "2": {
           "id": 2,
           "label": "Rollback UI for Server Theme",
           "enabled": true,
-          "inExperiment": true,
-          "gatesApex": false,
           "rollbackEnabled": true
         }
       },
       "defaultConfig": {
         "enabled": false,
-        "inExperiment": false,
-        "gatesApex": false,
         "rollbackEnabled": false
       },
       "system": "legacy",
@@ -3301,55 +3293,6 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "4914f6c00e734f275ed78703ac48a65b6ad34c351666948c8c4d3cd4966cbf15"
-    },
-    "2026-06-server-theme-apex-shadow": {
-      "id": "2026-06-server-theme-apex-shadow",
-      "type": "guild",
-      "kind": "guild",
-      "label": null,
-      "variationCount": 5,
-      "variations": {
-        "0": {
-          "enabled": false,
-          "inExperiment": true,
-          "gatesApex": false,
-          "rollbackEnabled": false
-        },
-        "1": {
-          "enabled": true,
-          "inExperiment": true,
-          "gatesApex": false,
-          "rollbackEnabled": false
-        },
-        "2": {
-          "enabled": false,
-          "inExperiment": true,
-          "gatesApex": true,
-          "rollbackEnabled": false
-        },
-        "3": {
-          "enabled": true,
-          "inExperiment": true,
-          "gatesApex": true,
-          "rollbackEnabled": false
-        },
-        "4": {
-          "enabled": true,
-          "inExperiment": true,
-          "gatesApex": true,
-          "rollbackEnabled": true
-        }
-      },
-      "defaultConfig": {
-        "enabled": false,
-        "inExperiment": false,
-        "gatesApex": false,
-        "rollbackEnabled": false
-      },
-      "system": "apex",
-      "guildPercentage": null,
-      "userPercentage": null,
-      "fp": "5e593eb8f4dcae46568f26e78f831c92019d80f0f2d92931ebd61c8ee14a77a0"
     },
     "2026-06-topical-navigation-guild": {
       "id": "2026-06-topical-navigation-guild",

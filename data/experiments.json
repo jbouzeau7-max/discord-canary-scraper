@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-01T00-06-15-327Z_682713_uj1pas",
-  "buildNumber": "682713",
-  "scrapedAt": "2026-12-01T00:06:15.327Z",
+  "runId": "2026-12-01T00-08-30-993Z_682717_10av9g",
+  "buildNumber": "682717",
+  "scrapedAt": "2026-12-01T00:08:30.993Z",
   "totals": {
-    "all": 396,
+    "all": 395,
     "legacy": 26,
-    "apex": 370
+    "apex": 369
   },
   "experiments": [
     {
@@ -2208,8 +2208,6 @@
       "system": "legacy",
       "defaultConfig": {
         "enabled": false,
-        "inExperiment": false,
-        "gatesApex": false,
         "rollbackEnabled": false
       },
       "variations": {
@@ -2217,24 +2215,18 @@
           "id": 0,
           "label": "Control",
           "enabled": false,
-          "inExperiment": true,
-          "gatesApex": false,
           "rollbackEnabled": false
         },
         "1": {
           "id": 1,
           "label": "Enable Server Theme",
           "enabled": true,
-          "inExperiment": true,
-          "gatesApex": false,
           "rollbackEnabled": false
         },
         "2": {
           "id": 2,
           "label": "Rollback UI for Server Theme",
           "enabled": true,
-          "inExperiment": true,
-          "gatesApex": false,
           "rollbackEnabled": true
         }
       },
@@ -3330,53 +3322,6 @@
         }
       },
       "variationCount": 1,
-      "source": "discord"
-    },
-    {
-      "id": "2026-06-server-theme-apex-shadow",
-      "type": "guild",
-      "kind": "guild",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false,
-        "inExperiment": false,
-        "gatesApex": false,
-        "rollbackEnabled": false
-      },
-      "variations": {
-        "0": {
-          "enabled": false,
-          "inExperiment": true,
-          "gatesApex": false,
-          "rollbackEnabled": false
-        },
-        "1": {
-          "enabled": true,
-          "inExperiment": true,
-          "gatesApex": false,
-          "rollbackEnabled": false
-        },
-        "2": {
-          "enabled": false,
-          "inExperiment": true,
-          "gatesApex": true,
-          "rollbackEnabled": false
-        },
-        "3": {
-          "enabled": true,
-          "inExperiment": true,
-          "gatesApex": true,
-          "rollbackEnabled": false
-        },
-        "4": {
-          "enabled": true,
-          "inExperiment": true,
-          "gatesApex": true,
-          "rollbackEnabled": true
-        }
-      },
-      "variationCount": 5,
       "source": "discord"
     },
     {
@@ -9952,8 +9897,6 @@
       "system": "legacy",
       "defaultConfig": {
         "enabled": false,
-        "inExperiment": false,
-        "gatesApex": false,
         "rollbackEnabled": false
       },
       "variations": {
@@ -9961,24 +9904,18 @@
           "id": 0,
           "label": "Control",
           "enabled": false,
-          "inExperiment": true,
-          "gatesApex": false,
           "rollbackEnabled": false
         },
         "1": {
           "id": 1,
           "label": "Enable Server Theme",
           "enabled": true,
-          "inExperiment": true,
-          "gatesApex": false,
           "rollbackEnabled": false
         },
         "2": {
           "id": 2,
           "label": "Rollback UI for Server Theme",
           "enabled": true,
-          "inExperiment": true,
-          "gatesApex": false,
           "rollbackEnabled": true
         }
       },
