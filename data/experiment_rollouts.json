@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-01T19:49:15.543Z",
+  "fetchedAt": "2026-12-01T19:55:48.222Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        57.14
+        50
       ],
       "confidence": "low",
-      "samples": 3,
+      "samples": 4,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 3
+        "0": 4
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 3,
+      "fpSamples": 4,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 3
+        "0": 4
       }
     },
     {
@@ -3742,6 +3742,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-10-timestamp-editor",
+      "hash": 34999707,
+      "type": "user",
+      "title": "2026-10-timestamp-editor",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-10-uimanager-experiments",
       "hash": 3557489608,
       "type": "user",
@@ -4333,11 +4343,11 @@
     }
   ],
   "summary": {
-    "total": 403,
+    "total": 404,
     "guild": 42,
-    "user": 361,
+    "user": 362,
     "withPercentage": 8,
-    "withoutPercentage": 395,
+    "withoutPercentage": 396,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
