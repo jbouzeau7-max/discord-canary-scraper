@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-01T16-37-09-708Z_683160_a0wzo6",
-  "buildNumber": "683160",
-  "scrapedAt": "2026-12-01T16:37:09.708Z",
+  "runId": "2026-12-01T16-42-37-470Z_683168_sarxec",
+  "buildNumber": "683168",
+  "scrapedAt": "2026-12-01T16:42:37.470Z",
   "totals": {
-    "all": 395
+    "all": 394
   },
   "experiments": [
     {
@@ -7038,31 +7038,6 @@
       },
       "variationCount": 1,
       "source": "discord"
-    },
-    {
-      "id": "2026-10-fix-soundboard-muting-iconography",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": null,
-      "variations": {
-        "1": {
-          "id": 1
-        }
-      },
-      "variationCount": 1,
-      "source": "discord",
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 100,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "ab7eff48a2211447c6dfd5da1404811f44bf70936b9b0f7d1b5229c82cc92097"
     },
     {
       "id": "2026-10-fractional-nitro-pricing",
