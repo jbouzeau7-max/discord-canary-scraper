@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-01T23-18-24-760Z_683879_8ombtw",
-  "buildNumber": "683879",
-  "updatedAt": "2026-12-01T23:18:24.760Z",
-  "count": 400,
+  "runId": "2026-12-01T23-22-55-923Z_683890_8ufgww",
+  "buildNumber": "683890",
+  "updatedAt": "2026-12-01T23:22:55.923Z",
+  "count": 401,
   "data": {
     "2021-02_staff_qc_debugging": {
       "id": "2021-02_staff_qc_debugging",
@@ -7833,6 +7833,28 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "04bd6a317bbd9f04361437202a456d69e873d1ab5cf05252544a4d65baf4bcc1"
+    },
+    "2026-11-certified-device-store-removal": {
+      "id": "2026-11-certified-device-store-removal",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 2,
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "defaultConfig": {
+        "enabled": false
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "8561df70bd71e06588014966d11057d866278332f3bed27e2e6d6fad48610ee9"
     },
     "2026-11-checkpoint-intro": {
       "id": "2026-11-checkpoint-intro",

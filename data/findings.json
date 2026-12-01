@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-01T23-18-24-760Z_683879_8ombtw",
-  "buildNumber": "683879",
-  "scrapedAt": "2026-12-01T23:18:24.760Z",
+  "runId": "2026-12-01T23-22-55-923Z_683890_8ufgww",
+  "buildNumber": "683890",
+  "scrapedAt": "2026-12-01T23:22:55.923Z",
   "totals": {
-    "all": 400
+    "all": 401
   },
   "experiments": [
     {
@@ -8289,6 +8289,26 @@
         },
         "1": {
           "canSaveImages": true
+        }
+      },
+      "variationCount": 2,
+      "source": "discord"
+    },
+    {
+      "id": "2026-11-certified-device-store-removal",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
         }
       },
       "variationCount": 2,
