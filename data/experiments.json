@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-01T18-25-58-623Z_683308_05msrv",
-  "buildNumber": "683308",
-  "scrapedAt": "2026-12-01T18:25:58.623Z",
+  "runId": "2026-12-01T18-28-31-998Z_683314_u84iat",
+  "buildNumber": "683314",
+  "scrapedAt": "2026-12-01T18:28:31.998Z",
   "totals": {
-    "all": 394,
+    "all": 398,
     "legacy": 26,
-    "apex": 368
+    "apex": 372
   },
   "experiments": [
     {
@@ -8769,6 +8769,24 @@
       "fingerprint": "a98a5ab5af32019439b115d46512b59f4c1b96ed9e576be85650c52e724efe03"
     },
     {
+      "id": "2026-11-per-server-profile-upsell-brand-refresh",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": null,
+      "variations": {
+        "0": {
+          "id": 0
+        },
+        "1": {
+          "id": 1
+        }
+      },
+      "variationCount": 2,
+      "source": "discord"
+    },
+    {
       "id": "2026-11-premium-group-continuation-40",
       "type": "user",
       "kind": "user",
@@ -9055,6 +9073,24 @@
       "fingerprint": "a98e82167619530e949939e858e5c0167f34c934e058e09a960df4348ca8dbcb"
     },
     {
+      "id": "2026-11-server-cap-upsell-brand-refresh",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": null,
+      "variations": {
+        "0": {
+          "id": 0
+        },
+        "1": {
+          "id": 1
+        }
+      },
+      "variationCount": 2,
+      "source": "discord"
+    },
+    {
       "id": "2026-11-shop-pdp-similar-items",
       "type": "user",
       "kind": "user",
@@ -9216,6 +9252,24 @@
       "source": "discord"
     },
     {
+      "id": "2026-11-super-react-upsell-brand-refresh",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": null,
+      "variations": {
+        "0": {
+          "id": 0
+        },
+        "1": {
+          "id": 1
+        }
+      },
+      "variationCount": 2,
+      "source": "discord"
+    },
+    {
       "id": "2026-11-three-month-nitro-gifting-no-copy-change",
       "type": "user",
       "kind": "user",
@@ -9242,6 +9296,24 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "d815980dc40376c8544efc62dd01d456edf40f8e62a148e44b597207ff7cd7b0"
+    },
+    {
+      "id": "2026-11-video-background-tile-brand-refresh",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": null,
+      "variations": {
+        "0": {
+          "id": 0
+        },
+        "1": {
+          "id": 1
+        }
+      },
+      "variationCount": 2,
+      "source": "discord"
     },
     {
       "id": "2026-11-voice-activity-status-group",

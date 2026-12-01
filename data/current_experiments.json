@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-01T18-25-58-623Z_683308_05msrv",
-  "buildNumber": "683308",
-  "updatedAt": "2026-12-01T18:25:58.623Z",
-  "count": 394,
+  "runId": "2026-12-01T18-28-31-998Z_683314_u84iat",
+  "buildNumber": "683314",
+  "updatedAt": "2026-12-01T18:28:31.998Z",
+  "count": 398,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -19671,6 +19671,54 @@
       "fingerprint": "a98a5ab5af32019439b115d46512b59f4c1b96ed9e576be85650c52e724efe03"
     },
     {
+      "id": "2026-11-per-server-profile-upsell-brand-refresh",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": null,
+      "variations": {
+        "0": {
+          "id": 0
+        },
+        "1": {
+          "id": 1
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 2,
+      "raw": {
+        "id": "2026-11-per-server-profile-upsell-brand-refresh",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": null,
+        "variations": {
+          "0": {
+            "id": 0
+          },
+          "1": {
+            "id": 1
+          }
+        },
+        "variationCount": 2,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "b282049d12bba00467b5ed938493a57f3688db044afb4fbb8e141339a9f8c7ca"
+    },
+    {
       "id": "2026-11-premium-group-continuation-40",
       "kind": "user",
       "type": "user",
@@ -20313,6 +20361,54 @@
       "fingerprint": "a98e82167619530e949939e858e5c0167f34c934e058e09a960df4348ca8dbcb"
     },
     {
+      "id": "2026-11-server-cap-upsell-brand-refresh",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": null,
+      "variations": {
+        "0": {
+          "id": 0
+        },
+        "1": {
+          "id": 1
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 2,
+      "raw": {
+        "id": "2026-11-server-cap-upsell-brand-refresh",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": null,
+        "variations": {
+          "0": {
+            "id": 0
+          },
+          "1": {
+            "id": 1
+          }
+        },
+        "variationCount": 2,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "8aa4890283037d599abe4ccac7913454118ef4a9ec90bb47e9919e69df7015fb"
+    },
+    {
       "id": "2026-11-shop-pdp-similar-items",
       "kind": "user",
       "type": "user",
@@ -20681,6 +20777,54 @@
       "fingerprint": "8680d12a8f0fe7cc09753b8157521ddd5ac98c61ddf8a1cd7cd3eb9b2b9eefa9"
     },
     {
+      "id": "2026-11-super-react-upsell-brand-refresh",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": null,
+      "variations": {
+        "0": {
+          "id": 0
+        },
+        "1": {
+          "id": 1
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 2,
+      "raw": {
+        "id": "2026-11-super-react-upsell-brand-refresh",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": null,
+        "variations": {
+          "0": {
+            "id": 0
+          },
+          "1": {
+            "id": 1
+          }
+        },
+        "variationCount": 2,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "8a77dc40271d3027a9cd49766c90a005f626dfeae2f23d601fed8fb760564c6e"
+    },
+    {
       "id": "2026-11-three-month-nitro-gifting-no-copy-change",
       "kind": "user",
       "type": "user",
@@ -20728,6 +20872,54 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "d815980dc40376c8544efc62dd01d456edf40f8e62a148e44b597207ff7cd7b0"
+    },
+    {
+      "id": "2026-11-video-background-tile-brand-refresh",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": null,
+      "variations": {
+        "0": {
+          "id": 0
+        },
+        "1": {
+          "id": 1
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 2,
+      "raw": {
+        "id": "2026-11-video-background-tile-brand-refresh",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": null,
+        "variations": {
+          "0": {
+            "id": 0
+          },
+          "1": {
+            "id": 1
+          }
+        },
+        "variationCount": 2,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "0b40da702c9f8e383a510d981d35addb1db4d7129d80077f31c781e4a8a5c98c"
     },
     {
       "id": "2026-11-voice-activity-status-group",
