@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-01T22-09-59-911Z_683721_gszjd1",
-  "buildNumber": "683721",
-  "scrapedAt": "2026-12-01T22:09:59.911Z",
+  "runId": "2026-12-01T22-12-13-713Z_683723_3knx3q",
+  "buildNumber": "683723",
+  "scrapedAt": "2026-12-01T22:12:13.713Z",
   "totals": {
-    "all": 401,
+    "all": 400,
     "legacy": 26,
-    "apex": 375
+    "apex": 374
   },
   "experiments": [
     {
@@ -6149,33 +6149,6 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "7f9ca8570f6a9b3ba7db1cb1acd5730e7c322215b49c18c11d1d7d8ec0145f04"
-    },
-    {
-      "id": "2026-09-youtube-3p-nagbar",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "variationCount": 1,
-      "source": "discord",
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 100,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "daaeaead858dabd26dc0c86db062291eeefbad4218e312ee8a9fc11979c3fc17"
     },
     {
       "id": "2026-10-add-server-join-first",
