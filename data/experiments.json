@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-01T19-21-13-238Z_683407_pd2am4",
-  "buildNumber": "683407",
-  "scrapedAt": "2026-12-01T19:21:13.238Z",
+  "runId": "2026-12-01T19-25-47-245Z_683417_rygpc9",
+  "buildNumber": "683417",
+  "scrapedAt": "2026-12-01T19:25:47.245Z",
   "totals": {
-    "all": 398,
+    "all": 399,
     "legacy": 26,
-    "apex": 372
+    "apex": 373
   },
   "experiments": [
     {
@@ -6729,6 +6729,23 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "20945eabb55e97682c52f7116601e61650be20392e61135de12acf3526418825"
+    },
+    {
+      "id": "2026-10-conjure-clips-library",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "variationCount": 1,
+      "source": "discord"
     },
     {
       "id": "2026-10-conjure-mcp-ui",

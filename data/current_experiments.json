@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-01T19-21-13-238Z_683407_pd2am4",
-  "buildNumber": "683407",
-  "updatedAt": "2026-12-01T19:21:13.238Z",
-  "count": 398,
+  "runId": "2026-12-01T19-25-47-245Z_683417_rygpc9",
+  "buildNumber": "683417",
+  "updatedAt": "2026-12-01T19:25:47.245Z",
+  "count": 399,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -15043,6 +15043,52 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "20945eabb55e97682c52f7116601e61650be20392e61135de12acf3526418825"
+    },
+    {
+      "id": "2026-10-conjure-clips-library",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 1,
+      "raw": {
+        "id": "2026-10-conjure-clips-library",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "enabled": false
+        },
+        "variations": {
+          "1": {
+            "enabled": true
+          }
+        },
+        "variationCount": 1,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "1ab61826fabfc2dfeee00fa5e4919c2893f8efb68b45750d1cebbfbf41994ece"
     },
     {
       "id": "2026-10-conjure-mcp-ui",
