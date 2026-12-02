@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-02T23-05-17-199Z_685037_cdkia4",
-  "buildNumber": "685037",
-  "scrapedAt": "2026-12-02T23:05:17.199Z",
+  "runId": "2026-12-02T23-07-45-721Z_685040_njdv4z",
+  "buildNumber": "685040",
+  "scrapedAt": "2026-12-02T23:07:45.721Z",
   "totals": {
-    "all": 395
+    "all": 396
   },
   "experiments": [
     {
@@ -9361,6 +9361,26 @@
         }
       },
       "variationCount": 3,
+      "source": "discord"
+    },
+    {
+      "id": "2026-12-super-lettuce",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "tc": null
+      },
+      "variations": {
+        "0": {
+          "tc": null
+        },
+        "1": {
+          "tc": "sl-v1"
+        }
+      },
+      "variationCount": 2,
       "source": "discord"
     },
     {
