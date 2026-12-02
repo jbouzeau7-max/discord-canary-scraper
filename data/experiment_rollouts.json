@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-02T03:37:39.703Z",
+  "fetchedAt": "2026-12-02T03:44:13.891Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        50
+        80
       ],
       "confidence": "low",
-      "samples": 4,
+      "samples": 1,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 4
+        "0": 1
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 4,
+      "fpSamples": 1,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 4
+        "0": 1
       }
     },
     {
@@ -490,16 +490,6 @@
       "status": "no_rollout_data",
       "source": "client_bundle",
       "note": "No rollout data found in the Discord API."
-    },
-    {
-      "id": "2025-08-browser-hevc",
-      "hash": 1383723996,
-      "type": "user",
-      "title": "2025-08-browser-hevc",
-      "percentage": null,
-      "status": "no_rollout_data",
-      "source": "client_bundle",
-      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
       "id": "2025-08-voice-user-affinity",
@@ -4353,11 +4343,11 @@
     }
   ],
   "summary": {
-    "total": 405,
+    "total": 404,
     "guild": 42,
-    "user": 363,
+    "user": 362,
     "withPercentage": 8,
-    "withoutPercentage": 397,
+    "withoutPercentage": 396,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
