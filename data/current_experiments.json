@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-02T22-54-14-573Z_685028_dp7oax",
-  "buildNumber": "685028",
-  "updatedAt": "2026-12-02T22:54:14.573Z",
-  "count": 394,
+  "runId": "2026-12-02T22-56-29-411Z_685030_skrhep",
+  "buildNumber": "685030",
+  "updatedAt": "2026-12-02T22:56:29.411Z",
+  "count": 395,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -20975,6 +20975,58 @@
         "value": null
       },
       "fingerprint": "0db04650f5fc1634ee7bcc2cddd6ba95cb8465d671a22e3ef12f45aad938445a"
+    },
+    {
+      "id": "2026-12-syntax-highlighting-2",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 2,
+      "raw": {
+        "id": "2026-12-syntax-highlighting-2",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "enabled": false
+        },
+        "variations": {
+          "0": {
+            "enabled": false
+          },
+          "1": {
+            "enabled": true
+          }
+        },
+        "variationCount": 2,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "d35c0cc074c6c4a55c9e1f8765d12cb61b3d90f493420bfeb0c868439df96815"
     }
   ]
 }
