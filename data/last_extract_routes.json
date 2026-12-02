@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-02T11-14-50-141Z_684379_se76tq",
-  "buildNumber": "684379",
+  "runId": "2026-12-02T11-58-55-392Z_684387_frzfix",
+  "buildNumber": "684387",
   "extractVersion": 3,
-  "updatedAt": "2026-12-02T11:14:50.141Z",
+  "updatedAt": "2026-12-02T11:58:55.392Z",
   "count": 1123,
   "data": {
     "DEV_LANDING": "/build",
@@ -1013,6 +1013,7 @@
     "UPDATE_VOICE_STATE": "/guilds/:param/voice-states/:param",
     "HOME": "/home/web_user",
     "PROFILE_READ_STATE": "/users/@me/profile-read-states/:param",
+    "JSNLOG_URL": "/openvidu/elk/openvidu-browser-logs",
     "APP": "/app",
     "ACTIVITY": "/activity",
     "ACTIVITIES_HAPPENING_NOW": "/activities/happening-now",
@@ -1126,7 +1127,6 @@
     "SUMMARIES": "/guilds/:param/discoverable-content/summaries",
     "SUMMARY": "/guilds/:param/discoverable-content/summaries/:param",
     "REMOVE_SUMMARY": "/guilds/:param/discoverable-content/summaries/:param/remove",
-    "DISCOVERABLE_CONTENT": "/guilds/:param/discoverable-content",
-    "JSNLOG_URL": "/openvidu/elk/openvidu-browser-logs"
+    "DISCOVERABLE_CONTENT": "/guilds/:param/discoverable-content"
   }
 }
