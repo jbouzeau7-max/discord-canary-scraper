@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-02T22:50:43.757Z",
+  "fetchedAt": "2026-12-02T22:57:27.661Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        50
+        80
       ],
       "confidence": "low",
-      "samples": 4,
+      "samples": 1,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 4
+        "0": 1
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 4,
+      "fpSamples": 1,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 4
+        "0": 1
       }
     },
     {
@@ -4012,16 +4012,6 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
-      "id": "2026-11-per-server-profile-upsell-brand-refresh",
-      "hash": 3835430953,
-      "type": "user",
-      "title": "2026-11-per-server-profile-upsell-brand-refresh",
-      "percentage": null,
-      "status": "no_rollout_data",
-      "source": "client_bundle",
-      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
-    },
-    {
       "id": "2026-11-premium-group-continuation-40",
       "hash": 656735440,
       "type": "user",
@@ -4286,6 +4276,16 @@
       "hash": 1131662375,
       "type": "user",
       "title": "2026-12-account-popout-cleanup",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
+      "id": "2026-12-syntax-highlighting-2",
+      "hash": 3936085726,
+      "type": "user",
+      "title": "2026-12-syntax-highlighting-2",
       "percentage": null,
       "status": "no_rollout_data",
       "source": "client_bundle",
