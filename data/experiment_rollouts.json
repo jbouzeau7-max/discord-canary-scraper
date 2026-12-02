@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-02T22:57:27.661Z",
+  "fetchedAt": "2026-12-02T23:10:45.508Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        80
+        57.14
       ],
       "confidence": "low",
-      "samples": 1,
+      "samples": 3,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 1
+        "0": 3
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 1,
+      "fpSamples": 3,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 1
+        "0": 3
       }
     },
     {
@@ -4282,6 +4282,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-12-super-lettuce",
+      "hash": 3913894464,
+      "type": "user",
+      "title": "2026-12-super-lettuce",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-12-syntax-highlighting-2",
       "hash": 3936085726,
       "type": "user",
@@ -4293,11 +4303,11 @@
     }
   ],
   "summary": {
-    "total": 399,
+    "total": 400,
     "guild": 42,
-    "user": 357,
+    "user": 358,
     "withPercentage": 8,
-    "withoutPercentage": 391,
+    "withoutPercentage": 392,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
