@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-02T20:57:03.587Z",
+  "scrapedAt": "2026-12-02T21:03:48.536Z",
   "channels": [
     {
       "platform": "ios",
@@ -14,7 +14,7 @@
       "source": "itunes_lookup",
       "storeUrl": "https://apps.apple.com/app/id985746746",
       "available": true,
-      "checkedAt": "2026-12-02T20:57:03.587Z"
+      "checkedAt": "2026-12-02T21:03:48.536Z"
     },
     {
       "platform": "ios",
@@ -35,14 +35,14 @@
     {
       "platform": "android",
       "channel": "stable",
-      "version": "355.10",
-      "build": null,
-      "commit": null,
-      "releaseName": null,
-      "source": "store",
+      "version": "356.11",
+      "build": "35601100493510",
+      "commit": "56409dcc329098e1a4924e1628874dae2dfec600",
+      "releaseName": "discord_android@356.11.493510-0+35601100493510",
+      "source": "discord_ota_manifest",
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
-      "checkedAt": "2026-12-02T20:57:03.587Z",
+      "checkedAt": "2026-12-02T21:03:48.536Z",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/21/09/73/21097332-7d72-6873-0064-d9942b051fec/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
     },
     {
@@ -56,7 +56,7 @@
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
       "note": "Track-labeled on apkmirror",
-      "checkedAt": "2026-12-02T20:57:03.587Z",
+      "checkedAt": "2026-12-02T21:03:48.536Z",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/21/09/73/21097332-7d72-6873-0064-d9942b051fec/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
     },
     {
@@ -70,7 +70,7 @@
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
       "note": "Track-labeled on datamining_commits",
-      "checkedAt": "2026-12-02T20:57:03.587Z",
+      "checkedAt": "2026-12-02T21:03:48.536Z",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/21/09/73/21097332-7d72-6873-0064-d9942b051fec/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
     }
   ],
@@ -515,7 +515,7 @@
       "build": "35301100485321"
     }
   ],
-  "previousScrapedAt": "2026-12-02T20:50:19.531Z",
+  "previousScrapedAt": "2026-12-02T20:57:03.587Z",
   "notifiedFingerprints": [
     "android|stable|353.11|35301100485321",
     "android|alpha|355.5",
@@ -538,10 +538,10 @@
     "android|alpha|357.6",
     "android|stable|354.12",
     "ios|stable|355.0",
-    "android|stable|356.11",
+    "android|stable|355.10",
     "ios|stable|356.0",
     "ios|beta|355.0",
-    "android|stable|355.10",
+    "android|stable|356.11",
     "android|beta|355.6",
     "android|alpha|358.0"
   ],
