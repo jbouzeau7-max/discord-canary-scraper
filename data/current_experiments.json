@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-02T19-53-13-666Z_684707_bb3q9s",
-  "buildNumber": "684707",
-  "updatedAt": "2026-12-02T19:53:13.666Z",
-  "count": 397,
+  "runId": "2026-12-02T19-57-00-304Z_684708_3is1zn",
+  "buildNumber": "684708",
+  "updatedAt": "2026-12-02T19:57:00.304Z",
+  "count": 396,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -19093,52 +19093,6 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "802c2cdfc54db86a657e58bc93d71f401b490d2f9bfe4a5c668eff063cc4bd75"
-    },
-    {
-      "id": "2026-11-multiquest-client",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "label": null,
-      "title": null,
-      "description": null,
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 1,
-      "raw": {
-        "id": "2026-11-multiquest-client",
-        "type": "user",
-        "kind": "user",
-        "label": null,
-        "system": "apex",
-        "defaultConfig": {
-          "enabled": false
-        },
-        "variations": {
-          "1": {
-            "enabled": true
-          }
-        },
-        "variationCount": 1,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "fingerprint": "b0bf190314fc3b8673c7f8f84d9e3a8a39c77dca4f162238bbd7dc7216e38462"
     },
     {
       "id": "2026-11-nitro-trials-brand-refresh",

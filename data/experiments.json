@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-02T19-53-13-666Z_684707_bb3q9s",
-  "buildNumber": "684707",
-  "scrapedAt": "2026-12-02T19:53:13.666Z",
+  "runId": "2026-12-02T19-57-00-304Z_684708_3is1zn",
+  "buildNumber": "684708",
+  "scrapedAt": "2026-12-02T19:57:00.304Z",
   "totals": {
-    "all": 397,
+    "all": 396,
     "legacy": 26,
-    "apex": 371
+    "apex": 370
   },
   "experiments": [
     {
@@ -8526,23 +8526,6 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "802c2cdfc54db86a657e58bc93d71f401b490d2f9bfe4a5c668eff063cc4bd75"
-    },
-    {
-      "id": "2026-11-multiquest-client",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "variationCount": 1,
-      "source": "discord"
     },
     {
       "id": "2026-11-nitro-trials-brand-refresh",
