@@ -236,13 +236,12 @@ async function analyzeAssets(build, { forceRefresh, assetsDir, cacheDir, onCore 
       const name = path.basename(url.split('?')[0]);
       const fp = path.join(assetsDir, name);
       try {
-        if (!(await fs.pathExists(fp))) continue;
         const content = await fs.readFile(fp, 'utf8');
         const before = Object.keys(strings).length;
-        extractLocaleStrings(content, strings);
+        if (!extractLocaleStrings(content, strings)) throw new Error('invalid or unsupported locale payload');
         fromLocale += Object.keys(strings).length - before;
       } catch (e) {
-        console.warn('locale', name, e.message);
+        throw new Error(`Incomplete en-US locale ${name}: ${e.message}`);
       }
     }
     console.log('Strings from en-US locales +', fromLocale, 'total', Object.keys(strings).length);
@@ -445,18 +444,18 @@ function resolveAllChunkUrls(webContent) {
 function resolveEnUsLocaleUrls(webContent) {
   if (!webContent) return [];
   const chunkMap = {};
-  const reMap = /(\d{3,6}):["']([a-f0-9]{16,22})["']/g;
+  const reMap = /\b(\d+(?:e\d+)?):["']([a-f0-9]{16,22})["']/gi;
   let m;
-  while ((m = reMap.exec(webContent)) !== null) chunkMap[m[1]] = m[2];
+  while ((m = reMap.exec(webContent)) !== null) chunkMap[Number(m[1])] = m[2];
   const chunkIds = new Set();
-  const reEn = /["']en-US["']\s*:\s*\(\)\s*=>\s*n\.e\(["']?(\d+)["']?\)/g;
+  const reEn = /["']en-US["']\s*:\s*\(\)\s*=>\s*[\w$]+\.e\(["']?(\d+(?:e\d+)?)["']?\)/gi;
   while ((m = reEn.exec(webContent)) !== null) chunkIds.add(m[1]);
   const reJson = /\.\/en-US\.json["']\s*:\s*["']?(\d+)["']?/g;
   while ((m = reJson.exec(webContent)) !== null) chunkIds.add(m[1]);
   const urls = [];
   const seen = new Set();
   for (const id of chunkIds) {
-    const hash = chunkMap[id];
+    const hash = chunkMap[Number(id)];
     if (!hash || seen.has(hash)) continue;
     seen.add(hash);
     urls.push(ASSET_BASE + hash + '.js');
@@ -548,30 +547,28 @@ function decodeJsStringLiteral(s) {
 }
 
 function extractLocaleStrings(content, out) {
-  // Littéral JS '...' complet (gère correctement \\ et \')
-  const reParse = /JSON\.parse\('((?:[^'\\]|\\[\s\S])*)'\)/g;
-  let m;
-  let parsedAny = false;
-  while ((m = reParse.exec(content)) !== null) {
-    let raw = m[1];
+  // Never infer keys from arbitrary JS or a truncated JSON literal.
+  const start = /\bJSON\.parse\(\s*(?=['"])/g;
+  const literal = /(?:'((?:[^'\\]|\\[\s\S])*)'|"((?:[^"\\]|\\[\s\S])*)")\s*\)/y;
+  const parsed = {};
+  while (start.exec(content)) {
+    literal.lastIndex = start.lastIndex;
+    const match = literal.exec(content);
+    if (!match) return false;
+    start.lastIndex = literal.lastIndex;
     try {
-      const obj = JSON.parse(decodeJsStringLiteral(raw));
+      const obj = JSON.parse(decodeJsStringLiteral(match[1] ?? match[2]));
       if (!obj || typeof obj !== 'object' || Array.isArray(obj)) continue;
-      parsedAny = true;
       for (const [k, v] of Object.entries(obj)) {
         if (!isGoodStringKey(k)) continue;
         const text = flattenIcu(v);
-        if (isGoodStringVal(text)) out[k] = text;
+        if (isGoodStringVal(text)) parsed[k] = text;
       }
-    } catch {
-      // JSON invalide : fallback regex uniquement sur ce bloc
-      extractStringsFromLocaleBlob(raw, out);
-    }
+    } catch { return false; }
   }
-  // Fallback global UNIQUEMENT si aucun JSON.parse exploitable
-  // (avant : appliqué en plus → écrasait les vraies valeurs par des fragments
-  // comme "percent", "userName", "countone"…)
-  if (!parsedAny) extractStringsFromLocaleBlob(content, out);
+  if (!Object.keys(parsed).length) return false;
+  Object.assign(out, parsed);
+  return true;
 }
 
 /**
@@ -634,38 +631,6 @@ function flattenIcu(v) {
   const seq = (arr) => (Array.isArray(arr) && (arr.length === 0 || typeof arr[0] !== 'number') ? arr.map(node).join('') : node(arr));
   const s = seq(v);
   return typeof s === 'string' ? s : null;
-}
-
-function extractStringsFromLocaleBlob(content, out) {
-  const reArr =
-    /["']([A-Za-z0-9+/_-]{6})["']\s*:\s*\[\s*([\s\S]*?)\s*\]/g;
-  let m;
-  while ((m = reArr.exec(content)) !== null) {
-    if (!isGoodStringKey(m[1])) continue;
-    const inner = m[2];
-    const parts = [];
-    const rePart =
-      /["']([^"'\\]*(?:\\.[^"'\\]*)*)["']|\[\s*\d+\s*,\s*["']([^"']+)["']\s*\]/g;
-    let p;
-    while ((p = rePart.exec(inner)) !== null) {
-      if (p[1] != null) {
-        try {
-          parts.push(JSON.parse('"' + p[1] + '"'));
-        } catch {
-          parts.push(p[1]);
-        }
-      } else if (p[2] != null) {
-        parts.push('{' + p[2] + '}');
-      }
-    }
-    if (!parts.length) continue;
-    // fallback approximatif : ne jamais écraser une valeur issue du vrai JSON
-    if (m[1] in out) continue;
-    // [[1,"var"], ...] coupé au premier « ] » → fragment ("percent", "userName"…)
-    if (/^\s*\[/.test(inner)) continue;
-    const text = parts.join('');
-    if (isGoodStringVal(text)) out[m[1]] = text;
-  }
 }
 
 function isGoodStringKey(k) {
