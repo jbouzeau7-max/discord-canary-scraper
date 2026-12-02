@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-02T14:09:40.331Z",
+  "fetchedAt": "2026-12-02T14:16:28.652Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -7,7 +7,7 @@
     },
     "fingerprintSampling": {
       "samples": 50,
-      "uniqueHashes": 4,
+      "uniqueHashes": 3,
       "matched": 1
     }
   },
@@ -329,31 +329,6 @@
       "fpEnrolled": 50,
       "fpTreatmentDist": {
         "4": 50
-      }
-    },
-    {
-      "hash": 704914099,
-      "id": null,
-      "type": "user",
-      "title": "hash_704914099",
-      "percentage": 0,
-      "status": "insufficient_data",
-      "ci95": [
-        0,
-        40
-      ],
-      "confidence": "low",
-      "samples": 6,
-      "enrolled": 0,
-      "treatmentDistribution": {
-        "0": 6
-      },
-      "source": "fingerprint_sampling",
-      "note": "No local experiment ID match for this hash",
-      "fpSamples": 6,
-      "fpEnrolled": 0,
-      "fpTreatmentDist": {
-        "0": 6
       }
     },
     {
@@ -4333,15 +4308,15 @@
     }
   ],
   "summary": {
-    "total": 403,
+    "total": 402,
     "guild": 42,
-    "user": 361,
-    "withPercentage": 8,
+    "user": 360,
+    "withPercentage": 7,
     "withoutPercentage": 395,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
-    "insufficientData": 1,
-    "fpSampled": 4
+    "insufficientData": 0,
+    "fpSampled": 3
   }
 }
