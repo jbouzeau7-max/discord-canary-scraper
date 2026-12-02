@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-02T22-49-47-129Z_685017_q2ly0e",
-  "buildNumber": "685017",
-  "scrapedAt": "2026-12-02T22:49:47.129Z",
+  "runId": "2026-12-02T22-54-14-573Z_685028_dp7oax",
+  "buildNumber": "685028",
+  "scrapedAt": "2026-12-02T22:54:14.573Z",
   "totals": {
-    "all": 395
+    "all": 394
   },
   "experiments": [
     {
@@ -8656,24 +8656,6 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "31755470e9a231bacf4141fbd4cdb7aebf6d180bef6e8a693a280add8d900aa2"
-    },
-    {
-      "id": "2026-11-per-server-profile-upsell-brand-refresh",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": null,
-      "variations": {
-        "0": {
-          "id": 0
-        },
-        "1": {
-          "id": 1
-        }
-      },
-      "variationCount": 2,
-      "source": "discord"
     },
     {
       "id": "2026-11-premium-group-continuation-40",
