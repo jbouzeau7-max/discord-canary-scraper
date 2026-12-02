@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-02T03-10-47-302Z_684192_7hso8b",
-  "buildNumber": "684192",
-  "scrapedAt": "2026-12-02T03:10:47.302Z",
+  "runId": "2026-12-02T03-38-30-157Z_684201_xnd0nr",
+  "buildNumber": "684201",
+  "scrapedAt": "2026-12-02T03:38:30.157Z",
   "totals": {
-    "all": 401
+    "all": 400
   },
   "experiments": [
     {
@@ -467,23 +467,6 @@
         "1": {
           "id": 1,
           "label": "Enable GameServer",
-          "enabled": true
-        }
-      },
-      "variationCount": 1,
-      "source": "discord"
-    },
-    {
-      "id": "2025-08-browser-hevc",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
           "enabled": true
         }
       },
