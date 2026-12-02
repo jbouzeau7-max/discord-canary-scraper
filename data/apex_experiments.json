@@ -5499,6 +5499,22 @@
   },
   {
     "kind": "user",
+    "name": "2026-11-profile-widget-add-animation",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false
+      },
+      "1": {
+        "enabled": true
+      }
+    },
+    "label": null
+  },
+  {
+    "kind": "user",
     "name": "2026-11-quest-home-hero-shared-ad-refresh",
     "defaultConfig": {
       "enabled": false
