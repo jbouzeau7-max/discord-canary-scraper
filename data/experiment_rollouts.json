@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-02T22:10:48.994Z",
+  "fetchedAt": "2026-12-02T22:17:31.252Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -3702,16 +3702,6 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
-      "id": "2026-10-user-profile-widget-suggestions",
-      "hash": 472083720,
-      "type": "user",
-      "title": "2026-10-user-profile-widget-suggestions",
-      "percentage": null,
-      "status": "no_rollout_data",
-      "source": "client_bundle",
-      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
-    },
-    {
       "id": "2026-10-video-player-playback-speed",
       "hash": 1147043352,
       "type": "user",
@@ -4303,11 +4293,11 @@
     }
   ],
   "summary": {
-    "total": 400,
+    "total": 399,
     "guild": 42,
-    "user": 358,
+    "user": 357,
     "withPercentage": 8,
-    "withoutPercentage": 392,
+    "withoutPercentage": 391,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
