@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-02T16-05-22-033Z_684448_w07dyi",
-  "buildNumber": "684448",
-  "scrapedAt": "2026-12-02T16:05:22.033Z",
+  "runId": "2026-12-02T16-09-37-647Z_684450_ug3m8q",
+  "buildNumber": "684450",
+  "scrapedAt": "2026-12-02T16:09:37.647Z",
   "totals": {
     "all": 397
   },
@@ -366,10 +366,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 2,
+        "value": 20,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "3f624723302986decd36b2cdc80cf351febd3baeb8cb261b3295e2cb960cca49"
+      "fingerprint": "548cda32c18ba4f8793301ed396da6e6db78451b9a0c3fafe967b94a3cb37f03"
     },
     {
       "id": "2025-06_native_intents",
@@ -671,7 +671,17 @@
         }
       },
       "variationCount": 2,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 100,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "c36204fe90bd3ee94a332f9daf3557b79bed47b8da94178a3c1ed65cc0f06448"
     },
     {
       "id": "2025-10-desktop-communication-notifications-emoji",
@@ -2486,10 +2496,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 30,
+        "value": 100,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "fbf26321d7da734d694e7d1c697213dac0389419acd470e8a2fab4214b8731be"
+      "fingerprint": "9721563b287555d7e61a22cf1abb345f110580dfcd733c0c36f75820989c36ec"
     },
     {
       "id": "2026-04-server-boost-copy-1440p",
@@ -3564,7 +3574,17 @@
         }
       },
       "variationCount": 1,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 20,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "b1b7d837843779bf5c3b595efde07b37c7be6f01b51c70cddaf47940f3b1ac44"
     },
     {
       "id": "2026-07-desktop-channel-tabs",
@@ -5565,10 +5585,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 1,
+        "value": 100,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "88760be2d458bce2581b55328dd05c13e0f5a4929ae1958f693b29f9a737b8f9"
+      "fingerprint": "5fc8f362916d0369b090dbdf001846b6a749748a226148366a4c8cc348d0afe9"
     },
     {
       "id": "2026-09-quest-mobile-bar-secondary-cta",
@@ -6228,7 +6248,17 @@
         }
       },
       "variationCount": 2,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 5,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "e4c8e67e2fb2307e8feb637a9750dc6b631f28c4a8dc67771f307fa7edd10422"
     },
     {
       "id": "2026-10-bloons-bf-deal",
@@ -6265,17 +6295,7 @@
         }
       },
       "variationCount": 1,
-      "source": "discord",
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 1,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "7522c2c0259ff9309c17fd06ce7136bb877fe9b803ae996d6169d96fa4c2d43e"
+      "source": "discord"
     },
     {
       "id": "2026-10-build-a-bear-qa",
@@ -6560,10 +6580,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 50,
+        "value": 100,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "62ef27b505109daf37626bad02b58eff126634ffecc3b151368b68cbfec13c92"
+      "fingerprint": "c845e06ca00fa3a8d4f474527d4a2654174fb586e55e48e718288d3d38509787"
     },
     {
       "id": "2026-10-collectibles-marketing-client-cache",
@@ -6656,10 +6676,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 50,
+        "value": 100,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "20945eabb55e97682c52f7116601e61650be20392e61135de12acf3526418825"
+      "fingerprint": "ef8668386ec015cedcfac9907b98cce61d740388bda09905945441db0668751e"
     },
     {
       "id": "2026-10-conjure-clips-library",
@@ -7015,10 +7035,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 20,
+        "value": 100,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "4053c1702047481209221f1de0efd1f808e6cb4c744bb1b7153a18ada46134f3"
+      "fingerprint": "84fe890d1ddf78bfd5187aa0a470ad0582bdd65e109682a9bca4a4cbfa2b3413"
     },
     {
       "id": "2026-10-game-discovery",
@@ -7133,7 +7153,17 @@
         }
       },
       "variationCount": 2,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 0,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "4e683d411a32f87c46f38f848ac14b2155d70f437f1fdc0350b43e7324ebbf96"
     },
     {
       "id": "2026-10-gsh-change-payment-method",
@@ -7338,7 +7368,17 @@
         }
       },
       "variationCount": 2,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 50,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "69728d9eb3ade3ee591d721f95f452ea5aaaae74d02f0708574a6cbe243a6194"
     },
     {
       "id": "2026-10-nitro-tab-remove-account-age-restriction",
@@ -7775,10 +7815,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 0,
+        "value": 100,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "7201d591be59c1a2c88faa505f819b7d2a8ef8e5d5133de076b9c18129380b65"
+      "fingerprint": "a0766b4698abdc54f82a4bb2f77ad916c6beefd88257fc89d3d1131188a46799"
     },
     {
       "id": "2026-10-slayer-storefront-single-sku-wide-header",
@@ -8400,10 +8440,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 10,
+        "value": 50,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "cb540ee7db812cfe774229e24680b18f7a094fc7b8f2798237eafd32c6f3796a"
+      "fingerprint": "af27d52cde00d4de0d43242e8da85595e49419948c0796c22bed360e68f61dda"
     },
     {
       "id": "2026-11-holiday-ringtone",
@@ -8639,10 +8679,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 1,
+        "value": 10,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "8e39ddf31fabb7937ef7ecbb648825e0a3d9790d0ba92517cce13432ae8b6f71"
+      "fingerprint": "d0c1bd93ef4de1c8239d10ecb458349a7bd6839c6c73baeec64891de7f0ceddc"
     },
     {
       "id": "2026-11-pass-the-controller",
@@ -8691,10 +8731,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 10,
+        "value": 25,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "a98a5ab5af32019439b115d46512b59f4c1b96ed9e576be85650c52e724efe03"
+      "fingerprint": "31755470e9a231bacf4141fbd4cdb7aebf6d180bef6e8a693a280add8d900aa2"
     },
     {
       "id": "2026-11-per-server-profile-upsell-brand-refresh",
@@ -9062,7 +9102,17 @@
         }
       },
       "variationCount": 4,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 100,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "46f9a5d6e9ece92e49ddd43ccfb2b229d226797901b0d85f850331b7b8d4901f"
     },
     {
       "id": "2026-11-shop-this-look-full-profile-button",
@@ -9278,7 +9328,17 @@
         }
       },
       "variationCount": 2,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 100,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "781a8b6e3e21059a44d9ec605604167bc63b5ea213fbe4c0481d951905a63f8a"
     },
     {
       "id": "2026-11-voicemod-non-sub-marketing",
@@ -9298,7 +9358,17 @@
         }
       },
       "variationCount": 2,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 94.75,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "93bd88e6cf5f5be18912da5b382c97a188ceb95ce89aa14c700dd1efdcd5f1b2"
     },
     {
       "id": "2026-11-waterwheels-discover",
