@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-02T13-36-10-274Z_684393_698t14",
-  "buildNumber": "684393",
-  "updatedAt": "2026-12-02T13:36:10.275Z",
-  "count": 399,
+  "runId": "2026-12-02T15-13-36-108Z_684419_n9t2ry",
+  "buildNumber": "684419",
+  "updatedAt": "2026-12-02T15:13:36.108Z",
+  "count": 397,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -16184,125 +16184,6 @@
         "value": null
       },
       "fingerprint": "1d31b1b5310aafc76f04a46baacd73cb79aae3b48fe9421c6f1108919674c974"
-    },
-    {
-      "id": "2026-10-macaron",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "label": null,
-      "title": null,
-      "description": null,
-      "defaultConfig": {
-        "enabled": false,
-        "phase": 0
-      },
-      "variations": {
-        "0": {
-          "enabled": false,
-          "phase": 0
-        },
-        "1": {
-          "enabled": true,
-          "phase": 1
-        },
-        "2": {
-          "enabled": true,
-          "phase": 2
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 3,
-      "raw": {
-        "id": "2026-10-macaron",
-        "type": "user",
-        "kind": "user",
-        "label": null,
-        "system": "apex",
-        "defaultConfig": {
-          "enabled": false,
-          "phase": 0
-        },
-        "variations": {
-          "0": {
-            "enabled": false,
-            "phase": 0
-          },
-          "1": {
-            "enabled": true,
-            "phase": 1
-          },
-          "2": {
-            "enabled": true,
-            "phase": 2
-          }
-        },
-        "variationCount": 3,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "fingerprint": "fde0724f4086cfc774c1216df5ef312819a2ccf64efdbcd8833ec45fd95be06c"
-    },
-    {
-      "id": "2026-10-macaron-non-sub-marketing",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "label": null,
-      "title": null,
-      "description": null,
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "0": {
-          "enabled": false
-        },
-        "1": {
-          "enabled": true
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 2,
-      "raw": {
-        "id": "2026-10-macaron-non-sub-marketing",
-        "type": "user",
-        "kind": "user",
-        "label": null,
-        "system": "apex",
-        "defaultConfig": {
-          "enabled": false
-        },
-        "variations": {
-          "0": {
-            "enabled": false
-          },
-          "1": {
-            "enabled": true
-          }
-        },
-        "variationCount": 2,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 90.5,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "8f237ff4a62ffe1a32d1d5b354871a8eaae94bebe6a9d57cf14a4129ca9a8ccd"
     },
     {
       "id": "2026-10-mana-badge-refresh",
