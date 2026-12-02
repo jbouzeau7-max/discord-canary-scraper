@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-02T19:36:13.315Z",
+  "fetchedAt": "2026-12-02T19:42:47.441Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -4072,6 +4072,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-11-profile-widget-add-animation",
+      "hash": 1276885462,
+      "type": "user",
+      "title": "2026-11-profile-widget-add-animation",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-11-quest-home-hero-shared-ad-refresh",
       "hash": 2944248403,
       "type": "user",
@@ -4313,11 +4323,11 @@
     }
   ],
   "summary": {
-    "total": 401,
+    "total": 402,
     "guild": 42,
-    "user": 359,
+    "user": 360,
     "withPercentage": 8,
-    "withoutPercentage": 393,
+    "withoutPercentage": 394,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
