@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-02T10-57-24-579Z_684374_slahl8",
-  "buildNumber": "684374",
-  "scrapedAt": "2026-12-02T10:57:24.579Z",
+  "runId": "2026-12-02T11-14-50-141Z_684379_se76tq",
+  "buildNumber": "684379",
+  "scrapedAt": "2026-12-02T11:14:50.141Z",
   "totals": {
-    "all": 400
+    "all": 399
   },
   "experiments": [
     {
@@ -5757,29 +5757,6 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "83f76f04c4766e169d1b0ce75309af7a5b0334fd8e27759fbb0a438d118c7dbf"
-    },
-    {
-      "id": "2026-09-server-tooltip-notification-context",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": {
-        "mode": "disabled"
-      },
-      "variations": {
-        "0": {
-          "mode": "disabled"
-        },
-        "1": {
-          "mode": "latest"
-        },
-        "2": {
-          "mode": "mentions_first"
-        }
-      },
-      "variationCount": 3,
-      "source": "discord"
     },
     {
       "id": "2026-09-silp-app-opened-direct-to-discoverable",
