@@ -33,6 +33,7 @@ const KNOWN_EXP = path.join(DATA, 'known_experiment_ids.json');
 const KNOWN_STR = path.join(DATA, 'known_string_keys.json');
 const KNOWN_RT = path.join(DATA, 'known_route_keys.json');
 const LAST_EXTRACT_STR = path.join(DATA, 'last_extract_strings.json');
+const PENDING_STR = path.join(DATA, 'pending_string_removals.json');
 const LAST_EXTRACT_RT = path.join(DATA, 'last_extract_routes.json');
 const LAST_EXTRACT_EXP = path.join(DATA, 'last_extract_experiments.json');
 const ANNOUNCED = path.join(DATA, 'announced_builds.json');
@@ -161,7 +162,9 @@ function buildGap(prevBuild, remoteBuild) {
   return Math.max(0, b - a);
 }
 
-
+/**
+ * Diff des expériences + snapshots pour last_extract_experiments.
+ */
 function computeExpDiff(findingsExps, lastExp, knownExp, opts) {
   // Build next snapshots for last_extract persistence
   const nextExpSnap = {};
@@ -272,7 +275,7 @@ async function main() {
     console.warn('loadKnownRemoved: failed -', e.message);
   }
 
-  const [prev, knownExp, knownStr, knownRt, lastStr, lastRt, lastExp] =
+  const [prev, knownExp, knownStr, knownRt, lastStr, lastRt, lastExp, pendingStr] =
     await Promise.all([
       loadState(DATA),
       loadKnownIds(KNOWN_EXP, true),
@@ -281,6 +284,7 @@ async function main() {
       loadLastMap(LAST_EXTRACT_STR),
       loadLastMap(LAST_EXTRACT_RT),
       loadLastMap(LAST_EXTRACT_EXP),
+      loadLastMap(PENDING_STR),
     ]);
 
   // Une expérience présente dans le dernier extract n'est plus « supprimée » :
@@ -349,15 +353,11 @@ async function main() {
     String(prev.build.buildNumber) !== String(build.buildNumber);
 
   let strRtVersionOk = false;
-  let previousPending = [];
-  let previousStringBuild;
   try {
     const [a, b] = await Promise.all([
       fs.readJson(LAST_EXTRACT_STR).catch(() => ({})),
       fs.readJson(LAST_EXTRACT_RT).catch(() => ({})),
     ]);
-    previousPending = a.pendingRemovals;
-    previousStringBuild = a.buildNumber;
     strRtVersionOk =
       Number(a.extractVersion) === STR_RT_EXTRACT_VERSION &&
       Number(b.extractVersion) === STR_RT_EXTRACT_VERSION;
@@ -606,10 +606,7 @@ async function main() {
   const nextRt = { ...(findings.routes || {}) };
   const extractedStrCount = Object.keys(extractedStrings).length;
   const extractedRtCount = Object.keys(nextRt).length;
-  const stringState = advanceStringSnapshot(lastStr, extractedStrings,
-    strRtVersionOk ? previousPending : [], previousStringBuild, build.buildNumber,
-    { known: knownStr, isCatchUp, reseed: !strRtVersionOk });
-  const nextStringsSnap = stringState.data;
+  const nextStringsSnap = selectNextMapBaseline(lastStr, extractedStrings, MIN_STRINGS_FOR_DIFF);
   const nextRoutesSnap = selectNextMapBaseline(lastRt, nextRt, MIN_ROUTES_FOR_DIFF);
   const extractedExpCount = (findings.experiments || []).length;
 
@@ -666,7 +663,22 @@ async function main() {
     }
   }
 
-  const strDiff = stringState.diff;
+  let strDiff = { added: {}, modified: {}, removed: {} };
+  let nextPendingStr = { ...(pendingStr || {}) };
+  const lastStrCount = Object.keys(lastStr).length;
+  if (extractedStrCount >= MIN_STRINGS_FOR_DIFF && lastStrCount >= 50) {
+    strDiff = computeMapDiff(lastStr, extractedStrings, {
+      known: knownStr,
+      isCatchUp,
+      // Une clé absente d'un seul extract n'est pas une suppression :
+      // confirmation sur deux extracts consécutifs (fin des fausses alertes
+      // « supprimée » puis « ajoutée » au run suivant).
+      confirmRemovals: true,
+      pendingRemovals: pendingStr,
+      maxPending: KNOWN_STR_MAX_KEYS,
+    });
+    nextPendingStr = strDiff.pendingRemovals || {};
+  }
 
   let rtDiff = { added: {}, modified: {}, removed: {} };
   const lastRtCount = Object.keys(lastRt).length;
@@ -681,6 +693,8 @@ async function main() {
     strDiff.added = {};
     strDiff.modified = {};
     strDiff.removed = {};
+    // Reseed complet : les candidates de suppression sont obsolètes.
+    nextPendingStr = {};
     rtDiff.added = {};
     rtDiff.modified = {};
     rtDiff.removed = {};
@@ -714,6 +728,7 @@ async function main() {
       added: Object.keys(strDiff.added).length,
       modified: Object.keys(strDiff.modified).length,
       removed: Object.keys(strDiff.removed).length,
+      pendingRemoval: Object.keys(nextPendingStr || {}).length,
     },
     rt: {
       added: Object.keys(rtDiff.added).length,
@@ -1007,7 +1022,6 @@ async function main() {
     },
     'last_extract_strings.json': {
       ...stamp,
-      pendingRemovals: stringState.pending,
       extractVersion: STR_RT_EXTRACT_VERSION,
       updatedAt: tsIso,
       count: Object.keys(nextStringsSnap || {}).length,
@@ -1019,6 +1033,13 @@ async function main() {
       updatedAt: tsIso,
       count: Object.keys(nextRoutesSnap || {}).length,
       data: nextRoutesSnap || {},
+    },
+    'pending_string_removals.json': {
+      ...stamp,
+      extractVersion: STR_RT_EXTRACT_VERSION,
+      updatedAt: tsIso,
+      count: Object.keys(nextPendingStr || {}).length,
+      data: nextPendingStr || {},
     },
     'current_experiments.json': {
       ...stamp,
@@ -1146,11 +1167,21 @@ function mergeExp(prev, next) {
  * annoncée, et sa modification pouvait être perdue. On teste désormais
  * uniquement les propriétés propres.
  *
+ * `confirmRemovals` : une clé absente d'UN seul extract n'est pas une
+ * suppression. L'extraction canary est partiellement instable (chunk chargé à
+ * la demande, locale servie en retard) : une clé manquait un run, était
+ * annoncée « supprimée », réapparaissait au run suivant et était annoncée
+ * « ajoutée » — deux fausses alertes. Une suppression n'est donc confirmée
+ * qu'après DEUX extracts consécutifs sans la clé ; les candidates en attente
+ * sont renvoyées dans `pendingRemovals` et persistées par l'appelant.
+ *
  * @param {object} last - map de référence (run précédent)
  * @param {object} extracted - map extraite de ce build
  * @param {{known?:Set<string>, isCatchUp?:boolean, maxAdded?:number,
- *          maxRemoved?:number}} opts
- * @returns {{added:object, modified:object, removed:object}}
+ *          maxRemoved?:number, confirmRemovals?:boolean,
+ *          pendingRemovals?:object, maxPending?:number}} opts
+ * @returns {{added:object, modified:object, removed:object,
+ *            pendingRemovals?:object}}
  */
 function computeMapDiff(last, extracted, opts = {}) {
   const prev = last && typeof last === 'object' ? last : {};
@@ -1160,6 +1191,17 @@ function computeMapDiff(last, extracted, opts = {}) {
   const added = {};
   const modified = {};
   const removed = {};
+  const confirmRemovals = opts.confirmRemovals === true;
+  // Avec confirmation, un historique absent/corrompu vaut « aucune candidate » :
+  // on ne peut pas prouver un second extract manquant, donc on attend.
+  const pendingIn = confirmRemovals
+    ? opts.pendingRemovals &&
+      typeof opts.pendingRemovals === 'object' &&
+      !Array.isArray(opts.pendingRemovals)
+      ? opts.pendingRemovals
+      : {}
+    : null;
+  const nextPending = {};
 
   for (const [k, v] of Object.entries(cur)) {
     if (!hasOwn(prev, k)) {
@@ -1172,13 +1214,48 @@ function computeMapDiff(last, extracted, opts = {}) {
   const curCount = Object.keys(cur).length;
   const prevCount = Object.keys(prev).length;
   const ratio = curCount / Math.max(prevCount, 1);
-  if (ratio >= 0.75 && ratio <= 1.35) {
+  const ratioReliable = ratio >= 0.75 && ratio <= 1.35;
+  if (ratioReliable) {
     for (const [k, v] of Object.entries(prev)) {
-      if (!hasOwn(cur, k)) removed[k] = v;
+      if (hasOwn(cur, k)) continue;
+      // Deux extracts consécutifs sans la clé → suppression réelle.
+      // Un seul extract → candidate en attente, aucune notification.
+      if (!pendingIn || hasOwn(pendingIn, k)) removed[k] = v;
+      else nextPending[k] = v;
     }
-    const maxRemoved = opts.maxRemoved != null ? opts.maxRemoved : Infinity;
-    if (Object.keys(removed).length > maxRemoved) {
-      for (const k of Object.keys(removed)) delete removed[k];
+  }
+
+  if (pendingIn) {
+    // Le baseline avance à chaque run : une candidate absente depuis le run
+    // précédent ne figure plus dans `prev`, c'est ici qu'elle est tranchée.
+    for (const [k, v] of Object.entries(pendingIn)) {
+      if (hasOwn(cur, k)) continue; // réapparue → flap, aucune alerte
+      if (hasOwn(removed, k)) continue; // déjà confirmée ci-dessus
+      // Toujours absente, mais sur un extract non fiable → on attend encore.
+      if (!ratioReliable) nextPending[k] = v;
+      else removed[k] = v;
+    }
+  }
+
+  const maxRemoved = opts.maxRemoved != null ? opts.maxRemoved : Infinity;
+  const removedKeys = Object.keys(removed);
+  if (removedKeys.length > maxRemoved) {
+    // Comportement historique : au-delà du plafond, aucune suppression n'est
+    // annoncée. Avec confirmation, les candidates sont conservées pour le run
+    // suivant au lieu d'être perdues.
+    if (pendingIn) {
+      for (const k of removedKeys) {
+        nextPending[k] = removed[k] !== undefined ? removed[k] : pendingIn[k];
+      }
+    }
+    for (const k of removedKeys) delete removed[k];
+  }
+
+  if (pendingIn) {
+    const maxPending = opts.maxPending != null ? opts.maxPending : Infinity;
+    const pendingKeys = Object.keys(nextPending);
+    if (pendingKeys.length > maxPending) {
+      for (const k of pendingKeys.slice(maxPending)) delete nextPending[k];
     }
   }
 
@@ -1187,7 +1264,8 @@ function computeMapDiff(last, extracted, opts = {}) {
   if (addedKeys.length > maxAdded) {
     for (const k of addedKeys.slice(maxAdded)) delete added[k];
   }
-  return { added, modified, removed };
+  if (!pendingIn) return { added, modified, removed };
+  return { added, modified, removed, pendingRemovals: nextPending };
 }
 
 /**
@@ -1208,29 +1286,6 @@ function selectNextMapBaseline(last, extracted, minCurrentCount) {
       ? Math.floor(minCurrentCount)
       : Infinity;
   return Object.keys(current).length >= required ? current : previous;
-}
-
-// A missing key is only evidence on its first build. Keep its old value in
-// the baseline so a recovery cannot look like an addition (even in catch-up).
-function advanceStringSnapshot(last, current, priorPending, priorBuild, build, opts = {}) {
-  const empty = { added: {}, modified: {}, removed: {} };
-  const count = Object.keys(current).length;
-  if (count < MIN_STRINGS_FOR_DIFF) return { data: last, pending: [], diff: empty };
-  const previousCount = Object.keys(last).length;
-  if (opts.reseed || previousCount < 50) return { data: current, pending: [], diff: empty };
-  const diff = computeMapDiff(last, current, opts);
-  const prior = new Set(Array.isArray(priorPending) ? priorPending : []);
-  const newer = buildGap(priorBuild, build) > 0;
-  const data = { ...last, ...current };
-  const pending = [];
-  for (const key of Object.keys(diff.removed)) {
-    if (newer && prior.has(key)) delete data[key];
-    else {
-      pending.push(key);
-      delete diff.removed[key];
-    }
-  }
-  return { data, pending, diff };
 }
 
 async function markBuild(buildNumber, file = ANNOUNCED) {
@@ -1276,7 +1331,6 @@ module.exports = {
   mergeExp,
   computeMapDiff,
   selectNextMapBaseline,
-  advanceStringSnapshot,
   expSnapshot,
   loadLastMap,
   loadKnownIds,
@@ -1287,4 +1341,5 @@ module.exports = {
   KNOWN_STR_MAX_KEYS,
   KNOWN_RT_MAX_KEYS,
   MIN_EXP_FOR_DIFF,
+  MIN_STRINGS_FOR_DIFF,
 };
