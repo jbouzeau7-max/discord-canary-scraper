@@ -1,12 +1,12 @@
 # Rollouts user — couverture gist (v1)
 
-> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-02 16:29 UTC
+> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-02 16:30 UTC
 
 **Sémantique** : couvertures calculées exactement à partir des plages fournies par la source (0-10000), à 0,01 point près. Totaux par rôle = UNION des plages (un bucket appartient à un rôle s'il tombe dans l'union de ses plages). Quand la structure révèle plusieurs populations aplaties (drapeau `multi_population`) ou des rôles conflictuels/inconnus, l'agrégation est indéterminée (poids des populations absents du gist) : totaux principaux indisponibles, l'union est montrée en métrique secondaire étiquetée « projetée » (non pondérée). L'absence du drapeau ne prouve PAS une population unique — le gist n'en garde pas les frontières. Cohérent avec notre décodage wire apex (mêmes plages → mêmes nombres). Ce n'est ni une estimation statistique, ni la proportion de vrais utilisateurs éligibles, ni une mesure d'accès réel. Les expériences `guild` sont exclues (mesurées à part par le décodage wire apex).
 
-**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision 74323cd9 · MAJ 2026-12-02T16:00:39Z · 1088 expériences au catalogue (357 user dont 184 avec données, 40 guild, 691 type inconnu, 264 sans données)
+**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision ae3920cb · MAJ 2026-12-02T16:30:10Z · 1088 expériences au catalogue (357 user dont 184 avec données, 40 guild, 691 type inconnu, 264 sans données)
 
-⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-11-profile-edit-sheet-nitro-updates, 2026-11-voicemod-3p, 2026-11-quest-bar-expand-rate-asset-cta, 2026-11-voicemod-non-sub-marketing, 2026-11-android-nitro-gift-orders, 2026-11-game-stats-widget-skip-connect-modal, 2026-11-payment-element-accordion-layout, 2026-11-quest-bar-start-quest-on-click, 2026-11-shop-promotion-expiry-refetch, 2026-11-notify-friends-on-custom-status-update…
+⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-11-android-nitro-gift-orders, 2026-11-profile-edit-sheet-nitro-updates, 2026-11-voicemod-3p, 2026-11-quest-bar-expand-rate-asset-cta, 2026-11-voicemod-non-sub-marketing, 2026-11-game-stats-widget-skip-connect-modal, 2026-11-payment-element-accordion-layout, 2026-11-quest-bar-start-quest-on-click, 2026-11-shop-promotion-expiry-refetch, 2026-11-notify-friends-on-custom-status-update…
 
 ## Expériences user avec données (184)
 
@@ -32,7 +32,7 @@
 | 2026-11-mana-global-banner | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
 | 2026-11-game-stats-widget-skip-connect-modal | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-cti-new-presets | **20,00 %** | 20,00 % | 0,00 % | 60,00 % | — |
-| 2026-11-android-nitro-gift-orders | **1,00 %** | 1,00 % | 0,00 % | 98,00 % | — |
+| 2026-11-android-nitro-gift-orders | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
 | 2026-10-windows-playout-buffer-duration | **0,00 %** | 1,00 % | 0,00 % | 99,00 % | — |
 | 2026-10-web-streaming-optimizations | **16,00 %** | 4,00 % | 0,00 % | 80,00 % | — |
 | 2026-10-user-profile-widget-suggestions | **64,50 %** | 33,50 % | 0,00 % | 2,00 % | — |
@@ -521,8 +521,8 @@
 - Variant 1 (treatment) : 20,00 % · plages 100 – 200 , 600 – 1000 , 2000 – 3000 , 3500 – 4000
 
 ### 2026-11-android-nitro-gift-orders
-- Variant 0 (control) : 1,00 % · plages 0 – 100
-- Variant 1 (treatment) : 1,00 % · plages 100 – 200
+- Variant 0 (control) : 10,00 % · plages 0 – 100 , 200 – 1100
+- Variant 1 (treatment) : 10,00 % · plages 100 – 200 , 1100 – 2000
 
 ### 2026-10-windows-playout-buffer-duration
 - Variant 0 (control) : 1,00 % · plages 0 – 100

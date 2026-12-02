@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261202T162941_gist",
- "scrapedAt": "2026-12-02T16:29:41.395Z",
+ "runId": "20261202T163015_gist",
+ "scrapedAt": "2026-12-02T16:30:15.934Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/7232831e77b43ca887523b2db0809fba01e7160c/rollouts-tag.json",
-  "updatedAt": "2026-12-02T16:00:39Z",
-  "revision": "74323cd9b896e07ceefedea82ae5e5c0dcf8cf88",
-  "fetchedAt": "2026-12-02T16:29:41.395Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/37eb792e0f181750bc7f4017b1fed28f2965b8ff/rollouts-tag.json",
+  "updatedAt": "2026-12-02T16:30:10Z",
+  "revision": "ae3920cb4d09ba3419b0e306aa8ff96e5f0090c9",
+  "fetchedAt": "2026-12-02T16:30:15.934Z",
   "fallback": false,
   "rawFallback": false,
   "canonicalId": null
@@ -20,11 +20,11 @@
   "gistId": "192b2ce20539ce1021b5c8cb01b17ff0",
   "diverged": true,
   "divergingIds": [
+   "2026-11-android-nitro-gift-orders",
    "2026-11-profile-edit-sheet-nitro-updates",
    "2026-11-voicemod-3p",
    "2026-11-quest-bar-expand-rate-asset-cta",
    "2026-11-voicemod-non-sub-marketing",
-   "2026-11-android-nitro-gift-orders",
    "2026-11-game-stats-widget-skip-connect-modal",
    "2026-11-payment-element-accordion-layout",
    "2026-11-quest-bar-start-quest-on-click",
@@ -22136,24 +22136,24 @@
    "variantsCount": 3
   },
   "2026-11-android-nitro-gift-orders": {
-   "key": "19a2e309986d6b83",
+   "key": "0fb7b5376255f51e",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 1,
+     "pct": 10,
      "role": "control"
     },
     "1": {
-     "pct": 1,
+     "pct": 10,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 1
+    "pct": 10
    },
    "control": {
-    "pct": 1
+    "pct": 10
    },
    "notEligible": {
     "pct": 0
@@ -22291,19 +22291,13 @@
   }
  },
  "lastRun": {
-  "changes": 0,
-  "delivered": 0,
+  "changes": 1,
+  "delivered": 1,
   "firstRun": false,
   "semanticsMigrated": 0,
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-01T17:08:08.045Z",
-   "revision": null,
-   "changes": 0,
-   "delivered": 0
-  },
   {
    "at": "2026-12-01T17:37:18.381Z",
    "revision": "aa02b0a23f2ed598d9cdce014072fece753227ce",
@@ -22597,6 +22591,12 @@
    "revision": "74323cd9b896e07ceefedea82ae5e5c0dcf8cf88",
    "changes": 0,
    "delivered": 0
+  },
+  {
+   "at": "2026-12-02T16:30:15.934Z",
+   "revision": "ae3920cb4d09ba3419b0e306aa8ff96e5f0090c9",
+   "changes": 1,
+   "delivered": 1
   }
  ]
 }
