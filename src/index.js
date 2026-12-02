@@ -349,11 +349,15 @@ async function main() {
     String(prev.build.buildNumber) !== String(build.buildNumber);
 
   let strRtVersionOk = false;
+  let previousPending = [];
+  let previousStringBuild;
   try {
     const [a, b] = await Promise.all([
       fs.readJson(LAST_EXTRACT_STR).catch(() => ({})),
       fs.readJson(LAST_EXTRACT_RT).catch(() => ({})),
     ]);
+    previousPending = a.pendingRemovals;
+    previousStringBuild = a.buildNumber;
     strRtVersionOk =
       Number(a.extractVersion) === STR_RT_EXTRACT_VERSION &&
       Number(b.extractVersion) === STR_RT_EXTRACT_VERSION;
@@ -602,7 +606,10 @@ async function main() {
   const nextRt = { ...(findings.routes || {}) };
   const extractedStrCount = Object.keys(extractedStrings).length;
   const extractedRtCount = Object.keys(nextRt).length;
-  const nextStringsSnap = selectNextMapBaseline(lastStr, extractedStrings, MIN_STRINGS_FOR_DIFF);
+  const stringState = advanceStringSnapshot(lastStr, extractedStrings,
+    strRtVersionOk ? previousPending : [], previousStringBuild, build.buildNumber,
+    { known: knownStr, isCatchUp, reseed: !strRtVersionOk });
+  const nextStringsSnap = stringState.data;
   const nextRoutesSnap = selectNextMapBaseline(lastRt, nextRt, MIN_ROUTES_FOR_DIFF);
   const extractedExpCount = (findings.experiments || []).length;
 
@@ -659,14 +666,7 @@ async function main() {
     }
   }
 
-  let strDiff = { added: {}, modified: {}, removed: {} };
-  const lastStrCount = Object.keys(lastStr).length;
-  if (extractedStrCount >= MIN_STRINGS_FOR_DIFF && lastStrCount >= 50) {
-    strDiff = computeMapDiff(lastStr, extractedStrings, {
-      known: knownStr,
-      isCatchUp,
-    });
-  }
+  const strDiff = stringState.diff;
 
   let rtDiff = { added: {}, modified: {}, removed: {} };
   const lastRtCount = Object.keys(lastRt).length;
@@ -1007,6 +1007,7 @@ async function main() {
     },
     'last_extract_strings.json': {
       ...stamp,
+      pendingRemovals: stringState.pending,
       extractVersion: STR_RT_EXTRACT_VERSION,
       updatedAt: tsIso,
       count: Object.keys(nextStringsSnap || {}).length,
@@ -1209,6 +1210,29 @@ function selectNextMapBaseline(last, extracted, minCurrentCount) {
   return Object.keys(current).length >= required ? current : previous;
 }
 
+// A missing key is only evidence on its first build. Keep its old value in
+// the baseline so a recovery cannot look like an addition (even in catch-up).
+function advanceStringSnapshot(last, current, priorPending, priorBuild, build, opts = {}) {
+  const empty = { added: {}, modified: {}, removed: {} };
+  const count = Object.keys(current).length;
+  if (count < MIN_STRINGS_FOR_DIFF) return { data: last, pending: [], diff: empty };
+  const previousCount = Object.keys(last).length;
+  if (opts.reseed || previousCount < 50) return { data: current, pending: [], diff: empty };
+  const diff = computeMapDiff(last, current, opts);
+  const prior = new Set(Array.isArray(priorPending) ? priorPending : []);
+  const newer = buildGap(priorBuild, build) > 0;
+  const data = { ...last, ...current };
+  const pending = [];
+  for (const key of Object.keys(diff.removed)) {
+    if (newer && prior.has(key)) delete data[key];
+    else {
+      pending.push(key);
+      delete diff.removed[key];
+    }
+  }
+  return { data, pending, diff };
+}
+
 async function markBuild(buildNumber, file = ANNOUNCED) {
   let data = { builds: [] };
   try {
@@ -1252,6 +1276,7 @@ module.exports = {
   mergeExp,
   computeMapDiff,
   selectNextMapBaseline,
+  advanceStringSnapshot,
   expSnapshot,
   loadLastMap,
   loadKnownIds,
