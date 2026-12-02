@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-02T23:36:59.697Z",
+  "fetchedAt": "2026-12-02T23:50:16.187Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -332,6 +332,31 @@
       }
     },
     {
+      "hash": 704914099,
+      "id": null,
+      "type": "user",
+      "title": "hash_704914099",
+      "percentage": 0,
+      "status": "insufficient_data",
+      "ci95": [
+        0,
+        50
+      ],
+      "confidence": "low",
+      "samples": 4,
+      "enrolled": 0,
+      "treatmentDistribution": {
+        "0": 4
+      },
+      "source": "fingerprint_sampling",
+      "note": "No local experiment ID match for this hash",
+      "fpSamples": 4,
+      "fpEnrolled": 0,
+      "fpTreatmentDist": {
+        "0": 4
+      }
+    },
+    {
       "hash": 4055210228,
       "id": null,
       "type": "user",
@@ -354,31 +379,6 @@
       "fpEnrolled": 0,
       "fpTreatmentDist": {
         "0": 50
-      }
-    },
-    {
-      "hash": 704914099,
-      "id": null,
-      "type": "user",
-      "title": "hash_704914099",
-      "percentage": 0,
-      "status": "insufficient_data",
-      "ci95": [
-        0,
-        57.14
-      ],
-      "confidence": "low",
-      "samples": 3,
-      "enrolled": 0,
-      "treatmentDistribution": {
-        "0": 3
-      },
-      "source": "fingerprint_sampling",
-      "note": "No local experiment ID match for this hash",
-      "fpSamples": 3,
-      "fpEnrolled": 0,
-      "fpTreatmentDist": {
-        "0": 3
       }
     },
     {
@@ -3942,6 +3942,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-11-nitro-default-sounds",
+      "hash": 4135725375,
+      "type": "user",
+      "title": "2026-11-nitro-default-sounds",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-11-nitro-trials-brand-refresh",
       "hash": 972332645,
       "type": "user",
@@ -4303,11 +4313,11 @@
     }
   ],
   "summary": {
-    "total": 400,
+    "total": 401,
     "guild": 42,
-    "user": 358,
+    "user": 359,
     "withPercentage": 8,
-    "withoutPercentage": 392,
+    "withoutPercentage": 393,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
