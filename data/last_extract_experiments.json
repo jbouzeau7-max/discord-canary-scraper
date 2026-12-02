@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-02T23-43-55-025Z_685091_r08poy",
-  "buildNumber": "685091",
-  "updatedAt": "2026-12-02T23:43:55.025Z",
-  "count": 396,
+  "runId": "2026-12-02T23-46-08-370Z_685113_ivfcuu",
+  "buildNumber": "685113",
+  "updatedAt": "2026-12-02T23:46:08.370Z",
+  "count": 397,
   "data": {
     "2021-02_staff_qc_debugging": {
       "id": "2021-02_staff_qc_debugging",
@@ -8020,6 +8020,34 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "1dd1c89ddccbd64b3d7281f135d412cde2fb8a6e0a01c5b26c43d5f68bbe4994"
+    },
+    "2026-11-nitro-default-sounds": {
+      "id": "2026-11-nitro-default-sounds",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 4,
+      "variations": {
+        "0": {
+          "placement": "off"
+        },
+        "1": {
+          "placement": "action_bar"
+        },
+        "2": {
+          "placement": "picker_carousel"
+        },
+        "3": {
+          "placement": "quick_access_takeover"
+        }
+      },
+      "defaultConfig": {
+        "placement": "off"
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "eef919298b614af48333db0e792c47e0a051ca61641c93c003d2a6a5f3d584c6"
     },
     "2026-11-nitro-trials-brand-refresh": {
       "id": "2026-11-nitro-trials-brand-refresh",

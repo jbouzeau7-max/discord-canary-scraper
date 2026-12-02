@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-02T23-43-55-025Z_685091_r08poy",
-  "buildNumber": "685091",
-  "scrapedAt": "2026-12-02T23:43:55.025Z",
+  "runId": "2026-12-02T23-46-08-370Z_685113_ivfcuu",
+  "buildNumber": "685113",
+  "scrapedAt": "2026-12-02T23:46:08.370Z",
   "totals": {
-    "all": 396
+    "all": 397
   },
   "experiments": [
     {
@@ -8492,6 +8492,32 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "802c2cdfc54db86a657e58bc93d71f401b490d2f9bfe4a5c668eff063cc4bd75"
+    },
+    {
+      "id": "2026-11-nitro-default-sounds",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "placement": "off"
+      },
+      "variations": {
+        "0": {
+          "placement": "off"
+        },
+        "1": {
+          "placement": "action_bar"
+        },
+        "2": {
+          "placement": "picker_carousel"
+        },
+        "3": {
+          "placement": "quick_access_takeover"
+        }
+      },
+      "variationCount": 4,
+      "source": "discord"
     },
     {
       "id": "2026-11-nitro-trials-brand-refresh",
