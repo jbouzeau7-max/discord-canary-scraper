@@ -1,27 +1,27 @@
 {
   "format": 2,
-  "scrapedAt": "2026-11-30T15:28:18.918Z",
+  "scrapedAt": "2026-12-03T00:37:16.743Z",
   "sourceRepo": "https://github.com/Wumpus-Central/discord-mobile-datamining.git",
-  "sourceCommit": "2b2b48a5",
-  "sourceCommitFull": "2b2b48a51e693b92b5e6cd5ff15807a3be9ece91",
-  "sourceMessage": "358.0 (358200) runtime",
-  "build": "358.0 (358200)",
-  "experimentCount": 345,
-  "stringCount": 9919,
-  "routeCount": 1095,
+  "sourceCommit": "4775c0b1",
+  "sourceCommitFull": "4775c0b16bc941fe78e1d2208febf0f1207480c7",
+  "sourceMessage": "358.2 (358202) runtime",
+  "build": "358.2 (358202)",
+  "experimentCount": 344,
+  "stringCount": 9930,
+  "routeCount": 1097,
   "lastDiff": {
     "experiments": {
-      "added": 0,
-      "modified": 1,
-      "removed": 0,
+      "added": 5,
+      "modified": 2,
+      "removed": 6,
       "categoryChanged": 0
     },
     "strings": {
-      "added": 0,
-      "removed": 0
+      "added": 13,
+      "removed": 2
     },
     "routes": {
-      "added": 0,
+      "added": 2,
       "modified": 0,
       "removed": 0
     }
@@ -29,6 +29,7 @@
   "notifyOk": true,
   "removedIds": [
     "2025-05-search-results-feedback",
+    "2025-08-browser-hevc",
     "2025-11-age-verification-expressive-everywhere",
     "2025-11-defer-load-late-lazy-cache",
     "2026-01-ios-push-notif-json-fix",
@@ -37,14 +38,19 @@
     "2026-05-server-theme-user",
     "2026-05_voice_channel_list_invite_embed",
     "2026-06-av1-encode-linux",
+    "2026-06-server-theme-apex-shadow",
     "2026-07-clips-game-events-on-player",
     "2026-07-personal-widget",
+    "2026-07-premium-group-announcement-modal",
     "2026-08-find-coded-links-regex",
     "2026-08-ios-objc-composed-image-cache",
     "2026-09-edit-profile-collectibles-ordering",
+    "2026-09-gifting-badge-coachmark-audience",
     "2026-09-mobile-nitro-upsell-in-shop-feed",
     "2026-09-mobile-nitro-upsell-in-shop-pdp",
     "2026-09-profile-link-fetch",
+    "2026-10-badge-directory-updates",
+    "2026-10-user-profile-mobile-save-prompt",
     "2026-11-phoenix-app-access",
     "2026-11-wishlist-countdown-mobile"
   ],
@@ -323,22 +329,6 @@
         }
       },
       "file": "discord_app/modules/keyboard/native/AnimatedKeyboardExperiment.tsx",
-      "source": "mobile_files"
-    },
-    {
-      "id": "2025-08-browser-hevc",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "file": "discord_app/modules/media_engine/BrowserHevcExperiment.tsx",
       "source": "mobile_files"
     },
     {
@@ -1618,8 +1608,6 @@
       "label": "Server Theme",
       "defaultConfig": {
         "enabled": false,
-        "inExperiment": false,
-        "gatesApex": false,
         "rollbackEnabled": false
       },
       "treatments": [
@@ -1628,8 +1616,6 @@
           "label": "Control",
           "config": {
             "enabled": false,
-            "inExperiment": true,
-            "gatesApex": false,
             "rollbackEnabled": false
           }
         },
@@ -1638,8 +1624,6 @@
           "label": "Enable Server Theme",
           "config": {
             "enabled": true,
-            "inExperiment": true,
-            "gatesApex": false,
             "rollbackEnabled": false
           }
         },
@@ -1648,8 +1632,6 @@
           "label": "Rollback UI for Server Theme",
           "config": {
             "enabled": true,
-            "inExperiment": true,
-            "gatesApex": false,
             "rollbackEnabled": true
           }
         }
@@ -2601,52 +2583,6 @@
       "source": "mobile_files"
     },
     {
-      "id": "2026-06-server-theme-apex-shadow",
-      "kind": "guild",
-      "type": "guild",
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false,
-        "inExperiment": false,
-        "gatesApex": false,
-        "rollbackEnabled": false
-      },
-      "variations": {
-        "0": {
-          "enabled": false,
-          "inExperiment": true,
-          "gatesApex": false,
-          "rollbackEnabled": false
-        },
-        "1": {
-          "enabled": true,
-          "inExperiment": true,
-          "gatesApex": false,
-          "rollbackEnabled": false
-        },
-        "2": {
-          "enabled": false,
-          "inExperiment": true,
-          "gatesApex": true,
-          "rollbackEnabled": false
-        },
-        "3": {
-          "enabled": true,
-          "inExperiment": true,
-          "gatesApex": true,
-          "rollbackEnabled": false
-        },
-        "4": {
-          "enabled": true,
-          "inExperiment": true,
-          "gatesApex": true,
-          "rollbackEnabled": true
-        }
-      },
-      "file": "discord_app/modules/premium/powerups/experiments/ServerThemeApexShadowExperiment.tsx",
-      "source": "mobile_files"
-    },
-    {
       "id": "2026-06-topical-navigation-guild",
       "kind": "guild",
       "type": "guild",
@@ -2829,17 +2765,13 @@
       "system": "apex",
       "defaultConfig": {
         "enabled": false,
-        "newTabExperience": "popout",
-        "newTabPopoutRowStyle": "two_line"
+        "newTabExperience": "popout"
       },
       "variations": {
         "1": {},
-        "2": {},
-        "3": {},
-        "4": {
+        "2": {
           "enabled": true,
-          "newTabExperience": "popout",
-          "newTabPopoutRowStyle": "quickswitcher"
+          "newTabExperience": "friends"
         }
       },
       "file": "discord_app/modules/tabs/TabsExperiment.tsx",
@@ -3012,13 +2944,6 @@
       },
       "file": "discord_app/modules/parent_tools/ParentalConsentWarningFetchExperiment.tsx",
       "source": "mobile_files"
-    },
-    {
-      "id": "2026-07-premium-group-announcement-modal",
-      "kind": "user",
-      "type": "user",
-      "system": "unknown",
-      "source": "mobile_files_ref"
     },
     {
       "id": "2026-07-premium-referral-incentives",
@@ -3674,22 +3599,6 @@
         }
       },
       "file": "discord_app/modules/games/GameSearchRowExperiment.tsx",
-      "source": "mobile_files"
-    },
-    {
-      "id": "2026-09-gifting-badge-coachmark-audience",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "file": "discord_app/modules/premium/gifting/experiments/GiftingBadgeCoachmarkAudienceExperiment.tsx",
       "source": "mobile_files"
     },
     {
@@ -4394,25 +4303,6 @@
         }
       },
       "file": "discord_app/modules/media_engine/Avx512EntropyHistogramExperiment.tsx",
-      "source": "mobile_files"
-    },
-    {
-      "id": "2026-10-badge-directory-updates",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "0": {
-          "enabled": false
-        },
-        "1": {
-          "enabled": true
-        }
-      },
-      "file": "discord_app/modules/badges/BadgeDirectoryUpdatesExperiment.tsx",
       "source": "mobile_files"
     },
     {
@@ -5480,22 +5370,6 @@
       "source": "mobile_files_ref"
     },
     {
-      "id": "2026-10-user-profile-mobile-save-prompt",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "file": "discord_app/modules/user_profile/experiments/UserProfileMobileSavePromptExperiment.tsx",
-      "source": "mobile_files"
-    },
-    {
       "id": "2026-10-users-list-impl",
       "kind": "user",
       "type": "user",
@@ -5647,6 +5521,22 @@
       "source": "mobile_files"
     },
     {
+      "id": "2026-11-android-slayer-storefront-otp-orders",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/slayer_storefront/experiments/AndroidSlayerOTPOrdersExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
       "id": "2026-11-android-telecom",
       "kind": "user",
       "type": "user",
@@ -5697,17 +5587,36 @@
       "type": "user",
       "system": "apex",
       "defaultConfig": {
-        "canSaveCharacter": false
+        "canSaveImages": false
       },
       "variations": {
         "0": {
-          "canSaveCharacter": false
+          "canSaveImages": false
         },
         "1": {
-          "canSaveCharacter": true
+          "canSaveImages": true
         }
       },
       "file": "discord_app/modules/checkpoint/CheckpointExperiments.tsx",
+      "source": "mobile_files"
+    },
+    {
+      "id": "2026-11-certified-device-store-removal",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/media_engine/CertifiedDeviceStoreRemovalExperiment.tsx",
       "source": "mobile_files"
     },
     {
@@ -5764,6 +5673,22 @@
         }
       },
       "file": "discord_app/modules/custom_typing_indicator/CustomTypingIndicatorNewPresetsExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
+      "id": "2026-11-family-center-parent-age-assurance",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/parent_tools/ParentAgeAssuranceExperiment.tsx",
       "source": "mobile_files"
     },
     {
@@ -5840,6 +5765,25 @@
         }
       },
       "file": "discord_app/modules/quests/experiments/MobileQuestDockClosedStateExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
+      "id": "2026-11-mobile-quest-bar-standard-cta",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/quests/experiments/MobileQuestBarStandardCtaExperiment.tsx",
       "source": "mobile_files"
     },
     {
@@ -6320,11 +6264,14 @@
       "type": "user",
       "system": "apex",
       "defaultConfig": {
-        "enabled": false
+        "enabled": false,
+        "defaultSection": "content"
       },
       "variations": {
-        "1": {
-          "enabled": true
+        "1": {},
+        "2": {
+          "enabled": true,
+          "defaultSection": "styles"
         }
       },
       "file": "discord_app/modules/user_profile/experiments/UserProfileMobileEditingRefreshExperiment.tsx",
@@ -6366,6 +6313,25 @@
         }
       },
       "file": "discord_app/modules/wishlists/experiments/WishlistCountdownExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
+      "id": "2026-12-mobile-markdown-preview",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/chat_input/experiments/MobileMarkdownPreviewExperiment.tsx",
       "source": "mobile_files"
     }
   ],
@@ -7130,6 +7096,7 @@
     "2pAkDA": "Bookmarks",
     "2pFD8L": "Recent Activities",
     "2pds6p": "Set the Server Discovery background",
+    "2qTBw/": "App Action Blocked",
     "2qUJqg": "Sierra Leone",
     "2rQ7Zf": "This game isn't open right now. Check back soon!",
     "2simqN": "Open Interview",
@@ -7515,6 +7482,7 @@
     "5I4mVS": "Must have at least $[](metadataHook) posts",
     "5ICxE6": "Disconnected",
     "5IEsGx": "Reply",
+    "5IJNK3": "Try Nitro",
     "5INZa3": "Update Server",
     "5IlFpu": "Add some friends to start chatting, playing games, and more!",
     "5Iw19e": "Stay organized, never forget a follow-up",
@@ -7792,6 +7760,7 @@
     "74KqrR": "Continue watching",
     "755t4q": "For 24 Hours",
     "75sx1S": "Overwhelmingly Positive",
+    "76Aqhl": "Add pronouns",
     "76qj8a": "Butterfly badge",
     "774juc": "You may lose access to some parts of Discord if you break the rules again.",
     "77VVd8": "Feature area",
@@ -8591,7 +8560,7 @@
     "CM8n1w": "$[**{user}**](userHook) updated a Soundboard sound",
     "CMKzQx": "Mention someone",
     "CMweGA": "Unpinned",
-    "CN0Hvb": "We announced updates to our policies in August, which are now in effect. Check out our [article here]({url}) for a summary of these changes, and read the full policies below.",
+    "CN0Hvb": "We announced updates to our policies last month, which are now in effect. Check out our [article here]({url}) for a summary of these changes, and read the full policies below.",
     "COW3Xn": "{platformName} is also an Authorized Application. Disconnecting will also remove it from Authorized Apps.",
     "COYYrn": "Game artwork for {game}",
     "COiLo0": "Unmute New Events",
@@ -8777,6 +8746,7 @@
     "DbgHxi": "No matching posts",
     "DbgSA0": "[{username}]({usernameOnClick}) started a call.",
     "DbkNFj": "{numBoosts} Server Boosts",
+    "Dc9wCp": "The application's response contained content blocked by this server.",
     "Dd6Daw": "This quest isn't available here",
     "DdRizV": "Your payment method will be charged at the beginning of the next billing period.",
     "De4Vm6": "Your subscription is past due. You have to update your payment information before buying boosts.",
@@ -9109,7 +9079,6 @@
     "FdLNDK": "Joined {guildName}: {date}",
     "FdsI7l": "Developer Tools",
     "FfjF15": "Please make your message of {currentLength} characters shorter. We've set the limit at {maxLength} characters to be courteous to others.",
-    "FfjVVt": "Chrome",
     "Fg/TNW": "Choose Color",
     "FhJ74j": "Nitro Credits apply automatically for the stated credit duration, either immediately or, if you have an active Nitro subscription, at the end of your current billing cycle.",
     "FhgVWi": "Thanks for your feedback!",
@@ -9279,6 +9248,7 @@
     "GkAbqY": "{count} New",
     "Gl5dnA": "My Subscriptions",
     "GlKb5i": "Back to Hub",
+    "GljgLJ": "Favorite Sound",
     "Glqj9m": "We recommend an image that's at least 32px square.",
     "Gm6G5x": "Separate words or phrases with a comma (dog, cat, tiger) or new line. For each word, use * at the beginning, end, or both for partial matching.",
     "GmALUA": "Casino",
@@ -10611,6 +10581,7 @@
     "PKQB/H": "Edit Per-server Profile",
     "PMeb/r": "Get local crisis support.",
     "PMk3Os": "football",
+    "PMozzN": "Styles",
     "PMsfcH": "Direct Messages and Friend Requests",
     "PMsq/b": "Send Friend Request",
     "PNbhxs": "Canada",
@@ -11286,6 +11257,7 @@
     "TY/V+H": "Cannot Delete Channel",
     "TYFwcy": "Unlock custom in-app icons with Nitro",
     "TYZgzW": "Requests to Speak",
+    "TYmU48": "Hold to record (max {maxSeconds}s)",
     "TYqh/t": "If you use a password manager, you'll need to allow it in Accessibility Settings -> Downloaded Services. Don't worry, we can take you there.",
     "TYyfO/": "Contrast",
     "TZ17Bg": "Connected on **PS5**",
@@ -12457,6 +12429,7 @@
     "b/mgtw": "{num, plural, one {# hour} other {# hours}}",
     "b0MaDV": "Discord will automatically scan and delete media sent in this server that contain explicit content (excludes age-restricted channels).",
     "b0QzXe": "{underageMessage} [View our help article]({helpURL}) to learn more.",
+    "b0ZhjS": "Content",
     "b0i0CO": "Read your screenshare state",
     "b0nJvk": "Startup Timing",
     "b0y3DL": "Edit Image",
@@ -12928,6 +12901,7 @@
     "eDwrLA": "**{quantity}x** {quantity, plural, one {Server Boost} other {Server Boosts}} - **{rate}**",
     "eE3oep": "{count, plural, one {# Mutual Server} other {# Mutual Servers}}",
     "eEz1N5": "Uh-oh, something went wrong. Try restarting the app to fix it!",
+    "eFWBML": "Unfavorite Sound",
     "eGCDak": "$[{username}](usernameHook) removed the $[{otherUsername}](otherUsernameHook) app. See our [help center]({helpCenterLink}) for more info.",
     "eGOlmU": "Set the region override to **{newValue}**",
     "eGjmy5": "{days, plural, one {# day} other {# days}}",
@@ -13920,7 +13894,6 @@
     "kYpG0u": "No, take me back!",
     "kYvzoQ": "Remove Phone Number",
     "kZbFIO": "Thanks for your feedback!",
-    "kbFsAD": "Soundboard Volume",
     "kbpkxJ": "Select where you want these updates to go. You can remove this at any time in Server Settings > Integrations > Channels Followed.",
     "kc5n4S": "Nevis",
     "kcYdTq": "Your per-server profile contains words that are not allowed in **{guildName}**",
@@ -15137,6 +15110,7 @@
     "sWi5EU": "Message cannot be displayed by this version of the app.",
     "sWmtI6": "Mute",
     "sXdH8c": "A default emoji. You can use this emoji everywhere on Discord.",
+    "sYNW2u": "Delete Recording",
     "sYW2cy": "By using **{role}**, you are about to mention {count}+ people in this post. Are you sure?",
     "sZf6cz": "Contact Crisis Text Line",
     "saHocI": "Multi-Factor Authentication",
@@ -15215,6 +15189,7 @@
     "t0mEt2": "You can’t get notifications from this channel nor change settings until you unmute this channel.",
     "t1SOId": "{recipientDisplayName}, you have a gift!",
     "t1qXlK": "Tab bar",
+    "t1uaic": "Selected Part of Sound",
     "t2Wbo1": "{required, plural, one {#{decorator} Boost} other {#{decorator} Boosts}}",
     "t2mQBe": "Armenia",
     "t3+Af3": "Sent a friend request.",
@@ -15706,6 +15681,7 @@
     "w33hIP": "Travel",
     "w3RBdW": "Perks",
     "w4+/BA": "Generate",
+    "w4582O": "Preview",
     "w4Ivys": "Reason for Ban",
     "w4iXs+": "[{username}]({usernameHook}) has purchased {productName}!",
     "w4m945": "Mute",
@@ -15767,6 +15743,7 @@
     "wPadMa": "Share Invite",
     "wQ1FHy": "I accept",
     "wQ6urw": "You are Game Friends from $[](applicationName).",
+    "wQKOBb": "Incoming Soundboard Volume",
     "wR+Fuo": "Mute this thread",
     "wR5wOo": "Profile Effect",
     "wRnfnY": "Choose Badge",
@@ -16312,6 +16289,7 @@
     "ACTIVITY_LEAVE": "/applications/:param/activities/:param/instances/:param/leave",
     "ACTIVITY_SHELF": "/activities/shelf",
     "ACTIVITY_TEST_MODE": "/activities/:param/test-mode",
+    "ACTIVITY_TRACE_GRANT": "/activities/trace-grant",
     "ADD_SAFETY_WARNING": "/channels/:param/add-safety-warning",
     "ADS_CREATIVES_PREVIEW_DELIVERY_STATE": "/ads/creatives/:param/preview/delivery-state",
     "ADS_CREATIVES_PREVIEW_DELIVERY_STATE_LOOKBACK": "/ads/creatives/preview/delivery-state",
@@ -16568,6 +16546,7 @@
     "CONJURE_PROJECT_REMIX_TICKET": "/conjure/projects/:param/remix-ticket",
     "CONJURE_PROJECT_UNPUBLISH": "/conjure/projects/:param/unpublish",
     "CONJURE_PROJECT_WS_TICKET": "/conjure/projects/:param/ws-ticket",
+    "CONJURE_USER_PROJECTS": "/conjure/users/@me/projects",
     "CONNECTION": "/users/@me/connections/:param/:param",
     "CONNECTIONS": "/users/@me/connections",
     "CONNECTIONS_AUTHORIZE": "/connections/:param/authorize",
