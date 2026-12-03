@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-03T11-59-54-094Z_685540_satzo4",
-  "buildNumber": "685540",
-  "updatedAt": "2026-12-03T11:59:54.094Z",
+  "runId": "2026-12-03T13-14-28-562Z_685554_y4c2dg",
+  "buildNumber": "685554",
+  "updatedAt": "2026-12-03T13:14:28.562Z",
   "count": 394,
   "experiments": [
     {
@@ -740,10 +740,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 20,
+        "value": 50,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "548cda32c18ba4f8793301ed396da6e6db78451b9a0c3fafe967b94a3cb37f03"
+      "fingerprint": "e0d23a1cf9881d3d506503d2d83e47008147383b0f4485e5f53693a527c46618"
     },
     {
       "id": "2025-06_native_intents",
@@ -10281,10 +10281,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 50,
+        "value": 100,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "32f70550a8a5ad7350c1c56f54503cbb4feba44031be4a27773ee447fc9f9086"
+      "fingerprint": "e847d6f77ce1ac8a9f7a4fda03a57c6c511b1f38ddb92fb0ac3362e34e676aed"
     },
     {
       "id": "2026-08-show-expressive-modal-subtitle-alt",
@@ -10380,11 +10380,10 @@
         "value": null
       },
       "userPercentage": {
-        "status": "provided",
-        "value": 25,
-        "source": "gist_user_rollouts"
+        "status": "unknown",
+        "value": null
       },
-      "fingerprint": "4b35a54c2cbef4c686fe11fbd95fd115e974654578914a1eb8fb0afa8668412a"
+      "fingerprint": "736c790ea0a4c85bc41e307dac2193704b802b369d3b7e9081fb9b7f9f96be94"
     },
     {
       "id": "2026-08-tiny-bronco",
@@ -10684,10 +10683,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 30,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "b0bf7eb76c4086d265762ae61995966f36e2ff9de48da7bb89ab9efac35d0c8d"
+      "fingerprint": "2278dde14d91bd78123cc0a0d0e93e564bffb8eb2de256f07dd6ec198f040d98"
     },
     {
       "id": "2026-09-a11y-chassis-target-size",
@@ -13901,10 +13901,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 5,
+        "value": 50,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "e4c8e67e2fb2307e8feb637a9750dc6b631f28c4a8dc67771f307fa7edd10422"
+      "fingerprint": "36236f016be0cbdd4348feb23cf88cc8bbaec40b99ceac7a9b634f2d4de7f9e1"
     },
     {
       "id": "2026-10-bloons-bf-deal",
@@ -15745,10 +15745,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 0,
+        "value": 1,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "4e683d411a32f87c46f38f848ac14b2155d70f437f1fdc0350b43e7324ebbf96"
+      "fingerprint": "ca074178b310f6ca5c8d4bf87fe16967b017c2bc5ceb3cedeb47ebef3d727827"
     },
     {
       "id": "2026-10-gsh-change-payment-method",
@@ -18727,10 +18727,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 100,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "bed053296773807c30169833dc12f2dd2ec810e6017fc525b65a5918860c7391"
+      "fingerprint": "7223ff8cfb987bdae5826d755a0b8221af67887d6a4b05d1a9dd04904117cbab"
     },
     {
       "id": "2026-11-linux-steam-sku-detection",
@@ -19048,10 +19049,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 5,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "4044f1c914f6acbf4075b2042253fd889b021374a9e00685ec48d6769c4bcd10"
+      "fingerprint": "2e879a847ffa7d941554d0196d302f24d6fcd236a45b310ef8c27c155dd0259c"
     },
     {
       "id": "2026-11-norbs",
@@ -19194,10 +19196,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 10,
+        "value": 25,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "d0c1bd93ef4de1c8239d10ecb458349a7bd6839c6c73baeec64891de7f0ceddc"
+      "fingerprint": "959fcb7ef6ad82dd83dc3e22bb2a02835eb1d5adf4f2805b66a256566ccf1827"
     },
     {
       "id": "2026-11-pass-the-controller",
@@ -20821,10 +20823,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 20,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "88d12a5f57855535752431f64872958d6f227068faae2c5176b54b3b9c0830aa"
+      "fingerprint": "0a7f43bad53802ac7a1d608f00013c641dc35dc78113e05ba4b2ab68763a5c93"
     },
     {
       "id": "2026-12-account-popout-cleanup",
