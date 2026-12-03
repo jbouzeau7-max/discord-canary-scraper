@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-03T00-06-27-018Z_685152_bp29af",
-  "buildNumber": "685152",
-  "updatedAt": "2026-12-03T00:06:27.018Z",
-  "count": 396,
+  "runId": "2026-12-03T00-08-41-932Z_685161_x38kj0",
+  "buildNumber": "685161",
+  "updatedAt": "2026-12-03T00:08:41.932Z",
+  "count": 395,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -10385,53 +10385,6 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "4b35a54c2cbef4c686fe11fbd95fd115e974654578914a1eb8fb0afa8668412a"
-    },
-    {
-      "id": "2026-08-split-payments",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "label": null,
-      "title": null,
-      "description": null,
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 1,
-      "raw": {
-        "id": "2026-08-split-payments",
-        "type": "user",
-        "kind": "user",
-        "label": null,
-        "system": "apex",
-        "defaultConfig": {
-          "enabled": false
-        },
-        "variations": {
-          "1": {
-            "enabled": true
-          }
-        },
-        "variationCount": 1,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 100,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "5842ed95ba00a22fa7817afbb4184241d79cf82cc5fd532b6d3f260d7f10ed7e"
     },
     {
       "id": "2026-08-tiny-bronco",
