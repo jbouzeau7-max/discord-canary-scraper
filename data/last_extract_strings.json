@@ -1,10 +1,12 @@
 {
-  "runId": "2026-12-03T01-14-11-525Z_685307_29lpig",
-  "buildNumber": "685307",
-  "pendingRemovals": [],
+  "runId": "2026-12-03T01-16-21-324Z_685310_xonwxt",
+  "buildNumber": "685310",
+  "pendingRemovals": [
+    "54ex3d"
+  ],
   "extractVersion": 3,
-  "updatedAt": "2026-12-03T01:14:11.525Z",
-  "count": 29331,
+  "updatedAt": "2026-12-03T01:16:21.324Z",
+  "count": 29341,
   "data": {
     "/cp93l": "Next month",
     "raS6yf": "Previous month",
@@ -26690,7 +26692,7 @@
     "Tg4m1p": "Voice channels and App Channels need a server.",
     "B3mNv4": "Remove {channel}",
     "zI+Y/G": "Where it shows up",
-    "9G0FW8": "Not shown anywhere: {views}. People won’t be able to open it.",
+    "9G0FW8": "These views are not shown anywhere and people won’t be able to open it: {views}",
     "gRNv14": "Voice channels",
     "MLgoex": "In use by {appName}",
     "SY6j5V": "In use by {appName} and {count, plural, one {# other app} other {# other apps}}",
@@ -29336,6 +29338,16 @@
     "xfryaP": "{orbAmount, number} Orbs available",
     "htRfPJ": "Redeem {orbAmount, number} Orbs",
     "PwbnCt": "No slots left",
-    "RIanNU": "You can now draw and stamp over your friend's stream. The streamer and all viewers will see it on their screen too!"
+    "RIanNU": "You can now draw and stamp over your friend's stream. The streamer and all viewers will see it on their screen too!",
+    "v/8/7j": "Launchable",
+    "HueT9h": "Lets people launch your app as an Activity.",
+    "N2EkbR": "Pinnable in a voice channel",
+    "7emJXn": "Lets people pin your app to a voice channel, where it opens for everyone who joins.",
+    "Ibrgwj": "Private App Channels",
+    "hPCH/D": "Apply the changes you made in your draft to live so that everyone who uses this can see your changes.",
+    "Z36A4Q": "Your app no longer has {views}. Ask Conjure to add back what’s missing before you publish.",
+    "Jozt2g": "Publish for myself",
+    "FXaXce": "Publish to server",
+    "bcboiR": "Off"
   }
 }
