@@ -1,10 +1,12 @@
 {
-  "runId": "2026-12-03T01-56-21-923Z_685377_l0ggob",
-  "buildNumber": "685377",
-  "pendingRemovals": [],
+  "runId": "2026-12-03T01-58-44-955Z_685380_j6y6fm",
+  "buildNumber": "685380",
+  "pendingRemovals": [
+    "0S9HY8"
+  ],
   "extractVersion": 3,
-  "updatedAt": "2026-12-03T01:56:21.924Z",
-  "count": 29333,
+  "updatedAt": "2026-12-03T01:58:44.955Z",
+  "count": 29348,
   "data": {
     "/cp93l": "Next month",
     "raS6yf": "Previous month",
@@ -29338,6 +29340,21 @@
     "GSE3jm": "Try Conjure",
     "6iKgKK": "Dismiss Conjure banner",
     "AQ8TQS": "Want to make something custom?",
-    "ewjRj6": "Make your own"
+    "ewjRj6": "Make your own",
+    "vdTDw0": "I allowed these permissions: {permissions}",
+    "BQlj3j": "Permissions you’re allowing",
+    "Cf+Xxg": "Those permissions could not be allowed. Try again.",
+    "MPmoqj": "Allow",
+    "SbFbob": "What your app can do in {server}. Turning one off takes it away from your app right away.",
+    "5z/H7v": "Your app doesn’t ask for any server permissions.",
+    "e/Ront": "That permission couldn’t be changed. Try again.",
+    "4gdNQL": "What your app can do in {server}. Only someone who can edit your app’s role there can change these.",
+    "Y1cUP+": "Your app doesn’t ask for this now",
+    "ThLkCA": "Your bot couldn’t be added. Someone who manages this server has to open your project.",
+    "y++jD4": "Allow these for your project to {reason}.",
+    "cSQsHm": "Your app needs more permissions",
+    "j6ScA+": "{projectName} needs these permissions in {server}. Making the copy allows them.",
+    "mfJiDj": "Permissions",
+    "wROpSg": "Your project needs more server permissions to work: {permissions}. [Allow]({onAllow})"
   }
 }
