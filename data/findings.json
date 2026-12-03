@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-03T00-56-10-273Z_685274_esz9lf",
-  "buildNumber": "685274",
-  "scrapedAt": "2026-12-03T00:56:10.273Z",
+  "runId": "2026-12-03T01-03-07-375Z_685282_khd8y6",
+  "buildNumber": "685282",
+  "scrapedAt": "2026-12-03T01:03:07.375Z",
   "totals": {
-    "all": 395
+    "all": 394
   },
   "experiments": [
     {
@@ -6575,36 +6575,6 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "fd3e1ed33b379eaf675792c6f86bb4710b5dc8a73c22e86c242c07c457dee501"
-    },
-    {
-      "id": "2026-10-collectibles-upgraded-search",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "0": {
-          "enabled": false
-        },
-        "1": {
-          "enabled": true
-        }
-      },
-      "variationCount": 2,
-      "source": "discord",
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 100,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "ef8668386ec015cedcfac9907b98cce61d740388bda09905945441db0668751e"
     },
     {
       "id": "2026-10-conjure-clips-library",
