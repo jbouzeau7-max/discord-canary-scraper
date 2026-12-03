@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-03T20-02-50-512Z_685919_1zr33w",
-  "buildNumber": "685919",
-  "updatedAt": "2026-12-03T20:02:50.512Z",
-  "count": 393,
+  "runId": "2026-12-03T20-05-31-572Z_685927_imp3kc",
+  "buildNumber": "685927",
+  "updatedAt": "2026-12-03T20:05:31.573Z",
+  "count": 392,
   "data": {
     "2021-02_staff_qc_debugging": {
       "id": "2021-02_staff_qc_debugging",
@@ -2108,41 +2108,6 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "247c67f933d75d5fbb941a86898ec1180775dc069d88f6203657a34798a3bb97"
-    },
-    "2026-04_server_theme": {
-      "id": "2026-04_server_theme",
-      "type": "guild",
-      "kind": "guild",
-      "label": "Server Theme",
-      "variationCount": 3,
-      "variations": {
-        "0": {
-          "id": 0,
-          "label": "Control",
-          "enabled": false,
-          "rollbackEnabled": false
-        },
-        "1": {
-          "id": 1,
-          "label": "Enable Server Theme",
-          "enabled": true,
-          "rollbackEnabled": false
-        },
-        "2": {
-          "id": 2,
-          "label": "Rollback UI for Server Theme",
-          "enabled": true,
-          "rollbackEnabled": true
-        }
-      },
-      "defaultConfig": {
-        "enabled": false,
-        "rollbackEnabled": false
-      },
-      "system": "legacy",
-      "guildPercentage": null,
-      "userPercentage": null,
-      "fp": "8dc1a02277ae8338683ddd95229f1ef59ee1e249ce853ea9b7107af5c1eed372"
     },
     "2026-04_voice_call_trigger_point": {
       "id": "2026-04_voice_call_trigger_point",

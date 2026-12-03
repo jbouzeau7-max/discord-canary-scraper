@@ -1,10 +1,10 @@
 {
-  "runId": "2026-12-03T20-02-50-512Z_685919_1zr33w",
-  "buildNumber": "685919",
-  "scrapedAt": "2026-12-03T20:02:50.512Z",
+  "runId": "2026-12-03T20-05-31-572Z_685927_imp3kc",
+  "buildNumber": "685927",
+  "scrapedAt": "2026-12-03T20:05:31.573Z",
   "totals": {
-    "all": 393,
-    "legacy": 26,
+    "all": 392,
+    "legacy": 25,
     "apex": 367
   },
   "experiments": [
@@ -2191,39 +2191,6 @@
         }
       },
       "variationCount": 1,
-      "source": "discord"
-    },
-    {
-      "id": "2026-04_server_theme",
-      "type": "guild",
-      "kind": "guild",
-      "label": "Server Theme",
-      "system": "legacy",
-      "defaultConfig": {
-        "enabled": false,
-        "rollbackEnabled": false
-      },
-      "variations": {
-        "0": {
-          "id": 0,
-          "label": "Control",
-          "enabled": false,
-          "rollbackEnabled": false
-        },
-        "1": {
-          "id": 1,
-          "label": "Enable Server Theme",
-          "enabled": true,
-          "rollbackEnabled": false
-        },
-        "2": {
-          "id": 2,
-          "label": "Rollback UI for Server Theme",
-          "enabled": true,
-          "rollbackEnabled": true
-        }
-      },
-      "variationCount": 3,
       "source": "discord"
     },
     {
@@ -9862,39 +9829,6 @@
         }
       },
       "variationCount": 1,
-      "source": "discord"
-    },
-    {
-      "id": "2026-04_server_theme",
-      "type": "guild",
-      "kind": "guild",
-      "label": "Server Theme",
-      "system": "legacy",
-      "defaultConfig": {
-        "enabled": false,
-        "rollbackEnabled": false
-      },
-      "variations": {
-        "0": {
-          "id": 0,
-          "label": "Control",
-          "enabled": false,
-          "rollbackEnabled": false
-        },
-        "1": {
-          "id": 1,
-          "label": "Enable Server Theme",
-          "enabled": true,
-          "rollbackEnabled": false
-        },
-        "2": {
-          "id": 2,
-          "label": "Rollback UI for Server Theme",
-          "enabled": true,
-          "rollbackEnabled": true
-        }
-      },
-      "variationCount": 3,
       "source": "discord"
     },
     {
