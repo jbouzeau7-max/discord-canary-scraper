@@ -1,10 +1,10 @@
 # Rollouts user — couverture gist (v1)
 
-> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-03 17:04 UTC
+> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-03 17:36 UTC
 
 **Sémantique** : couvertures calculées exactement à partir des plages fournies par la source (0-10000), à 0,01 point près. Totaux par rôle = UNION des plages (un bucket appartient à un rôle s'il tombe dans l'union de ses plages). Quand la structure révèle plusieurs populations aplaties (drapeau `multi_population`) ou des rôles conflictuels/inconnus, l'agrégation est indéterminée (poids des populations absents du gist) : totaux principaux indisponibles, l'union est montrée en métrique secondaire étiquetée « projetée » (non pondérée). L'absence du drapeau ne prouve PAS une population unique — le gist n'en garde pas les frontières. Cohérent avec notre décodage wire apex (mêmes plages → mêmes nombres). Ce n'est ni une estimation statistique, ni la proportion de vrais utilisateurs éligibles, ni une mesure d'accès réel. Les expériences `guild` sont exclues (mesurées à part par le décodage wire apex).
 
-**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision 0df3b812 · MAJ 2026-12-03T17:03:10Z · 1092 expériences au catalogue (361 user dont 189 avec données, 40 guild, 691 type inconnu, 263 sans données)
+**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision 8d2b291a · MAJ 2026-12-03T17:31:26Z · 1092 expériences au catalogue (361 user dont 189 avec données, 40 guild, 691 type inconnu, 263 sans données)
 
 ⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-11-android-nitro-gift-orders, 2026-11-nitro-upload-badge, 2026-11-notify-friends-on-custom-status-update, 2026-11-iar-guild-reporting-desktop, 2026-11-wishlist-countdown, 2026-11-quest-bar-expand-rate-asset-cta, 2026-11-profile-edit-sheet-nitro-updates, 2026-11-voicemod-3p, 2026-11-voicemod-non-sub-marketing, 2026-11-game-stats-widget-skip-connect-modal…
 
@@ -124,7 +124,7 @@
 | 2026-09-mobile-nitro-orbs-delivered-modal | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-09-ios-anchored-chat-scroller | **11,50 %** | 11,50 % | 0,00 % | 77,00 % | — |
 | 2026-09-invite-accept-age-group-errors | **30,00 %** | 0,00 % | 0,00 % | 70,00 % | — |
-| 2026-09-improved-mobile-shop-loading | **20,00 %** | 20,00 % | 0,00 % | 60,00 % | — |
+| 2026-09-improved-mobile-shop-loading | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
 | 2026-09-hexagon-campaign-client | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-09-game-search-row | **35,00 %** | 0,00 % | 0,00 % | 65,00 % | — |
 | 2026-09-game-profiles-v3-communities-tab | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -169,7 +169,7 @@
 | 2026-06-nitro-gdm-cap-increase | **1,00 %** | 0,00 % | 0,00 % | 99,00 % | — |
 | 2026-06-mobile-media-viewer-share | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
 | 2026-06-gift-acom-order | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
-| 2026-06-bounties-shop-carousel | **55,00 %** | 0,00 % | 0,00 % | 45,00 % | — |
+| 2026-06-bounties-shop-carousel | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-05-mobile-request-review-no-tti | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-05-dvp-for-attachments | **47,50 %** | 47,50 % | 0,00 % | 5,00 % | — |
 | 2026-05-av1-bitrate-tuning | **41,19 %** | 41,50 % | 0,00 % | 17,31 % | — |
@@ -858,8 +858,8 @@
 - Variant 1 (treatment) : 30,00 % · plages 0 – 3000
 
 ### 2026-09-improved-mobile-shop-loading
-- Variant 0 (control) : 20,00 % · plages 0 – 250 , 500 – 750 , 1000 – 1500 , 2000 – 3000
-- Variant 1 (treatment) : 20,00 % · plages 250 – 500 , 750 – 1000 , 1500 – 2000 , 3000 – 4000
+- Variant 0 (control) : 25,00 % · plages 0 – 250 , 500 – 750 , 1000 – 1500 , 2000 – 3000 , 4000 – 4500
+- Variant 1 (treatment) : 25,00 % · plages 250 – 500 , 750 – 1000 , 1500 – 2000 , 3000 – 4000 , 4500 – 5000
 
 ### 2026-09-hexagon-campaign-client
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
@@ -1012,7 +1012,7 @@
 - Variant 1 (treatment) : 25,00 % · plages 100 – 200 , 1100 – 2000 , 3500 – 5000
 
 ### 2026-06-bounties-shop-carousel
-- Variant 3 (treatment) : 55,00 % · plages 0 – 400 , 600 – 750 , 1250 – 1500 , 1900 – 6600
+- Variant 3 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-05-mobile-request-review-no-tti
 - Variant 0 (control) : 50,00 % · plages 0 – 1000 , 2000 – 6000
