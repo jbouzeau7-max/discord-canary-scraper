@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-03T23-57-00-674Z_686364_brzb7q",
-  "buildNumber": "686364",
-  "scrapedAt": "2026-12-03T23:57:00.674Z",
+  "runId": "2026-12-03T23-59-21-165Z_686372_vz5cgk",
+  "buildNumber": "686372",
+  "scrapedAt": "2026-12-03T23:59:21.165Z",
   "totals": {
-    "all": 393
+    "all": 394
   },
   "experiments": [
     {
@@ -8602,6 +8602,50 @@
         }
       },
       "variationCount": 2,
+      "source": "discord"
+    },
+    {
+      "id": "2026-11-quest-home-bounties-shared-ad-refresh",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": false
+        },
+        "2": {
+          "enabled": false
+        },
+        "3": {
+          "enabled": false
+        },
+        "4": {
+          "enabled": false
+        },
+        "5": {
+          "enabled": false
+        },
+        "6": {
+          "enabled": false
+        },
+        "7": {
+          "enabled": false
+        },
+        "8": {
+          "enabled": false
+        },
+        "9": {
+          "enabled": false
+        }
+      },
+      "variationCount": 10,
       "source": "discord"
     },
     {
