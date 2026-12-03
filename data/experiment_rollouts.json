@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-03T11:56:28.160Z",
+  "fetchedAt": "2026-12-03T12:10:12.066Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -289,21 +289,21 @@
       "percentage": 100,
       "status": "full_rollout",
       "ci95": [
-        92.59,
+        92.45,
         100
       ],
       "confidence": "high",
-      "samples": 50,
-      "enrolled": 50,
+      "samples": 49,
+      "enrolled": 49,
       "treatmentDistribution": {
-        "1": 50
+        "1": 49
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 50,
-      "fpEnrolled": 50,
+      "fpSamples": 49,
+      "fpEnrolled": 49,
       "fpTreatmentDist": {
-        "1": 50
+        "1": 49
       }
     },
     {
@@ -314,21 +314,21 @@
       "percentage": 100,
       "status": "full_rollout",
       "ci95": [
-        92.59,
+        92.45,
         100
       ],
       "confidence": "high",
-      "samples": 50,
-      "enrolled": 50,
+      "samples": 49,
+      "enrolled": 49,
       "treatmentDistribution": {
-        "4": 50
+        "4": 49
       },
       "source": "fingerprint_sampling",
       "note": null,
-      "fpSamples": 50,
-      "fpEnrolled": 50,
+      "fpSamples": 49,
+      "fpEnrolled": 49,
       "fpTreatmentDist": {
-        "4": 50
+        "4": 49
       }
     },
     {
@@ -340,20 +340,20 @@
       "status": "not_started",
       "ci95": [
         0,
-        7.41
+        7.55
       ],
       "confidence": "high",
-      "samples": 50,
+      "samples": 49,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 50
+        "0": 49
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 50,
+      "fpSamples": 49,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 50
+        "0": 49
       }
     },
     {
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        50
+        80
       ],
       "confidence": "low",
-      "samples": 4,
+      "samples": 1,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 4
+        "0": 1
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 4,
+      "fpSamples": 1,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 4
+        "0": 1
       }
     },
     {
