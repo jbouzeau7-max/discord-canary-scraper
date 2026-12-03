@@ -1,27 +1,27 @@
 {
   "format": 2,
-  "scrapedAt": "2026-12-03T00:37:16.743Z",
+  "scrapedAt": "2026-12-03T18:40:36.078Z",
   "sourceRepo": "https://github.com/Wumpus-Central/discord-mobile-datamining.git",
-  "sourceCommit": "4775c0b1",
-  "sourceCommitFull": "4775c0b16bc941fe78e1d2208febf0f1207480c7",
-  "sourceMessage": "358.2 (358202) runtime",
-  "build": "358.2 (358202)",
-  "experimentCount": 344,
+  "sourceCommit": "896915fd",
+  "sourceCommitFull": "896915fd6252ff6e45316bb280a18af404b33d22",
+  "sourceMessage": "358.3 (358203) runtime",
+  "build": "358.3 (358203)",
+  "experimentCount": 338,
   "stringCount": 9930,
   "routeCount": 1097,
   "lastDiff": {
     "experiments": {
-      "added": 5,
-      "modified": 2,
-      "removed": 6,
+      "added": 3,
+      "modified": 0,
+      "removed": 9,
       "categoryChanged": 0
     },
     "strings": {
-      "added": 13,
-      "removed": 2
+      "added": 3,
+      "removed": 3
     },
     "routes": {
-      "added": 2,
+      "added": 0,
       "modified": 0,
       "removed": 0
     }
@@ -34,12 +34,15 @@
     "2025-11-defer-load-late-lazy-cache",
     "2026-01-ios-push-notif-json-fix",
     "2026-02-private-channel-hiding",
+    "2026-03-acom-modify-dark-launch",
+    "2026-03-nitro-acom-subscription",
     "2026-04-gifting-badge",
     "2026-05-server-theme-user",
     "2026-05_voice_channel_list_invite_embed",
     "2026-06-av1-encode-linux",
     "2026-06-server-theme-apex-shadow",
     "2026-07-clips-game-events-on-player",
+    "2026-07-nitro-acom-discounts",
     "2026-07-personal-widget",
     "2026-07-premium-group-announcement-modal",
     "2026-08-find-coded-links-regex",
@@ -48,9 +51,15 @@
     "2026-09-gifting-badge-coachmark-audience",
     "2026-09-mobile-nitro-upsell-in-shop-feed",
     "2026-09-mobile-nitro-upsell-in-shop-pdp",
+    "2026-09-mobile-roadblock-offer-cta",
     "2026-09-profile-link-fetch",
+    "2026-09-voice-server-update-immediate-mobile",
     "2026-10-badge-directory-updates",
+    "2026-10-maple-syrup-1",
+    "2026-10-maple-syrup-2",
+    "2026-10-maple-syrup-3",
     "2026-10-user-profile-mobile-save-prompt",
+    "2026-11-multiquest-client",
     "2026-11-phoenix-app-access",
     "2026-11-wishlist-countdown-mobile"
   ],
@@ -679,7 +688,7 @@
       "system": "apex",
       "defaultConfig": {
         "timeoutMs": "JSON",
-        "hidden": "JSON"
+        "hidden": null
       },
       "variations": {
         "1": {},
@@ -1278,22 +1287,6 @@
       "source": "mobile_files"
     },
     {
-      "id": "2026-03-acom-modify-dark-launch",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "file": "discord_app/modules/billing/native/ACOMExperiments.tsx",
-      "source": "mobile_files"
-    },
-    {
       "id": "2026-03-age-verification-google-wallet",
       "kind": "user",
       "type": "user",
@@ -1454,22 +1447,6 @@
       "source": "mobile_files"
     },
     {
-      "id": "2026-03-nitro-acom-subscription",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "file": "discord_app/modules/billing/native/ACOMExperiments.tsx",
-      "source": "mobile_files"
-    },
-    {
       "id": "2026-03-notification-load-messages",
       "kind": "user",
       "type": "user",
@@ -1503,7 +1480,7 @@
       "type": "user",
       "system": "apex",
       "defaultConfig": {
-        "keybindOverride": "isArray"
+        "keybindOverride": "raw"
       },
       "variations": {
         "1": {},
@@ -2856,22 +2833,6 @@
       "source": "mobile_files"
     },
     {
-      "id": "2026-07-nitro-acom-discounts",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "file": "discord_app/modules/billing/native/ACOMExperiments.tsx",
-      "source": "mobile_files"
-    },
-    {
       "id": "2026-07-nitro-floating-subscribe",
       "kind": "user",
       "type": "user",
@@ -3881,18 +3842,6 @@
       "source": "mobile_files"
     },
     {
-      "id": "2026-09-mobile-roadblock-offer-cta",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "variations": {
-        "0": {},
-        "1": {}
-      },
-      "file": "discord_app/modules/premium/experiments/MobileRoadblockOfferCtaExperiment.tsx",
-      "source": "mobile_files"
-    },
-    {
       "id": "2026-09-new-orb-reward-visuals",
       "kind": "user",
       "type": "user",
@@ -4149,22 +4098,6 @@
         }
       },
       "file": "discord_app/modules/voice_calls/VoiceConnectFeedbackExperiment.tsx",
-      "source": "mobile_files"
-    },
-    {
-      "id": "2026-09-voice-server-update-immediate-mobile",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "file": "discord_app/modules/gateway/VoiceServerUpdateImmediateExperiment.tsx",
       "source": "mobile_files"
     },
     {
@@ -4788,55 +4721,6 @@
       "type": "user",
       "system": "unknown",
       "source": "mobile_files_ref"
-    },
-    {
-      "id": "2026-10-maple-syrup-1",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "file": "discord_app/modules/premium/experiments/MapleSyrupExperiments.tsx",
-      "source": "mobile_files"
-    },
-    {
-      "id": "2026-10-maple-syrup-2",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "defaultConfig": {
-        "treatment": null
-      },
-      "variations": {
-        "1": {},
-        "2": {
-          "treatment": "B"
-        }
-      },
-      "file": "discord_app/modules/premium/experiments/MapleSyrupExperiments.tsx",
-      "source": "mobile_files"
-    },
-    {
-      "id": "2026-10-maple-syrup-3",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "file": "discord_app/modules/premium/experiments/MapleSyrupExperiments.tsx",
-      "source": "mobile_files"
     },
     {
       "id": "2026-10-media-viewer-entrance-jank",
@@ -5692,6 +5576,22 @@
       "source": "mobile_files"
     },
     {
+      "id": "2026-11-gifting-post-purchase-modal",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/premium/gifting/experiments/GiftingPostPurchaseModalExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
       "id": "2026-11-holiday-ringtone",
       "kind": "user",
       "type": "user",
@@ -5800,22 +5700,6 @@
         }
       },
       "file": "discord_app/modules/soundboard/experiments/SoundboardMobileCreationExperiment.tsx",
-      "source": "mobile_files"
-    },
-    {
-      "id": "2026-11-multiquest-client",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "file": "discord_app/modules/quests/experiments/QuestSeriesExperiment.tsx",
       "source": "mobile_files"
     },
     {
@@ -5948,6 +5832,22 @@
         }
       },
       "file": "discord_app/modules/user_profile/experiments/UserProfileEmbedRenderingMobileExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
+      "id": "2026-11-profile-embed-share-button-mobile",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/user_profile/experiments/ProfileEmbedShareButtonMobileExperiment.tsx",
       "source": "mobile_files"
     },
     {
@@ -6332,6 +6232,25 @@
         }
       },
       "file": "discord_app/modules/chat_input/experiments/MobileMarkdownPreviewExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
+      "id": "2026-12-super-lettuce",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "tc": null
+      },
+      "variations": {
+        "0": {
+          "tc": null
+        },
+        "1": {
+          "tc": "sl-v1"
+        }
+      },
+      "file": "discord_app/modules/network/TrafficContextTestExperiment.tsx",
       "source": "mobile_files"
     }
   ],
@@ -7219,7 +7138,7 @@
     "3aOv+h": "Follow",
     "3aednA": "Select component {placeholder}",
     "3b//lO": "Reset to default",
-    "3cWDuO": "Legacy Username Badge",
+    "3cWDuO": "[3cWDuO]",
     "3cyhe3": "Hype, roast, and meme with custom emoji anywhere.",
     "3d0Nmb": "Confirm Reward",
     "3d9BlG": "hey join me on Discord! Invite expires in {numHours, plural, one {# hour} other {# hours}}. {link}",
@@ -7285,7 +7204,6 @@
     "3xFZEo": "Communities",
     "3xFaKk": "Meeting Room",
     "3xHUJ+": "In this call",
-    "3xjX0U": "Open",
     "3y2fov": "We automatically detect and filter media that may be sensitive. Confirm you’re an adult to view it.",
     "3y9hAT": "Wrestling",
     "3ygnwU": "Which expires after **{newValue}** uses",
@@ -8743,6 +8661,7 @@
     "DZi15z": "All",
     "Da+3NJ": "Crunchyroll is now on Discord!",
     "DbQxMP": "[{a}]({aOnClick}) sent {count, plural, one {a message} other {messages}} in game but hasn't linked their Discord account yet.",
+    "DbUmqv": "{num} selected",
     "DbgHxi": "No matching posts",
     "DbgSA0": "[{username}]({usernameOnClick}) started a call.",
     "DbkNFj": "{numBoosts} Server Boosts",
@@ -9246,7 +9165,6 @@
     "GjNvr7": "[{username}]({usernameOnClick}) just boosted the server **{numSubscriptions}** times! {guildName} has achieved **{newTierName}!**",
     "Gk1P8Z": "Currently Playing",
     "GkAbqY": "{count} New",
-    "Gl5dnA": "My Subscriptions",
     "GlKb5i": "Back to Hub",
     "GljgLJ": "Favorite Sound",
     "Glqj9m": "We recommend an image that's at least 32px square.",
@@ -10654,6 +10572,7 @@
     "PmG5cv": "Somalia",
     "PmL/v0": "Their gaming console isn't linked 🎯 ask them what their gaming setup looks like",
     "PmSMMS": "quarantined a member at message send",
+    "PnKwcR": "You can only add up to {maxWidgets} widgets. Remove one before adding another.",
     "Pnajj0": "Text Channel",
     "PnkQJE": "Set the server verification level to **Very High**",
     "PoWNfe": "None",
@@ -11834,7 +11753,6 @@
     "XF1nZz": "Toggle screen share",
     "XFFhA0": "Allows links that members share to show embedded content in this channel.",
     "XFYW1o": "Searching All Users",
-    "XFZr3P": "Subscriptions",
     "XFmNp1": "esports",
     "XGbCq3": "Great! Next, we'll verify your email.",
     "XGl4ba": "Finish Setup",
@@ -12362,7 +12280,7 @@
     "aY+lLC": "Your message could not be sent because this server has reached the maximum number of announcement threads. Free up space by archiving a thread.",
     "aY1OH2": "Upload debug logs to Discord Support",
     "aYLd8O": "$[PROTIP:](protipHook) You can search for a server by name, category, or keyword. Try any shared interest or hobby, no matter how obscure!",
-    "aYhclf": "Display {username} on your profile.",
+    "aYhclf": "[aYhclf]",
     "aZej2g": "Mighty",
     "aZtRW8": "[{username}]({usernameOnClick}) started **{topic}**",
     "abMn9y": "Desert Khaki",
@@ -12895,7 +12813,7 @@
     "eBtNBa": "Synced Role",
     "eC+9rj": "Unmute **{name}**",
     "eC2sZi": "{name}, edited {dateTime}",
-    "eD6Yq0": "Display on your profile.",
+    "eD6Yq0": "[eD6Yq0]",
     "eDRWJK": "Your invite link expires in 30 minutes, or after {numUses, plural, one {# use} other {# uses}}.",
     "eDVMrA": "Connect your account",
     "eDwrLA": "**{quantity}x** {quantity, plural, one {Server Boost} other {Server Boosts}} - **{rate}**",
@@ -15066,6 +14984,7 @@
     "sEAnVH": "Unlock with Nitro",
     "sEGQaJ": "Your Nitro badge will always show on your profile, but you can move it anywhere. Other badges can still be hidden or reordered.",
     "sEr1zr": "Member Badge",
+    "sFN1/M": "Share Profile",
     "sFzx0G": "{number, plural, one {# blocked user} other {# blocked users}} in this Stage",
     "sGOSG4": "Paint a happy little tree",
     "sGW77l": "Why we hide some media",
@@ -15699,7 +15618,7 @@
     "w7x2t4": "Edit Image Description (Alt Text)",
     "w8+YDM": "No commands available here",
     "w8FN92": "Below {itemName}",
-    "w8VWRT": "This channel syncing with a game that uses Discord to power its chat. [Learn more]({helpdeskArticle})",
+    "w8VWRT": "This channel is syncing with a game that uses Discord to power its chat. [Learn more]({helpdeskArticle})",
     "w8e4qF": "You have {numOfErrors, plural, one {# error} other {# errors}}",
     "w8emlT": "See information about the DMs and GDMs you are in",
     "w8j+yW": "With image descriptions",
