@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-03T22-24-52-341Z_686158_7yskf3",
-  "buildNumber": "686158",
-  "scrapedAt": "2026-12-03T22:24:52.341Z",
+  "runId": "2026-12-03T22-26-50-910Z_686160_jldrr9",
+  "buildNumber": "686160",
+  "scrapedAt": "2026-12-03T22:26:50.910Z",
   "totals": {
-    "all": 391
+    "all": 392
   },
   "experiments": [
     {
@@ -9273,6 +9273,24 @@
         },
         "1": {
           "enabled": true
+        }
+      },
+      "variationCount": 2,
+      "source": "discord"
+    },
+    {
+      "id": "2026-12-word-count-upsell-brand-refresh",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": null,
+      "variations": {
+        "0": {
+          "id": 0
+        },
+        "1": {
+          "id": 1
         }
       },
       "variationCount": 2,
