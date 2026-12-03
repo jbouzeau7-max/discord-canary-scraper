@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-03T17:59:23.547Z",
+  "fetchedAt": "2026-12-03T18:06:06.287Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        57.14
+        80
       ],
       "confidence": "low",
-      "samples": 3,
+      "samples": 1,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 3
+        "0": 1
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 3,
+      "fpSamples": 1,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 3
+        "0": 1
       }
     },
     {
@@ -2146,16 +2146,6 @@
       "hash": 2593468368,
       "type": "user",
       "title": "2026-08-automontage",
-      "percentage": null,
-      "status": "no_rollout_data",
-      "source": "client_bundle",
-      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
-    },
-    {
-      "id": "2026-08-badge-management",
-      "hash": 3093904580,
-      "type": "user",
-      "title": "2026-08-badge-management",
       "percentage": null,
       "status": "no_rollout_data",
       "source": "client_bundle",
@@ -4283,11 +4273,11 @@
     }
   ],
   "summary": {
-    "total": 398,
+    "total": 397,
     "guild": 42,
-    "user": 356,
+    "user": 355,
     "withPercentage": 8,
-    "withoutPercentage": 390,
+    "withoutPercentage": 389,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
