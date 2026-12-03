@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-03T20:01:32.862Z",
+  "fetchedAt": "2026-12-03T20:08:17.176Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -1286,16 +1286,6 @@
       "hash": 2555045592,
       "type": "guild",
       "title": "Guild Verification Role",
-      "percentage": null,
-      "status": "no_rollout_data",
-      "source": "client_bundle",
-      "note": "No rollout data found in the Discord API."
-    },
-    {
-      "id": "2026-04_server_theme",
-      "hash": 4233234519,
-      "type": "guild",
-      "title": "Server Theme",
       "percentage": null,
       "status": "no_rollout_data",
       "source": "client_bundle",
@@ -4273,11 +4263,11 @@
     }
   ],
   "summary": {
-    "total": 397,
-    "guild": 42,
+    "total": 396,
+    "guild": 41,
     "user": 355,
     "withPercentage": 8,
-    "withoutPercentage": 389,
+    "withoutPercentage": 388,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
