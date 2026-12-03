@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-03T18-02-09-896Z_685713_k1p42p",
-  "buildNumber": "685713",
-  "scrapedAt": "2026-12-03T18:02:09.897Z",
+  "runId": "2026-12-03T18-04-46-094Z_685718_zepqde",
+  "buildNumber": "685718",
+  "scrapedAt": "2026-12-03T18:04:46.094Z",
   "totals": {
-    "all": 394,
+    "all": 393,
     "legacy": 26,
-    "apex": 368
+    "apex": 367
   },
   "experiments": [
     {
@@ -4140,39 +4140,6 @@
       },
       "variationCount": 1,
       "source": "discord"
-    },
-    {
-      "id": "2026-08-badge-management",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false,
-        "tenureBadgeHideable": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true,
-          "tenureBadgeHideable": true
-        },
-        "2": {
-          "enabled": true,
-          "tenureBadgeHideable": false
-        }
-      },
-      "variationCount": 2,
-      "source": "discord",
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 100,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "ba479fd7fec3c7d0f8c81caec7bb9a2112e8a1b7eb3611979e64645b22b27274"
     },
     {
       "id": "2026-08-bounties-mobile-quest-bar",

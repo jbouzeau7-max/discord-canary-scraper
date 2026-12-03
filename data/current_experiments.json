@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-03T18-02-09-896Z_685713_k1p42p",
-  "buildNumber": "685713",
-  "updatedAt": "2026-12-03T18:02:09.897Z",
-  "count": 394,
+  "runId": "2026-12-03T18-04-46-094Z_685718_zepqde",
+  "buildNumber": "685718",
+  "updatedAt": "2026-12-03T18:04:46.094Z",
+  "count": 393,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -9567,65 +9567,6 @@
         "value": null
       },
       "fingerprint": "23ed9f1aa31c22fcca296da4c4c8ad074a96b356856fa1aabf497e74057bd7a8"
-    },
-    {
-      "id": "2026-08-badge-management",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "label": null,
-      "title": null,
-      "description": null,
-      "defaultConfig": {
-        "enabled": false,
-        "tenureBadgeHideable": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true,
-          "tenureBadgeHideable": true
-        },
-        "2": {
-          "enabled": true,
-          "tenureBadgeHideable": false
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 2,
-      "raw": {
-        "id": "2026-08-badge-management",
-        "type": "user",
-        "kind": "user",
-        "label": null,
-        "system": "apex",
-        "defaultConfig": {
-          "enabled": false,
-          "tenureBadgeHideable": false
-        },
-        "variations": {
-          "1": {
-            "enabled": true,
-            "tenureBadgeHideable": true
-          },
-          "2": {
-            "enabled": true,
-            "tenureBadgeHideable": false
-          }
-        },
-        "variationCount": 2,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 100,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "ba479fd7fec3c7d0f8c81caec7bb9a2112e8a1b7eb3611979e64645b22b27274"
     },
     {
       "id": "2026-08-bounties-mobile-quest-bar",
