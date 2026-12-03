@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-03T19-43-35-342Z_685880_zrz9ky",
-  "buildNumber": "685880",
-  "scrapedAt": "2026-12-03T19:43:35.342Z",
+  "runId": "2026-12-03T19-45-40-480Z_685884_990xt1",
+  "buildNumber": "685884",
+  "scrapedAt": "2026-12-03T19:45:40.480Z",
   "totals": {
-    "all": 392,
+    "all": 393,
     "legacy": 26,
-    "apex": 366
+    "apex": 367
   },
   "experiments": [
     {
@@ -8142,6 +8142,26 @@
     },
     {
       "id": "2026-11-cuj-survey-card",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "variationCount": 2,
+      "source": "discord"
+    },
+    {
+      "id": "2026-11-eclair",
       "type": "user",
       "kind": "user",
       "label": null,

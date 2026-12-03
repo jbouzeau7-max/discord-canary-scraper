@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-03T19-43-35-342Z_685880_zrz9ky",
-  "buildNumber": "685880",
-  "updatedAt": "2026-12-03T19:43:35.342Z",
-  "count": 392,
+  "runId": "2026-12-03T19-45-40-480Z_685884_990xt1",
+  "buildNumber": "685884",
+  "updatedAt": "2026-12-03T19:45:40.480Z",
+  "count": 393,
   "data": {
     "2021-02_staff_qc_debugging": {
       "id": "2021-02_staff_qc_debugging",
@@ -7717,6 +7717,28 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "3e1216e91817221c2b655d0cd977ec92001924b4fbffb6552c6bec6c685fd213"
+    },
+    "2026-11-eclair": {
+      "id": "2026-11-eclair",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 2,
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "defaultConfig": {
+        "enabled": false
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "c0b16213377164534b2d8394bdbda1063f7b5e6bc29ab8ac02212757793ef430"
     },
     "2026-11-embedded-app-platform-trace-detail": {
       "id": "2026-11-embedded-app-platform-trace-detail",
