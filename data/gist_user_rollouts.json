@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261203T163649_gist",
- "scrapedAt": "2026-12-03T16:36:49.336Z",
+ "runId": "20261203T170359_gist",
+ "scrapedAt": "2026-12-03T17:03:59.994Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/8c021b8a2cbfaa55707c03ffdaae1e30b6e13e01/rollouts-tag.json",
-  "updatedAt": "2026-12-03T12:16:18Z",
-  "revision": "12b628325b680918053d76afeed7eb29956388b4",
-  "fetchedAt": "2026-12-03T16:36:49.336Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/b07559fbb47778f7a71533c11ac27388f8e3d4d1/rollouts-tag.json",
+  "updatedAt": "2026-12-03T17:03:10Z",
+  "revision": "0df3b8126abba28bd426679e1977c25b1901c6a0",
+  "fetchedAt": "2026-12-03T17:03:59.994Z",
   "fallback": false,
   "rawFallback": false,
   "canonicalId": null
@@ -20,12 +20,12 @@
   "gistId": "192b2ce20539ce1021b5c8cb01b17ff0",
   "diverged": true,
   "divergingIds": [
+   "2026-11-android-nitro-gift-orders",
    "2026-11-nitro-upload-badge",
    "2026-11-notify-friends-on-custom-status-update",
    "2026-11-iar-guild-reporting-desktop",
    "2026-11-wishlist-countdown",
    "2026-11-quest-bar-expand-rate-asset-cta",
-   "2026-11-android-nitro-gift-orders",
    "2026-11-profile-edit-sheet-nitro-updates",
    "2026-11-voicemod-3p",
    "2026-11-voicemod-non-sub-marketing",
@@ -136,6 +136,7 @@
    "2026-07-onyx",
    "2026-07-cobalt",
    "2026-07-quest-home-default-banner-removal",
+   "2026-06-bounties-shop-carousel",
    "2026-05-dvp-for-attachments",
    "2026-05-mobile-request-review-no-tti",
    "2026-05-av1-bitrate-tuning",
@@ -147,9 +148,9 @@
   ]
  },
  "stats": {
-  "total": 1091,
-  "user": 360,
-  "userData": 188,
+  "total": 1092,
+  "user": 361,
+  "userData": 189,
   "guild": 40,
   "unclassified": 691,
   "noData": 263
@@ -22149,24 +22150,24 @@
    "variantsCount": 3
   },
   "2026-11-android-nitro-gift-orders": {
-   "key": "0fb7b5376255f51e",
+   "key": "3e512a40b2210ef9",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 10,
+     "pct": 25,
      "role": "control"
     },
     "1": {
-     "pct": 10,
+     "pct": 25,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 10
+    "pct": 25
    },
    "control": {
-    "pct": 10
+    "pct": 25
    },
    "notEligible": {
     "pct": 0
@@ -22386,6 +22387,29 @@
    "projectedCoverage": null,
    "projected": false,
    "variantsCount": 1
+  },
+  "2026-06-bounties-shop-carousel": {
+   "key": "cbe1a9684b159e03",
+   "hasData": true,
+   "sig": "3:treatment",
+   "byVariant": {
+    "3": {
+     "pct": 55,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 55
+   },
+   "control": {
+    "pct": 0
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 1
   }
  },
  "lastRun": {
@@ -22396,24 +22420,6 @@
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-02T16:58:50.420Z",
-   "revision": "ae3920cb4d09ba3419b0e306aa8ff96e5f0090c9",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-02T17:43:39.938Z",
-   "revision": "ae3920cb4d09ba3419b0e306aa8ff96e5f0090c9",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-02T18:12:53.557Z",
-   "revision": "ae3920cb4d09ba3419b0e306aa8ff96e5f0090c9",
-   "changes": 0,
-   "delivered": 0
-  },
   {
    "at": "2026-12-02T18:42:03.941Z",
    "revision": "ae3920cb4d09ba3419b0e306aa8ff96e5f0090c9",
@@ -22693,6 +22699,24 @@
   {
    "at": "2026-12-03T16:36:49.336Z",
    "revision": "12b628325b680918053d76afeed7eb29956388b4",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-03T17:03:25.357Z",
+   "revision": "0df3b8126abba28bd426679e1977c25b1901c6a0",
+   "changes": 2,
+   "delivered": 2
+  },
+  {
+   "at": "2026-12-03T17:03:29.728Z",
+   "revision": "0df3b8126abba28bd426679e1977c25b1901c6a0",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-03T17:03:59.994Z",
+   "revision": "0df3b8126abba28bd426679e1977c25b1901c6a0",
    "changes": 0,
    "delivered": 0
   }

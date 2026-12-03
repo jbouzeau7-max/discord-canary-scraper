@@ -1,16 +1,16 @@
 {
- "generatedAt": "2026-12-03T16:36:49.351Z",
+ "generatedAt": "2026-12-03T17:04:00.007Z",
  "semantics": "couverture de l'espace de buckets (gist agnonotdev) — ni une proportion d'utilisateurs, ni une mesure d'accès réel ; multi-populations = couverture projetée non pondérée",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "updatedAt": "2026-12-03T12:16:18Z",
-  "revision": "12b628325b680918053d76afeed7eb29956388b4"
+  "updatedAt": "2026-12-03T17:03:10Z",
+  "revision": "0df3b8126abba28bd426679e1977c25b1901c6a0"
  },
  "stats": {
-  "total": 1091,
-  "user": 360,
-  "userData": 188,
+  "total": 1092,
+  "user": 361,
+  "userData": 189,
   "guild": 40,
   "unclassified": 691,
   "noData": 263
@@ -618,18 +618,18 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 10,
+   "treatmentPct": 25,
    "projectedTreatmentPct": null,
-   "controlPct": 10,
+   "controlPct": 25,
    "notEligiblePct": 0,
-   "unassignedPct": 80,
+   "unassignedPct": 50,
    "byVariant": {
     "0": {
-     "pct": 10,
+     "pct": 25,
      "role": "control"
     },
     "1": {
-     "pct": 10,
+     "pct": 25,
      "role": "treatment"
     }
    }
@@ -5222,6 +5222,27 @@
    "notEligiblePct": null,
    "unassignedPct": null,
    "byVariant": {}
+  },
+  {
+   "id": "2026-06-bounties-shop-carousel",
+   "title": "2026-06-bounties-shop-carousel",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 55,
+   "projectedTreatmentPct": null,
+   "controlPct": 0,
+   "notEligiblePct": 0,
+   "unassignedPct": 45,
+   "byVariant": {
+    "3": {
+     "pct": 55,
+     "role": "treatment"
+    }
+   }
   },
   {
    "id": "2026-06-av1-encode-linux",
