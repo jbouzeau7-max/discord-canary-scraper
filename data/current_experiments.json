@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-03T19-11-13-055Z_685820_606yv7",
-  "buildNumber": "685820",
-  "updatedAt": "2026-12-03T19:11:13.055Z",
-  "count": 392,
+  "runId": "2026-12-03T19-13-18-587Z_685822_degpui",
+  "buildNumber": "685822",
+  "updatedAt": "2026-12-03T19:13:18.587Z",
+  "count": 393,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -10032,6 +10032,59 @@
         "value": null
       },
       "fingerprint": "a009d46c682b2dc48f46f33d9aa28517ad03e3bb42f252a2a8289e19bfdd082e"
+    },
+    {
+      "id": "2026-08-no-fill-logging",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "enableNoFill": false
+      },
+      "variations": {
+        "1": {
+          "enableNoFill": false
+        },
+        "2": {
+          "enableNoFill": true
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 2,
+      "raw": {
+        "id": "2026-08-no-fill-logging",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "enableNoFill": false
+        },
+        "variations": {
+          "1": {
+            "enableNoFill": false
+          },
+          "2": {
+            "enableNoFill": true
+          }
+        },
+        "variationCount": 2,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 100,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "d5a1b683a27bbea3ee58dfc7c781a7dd8b07bd138aa19bf3348273093d47c18c"
     },
     {
       "id": "2026-08-profile-embed-rendering",

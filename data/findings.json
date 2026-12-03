@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-03T19-11-13-055Z_685820_606yv7",
-  "buildNumber": "685820",
-  "scrapedAt": "2026-12-03T19:11:13.055Z",
+  "runId": "2026-12-03T19-13-18-587Z_685822_degpui",
+  "buildNumber": "685822",
+  "scrapedAt": "2026-12-03T19:13:18.587Z",
   "totals": {
-    "all": 392
+    "all": 393
   },
   "experiments": [
     {
@@ -4351,6 +4351,36 @@
       },
       "variationCount": 2,
       "source": "discord"
+    },
+    {
+      "id": "2026-08-no-fill-logging",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enableNoFill": false
+      },
+      "variations": {
+        "1": {
+          "enableNoFill": false
+        },
+        "2": {
+          "enableNoFill": true
+        }
+      },
+      "variationCount": 2,
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 100,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "d5a1b683a27bbea3ee58dfc7c781a7dd8b07bd138aa19bf3348273093d47c18c"
     },
     {
       "id": "2026-08-profile-embed-rendering",
