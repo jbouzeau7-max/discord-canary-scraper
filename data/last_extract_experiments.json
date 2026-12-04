@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-04T16-54-06-482Z_686882_lrccpy",
-  "buildNumber": "686882",
-  "updatedAt": "2026-12-04T16:54:06.482Z",
-  "count": 394,
+  "runId": "2026-12-04T16-56-20-357Z_686886_7wry36",
+  "buildNumber": "686886",
+  "updatedAt": "2026-12-04T16:56:20.357Z",
+  "count": 395,
   "data": {
     "2021-02_staff_qc_debugging": {
       "id": "2021-02_staff_qc_debugging",
@@ -8782,6 +8782,28 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "0db04650f5fc1634ee7bcc2cddd6ba95cb8465d671a22e3ef12f45aad938445a"
+    },
+    "2026-12-gift-nitro-expiration-winback": {
+      "id": "2026-12-gift-nitro-expiration-winback",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 2,
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "defaultConfig": {
+        "enabled": false
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "02f3d8211cef4dec3d5bbc18bd73e5d6967db211b088f34352885aa2eff7c697"
     },
     "2026-12-super-lettuce": {
       "id": "2026-12-super-lettuce",

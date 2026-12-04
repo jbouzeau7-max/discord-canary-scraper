@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-04T16-54-06-482Z_686882_lrccpy",
-  "buildNumber": "686882",
-  "scrapedAt": "2026-12-04T16:54:06.482Z",
+  "runId": "2026-12-04T16-56-20-357Z_686886_7wry36",
+  "buildNumber": "686886",
+  "scrapedAt": "2026-12-04T16:56:20.357Z",
   "totals": {
-    "all": 394,
+    "all": 395,
     "legacy": 25,
-    "apex": 369
+    "apex": 370
   },
   "experiments": [
     {
@@ -9293,6 +9293,26 @@
         }
       },
       "variationCount": 3,
+      "source": "discord"
+    },
+    {
+      "id": "2026-12-gift-nitro-expiration-winback",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "variationCount": 2,
       "source": "discord"
     },
     {
