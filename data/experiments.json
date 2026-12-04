@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-04T16-04-26-795Z_686855_jtau9f",
-  "buildNumber": "686855",
-  "scrapedAt": "2026-12-04T16:04:26.795Z",
+  "runId": "2026-12-04T16-39-38-718Z_686872_1v6jgn",
+  "buildNumber": "686872",
+  "scrapedAt": "2026-12-04T16:39:38.718Z",
   "totals": {
     "all": 394,
     "legacy": 25,
@@ -673,17 +673,7 @@
         }
       },
       "variationCount": 2,
-      "source": "discord",
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 100,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "c36204fe90bd3ee94a332f9daf3557b79bed47b8da94178a3c1ed65cc0f06448"
+      "source": "discord"
     },
     {
       "id": "2025-10-desktop-communication-notifications-emoji",
@@ -4551,10 +4541,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 30,
+        "value": 50,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "2278dde14d91bd78123cc0a0d0e93e564bffb8eb2de256f07dd6ec198f040d98"
+      "fingerprint": "758d03f72449bae6644055c0ff583fc607860b1970f280d1393af5abe5654f39"
     },
     {
       "id": "2026-09-a11y-chassis-target-size",
@@ -6904,10 +6894,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 1,
+        "value": 3,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "ca074178b310f6ca5c8d4bf87fe16967b017c2bc5ceb3cedeb47ebef3d727827"
+      "fingerprint": "50acbee3b3cbf583fa31e4634c193e39b7b013ca849c92c46c2a0522160ba85b"
     },
     {
       "id": "2026-10-gsh-change-payment-method",
@@ -7189,7 +7179,17 @@
         }
       },
       "variationCount": 1,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 5,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "1155a8984cfad70c1c59a9c9b240c9bfd3a15181cc3ac2adf273947848554abc"
     },
     {
       "id": "2026-10-overlay-native-window-rendering",
@@ -8593,7 +8593,17 @@
         }
       },
       "variationCount": 2,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 50,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "882f50f4edacba93ce7012b5656a700d5952765452912db649431ea6b6b3d83e"
     },
     {
       "id": "2026-11-quest-home-bounties-shared-ad-refresh",
@@ -8721,7 +8731,17 @@
         }
       },
       "variationCount": 6,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 12.5,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "b518c0cfe532084905868e7d6b6e9b4760a74f7e2071d92c639a9e9fad3f2167"
     },
     {
       "id": "2026-11-quest-home-tile-single-elements-pt-2",
@@ -8848,7 +8868,17 @@
         }
       },
       "variationCount": 10,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 1,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "98469273ed66adc992a6fb942b458398b06878b10b0d8f33b2d41d213f4fc542"
     },
     {
       "id": "2026-11-screen-share-dtx",
@@ -9233,10 +9263,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 20,
+        "value": 66.66,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "0a7f43bad53802ac7a1d608f00013c641dc35dc78113e05ba4b2ab68763a5c93"
+      "fingerprint": "44a3f6c5bb71bd8eba9bf5b53fc235e841aed451fc1880870662fe393880bcfa"
     },
     {
       "id": "2026-12-account-popout-cleanup",
