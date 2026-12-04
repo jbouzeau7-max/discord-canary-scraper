@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-04T23-02-31-963Z_687513_7kdk15",
-  "buildNumber": "687513",
-  "scrapedAt": "2026-12-04T23:02:31.963Z",
+  "runId": "2026-12-04T23-07-15-051Z_687517_ttttp6",
+  "buildNumber": "687517",
+  "scrapedAt": "2026-12-04T23:07:15.051Z",
   "totals": {
-    "all": 394,
+    "all": 393,
     "legacy": 24,
-    "apex": 370
+    "apex": 369
   },
   "experiments": [
     {
@@ -8111,26 +8111,6 @@
     },
     {
       "id": "2026-11-linux-steam-sku-detection",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "0": {
-          "enabled": false
-        },
-        "1": {
-          "enabled": true
-        }
-      },
-      "variationCount": 2,
-      "source": "discord"
-    },
-    {
-      "id": "2026-11-mac-steam-sku-detection",
       "type": "user",
       "kind": "user",
       "label": null,
