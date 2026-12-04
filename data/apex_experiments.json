@@ -5325,6 +5325,44 @@
   },
   {
     "kind": "user",
+    "name": "2026-11-phoenix-rollout",
+    "defaultConfig": {
+      "forcedClient": null
+    },
+    "variations": {
+      "0": {
+        "forcedClient": null
+      },
+      "1": {
+        "id": 1
+      },
+      "2": {
+        "id": 2
+      }
+    },
+    "label": null
+  },
+  {
+    "kind": "user",
+    "name": "2026-11-phoenix-switch-entrypoint",
+    "defaultConfig": {
+      "enabled": false,
+      "requiresNitro": true
+    },
+    "variations": {
+      "1": {
+        "enabled": true,
+        "requiresNitro": false
+      },
+      "2": {
+        "enabled": true,
+        "requiresNitro": true
+      }
+    },
+    "label": null
+  },
+  {
+    "kind": "user",
     "name": "2026-11-premium-group-continuation-40",
     "defaultConfig": null,
     "variations": {

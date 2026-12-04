@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-04T04-34-52-446Z_686661_8qlz0s",
-  "buildNumber": "686661",
-  "updatedAt": "2026-12-04T04:34:52.446Z",
-  "count": 392,
+  "runId": "2026-12-04T04-36-47-469Z_686662_rtdiwa",
+  "buildNumber": "686662",
+  "updatedAt": "2026-12-04T04:36:47.469Z",
+  "count": 394,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -19057,6 +19057,122 @@
         "value": null
       },
       "fingerprint": "86a2fb8159156f9cab90a9231f5b2d88a8028c002dcda4f7cf30e8962f82690c"
+    },
+    {
+      "id": "2026-11-phoenix-rollout",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "forcedClient": null
+      },
+      "variations": {
+        "0": {
+          "forcedClient": null
+        },
+        "1": {
+          "id": 1
+        },
+        "2": {
+          "id": 2
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 3,
+      "raw": {
+        "id": "2026-11-phoenix-rollout",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "forcedClient": null
+        },
+        "variations": {
+          "0": {
+            "forcedClient": null
+          },
+          "1": {
+            "id": 1
+          },
+          "2": {
+            "id": 2
+          }
+        },
+        "variationCount": 3,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "9d7ff64d5c58c2ce20555e617501b2f437e687f39391a58092de79b0e120db00"
+    },
+    {
+      "id": "2026-11-phoenix-switch-entrypoint",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "enabled": false,
+        "requiresNitro": true
+      },
+      "variations": {
+        "1": {
+          "enabled": true,
+          "requiresNitro": false
+        },
+        "2": {
+          "enabled": true,
+          "requiresNitro": true
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 2,
+      "raw": {
+        "id": "2026-11-phoenix-switch-entrypoint",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "enabled": false,
+          "requiresNitro": true
+        },
+        "variations": {
+          "1": {
+            "enabled": true,
+            "requiresNitro": false
+          },
+          "2": {
+            "enabled": true,
+            "requiresNitro": true
+          }
+        },
+        "variationCount": 2,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "902c15fa2b422d61a25d73e1e0bdbaf9b766e7c76a334f826ab19fe23de7b9ed"
     },
     {
       "id": "2026-11-premium-group-continuation-40",
