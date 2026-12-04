@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-04T23-41-33-944Z_687575_tc87o6",
-  "buildNumber": "687575",
-  "updatedAt": "2026-12-04T23:41:33.944Z",
-  "count": 393,
+  "runId": "2026-12-04T23-43-40-927Z_687587_j7u1l5",
+  "buildNumber": "687587",
+  "updatedAt": "2026-12-04T23:43:40.927Z",
+  "count": 394,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -14706,6 +14706,58 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "d9087622864c6395222cab71630d05d8d4608d5e2905ce0cf7a4d7e0060da5af"
+    },
+    {
+      "id": "2026-10-dm-gift-back-button",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 2,
+      "raw": {
+        "id": "2026-10-dm-gift-back-button",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "enabled": false
+        },
+        "variations": {
+          "0": {
+            "enabled": false
+          },
+          "1": {
+            "enabled": true
+          }
+        },
+        "variationCount": 2,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "7971ab8eebdbfc240fc16e400cedd97503cef9fdd5e7a2b3f1631fe8037bc951"
     },
     {
       "id": "2026-10-e2e-latency-measurement",
