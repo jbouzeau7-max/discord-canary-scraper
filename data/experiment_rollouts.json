@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04T04:35:10.063Z",
+  "fetchedAt": "2026-12-04T04:41:53.142Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -332,6 +332,31 @@
       }
     },
     {
+      "hash": 704914099,
+      "id": null,
+      "type": "user",
+      "title": "hash_704914099",
+      "percentage": 0,
+      "status": "insufficient_data",
+      "ci95": [
+        0,
+        57.14
+      ],
+      "confidence": "low",
+      "samples": 3,
+      "enrolled": 0,
+      "treatmentDistribution": {
+        "0": 3
+      },
+      "source": "fingerprint_sampling",
+      "note": "No local experiment ID match for this hash",
+      "fpSamples": 3,
+      "fpEnrolled": 0,
+      "fpTreatmentDist": {
+        "0": 3
+      }
+    },
+    {
       "hash": 4055210228,
       "id": null,
       "type": "user",
@@ -354,31 +379,6 @@
       "fpEnrolled": 0,
       "fpTreatmentDist": {
         "0": 50
-      }
-    },
-    {
-      "hash": 704914099,
-      "id": null,
-      "type": "user",
-      "title": "hash_704914099",
-      "percentage": 0,
-      "status": "insufficient_data",
-      "ci95": [
-        0,
-        66.67
-      ],
-      "confidence": "low",
-      "samples": 2,
-      "enrolled": 0,
-      "treatmentDistribution": {
-        "0": 2
-      },
-      "source": "fingerprint_sampling",
-      "note": "No local experiment ID match for this hash",
-      "fpSamples": 2,
-      "fpEnrolled": 0,
-      "fpTreatmentDist": {
-        "0": 2
       }
     },
     {
@@ -3962,6 +3962,26 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-11-phoenix-rollout",
+      "hash": 1687437585,
+      "type": "user",
+      "title": "2026-11-phoenix-rollout",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
+      "id": "2026-11-phoenix-switch-entrypoint",
+      "hash": 51942673,
+      "type": "user",
+      "title": "2026-11-phoenix-switch-entrypoint",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-11-premium-group-continuation-40",
       "hash": 656735440,
       "type": "user",
@@ -4263,11 +4283,11 @@
     }
   ],
   "summary": {
-    "total": 396,
+    "total": 398,
     "guild": 41,
-    "user": 355,
+    "user": 357,
     "withPercentage": 8,
-    "withoutPercentage": 388,
+    "withoutPercentage": 390,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
