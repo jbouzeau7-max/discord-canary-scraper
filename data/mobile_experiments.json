@@ -1,29 +1,29 @@
 {
   "format": 2,
-  "scrapedAt": "2026-12-04T11:31:52.005Z",
+  "scrapedAt": "2026-12-04T21:53:05.152Z",
   "sourceRepo": "https://github.com/Wumpus-Central/discord-mobile-datamining.git",
-  "sourceCommit": "c36ea551",
-  "sourceCommitFull": "c36ea5514a1e404a67149753aaf359f5d584fa4d",
-  "sourceMessage": "358.4 (358204) runtime",
-  "build": "358.4 (358204)",
-  "experimentCount": 335,
-  "stringCount": 9931,
-  "routeCount": 1097,
+  "sourceCommit": "7fd1c994",
+  "sourceCommitFull": "7fd1c9942e95c55e86f371fd47e49f1ef47cd4b3",
+  "sourceMessage": "358.5 (358205) runtime",
+  "build": "358.5 (358205)",
+  "experimentCount": 336,
+  "stringCount": 9936,
+  "routeCount": 1096,
   "lastDiff": {
     "experiments": {
-      "added": 3,
-      "modified": 1,
-      "removed": 6,
+      "added": 1,
+      "modified": 0,
+      "removed": 0,
       "categoryChanged": 0
     },
     "strings": {
-      "added": 4,
-      "removed": 3
+      "added": 5,
+      "removed": 0
     },
     "routes": {
       "added": 0,
       "modified": 0,
-      "removed": 0
+      "removed": 1
     }
   },
   "notifyOk": true,
@@ -6139,6 +6139,22 @@
       "source": "mobile_files"
     },
     {
+      "id": "2026-12-soundboard-mobile-nux",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/voice_panel/native/controls/buttons/SoundboardMobileNUXExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
       "id": "2026-12-soundboard-new-sounds-badge-mobile",
       "kind": "user",
       "type": "user",
@@ -7884,6 +7900,7 @@
     "8xHmxo": "Copy Image Link",
     "8xg9ZQ": "Reacted $[](emojiHook) to your forwarded message",
     "8yEgvE": "The poll \"{questionText}\" has closed! The winner was \"{victorAnswerText}\" ({percentage}).",
+    "8yRya1": "{name}'s profile",
     "8yb3JT": "Limits the number of users that can connect to this voice channel. Users with the **Move Members** permission\nignore this limit and can move other users into the channel.",
     "8z5B2U": "In-App Purchases",
     "8zH0LJ": "New Mentions",
@@ -11249,6 +11266,7 @@
     "UXoQTp": "This feature is not available on this OS at this time",
     "UXxPGB": "Output",
     "UZ+U3A": "$[**{user}**](userHook) featured something on Home",
+    "UaGc2V": "Make some noise with Soundboard!",
     "Ub4YR1": "Top Critic Average",
     "UbNmGc": "{channelName} (channel)",
     "UcQjDe": "Navigate chat by topic",
@@ -11854,6 +11872,7 @@
     "YKxJCI": "Okay!",
     "YNC5Di": "Open Steam page",
     "YNaxMp": "You've collected {itemName}!",
+    "YNkH4t": "The Clips widget isn’t available on this platform yet. Try the web or desktop app to edit that widget.",
     "YOIKBt": "Friends & Small Servers Only",
     "YOSxcd": "Delete any messages",
     "YOeM7B": "This one-time login link can't be used while you're logged in. Please log out first or continue as **{username}**.",
@@ -13684,6 +13703,7 @@
     "kEqgr7": "Manage Threads",
     "kFwAsa": "Remove Attachment",
     "kH3JR5": "Privacy Policy",
+    "kHGYj3": "The Clips widget isn’t available on this platform yet. Try the web or desktop app to reorder that widget.",
     "kHNeDa": "The app chooses what action to take for each message, including blocking the message or doing nothing at all.",
     "kHdYCW": "Click to see sticker",
     "kHie4V": "Reload App",
@@ -13927,6 +13947,7 @@
     "lyD5ZW": "This sticker is from one of your servers. Get Nitro to use it everywhere.",
     "lyOeXL": "What fictional world would you live in?",
     "lyXyD0": "Nitro + Boost Plans",
+    "lyhz2x": "Bring on the chaos with sounds everyone in voice can hear.",
     "lzJM+Z": "Disk usage calculated. Results are shown below.",
     "lzqe42": "Unread messages, {guildName}",
     "lzsy7t": "Password Manager",
@@ -16258,7 +16279,6 @@
     "BILLING_PAYMENT_SOURCES_VALIDATE_BILLING_ADDRESS": "/users/@me/billing/payment-sources/validate-billing-address",
     "BILLING_PAYMENT_SOURCE_CREATION_CONTEXT": "/users/@me/billing/payment-source-creation-context",
     "BILLING_PAYPAL_BILLING_AGREEMENT_TOKENS": "/users/@me/billing/paypal/billing-agreement-tokens",
-    "BILLING_PERKS_RELEVANCE": "/users/@me/billing/perks-relevance",
     "BILLING_POPUP_BRIDGE": "/billing/popup-bridge/:param",
     "BILLING_POPUP_BRIDGE_CALLBACK": "/billing/popup-bridge/:param/callback",
     "BILLING_PREFIX": "/billing",
