@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-04T21-40-28-719Z_687377_xrbsxr",
-  "buildNumber": "687377",
-  "scrapedAt": "2026-12-04T21:40:28.719Z",
+  "runId": "2026-12-04T21-44-54-115Z_687390_pooh5v",
+  "buildNumber": "687390",
+  "scrapedAt": "2026-12-04T21:44:54.115Z",
   "totals": {
-    "all": 395,
+    "all": 394,
     "legacy": 24,
-    "apex": 371
+    "apex": 370
   },
   "experiments": [
     {
@@ -6685,37 +6685,6 @@
       },
       "variationCount": 2,
       "source": "discord"
-    },
-    {
-      "id": "2026-10-fractional-nitro-pricing",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": null,
-      "variations": {
-        "0": {
-          "id": 0
-        },
-        "1": {
-          "id": 1
-        },
-        "2": {
-          "id": 2
-        }
-      },
-      "variationCount": 3,
-      "source": "discord",
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 100,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "84fe890d1ddf78bfd5187aa0a470ad0582bdd65e109682a9bca4a4cbfa2b3413"
     },
     {
       "id": "2026-10-game-discovery",
