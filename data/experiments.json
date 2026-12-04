@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-04T00-24-57-265Z_686422_oxcy15",
-  "buildNumber": "686422",
-  "scrapedAt": "2026-12-04T00:24:57.265Z",
+  "runId": "2026-12-04T00-29-08-684Z_686454_mo414p",
+  "buildNumber": "686454",
+  "scrapedAt": "2026-12-04T00:29:08.684Z",
   "totals": {
-    "all": 394,
+    "all": 392,
     "legacy": 25,
-    "apex": 369
+    "apex": 367
   },
   "experiments": [
     {
@@ -7325,36 +7325,6 @@
       "source": "discord"
     },
     {
-      "id": "2026-10-profile-nitro-upsell-refresh",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "0": {
-          "enabled": false
-        },
-        "1": {
-          "enabled": true
-        }
-      },
-      "variationCount": 2,
-      "source": "discord",
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 50,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "6562c492b2708cd09b9f704e4e4934f48a117ef792f9e8242bc1f946f8ddd65e"
-    },
-    {
       "id": "2026-10-profile-read-state",
       "type": "user",
       "kind": "user",
@@ -8967,31 +8937,6 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "e3c054ee42a00d018b3981c61f263eb22a8e854d760dfef2c1a754172ab6e562"
-    },
-    {
-      "id": "2026-11-soundboard-upsells-brand-refresh",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": null,
-      "variations": {
-        "1": {
-          "id": 1
-        }
-      },
-      "variationCount": 1,
-      "source": "discord",
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 50,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "5c228edd93bda14521accd13783ce3a11962c4b359f1c82fda53c54cb8a399ec"
     },
     {
       "id": "2026-11-stream-drawing",

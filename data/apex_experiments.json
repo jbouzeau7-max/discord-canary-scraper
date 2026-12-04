@@ -4501,22 +4501,6 @@
   },
   {
     "kind": "user",
-    "name": "2026-10-profile-nitro-upsell-refresh",
-    "defaultConfig": {
-      "enabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false
-      },
-      "1": {
-        "enabled": true
-      }
-    },
-    "label": null
-  },
-  {
-    "kind": "user",
     "name": "2026-10-profile-read-state",
     "defaultConfig": null,
     "variations": null,
@@ -5689,17 +5673,6 @@
       },
       "1": {
         "enabled": true
-      }
-    },
-    "label": null
-  },
-  {
-    "kind": "user",
-    "name": "2026-11-soundboard-upsells-brand-refresh",
-    "defaultConfig": null,
-    "variations": {
-      "1": {
-        "id": 1
       }
     },
     "label": null

@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-04T00-24-57-265Z_686422_oxcy15",
-  "buildNumber": "686422",
-  "updatedAt": "2026-12-04T00:24:57.265Z",
-  "count": 394,
+  "runId": "2026-12-04T00-29-08-684Z_686454_mo414p",
+  "buildNumber": "686454",
+  "updatedAt": "2026-12-04T00:29:08.684Z",
+  "count": 392,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -16417,59 +16417,6 @@
       "fingerprint": "02210c5522f8d222ec8ddcc859f53efadb1059f144953a8c4912784468abcd3c"
     },
     {
-      "id": "2026-10-profile-nitro-upsell-refresh",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "label": null,
-      "title": null,
-      "description": null,
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "0": {
-          "enabled": false
-        },
-        "1": {
-          "enabled": true
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 2,
-      "raw": {
-        "id": "2026-10-profile-nitro-upsell-refresh",
-        "type": "user",
-        "kind": "user",
-        "label": null,
-        "system": "apex",
-        "defaultConfig": {
-          "enabled": false
-        },
-        "variations": {
-          "0": {
-            "enabled": false
-          },
-          "1": {
-            "enabled": true
-          }
-        },
-        "variationCount": 2,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 50,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "6562c492b2708cd09b9f704e4e4934f48a117ef792f9e8242bc1f946f8ddd65e"
-    },
-    {
       "id": "2026-10-profile-read-state",
       "kind": "user",
       "type": "user",
@@ -20122,49 +20069,6 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "e3c054ee42a00d018b3981c61f263eb22a8e854d760dfef2c1a754172ab6e562"
-    },
-    {
-      "id": "2026-11-soundboard-upsells-brand-refresh",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "label": null,
-      "title": null,
-      "description": null,
-      "defaultConfig": null,
-      "variations": {
-        "1": {
-          "id": 1
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 1,
-      "raw": {
-        "id": "2026-11-soundboard-upsells-brand-refresh",
-        "type": "user",
-        "kind": "user",
-        "label": null,
-        "system": "apex",
-        "defaultConfig": null,
-        "variations": {
-          "1": {
-            "id": 1
-          }
-        },
-        "variationCount": 1,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 50,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "5c228edd93bda14521accd13783ce3a11962c4b359f1c82fda53c54cb8a399ec"
     },
     {
       "id": "2026-11-stream-drawing",
