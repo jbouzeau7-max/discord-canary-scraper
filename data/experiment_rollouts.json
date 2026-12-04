@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04T21:39:20.564Z",
+  "fetchedAt": "2026-12-04T21:45:55.635Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        44.44
+        80
       ],
       "confidence": "low",
-      "samples": 5,
+      "samples": 1,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 5
+        "0": 1
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 5,
+      "fpSamples": 1,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 5
+        "0": 1
       }
     },
     {
@@ -3192,16 +3192,6 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
-      "id": "2026-10-fractional-nitro-pricing",
-      "hash": 2456798901,
-      "type": "user",
-      "title": "2026-10-fractional-nitro-pricing",
-      "percentage": null,
-      "status": "no_rollout_data",
-      "source": "client_bundle",
-      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
-    },
-    {
       "id": "2026-10-game-discovery",
       "hash": 53709442,
       "type": "user",
@@ -4293,11 +4283,11 @@
     }
   ],
   "summary": {
-    "total": 399,
+    "total": 398,
     "guild": 41,
-    "user": 358,
+    "user": 357,
     "withPercentage": 8,
-    "withoutPercentage": 391,
+    "withoutPercentage": 390,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
