@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04T17:18:03.987Z",
+  "fetchedAt": "2026-12-04T17:24:42.936Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        57.14
+        44.44
       ],
       "confidence": "low",
-      "samples": 3,
+      "samples": 5,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 3
+        "0": 5
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 3,
+      "fpSamples": 5,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 3
+        "0": 5
       }
     },
     {
@@ -560,16 +560,6 @@
       "status": "no_rollout_data",
       "source": "client_bundle",
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
-    },
-    {
-      "id": "2025-10_community_account_link_onboarding",
-      "hash": 144588339,
-      "type": "guild",
-      "title": "Community Account Linking",
-      "percentage": null,
-      "status": "no_rollout_data",
-      "source": "client_bundle",
-      "note": "No rollout data found in the Discord API."
     },
     {
       "id": "2025-10-collectibles-custom-cursors",
@@ -4250,6 +4240,16 @@
       "status": "no_rollout_data",
       "source": "client_bundle",
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
+      "id": "2026-12-community-account-link-onboarding",
+      "hash": 1125936983,
+      "type": "guild",
+      "title": "2026-12-community-account-link-onboarding",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "No rollout data found in the Discord API."
     },
     {
       "id": "2026-12-gift-nitro-expiration-winback",
