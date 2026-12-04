@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-04T00-09-26-844Z_686406_gzyke9",
-  "buildNumber": "686406",
-  "scrapedAt": "2026-12-04T00:09:26.844Z",
+  "runId": "2026-12-04T00-13-49-199Z_686412_pr28ao",
+  "buildNumber": "686412",
+  "scrapedAt": "2026-12-04T00:13:49.199Z",
   "totals": {
-    "all": 394,
+    "all": 393,
     "legacy": 25,
-    "apex": 369
+    "apex": 368
   },
   "experiments": [
     {
@@ -2833,53 +2833,6 @@
         }
       },
       "variationCount": 2,
-      "source": "discord"
-    },
-    {
-      "id": "2026-05-quest-home-tile-redesign",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": {
-        "useNewLayoutWithSearch": false,
-        "useNewTile": false,
-        "useNewFeaturedTiles": false,
-        "ctaOnHover": false
-      },
-      "variations": {
-        "0": {
-          "useNewLayoutWithSearch": false,
-          "useNewTile": false,
-          "useNewFeaturedTiles": false,
-          "ctaOnHover": false
-        },
-        "1": {
-          "useNewLayoutWithSearch": true,
-          "useNewTile": false,
-          "useNewFeaturedTiles": false,
-          "ctaOnHover": false
-        },
-        "2": {
-          "useNewLayoutWithSearch": true,
-          "useNewTile": true,
-          "useNewFeaturedTiles": true,
-          "ctaOnHover": true
-        },
-        "3": {
-          "useNewLayoutWithSearch": true,
-          "useNewTile": true,
-          "useNewFeaturedTiles": false,
-          "ctaOnHover": true
-        },
-        "4": {
-          "useNewLayoutWithSearch": true,
-          "useNewTile": true,
-          "useNewFeaturedTiles": true,
-          "ctaOnHover": false
-        }
-      },
-      "variationCount": 5,
       "source": "discord"
     },
     {
