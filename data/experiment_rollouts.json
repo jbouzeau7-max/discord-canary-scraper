@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04T19:38:36.766Z",
+  "fetchedAt": "2026-12-04T19:45:08.618Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -7,7 +7,7 @@
     },
     "fingerprintSampling": {
       "samples": 50,
-      "uniqueHashes": 4,
+      "uniqueHashes": 3,
       "matched": 1
     }
   },
@@ -354,31 +354,6 @@
       "fpEnrolled": 0,
       "fpTreatmentDist": {
         "0": 50
-      }
-    },
-    {
-      "hash": 704914099,
-      "id": null,
-      "type": "user",
-      "title": "hash_704914099",
-      "percentage": 0,
-      "status": "insufficient_data",
-      "ci95": [
-        0,
-        57.14
-      ],
-      "confidence": "low",
-      "samples": 3,
-      "enrolled": 0,
-      "treatmentDistribution": {
-        "0": 3
-      },
-      "source": "fingerprint_sampling",
-      "note": "No local experiment ID match for this hash",
-      "fpSamples": 3,
-      "fpEnrolled": 0,
-      "fpTreatmentDist": {
-        "0": 3
       }
     },
     {
@@ -2672,16 +2647,6 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
-      "id": "2026-09-referral-profile-contextual-menu-upsell",
-      "hash": 2107778686,
-      "type": "user",
-      "title": "2026-09-referral-profile-contextual-menu-upsell",
-      "percentage": null,
-      "status": "no_rollout_data",
-      "source": "client_bundle",
-      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
-    },
-    {
       "id": "2026-09-registration-email-opt-in-copy",
       "hash": 2934888880,
       "type": "user",
@@ -3076,16 +3041,6 @@
       "hash": 3245012025,
       "type": "user",
       "title": "2026-10-conjure-mcp-ui",
-      "percentage": null,
-      "status": "no_rollout_data",
-      "source": "client_bundle",
-      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
-    },
-    {
-      "id": "2026-10-contextual-referrals-gdm-member-list",
-      "hash": 3686146306,
-      "type": "user",
-      "title": "2026-10-contextual-referrals-gdm-member-list",
       "percentage": null,
       "status": "no_rollout_data",
       "source": "client_bundle",
@@ -4303,15 +4258,15 @@
     }
   ],
   "summary": {
-    "total": 400,
+    "total": 397,
     "guild": 41,
-    "user": 359,
-    "withPercentage": 8,
-    "withoutPercentage": 392,
+    "user": 356,
+    "withPercentage": 7,
+    "withoutPercentage": 390,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
-    "insufficientData": 1,
-    "fpSampled": 4
+    "insufficientData": 0,
+    "fpSampled": 3
   }
 }
