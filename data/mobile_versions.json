@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-04T11:24:57.105Z",
+  "scrapedAt": "2026-12-04T11:31:34.354Z",
   "channels": [
     {
       "platform": "ios",
@@ -14,7 +14,7 @@
       "source": "itunes_lookup",
       "storeUrl": "https://apps.apple.com/app/id985746746",
       "available": true,
-      "checkedAt": "2026-12-04T11:24:57.105Z"
+      "checkedAt": "2026-12-04T11:31:34.354Z"
     },
     {
       "platform": "ios",
@@ -42,7 +42,7 @@
       "source": "discord_ota_manifest",
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
-      "checkedAt": "2026-12-04T11:24:57.105Z",
+      "checkedAt": "2026-12-04T11:31:34.354Z",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/21/09/73/21097332-7d72-6873-0064-d9942b051fec/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
     },
     {
@@ -56,13 +56,13 @@
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
       "note": "Track-labeled on apkmirror",
-      "checkedAt": "2026-12-04T11:24:57.105Z",
+      "checkedAt": "2026-12-04T11:31:34.354Z",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/21/09/73/21097332-7d72-6873-0064-d9942b051fec/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
     },
     {
       "platform": "android",
       "channel": "alpha",
-      "version": "358.3",
+      "version": "358.4",
       "build": null,
       "commit": null,
       "releaseName": null,
@@ -70,7 +70,7 @@
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
       "note": "Track-labeled on datamining_commits",
-      "checkedAt": "2026-12-04T11:24:57.105Z",
+      "checkedAt": "2026-12-04T11:31:34.354Z",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/21/09/73/21097332-7d72-6873-0064-d9942b051fec/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
     }
   ],
@@ -291,6 +291,7 @@
     "androidTrackVersions": {
       "beta": [],
       "alpha": [
+        "358.4",
         "358.3",
         "358.2",
         "358.0",
@@ -339,13 +340,19 @@
         "351.5",
         "351.4",
         "351.3",
-        "351.2",
-        "351.1"
+        "351.2"
       ]
     },
     "discordMinVersion": "388"
   },
   "history": [
+    {
+      "at": "2026-12-04T11:31:34.354Z",
+      "key": "android/alpha",
+      "from": "358.3",
+      "to": "358.4",
+      "build": null
+    },
     {
       "at": "2026-12-03T18:40:14.444Z",
       "key": "android/alpha",
@@ -529,7 +536,7 @@
       "build": "35301100485321"
     }
   ],
-  "previousScrapedAt": "2026-12-04T11:18:14.484Z",
+  "previousScrapedAt": "2026-12-04T11:24:57.105Z",
   "notifiedFingerprints": [
     "android|stable|353.11|35301100485321",
     "android|alpha|355.5",
@@ -555,13 +562,22 @@
     "android|alpha|358.0",
     "android|alpha|358.2",
     "android|stable|355.10",
+    "android|alpha|358.3",
     "ios|stable|356.0",
     "ios|beta|355.0",
     "android|stable|356.11",
     "android|beta|355.6",
-    "android|alpha|358.3"
+    "android|alpha|358.4"
   ],
-  "changes": [],
+  "changes": [
+    {
+      "type": "updated",
+      "key": "android/alpha",
+      "from": "358.3",
+      "to": "358.4",
+      "build": null
+    }
+  ],
   "paused": false,
   "notifyOk": true
 }
