@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04T23:39:55.045Z",
+  "fetchedAt": "2026-12-04T23:46:35.567Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -3132,6 +3132,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-10-dm-gift-back-button",
+      "hash": 2421063991,
+      "type": "user",
+      "title": "2026-10-dm-gift-back-button",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-10-e2e-latency-measurement",
       "hash": 44949578,
       "type": "user",
@@ -4273,11 +4283,11 @@
     }
   ],
   "summary": {
-    "total": 397,
+    "total": 398,
     "guild": 41,
-    "user": 356,
+    "user": 357,
     "withPercentage": 8,
-    "withoutPercentage": 389,
+    "withoutPercentage": 390,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
