@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-04T19-40-35-522Z_687147_rqqcf3",
-  "buildNumber": "687147",
-  "updatedAt": "2026-12-04T19:40:35.522Z",
-  "count": 396,
+  "runId": "2026-12-04T19-42-57-297Z_687152_5q2xur",
+  "buildNumber": "687152",
+  "updatedAt": "2026-12-04T19:42:57.297Z",
+  "count": 394,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -12240,54 +12240,6 @@
       "fingerprint": "d4a40f8708aa04b90c2ad026ef2e7c232e39ba732a5f2994575038ed1dcb1738"
     },
     {
-      "id": "2026-09-referral-profile-contextual-menu-upsell",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "label": null,
-      "title": null,
-      "description": null,
-      "defaultConfig": null,
-      "variations": {
-        "0": {
-          "id": 0
-        },
-        "1": {
-          "id": 1
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 2,
-      "raw": {
-        "id": "2026-09-referral-profile-contextual-menu-upsell",
-        "type": "user",
-        "kind": "user",
-        "label": null,
-        "system": "apex",
-        "defaultConfig": null,
-        "variations": {
-          "0": {
-            "id": 0
-          },
-          "1": {
-            "id": 1
-          }
-        },
-        "variationCount": 2,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "fingerprint": "61fdc04ebe1b35c6fc6f8aeea1ee050e27687f2fc5d3b6a4a9e051463af4cc96"
-    },
-    {
       "id": "2026-09-registration-email-opt-in-copy",
       "kind": "user",
       "type": "user",
@@ -14391,58 +14343,6 @@
         "value": null
       },
       "fingerprint": "40f4bbe22098a0ba3bb73b82d21795570b9b20a1e52d16c521ae4ea5e16060e9"
-    },
-    {
-      "id": "2026-10-contextual-referrals-gdm-member-list",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "label": null,
-      "title": null,
-      "description": null,
-      "defaultConfig": {
-        "showEmbed": false
-      },
-      "variations": {
-        "0": {
-          "showEmbed": false
-        },
-        "1": {
-          "showEmbed": true
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 2,
-      "raw": {
-        "id": "2026-10-contextual-referrals-gdm-member-list",
-        "type": "user",
-        "kind": "user",
-        "label": null,
-        "system": "apex",
-        "defaultConfig": {
-          "showEmbed": false
-        },
-        "variations": {
-          "0": {
-            "showEmbed": false
-          },
-          "1": {
-            "showEmbed": true
-          }
-        },
-        "variationCount": 2,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "fingerprint": "bdd5ac8f8e01f7145ce07d4055b7f3785d6a399975b63063a8f6e7888781245a"
     },
     {
       "id": "2026-10-contextual-referrals-server-channel-member-list",

@@ -3244,20 +3244,6 @@
   },
   {
     "kind": "user",
-    "name": "2026-09-referral-profile-contextual-menu-upsell",
-    "defaultConfig": null,
-    "variations": {
-      "0": {
-        "id": 0
-      },
-      "1": {
-        "id": 1
-      }
-    },
-    "label": null
-  },
-  {
-    "kind": "user",
     "name": "2026-09-registration-email-opt-in-copy",
     "defaultConfig": {
       "trackingCopy": false
@@ -3895,22 +3881,6 @@
       },
       "2": {
         "enabled": true
-      }
-    },
-    "label": null
-  },
-  {
-    "kind": "user",
-    "name": "2026-10-contextual-referrals-gdm-member-list",
-    "defaultConfig": {
-      "showEmbed": false
-    },
-    "variations": {
-      "0": {
-        "showEmbed": false
-      },
-      "1": {
-        "showEmbed": true
       }
     },
     "label": null

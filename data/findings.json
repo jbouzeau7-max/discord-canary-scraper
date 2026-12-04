@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-04T19-40-35-522Z_687147_rqqcf3",
-  "buildNumber": "687147",
-  "scrapedAt": "2026-12-04T19:40:35.522Z",
+  "runId": "2026-12-04T19-42-57-297Z_687152_5q2xur",
+  "buildNumber": "687152",
+  "scrapedAt": "2026-12-04T19:42:57.297Z",
   "totals": {
-    "all": 396
+    "all": 394
   },
   "experiments": [
     {
@@ -5401,24 +5401,6 @@
       "fingerprint": "d4a40f8708aa04b90c2ad026ef2e7c232e39ba732a5f2994575038ed1dcb1738"
     },
     {
-      "id": "2026-09-referral-profile-contextual-menu-upsell",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": null,
-      "variations": {
-        "0": {
-          "id": 0
-        },
-        "1": {
-          "id": 1
-        }
-      },
-      "variationCount": 2,
-      "source": "discord"
-    },
-    {
       "id": "2026-09-registration-email-opt-in-copy",
       "type": "user",
       "kind": "user",
@@ -6406,26 +6388,6 @@
         },
         "2": {
           "enabled": true
-        }
-      },
-      "variationCount": 2,
-      "source": "discord"
-    },
-    {
-      "id": "2026-10-contextual-referrals-gdm-member-list",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": {
-        "showEmbed": false
-      },
-      "variations": {
-        "0": {
-          "showEmbed": false
-        },
-        "1": {
-          "showEmbed": true
         }
       },
       "variationCount": 2,
