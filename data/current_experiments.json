@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-04T20-12-22-298Z_687202_f2m7af",
-  "buildNumber": "687202",
-  "updatedAt": "2026-12-04T20:12:22.298Z",
-  "count": 394,
+  "runId": "2026-12-04T20-14-34-608Z_687210_nwj93r",
+  "buildNumber": "687210",
+  "updatedAt": "2026-12-04T20:14:34.608Z",
+  "count": 395,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -20668,6 +20668,64 @@
         "value": null
       },
       "fingerprint": "0db04650f5fc1634ee7bcc2cddd6ba95cb8465d671a22e3ef12f45aad938445a"
+    },
+    {
+      "id": "2026-12-amp-up-your-profile-negative-test",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "showBanner": true,
+        "dismissOnNavigation": false
+      },
+      "variations": {
+        "1": {
+          "showBanner": false,
+          "dismissOnNavigation": false
+        },
+        "2": {
+          "showBanner": true,
+          "dismissOnNavigation": true
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 2,
+      "raw": {
+        "id": "2026-12-amp-up-your-profile-negative-test",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "showBanner": true,
+          "dismissOnNavigation": false
+        },
+        "variations": {
+          "1": {
+            "showBanner": false,
+            "dismissOnNavigation": false
+          },
+          "2": {
+            "showBanner": true,
+            "dismissOnNavigation": true
+          }
+        },
+        "variationCount": 2,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "df8fc1478805808f74feb359d6f7fe4bbc6d3da001575040f7c52d38747e947c"
     },
     {
       "id": "2026-12-bear-claw",

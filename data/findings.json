@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-04T20-12-22-298Z_687202_f2m7af",
-  "buildNumber": "687202",
-  "scrapedAt": "2026-12-04T20:12:22.298Z",
+  "runId": "2026-12-04T20-14-34-608Z_687210_nwj93r",
+  "buildNumber": "687210",
+  "scrapedAt": "2026-12-04T20:14:34.608Z",
   "totals": {
-    "all": 394
+    "all": 395
   },
   "experiments": [
     {
@@ -9234,6 +9234,29 @@
         }
       },
       "variationCount": 3,
+      "source": "discord"
+    },
+    {
+      "id": "2026-12-amp-up-your-profile-negative-test",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "showBanner": true,
+        "dismissOnNavigation": false
+      },
+      "variations": {
+        "1": {
+          "showBanner": false,
+          "dismissOnNavigation": false
+        },
+        "2": {
+          "showBanner": true,
+          "dismissOnNavigation": true
+        }
+      },
+      "variationCount": 2,
       "source": "discord"
     },
     {

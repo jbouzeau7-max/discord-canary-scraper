@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-04T20-12-22-298Z_687202_f2m7af",
-  "buildNumber": "687202",
-  "updatedAt": "2026-12-04T20:12:22.298Z",
-  "count": 394,
+  "runId": "2026-12-04T20-14-34-608Z_687210_nwj93r",
+  "buildNumber": "687210",
+  "updatedAt": "2026-12-04T20:14:34.608Z",
+  "count": 395,
   "data": {
     "2021-02_staff_qc_debugging": {
       "id": "2021-02_staff_qc_debugging",
@@ -8719,6 +8719,31 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "0db04650f5fc1634ee7bcc2cddd6ba95cb8465d671a22e3ef12f45aad938445a"
+    },
+    "2026-12-amp-up-your-profile-negative-test": {
+      "id": "2026-12-amp-up-your-profile-negative-test",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 2,
+      "variations": {
+        "1": {
+          "showBanner": false,
+          "dismissOnNavigation": false
+        },
+        "2": {
+          "showBanner": true,
+          "dismissOnNavigation": true
+        }
+      },
+      "defaultConfig": {
+        "showBanner": true,
+        "dismissOnNavigation": false
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "df8fc1478805808f74feb359d6f7fe4bbc6d3da001575040f7c52d38747e947c"
     },
     "2026-12-bear-claw": {
       "id": "2026-12-bear-claw",
