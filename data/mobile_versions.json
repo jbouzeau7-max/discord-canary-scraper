@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-04T10:33:13.111Z",
+  "scrapedAt": "2026-12-04T10:45:00.977Z",
   "channels": [
     {
       "platform": "ios",
@@ -14,7 +14,7 @@
       "source": "itunes_lookup",
       "storeUrl": "https://apps.apple.com/app/id985746746",
       "available": true,
-      "checkedAt": "2026-12-04T10:33:13.111Z"
+      "checkedAt": "2026-12-04T10:45:00.977Z"
     },
     {
       "platform": "ios",
@@ -42,7 +42,7 @@
       "source": "discord_ota_manifest",
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
-      "checkedAt": "2026-12-04T10:33:13.111Z",
+      "checkedAt": "2026-12-04T10:45:00.977Z",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/21/09/73/21097332-7d72-6873-0064-d9942b051fec/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
     },
     {
@@ -56,7 +56,7 @@
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
       "note": "Track-labeled on apkmirror",
-      "checkedAt": "2026-12-04T10:33:13.111Z",
+      "checkedAt": "2026-12-04T10:45:00.977Z",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/21/09/73/21097332-7d72-6873-0064-d9942b051fec/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
     },
     {
@@ -70,7 +70,7 @@
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
       "note": "Track-labeled on datamining_commits",
-      "checkedAt": "2026-12-04T10:33:13.111Z",
+      "checkedAt": "2026-12-04T10:45:00.977Z",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/21/09/73/21097332-7d72-6873-0064-d9942b051fec/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
     }
   ],
@@ -107,9 +107,51 @@
         "releaseName": null
       },
       {
+        "version": "352.0",
+        "build": "124407",
+        "commit": "1f5ef2468e103e324c5ffcd6939575c16fc8081a",
+        "releaseName": null
+      },
+      {
+        "version": "351.0",
+        "build": "121489",
+        "commit": "9831b62555c4042d03d99fb6a98c2ef1c42fb773",
+        "releaseName": null
+      },
+      {
+        "version": "350.0",
+        "build": "120054",
+        "commit": "074763c097ee2ccd5651e87cabb18244f5fe8cf4",
+        "releaseName": null
+      },
+      {
+        "version": "349.0",
+        "build": "115241",
+        "commit": "b8f2908dd3aa20f28ec7a4707c31f892b38ea508",
+        "releaseName": null
+      },
+      {
         "version": "348.0",
         "build": "114931",
         "commit": "0cb357cfaee1a3e37c4f3f362ee948d92877d74b",
+        "releaseName": null
+      },
+      {
+        "version": "347.0",
+        "build": "114274",
+        "commit": "f0bfb42d275d901867fcab83a1e4c136339df154",
+        "releaseName": null
+      },
+      {
+        "version": "346.0",
+        "build": "114113",
+        "commit": "ae0014cb3ae98c705e5608e533aea89f01fd9db3",
+        "releaseName": null
+      },
+      {
+        "version": "345.0",
+        "build": "112811",
+        "commit": "2a5f63c9b43f131276aa4542d6cd4afcfa79fc9b",
         "releaseName": null
       },
       {
@@ -122,6 +164,12 @@
         "version": "344.0",
         "build": "112390",
         "commit": "b9d5565eb6de1e24aae2d0b56caccd3fc5f80aa5",
+        "releaseName": null
+      },
+      {
+        "version": "343.0",
+        "build": "112391",
+        "commit": "b700a7213bdf0597ac859579619da7657f6e8ef2",
         "releaseName": null
       },
       {
@@ -185,6 +233,54 @@
         "build": "34900900458755",
         "commit": "c30c8ce4ae888b34516245156c6cab2b50fa74bd",
         "releaseName": "discord_android@349.9.458755-0+34900900458755"
+      },
+      {
+        "version": "348.10",
+        "build": "34801000455140",
+        "commit": "3d21f03e310a05d5b0112f3edf95ac1765f0d9d1",
+        "releaseName": "discord_android@348.10.455140-0+34801000455140"
+      },
+      {
+        "version": "347.12",
+        "build": "34701200449686",
+        "commit": "7064a0dd81579fec1192be85c906759902a70e09",
+        "releaseName": "discord_android@347.12.449686-0+34701200449686"
+      },
+      {
+        "version": "346.13",
+        "build": "34601300444005",
+        "commit": "1f9a897535599a0596f0000fcdafc07592930161",
+        "releaseName": "discord_android@346.13.444005-0+34601300444005"
+      },
+      {
+        "version": "345.9",
+        "build": "34500900441845",
+        "commit": "e4e5ff777d7f4567f294bb9574a02a0d1dcdcd7f",
+        "releaseName": "discord_android@345.9.441845-0+34500900441845"
+      },
+      {
+        "version": "344.13",
+        "build": "34401300441846",
+        "commit": "d92b64791e447e828fbe7e93cd2f67beef6d539a",
+        "releaseName": "discord_android@344.13.441846-0+34401300441846"
+      },
+      {
+        "version": "343.12",
+        "build": "34301200441847",
+        "commit": "5ecb04fcd1988a1d42c386c24479f1ad5ce65232",
+        "releaseName": "discord_android@343.12.441847-0+34301200441847"
+      },
+      {
+        "version": "342.16",
+        "build": "34201600429411",
+        "commit": "2a89181816b84dddeb7e8270359ba60608ef6bea",
+        "releaseName": "discord_android@342.16.429411-0+34201600429411"
+      },
+      {
+        "version": "341.13",
+        "build": "34101300421213",
+        "commit": "8d4c97c70b45649c9908607c9cdc2aa38bea581e",
+        "releaseName": "discord_android@341.13.421213-0+34101300421213"
       }
     ]
   },
@@ -433,7 +529,7 @@
       "build": "35301100485321"
     }
   ],
-  "previousScrapedAt": "2026-12-04T10:26:28.625Z",
+  "previousScrapedAt": "2026-12-04T10:33:13.111Z",
   "notifiedFingerprints": [
     "android|stable|353.11|35301100485321",
     "android|alpha|355.5",
