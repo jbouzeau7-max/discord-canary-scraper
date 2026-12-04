@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04T16:38:01.857Z",
+  "fetchedAt": "2026-12-04T16:44:45.868Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        66.67
+        50
       ],
       "confidence": "low",
-      "samples": 2,
+      "samples": 4,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 2
+        "0": 4
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 2,
+      "fpSamples": 4,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 2
+        "0": 4
       }
     },
     {
