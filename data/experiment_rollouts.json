@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-03T23:42:14.548Z",
+  "fetchedAt": "2026-12-03T23:55:38.712Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        50
+        66.67
       ],
       "confidence": "low",
-      "samples": 4,
+      "samples": 2,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 4
+        "0": 2
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 4,
+      "fpSamples": 2,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 4
+        "0": 2
       }
     },
     {
@@ -3962,6 +3962,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-11-phoenix-install",
+      "hash": 2185727813,
+      "type": "user",
+      "title": "2026-11-phoenix-install",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-11-premium-group-continuation-40",
       "hash": 656735440,
       "type": "user",
@@ -4263,11 +4273,11 @@
     }
   ],
   "summary": {
-    "total": 396,
+    "total": 397,
     "guild": 41,
-    "user": 355,
+    "user": 356,
     "withPercentage": 8,
-    "withoutPercentage": 388,
+    "withoutPercentage": 389,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
