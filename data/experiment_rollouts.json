@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04T22:59:59.468Z",
+  "fetchedAt": "2026-12-04T23:13:21.328Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        57.14
+        66.67
       ],
       "confidence": "low",
-      "samples": 3,
+      "samples": 2,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 3
+        "0": 2
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 3,
+      "fpSamples": 2,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 3
+        "0": 2
       }
     },
     {
@@ -3812,16 +3812,6 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
-      "id": "2026-11-mac-steam-sku-detection",
-      "hash": 3801886515,
-      "type": "user",
-      "title": "2026-11-mac-steam-sku-detection",
-      "percentage": null,
-      "status": "no_rollout_data",
-      "source": "client_bundle",
-      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
-    },
-    {
       "id": "2026-11-mana-global-banner",
       "hash": 2408741419,
       "type": "user",
@@ -4283,11 +4273,11 @@
     }
   ],
   "summary": {
-    "total": 398,
+    "total": 397,
     "guild": 41,
-    "user": 357,
+    "user": 356,
     "withPercentage": 8,
-    "withoutPercentage": 390,
+    "withoutPercentage": 389,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
