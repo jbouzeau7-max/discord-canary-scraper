@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04T00:09:00.292Z",
+  "fetchedAt": "2026-12-04T00:15:44.993Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -7,7 +7,7 @@
     },
     "fingerprintSampling": {
       "samples": 50,
-      "uniqueHashes": 3,
+      "uniqueHashes": 4,
       "matched": 1
     }
   },
@@ -354,6 +354,31 @@
       "fpEnrolled": 0,
       "fpTreatmentDist": {
         "0": 50
+      }
+    },
+    {
+      "hash": 704914099,
+      "id": null,
+      "type": "user",
+      "title": "hash_704914099",
+      "percentage": 0,
+      "status": "insufficient_data",
+      "ci95": [
+        0,
+        80
+      ],
+      "confidence": "low",
+      "samples": 1,
+      "enrolled": 0,
+      "treatmentDistribution": {
+        "0": 1
+      },
+      "source": "fingerprint_sampling",
+      "note": "No local experiment ID match for this hash",
+      "fpSamples": 1,
+      "fpEnrolled": 0,
+      "fpTreatmentDist": {
+        "0": 1
       }
     },
     {
@@ -1571,16 +1596,6 @@
       "hash": 2132411797,
       "type": "user",
       "title": "2026-05-ios-video-stabilization",
-      "percentage": null,
-      "status": "no_rollout_data",
-      "source": "client_bundle",
-      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
-    },
-    {
-      "id": "2026-05-quest-home-tile-redesign",
-      "hash": 1713637932,
-      "type": "user",
-      "title": "2026-05-quest-home-tile-redesign",
       "percentage": null,
       "status": "no_rollout_data",
       "source": "client_bundle",
@@ -4261,12 +4276,12 @@
     "total": 397,
     "guild": 41,
     "user": 356,
-    "withPercentage": 7,
-    "withoutPercentage": 390,
+    "withPercentage": 8,
+    "withoutPercentage": 389,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
-    "insufficientData": 0,
-    "fpSampled": 3
+    "insufficientData": 1,
+    "fpSampled": 4
   }
 }
