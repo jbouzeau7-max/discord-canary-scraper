@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-04T17-16-25-625Z_686904_bhxxl0",
-  "buildNumber": "686904",
-  "updatedAt": "2026-12-04T17:16:25.625Z",
+  "runId": "2026-12-04T17-21-12-076Z_686906_hlx8k3",
+  "buildNumber": "686906",
+  "updatedAt": "2026-12-04T17:21:12.076Z",
   "count": 395,
   "data": {
     "2021-02_staff_qc_debugging": {
@@ -575,27 +575,6 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "dbcfdbf50b070615762ad5084f28d8091b3c0c442ac881e0c276a5ae2d44bca7"
-    },
-    "2025-10_community_account_link_onboarding": {
-      "id": "2025-10_community_account_link_onboarding",
-      "type": "guild",
-      "kind": "guild",
-      "label": "Community Account Linking",
-      "variationCount": 1,
-      "variations": {
-        "1": {
-          "id": 1,
-          "label": "Enable Community Account Linking UI",
-          "enabled": true
-        }
-      },
-      "defaultConfig": {
-        "enabled": false
-      },
-      "system": "legacy",
-      "guildPercentage": null,
-      "userPercentage": null,
-      "fp": "5e3b6a38ef542559c8ecfa85e0c94301ba25c4609054cda842da78980d7f40d6"
     },
     "2025-10-collectibles-custom-cursors": {
       "id": "2025-10-collectibles-custom-cursors",
@@ -8782,6 +8761,28 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "0db04650f5fc1634ee7bcc2cddd6ba95cb8465d671a22e3ef12f45aad938445a"
+    },
+    "2026-12-community-account-link-onboarding": {
+      "id": "2026-12-community-account-link-onboarding",
+      "type": "guild",
+      "kind": "guild",
+      "label": null,
+      "variationCount": 2,
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "defaultConfig": {
+        "enabled": false
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "2ea3dc4530ec4bf3b6e677ec76964e8b36b2a1ed5bfb885d89140787361ca9b9"
     },
     "2026-12-gift-nitro-expiration-winback": {
       "id": "2026-12-gift-nitro-expiration-winback",

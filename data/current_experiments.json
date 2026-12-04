@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-04T17-16-25-625Z_686904_bhxxl0",
-  "buildNumber": "686904",
-  "updatedAt": "2026-12-04T17:16:25.625Z",
+  "runId": "2026-12-04T17-21-12-076Z_686906_hlx8k3",
+  "buildNumber": "686906",
+  "updatedAt": "2026-12-04T17:21:12.076Z",
   "count": 395,
   "experiments": [
     {
@@ -1333,56 +1333,6 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "f15ed6d7b7553dcdcdb9e285599606968b3764aee9883ed76adc05b529927b2b"
-    },
-    {
-      "id": "2025-10_community_account_link_onboarding",
-      "kind": "guild",
-      "type": "guild",
-      "system": "legacy",
-      "label": "Community Account Linking",
-      "title": "Community Account Linking",
-      "description": null,
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "id": 1,
-          "label": "Enable Community Account Linking UI",
-          "enabled": true
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 1,
-      "raw": {
-        "id": "2025-10_community_account_link_onboarding",
-        "type": "guild",
-        "kind": "guild",
-        "label": "Community Account Linking",
-        "system": "legacy",
-        "defaultConfig": {
-          "enabled": false
-        },
-        "variations": {
-          "1": {
-            "id": 1,
-            "label": "Enable Community Account Linking UI",
-            "enabled": true
-          }
-        },
-        "variationCount": 1,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "fingerprint": "5e3b6a38ef542559c8ecfa85e0c94301ba25c4609054cda842da78980d7f40d6"
     },
     {
       "id": "2025-10-collectibles-custom-cursors",
@@ -20818,6 +20768,58 @@
         "value": null
       },
       "fingerprint": "0db04650f5fc1634ee7bcc2cddd6ba95cb8465d671a22e3ef12f45aad938445a"
+    },
+    {
+      "id": "2026-12-community-account-link-onboarding",
+      "kind": "guild",
+      "type": "guild",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 2,
+      "raw": {
+        "id": "2026-12-community-account-link-onboarding",
+        "type": "guild",
+        "kind": "guild",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "enabled": false
+        },
+        "variations": {
+          "0": {
+            "enabled": false
+          },
+          "1": {
+            "enabled": true
+          }
+        },
+        "variationCount": 2,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "2ea3dc4530ec4bf3b6e677ec76964e8b36b2a1ed5bfb885d89140787361ca9b9"
     },
     {
       "id": "2026-12-gift-nitro-expiration-winback",

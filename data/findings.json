@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-04T17-16-25-625Z_686904_bhxxl0",
-  "buildNumber": "686904",
-  "scrapedAt": "2026-12-04T17:16:25.625Z",
+  "runId": "2026-12-04T17-21-12-076Z_686906_hlx8k3",
+  "buildNumber": "686906",
+  "scrapedAt": "2026-12-04T17:21:12.076Z",
   "totals": {
     "all": 395
   },
@@ -633,25 +633,6 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "f15ed6d7b7553dcdcdb9e285599606968b3764aee9883ed76adc05b529927b2b"
-    },
-    {
-      "id": "2025-10_community_account_link_onboarding",
-      "type": "guild",
-      "kind": "guild",
-      "label": "Community Account Linking",
-      "system": "legacy",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "id": 1,
-          "label": "Enable Community Account Linking UI",
-          "enabled": true
-        }
-      },
-      "variationCount": 1,
-      "source": "discord"
     },
     {
       "id": "2025-10-collectibles-custom-cursors",
@@ -9291,6 +9272,26 @@
         }
       },
       "variationCount": 3,
+      "source": "discord"
+    },
+    {
+      "id": "2026-12-community-account-link-onboarding",
+      "type": "guild",
+      "kind": "guild",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "variationCount": 2,
       "source": "discord"
     },
     {
