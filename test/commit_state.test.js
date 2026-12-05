@@ -215,3 +215,133 @@ test('mode par défaut : aucun changement de comportement fail-closed', () => {
   assert.notEqual(result.status, 0, result.stdout + result.stderr);
   assert.doesNotMatch(result.stdout + result.stderr, /conflit résolu/);
 });
+
+test('snapshots déclarés : un conflit markdown est résolu en faveur du run courant', () => {
+  const { a, b } = setup();
+  sh(b, `printf '# etat distant\\n' > data/rapport.md && git add data && git commit -qm remote && git push -q`);
+  sh(a, `printf '# etat local\\n' > data/rapport.md`);
+  const result = run(a, `${SCRIPT} "state" data/rapport.md`, {
+    COMMIT_STATE_CONFLICT: 'local',
+    COMMIT_STATE_LOCAL_PATHS: 'data/rapport.md',
+  });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.match(result.stdout + result.stderr, /conflit résolu/);
+  sh(b, 'git pull -q');
+  assert.equal(fs.readFileSync(path.join(b, 'data/rapport.md'), 'utf8').trim(), '# etat local');
+});
+
+test('snapshots déclarés : résolution valable dans un périmètre dossier', () => {
+  const { a, b } = setup();
+  sh(b, `printf 'distant\\n' > data/rapport.md && git add data && git commit -qm remote && git push -q`);
+  sh(a, `printf 'local\\n' > data/rapport.md`);
+  const result = run(a, `${SCRIPT} "state" data`, {
+    COMMIT_STATE_CONFLICT: 'local',
+    COMMIT_STATE_LOCAL_PATHS: 'data/rapport.md',
+  });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  sh(b, 'git pull -q');
+  assert.equal(fs.readFileSync(path.join(b, 'data/rapport.md'), 'utf8').trim(), 'local');
+});
+
+test('snapshots déclarés : liste virgules/espaces et entrées vides tolérées', () => {
+  const { a, b } = setup();
+  sh(b, `printf 'distant\\n' > data/rapport.md && git add data && git commit -qm remote && git push -q`);
+  sh(a, `printf 'local\\n' > data/rapport.md`);
+  const result = run(a, `${SCRIPT} "state" data/rapport.md`, {
+    COMMIT_STATE_CONFLICT: 'local',
+    COMMIT_STATE_LOCAL_PATHS: ' data/autre.md , data/rapport.md ',
+  });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  sh(b, 'git pull -q');
+  assert.equal(fs.readFileSync(path.join(b, 'data/rapport.md'), 'utf8').trim(), 'local');
+});
+
+test('snapshots déclarés : un markdown NON déclaré reste fail-closed', () => {
+  const { a, b } = setup();
+  sh(b, `printf 'distant\\n' > data/rapport.md && printf 'distant\\n' > data/autre.md && git add data && git commit -qm remote && git push -q`);
+  sh(a, `printf 'local\\n' > data/rapport.md && printf 'local\\n' > data/autre.md`);
+  const result = run(a, `${SCRIPT} "state" data`, {
+    COMMIT_STATE_CONFLICT: 'local',
+    COMMIT_STATE_LOCAL_PATHS: 'data/rapport.md',
+  });
+  assert.notEqual(result.status, 0, result.stdout + result.stderr);
+  assert.match(result.stdout + result.stderr, /data\/autre\.md/);
+  assert.equal(fs.readFileSync(path.join(b, 'data/autre.md'), 'utf8').trim(), 'distant');
+});
+
+test('snapshots déclarés : un chemin hors périmètre ne peut pas être résolu', () => {
+  const { a, b } = setup();
+  sh(b, `printf 'distant\\n' > data/rapport.md && printf 'distant\\n' > other.md && git add . && git commit -qm remote && git push -q`);
+  sh(a, `printf 'local\\n' > data/rapport.md && printf 'local\\n' > other.md`);
+  const result = run(a, `${SCRIPT} "state" data/rapport.md`, {
+    COMMIT_STATE_CONFLICT: 'local',
+    COMMIT_STATE_LOCAL_PATHS: 'other.md',
+  });
+  assert.notEqual(result.status, 0, result.stdout + result.stderr);
+  assert.equal(fs.readFileSync(path.join(b, 'other.md'), 'utf8').trim(), 'distant');
+});
+
+test('snapshots déclarés : sans COMMIT_STATE_CONFLICT=local, échec fermé inchangé', () => {
+  const { a, b } = setup();
+  sh(b, `printf 'distant\\n' > data/rapport.md && git add data && git commit -qm remote && git push -q`);
+  sh(a, `printf 'local\\n' > data/rapport.md`);
+  const result = run(a, `${SCRIPT} "state" data/rapport.md`, {
+    COMMIT_STATE_LOCAL_PATHS: 'data/rapport.md',
+  });
+  assert.notEqual(result.status, 0, result.stdout + result.stderr);
+  assert.doesNotMatch(result.stdout + result.stderr, /conflit résolu/);
+  assert.equal(fs.readFileSync(path.join(b, 'data/rapport.md'), 'utf8').trim(), 'distant');
+});
+
+test('snapshots déclarés : un JSON déclaré reste résolu et un autre JSON aussi', () => {
+  const { a, b } = setup();
+  sh(b, `printf '{"v":"remote"}' > data/rapport.json && git add data && git commit -qm remote && git push -q`);
+  sh(a, `printf '{"v":"local"}' > data/rapport.json`);
+  const result = run(a, `${SCRIPT} "state" data/rapport.json`, {
+    COMMIT_STATE_CONFLICT: 'local',
+    COMMIT_STATE_LOCAL_PATHS: 'data/rapport.json',
+  });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  sh(b, 'git pull -q');
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(b, 'data/rapport.json'), 'utf8')), { v: 'local' });
+});
+
+test('snapshots déclarés : résolution répétée de deux conflits hétérogènes', () => {
+  const { a, b } = setup();
+  sh(b, `printf '{"v":"remote"}' > data/s.json && printf 'distant\\n' > data/rapport.md && git add data && git commit -qm remote && git push -q`);
+  sh(a, `printf '{"v":"local"}' > data/s.json && printf 'local\\n' > data/rapport.md`);
+  const result = run(a, `${SCRIPT} "state" data/s.json data/rapport.md`, {
+    COMMIT_STATE_CONFLICT: 'local',
+    COMMIT_STATE_LOCAL_PATHS: 'data/rapport.md',
+  });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  sh(b, 'git pull -q');
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(b, 'data/s.json'), 'utf8')), { v: 'local' });
+  assert.equal(fs.readFileSync(path.join(b, 'data/rapport.md'), 'utf8').trim(), 'local');
+});
+
+test('le workflow rollouts déclare son rapport markdown comme snapshot généré', () => {
+  const dir = path.join(__dirname, '..', '.github', 'workflows');
+  const source = fs.readFileSync(path.join(dir, 'rollouts.yml'), 'utf8');
+  assert.match(source, /COMMIT_STATE_CONFLICT:\s*local/);
+  assert.match(source, /COMMIT_STATE_LOCAL_PATHS:\s*data\/gist_user_rollouts\.md/);
+  // Le fichier déclaré doit bien être produit par le workflow.
+  const fast = fs.readFileSync(path.join(__dirname, '..', 'src', 'rollouts_fast.js'), 'utf8');
+  assert.match(fast, /'data\/gist_user_rollouts\.md'/);
+});
+
+test('fetch impossible : échec explicite, patch de récupération et aucun push', () => {
+  const { a } = setup();
+  const recoveryPatch = path.join(path.dirname(a), 'fetch-recovery.patch');
+  sh(a, 'git remote set-url origin /nonexistent/repo.git');
+  sh(a, `echo '{"v":"offline"}' > data/s.json`);
+  const result = run(a, `${SCRIPT} "state" data/s.json`, {
+    COMMIT_RECOVERY_PATCH: recoveryPatch,
+    COMMIT_MAX_ATTEMPTS: '1',
+  });
+  assert.notEqual(result.status, 0, result.stdout + result.stderr);
+  assert.match(result.stdout + result.stderr, /fetch/i);
+  assert.match(result.stdout + result.stderr, /aucun push/);
+  assert.ok(fs.existsSync(recoveryPatch), 'le patch doit rester récupérable');
+  assert.match(fs.readFileSync(recoveryPatch, 'utf8'), /offline/);
+});

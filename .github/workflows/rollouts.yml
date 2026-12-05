@@ -36,11 +36,14 @@ permissions:
   contents: read
 
 # Les fichiers d'état générés par ce workflow sont des snapshots complets : si
-# un run concurrent a déjà poussé une version du même JSON, le contenu produit
-# ici (plus récent) est conservé au lieu de faire échouer la persistance.
-# Tout conflit hors périmètre ou non JSON reste fail-closed.
+# un run concurrent a déjà poussé une version du même fichier, le contenu
+# produit ici (plus récent) est conservé au lieu de faire échouer la
+# persistance. Le rapport markdown est déclaré explicitement (COMMIT_STATE_LOCAL_PATHS)
+# car il est régénéré en entier à chaque run, comme les JSON.
+# Tout conflit hors périmètre ou non déclaré reste fail-closed.
 env:
   COMMIT_STATE_CONFLICT: local
+  COMMIT_STATE_LOCAL_PATHS: data/gist_user_rollouts.md
 
 jobs:
   # Garde anti-tempête : les déclencheurs externes (cron, repository_dispatch,

@@ -10,6 +10,11 @@
 # - JSON : ignore les changements purement metadonnees (scrapedAt, updatedAt...)
 #
 # Env : COMMIT_MAX_ATTEMPTS (8).
+#      COMMIT_STATE_CONFLICT=local : conflit sur un JSON du périmètre → contenu local.
+#      COMMIT_STATE_LOCAL_PATHS : liste (retours ligne, virgules ou espaces) de
+#        snapshots générés explicitement déclarés par l'appelant, y compris non
+#        JSON (ex. data/*.md), qui peuvent aussi être résolus en faveur du run
+#        courant. Hors liste, un conflit non JSON reste fail-closed.
 set -euo pipefail
 
 MSG="${1:?message de commit requis}"
@@ -52,19 +57,18 @@ MAX="${COMMIT_MAX_ATTEMPTS:-8}"
 # le contenu produit ici (snapshot complet, régénéré aux runs suivants) au lieu
 # d'échouer. Toute autre situation reste fail-closed.
 CONFLICT_MODE="${COMMIT_STATE_CONFLICT:-fail}"
+# Snapshots générés explicitement déclarés par l'appelant (workflow) : ils sont
+# réécrits en entier à chaque run, donc le contenu produit ici est au moins
+# aussi frais que celui déjà poussé. Cette liste est volontairement opt-in :
+# sans elle, un conflit non JSON reste un échec fermé.
+LOCAL_ALLOWED="${COMMIT_STATE_LOCAL_PATHS:-}"
 BRANCH="${COMMIT_BRANCH:-main}"
 RECOVERY_PATCH="${COMMIT_RECOVERY_PATCH:-${RUNNER_TEMP:-${TMPDIR:-/tmp}}/commit-state-recovery.patch}"
 
 
-# Un chemin en conflit est « généré par ce run » s'il fait partie du périmètre
-# demandé et que c'est un fichier JSON d'état (jamais un binaire, jamais un
-# chemin hors périmètre).
-is_generated_json() {
+# Le chemin appartient-il au périmètre demandé (fichier exact ou sous-dossier) ?
+in_scope() {
   local candidate="$1" spec
-  case "$candidate" in
-    *.json) ;;
-    *) return 1 ;;
-  esac
   for spec in "${REQUESTED[@]}"; do
     if [ "$candidate" = "$spec" ]; then
       return 0
@@ -76,6 +80,29 @@ is_generated_json() {
   return 1
 }
 
+# Un chemin en conflit est « généré par ce run » s'il fait partie du périmètre
+# demandé et que c'est un fichier JSON d'état (jamais un binaire, jamais un
+# chemin hors périmètre).
+is_generated_json() {
+  case "$1" in
+    *.json) ;;
+    *) return 1 ;;
+  esac
+  in_scope "$1"
+}
+
+# Snapshot texte (markdown, CSV…) explicitement déclaré par le workflow via
+# COMMIT_STATE_LOCAL_PATHS. Toujours soumis au périmètre : un chemin hors
+# périmètre ne peut jamais être résolu localement.
+is_declared_local_path() {
+  in_scope "$1" || return 1
+  [ -n "$LOCAL_ALLOWED" ] || return 1
+  printf '%s\n' "$LOCAL_ALLOWED" \
+    | tr ',;' '\n\n' \
+    | sed 's/^[[:space:]]*//; s/[[:space:]]*$//' \
+    | grep -Fxq -- "$1"
+}
+
 # Résout chaque conflit en gardant le contenu local (commit rejoué sur origin).
 # refuse_resolution=1 si un seul chemin sort du périmètre JSON attendu.
 resolve_conflicts_keep_local() {
@@ -84,7 +111,7 @@ resolve_conflicts_keep_local() {
   [ -n "$paths" ] || return 1
   while IFS= read -r p; do
     [ -n "$p" ] || continue
-    if ! is_generated_json "$p"; then
+    if ! is_generated_json "$p" && ! is_declared_local_path "$p"; then
       return 1
     fi
   done <<<"$paths"
@@ -266,8 +293,26 @@ if [ -n "$pending_target_changes" ]; then
   exit 1
 fi
 
+# Le fetch peut échouer transitoirement (réseau du runner) : sans ce retry,
+# `set -e` tuait le script avant même de sauvegarder le patch de récupération.
+fetch_remote() {
+  local attempt
+  for attempt in 1 2 3; do
+    if git fetch -q origin "$BRANCH"; then
+      return 0
+    fi
+    sleep $(( attempt * 2 ))
+  done
+  return 1
+}
+
 for i in $(seq 1 "$MAX"); do
-  git fetch -q origin "$BRANCH"
+  if ! fetch_remote; then
+    save_recovery_patch "$LOCAL_COMMIT" || true
+    echo "::error::commit-state: fetch de origin/$BRANCH impossible (réseau ?); aucun push effectué"
+    echo "commit-state: état local conservé dans le patch de récupération: $RECOVERY_PATCH"
+    exit 1
+  fi
   REMOTE_HEAD="$(git rev-parse --verify FETCH_HEAD)"
   if rebase_output="$(git rebase --autostash "$REMOTE_HEAD" 2>&1)"; then
     LOCAL_COMMIT="$(git rev-parse HEAD)"
