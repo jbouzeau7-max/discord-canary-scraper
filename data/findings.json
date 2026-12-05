@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-05T00-31-38-370Z_687709_er8cdc",
-  "buildNumber": "687709",
-  "scrapedAt": "2026-12-05T00:31:38.370Z",
+  "runId": "2026-12-05T00-33-50-490Z_687710_wr4idx",
+  "buildNumber": "687710",
+  "scrapedAt": "2026-12-05T00:33:50.490Z",
   "totals": {
-    "all": 394
+    "all": 393
   },
   "experiments": [
     {
@@ -8103,26 +8103,6 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "7223ff8cfb987bdae5826d755a0b8221af67887d6a4b05d1a9dd04904117cbab"
-    },
-    {
-      "id": "2026-11-linux-steam-sku-detection",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "0": {
-          "enabled": false
-        },
-        "1": {
-          "enabled": true
-        }
-      },
-      "variationCount": 2,
-      "source": "discord"
     },
     {
       "id": "2026-11-mana-global-banner",

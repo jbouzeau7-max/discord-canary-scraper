@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-05T00-31-38-370Z_687709_er8cdc",
-  "buildNumber": "687709",
-  "updatedAt": "2026-12-05T00:31:38.370Z",
-  "count": 394,
+  "runId": "2026-12-05T00-33-50-490Z_687710_wr4idx",
+  "buildNumber": "687710",
+  "updatedAt": "2026-12-05T00:33:50.490Z",
+  "count": 393,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -18223,58 +18223,6 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "7223ff8cfb987bdae5826d755a0b8221af67887d6a4b05d1a9dd04904117cbab"
-    },
-    {
-      "id": "2026-11-linux-steam-sku-detection",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "label": null,
-      "title": null,
-      "description": null,
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "0": {
-          "enabled": false
-        },
-        "1": {
-          "enabled": true
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 2,
-      "raw": {
-        "id": "2026-11-linux-steam-sku-detection",
-        "type": "user",
-        "kind": "user",
-        "label": null,
-        "system": "apex",
-        "defaultConfig": {
-          "enabled": false
-        },
-        "variations": {
-          "0": {
-            "enabled": false
-          },
-          "1": {
-            "enabled": true
-          }
-        },
-        "variationCount": 2,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "fingerprint": "bc3de14832559e2c3c821fb3faa40ea23e80ef71402b2fd67daa26d7f35e8dc5"
     },
     {
       "id": "2026-11-mana-global-banner",
