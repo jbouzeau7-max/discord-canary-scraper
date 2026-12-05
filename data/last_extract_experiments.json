@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-05T02-36-07-117Z_687847_hc7yl1",
-  "buildNumber": "687847",
-  "updatedAt": "2026-12-05T02:36:07.118Z",
-  "count": 394,
+  "runId": "2026-12-05T02-38-12-602Z_687848_bbuztt",
+  "buildNumber": "687848",
+  "updatedAt": "2026-12-05T02:38:12.603Z",
+  "count": 395,
   "data": {
     "2021-02_staff_qc_debugging": {
       "id": "2021-02_staff_qc_debugging",
@@ -8770,6 +8770,53 @@
       "userPercentage": null,
       "fp": "02f3d8211cef4dec3d5bbc18bd73e5d6967db211b088f34352885aa2eff7c697"
     },
+    "2026-12-mega-lettuce": {
+      "id": "2026-12-mega-lettuce",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 11,
+      "variations": {
+        "0": {
+          "id": 0
+        },
+        "1": {
+          "id": 1
+        },
+        "2": {
+          "id": 2
+        },
+        "3": {
+          "id": 3
+        },
+        "4": {
+          "id": 4
+        },
+        "5": {
+          "id": 5
+        },
+        "6": {
+          "id": 6
+        },
+        "7": {
+          "id": 7
+        },
+        "8": {
+          "id": 8
+        },
+        "9": {
+          "id": 9
+        },
+        "10": {
+          "id": 10
+        }
+      },
+      "defaultConfig": null,
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "9cfd7a1a4e60ebd97888f54c002b9e37f70ef2c1b6652df0378781b9311e590e"
+    },
     "2026-12-steam-streaming-audio-device-warning": {
       "id": "2026-12-steam-streaming-audio-device-warning",
       "type": "user",
@@ -8800,15 +8847,13 @@
       "variationCount": 2,
       "variations": {
         "0": {
-          "tc": null
+          "id": 0
         },
         "1": {
-          "tc": "sl-v1"
+          "id": 1
         }
       },
-      "defaultConfig": {
-        "tc": null
-      },
+      "defaultConfig": null,
       "system": "apex",
       "guildPercentage": null,
       "userPercentage": null,
