@@ -5830,16 +5830,10 @@
     "kind": "user",
     "name": "2026-12-amp-up-your-profile-negative-test",
     "defaultConfig": {
-      "showBanner": true,
       "dismissOnNavigation": false
     },
     "variations": {
-      "1": {
-        "showBanner": false,
-        "dismissOnNavigation": false
-      },
       "2": {
-        "showBanner": true,
         "dismissOnNavigation": true
       }
     },
