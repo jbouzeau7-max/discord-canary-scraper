@@ -163,3 +163,55 @@ test('les workflows n’ignorent pas les échecs de persistance d’état', () =
   assert.match(scrape, /scrape-state-recovery-\$\{\{ github\.run_id \}\}/);
   assert.match(scrape, /scrape-state-recovery\.patch\*/);
 });
+
+test('mode local : conflit sur le JSON demandé → contenu du run courant conservé', () => {
+  const { a, b } = setup();
+  sh(b, `echo '{"v":"remote","extra":1}' > data/s.json && git commit -qam remote && git push -q`);
+  sh(a, `echo '{"v":"local"}' > data/s.json`);
+  const result = run(a, `${SCRIPT} "state" data/s.json`, { COMMIT_STATE_CONFLICT: 'local' });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.match(result.stdout + result.stderr, /conflit résolu/);
+  sh(b, 'git pull -q');
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(b, 'data/s.json'), 'utf8')), { v: 'local' });
+});
+
+test('mode local : un changement hors périmètre reste hors du commit', () => {
+  const { a, b } = setup();
+  sh(b, `echo '{"v":"remote"}' > data/s.json && echo remote > other.txt && git commit -qam remote && git push -q`);
+  sh(a, `echo '{"v":"local"}' > data/s.json && echo local > other.txt`);
+  const result = run(a, `${SCRIPT} "state" data/s.json`, { COMMIT_STATE_CONFLICT: 'local' });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.equal(fs.readFileSync(path.join(b, 'other.txt'), 'utf8').trim(), 'remote');
+  sh(b, 'git pull -q');
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(b, 'data/s.json'), 'utf8')), { v: 'local' });
+  assert.equal(fs.readFileSync(path.join(b, 'other.txt'), 'utf8').trim(), 'remote');
+});
+
+test('mode local : conflit sur un fichier non JSON → échec fermé', () => {
+  const { a, b } = setup();
+  sh(b, `echo remote > data/notes.txt && git add data && git commit -qm remote && git push -q`);
+  sh(a, `echo local > data/notes.txt`);
+  const result = run(a, `${SCRIPT} "state" data/notes.txt`, { COMMIT_STATE_CONFLICT: 'local' });
+  assert.notEqual(result.status, 0, result.stdout + result.stderr);
+  assert.equal(fs.readFileSync(path.join(b, 'data/notes.txt'), 'utf8').trim(), 'remote');
+});
+
+test('mode local : résolution valable aussi pour un périmètre dossier', () => {
+  const { a, b } = setup();
+  sh(b, `echo '{"v":"remote"}' > data/s.json && git commit -qam remote && git push -q`);
+  sh(a, `echo '{"v":"local"}' > data/s.json && echo local > data/local.json`);
+  const result = run(a, `${SCRIPT} "state" data`, { COMMIT_STATE_CONFLICT: 'local' });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  sh(b, 'git pull -q');
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(b, 'data/s.json'), 'utf8')), { v: 'local' });
+  assert.equal(fs.readFileSync(path.join(b, 'data/local.json'), 'utf8').trim(), 'local');
+});
+
+test('mode par défaut : aucun changement de comportement fail-closed', () => {
+  const { a, b } = setup();
+  sh(b, `echo '{"v":"remote"}' > data/s.json && git commit -qam remote && git push -q`);
+  sh(a, `echo '{"v":"local"}' > data/s.json`);
+  const result = run(a, `${SCRIPT} "state" data/s.json`);
+  assert.notEqual(result.status, 0, result.stdout + result.stderr);
+  assert.doesNotMatch(result.stdout + result.stderr, /conflit résolu/);
+});

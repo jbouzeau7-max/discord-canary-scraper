@@ -16,6 +16,8 @@ MSG="${1:?message de commit requis}"
 shift
 [ "$#" -gt 0 ] || { echo "commit-state: aucun chemin"; exit 0; }
 
+REQUESTED=("$@")
+
 REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || {
   echo "commit-state: impossible de trouver la racine du dépôt git" >&2
   exit 1
@@ -46,8 +48,58 @@ if ! git read-tree HEAD; then
 fi
 
 MAX="${COMMIT_MAX_ATTEMPTS:-8}"
+# Conflit au rebase sur un fichier d'état généré par ce run : "local" conserve
+# le contenu produit ici (snapshot complet, régénéré aux runs suivants) au lieu
+# d'échouer. Toute autre situation reste fail-closed.
+CONFLICT_MODE="${COMMIT_STATE_CONFLICT:-fail}"
 BRANCH="${COMMIT_BRANCH:-main}"
 RECOVERY_PATCH="${COMMIT_RECOVERY_PATCH:-${RUNNER_TEMP:-${TMPDIR:-/tmp}}/commit-state-recovery.patch}"
+
+
+# Un chemin en conflit est « généré par ce run » s'il fait partie du périmètre
+# demandé et que c'est un fichier JSON d'état (jamais un binaire, jamais un
+# chemin hors périmètre).
+is_generated_json() {
+  local candidate="$1" spec
+  case "$candidate" in
+    *.json) ;;
+    *) return 1 ;;
+  esac
+  for spec in "${REQUESTED[@]}"; do
+    if [ "$candidate" = "$spec" ]; then
+      return 0
+    fi
+    case "$candidate" in
+      "$spec"/*) return 0 ;;
+    esac
+  done
+  return 1
+}
+
+# Résout chaque conflit en gardant le contenu local (commit rejoué sur origin).
+# refuse_resolution=1 si un seul chemin sort du périmètre JSON attendu.
+resolve_conflicts_keep_local() {
+  local paths="$1" p
+  [ "$CONFLICT_MODE" = "local" ] || return 1
+  [ -n "$paths" ] || return 1
+  while IFS= read -r p; do
+    [ -n "$p" ] || continue
+    if ! is_generated_json "$p"; then
+      return 1
+    fi
+  done <<<"$paths"
+  while IFS= read -r p; do
+    [ -n "$p" ] || continue
+    if ! git checkout --theirs -- "$p" 2>/dev/null; then
+      return 1
+    fi
+    if ! git add -- "$p"; then
+      return 1
+    fi
+    echo "commit-state: conflit résolu avec le contenu local: $p"
+  done <<<"$paths"
+  return 0
+}
 
 git config user.name >/dev/null 2>&1 || git config user.name "github-actions[bot]"
 git config user.email >/dev/null 2>&1 || git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -225,6 +277,22 @@ for i in $(seq 1 "$MAX"); do
     fi
   else
     conflict_paths="$(git diff --name-only --diff-filter=U 2>/dev/null || true)"
+    if resolve_conflicts_keep_local "$conflict_paths"; then
+      save_recovery_patch "$LOCAL_COMMIT" || true
+      if GIT_EDITOR=true git -c core.editor=true rebase --continue; then
+        LOCAL_COMMIT="$(git rev-parse HEAD)"
+        if git push -q origin "HEAD:$BRANCH"; then
+          echo "::warning::commit-state: conflit d'état résolu en faveur du run courant — $MSG"
+          exit 0
+        fi
+        sleep $(( i * 2 ))
+        continue
+      fi
+      git rebase --abort 2>/dev/null || true
+      save_recovery_patch "$LOCAL_COMMIT" || true
+      echo "::error::commit-state: reprise du rebase impossible après résolution (${conflict_paths:-inconnu})"
+      exit 1
+    fi
     git rebase --abort 2>/dev/null || true
     save_recovery_patch "$LOCAL_COMMIT" || true
     echo "::error::commit-state: rebase impossible sur origin/$BRANCH ($REMOTE_HEAD); aucun reset ni ecrasement distant effectue"
