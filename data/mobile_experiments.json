@@ -1,29 +1,29 @@
 {
   "format": 2,
-  "scrapedAt": "2026-12-04T21:53:05.152Z",
+  "scrapedAt": "2026-12-05T20:42:08.909Z",
   "sourceRepo": "https://github.com/Wumpus-Central/discord-mobile-datamining.git",
-  "sourceCommit": "7fd1c994",
-  "sourceCommitFull": "7fd1c9942e95c55e86f371fd47e49f1ef47cd4b3",
-  "sourceMessage": "358.5 (358205) runtime",
-  "build": "358.5 (358205)",
-  "experimentCount": 336,
-  "stringCount": 9936,
-  "routeCount": 1096,
+  "sourceCommit": "9364ce71",
+  "sourceCommitFull": "9364ce719a16ff0651ba32b479cc37f05045111d",
+  "sourceMessage": "358.6 (358206) runtime",
+  "build": "358.6 (358206)",
+  "experimentCount": 338,
+  "stringCount": 9950,
+  "routeCount": 1097,
   "lastDiff": {
     "experiments": {
-      "added": 1,
-      "modified": 0,
-      "removed": 0,
+      "added": 4,
+      "modified": 1,
+      "removed": 2,
       "categoryChanged": 0
     },
     "strings": {
-      "added": 5,
-      "removed": 0
+      "added": 16,
+      "removed": 2
     },
     "routes": {
-      "added": 0,
+      "added": 1,
       "modified": 0,
-      "removed": 1
+      "removed": 0
     }
   },
   "notifyOk": true,
@@ -45,6 +45,7 @@
     "2026-06-bounties-shop-carousel",
     "2026-06-server-theme-apex-shadow",
     "2026-07-clips-game-events-on-player",
+    "2026-07-desktop-channel-tabs",
     "2026-07-nitro-acom-discounts",
     "2026-07-personal-widget",
     "2026-07-premium-group-announcement-modal",
@@ -61,6 +62,7 @@
     "2026-09-profile-link-fetch",
     "2026-09-voice-server-update-immediate-mobile",
     "2026-10-badge-directory-updates",
+    "2026-10-fractional-nitro-pricing",
     "2026-10-maple-syrup-1",
     "2026-10-maple-syrup-2",
     "2026-10-maple-syrup-3",
@@ -694,7 +696,7 @@
       "system": "apex",
       "defaultConfig": {
         "timeoutMs": "JSON",
-        "hidden": null
+        "hidden": "JSON"
       },
       "variations": {
         "1": {},
@@ -2630,25 +2632,6 @@
       "source": "mobile_files"
     },
     {
-      "id": "2026-07-desktop-channel-tabs",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false,
-        "newTabExperience": "popout"
-      },
-      "variations": {
-        "1": {},
-        "2": {
-          "enabled": true,
-          "newTabExperience": "friends"
-        }
-      },
-      "file": "discord_app/modules/tabs/TabsExperiment.tsx",
-      "source": "mobile_files"
-    },
-    {
       "id": "2026-07-expressive-modal-v2",
       "kind": "user",
       "type": "user",
@@ -4423,19 +4406,6 @@
       "source": "mobile_files"
     },
     {
-      "id": "2026-10-fractional-nitro-pricing",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "variations": {
-        "0": {},
-        "1": {},
-        "2": {}
-      },
-      "file": "discord_app/modules/collectibles/experiments/FractionalNitroPricingExperiment.tsx",
-      "source": "mobile_files"
-    },
-    {
       "id": "2026-10-game-profiles-server-preview",
       "kind": "user",
       "type": "user",
@@ -6120,6 +6090,78 @@
       "source": "mobile_files"
     },
     {
+      "id": "2026-12-amp-up-your-profile-negative-test",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "dismissOnNavigation": false
+      },
+      "variations": {
+        "2": {
+          "dismissOnNavigation": true
+        }
+      },
+      "file": "discord_app/modules/user_profile/experiments/AmpUpYourProfileNegativeTestExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
+      "id": "2026-12-call-live-reporting-v1",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/in_app_reports/IarCallReportingExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
+      "id": "2026-12-desktop-channel-tabs",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false,
+        "newTabExperience": "popout"
+      },
+      "variations": {
+        "0": {
+          "enabled": false,
+          "newTabExperience": "popout"
+        },
+        "1": {
+          "enabled": true,
+          "newTabExperience": "popout"
+        },
+        "2": {
+          "enabled": true,
+          "newTabExperience": "friends"
+        }
+      },
+      "file": "discord_app/modules/tabs/TabsExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
+      "id": "2026-12-mega-lettuce",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "tc": null
+      },
+      "file": "discord_app/modules/network/TrafficContextExperiments.tsx",
+      "source": "mobile_files"
+    },
+    {
       "id": "2026-12-mobile-markdown-preview",
       "kind": "user",
       "type": "user",
@@ -6178,15 +6220,7 @@
       "defaultConfig": {
         "tc": null
       },
-      "variations": {
-        "0": {
-          "tc": null
-        },
-        "1": {
-          "tc": "sl-v1"
-        }
-      },
-      "file": "discord_app/modules/network/TrafficContextTestExperiment.tsx",
+      "file": "discord_app/modules/network/TrafficContextExperiments.tsx",
       "source": "mobile_files"
     }
   ],
@@ -6535,6 +6569,7 @@
     "03N0UL": "Kick user",
     "044+8i": "To log them out, please [change your password]({onClick})",
     "045SiE": "Hm, something went wrong when sending a friend request to {name}. You can always try again later from the friends list.",
+    "04IVMq": "Server Hub",
     "04ateG": "Waiting for you to launch eligible games...",
     "04b5KC": "Updated profile banner",
     "04gxNg": "Triggered this message",
@@ -6863,7 +6898,6 @@
     "2B3wj8": "Dangerous Website Ahead",
     "2BR5R2": "Back to editing",
     "2BWscv": "Gimme",
-    "2BmwgV": "Your purchase is taking longer than expected to process, and will be available shortly.",
     "2CKnsF": "Caches",
     "2COskX": "Gaming",
     "2CnhoI": "Missed Call",
@@ -7248,6 +7282,7 @@
     "4lTDZq": "Mutual Servers",
     "4mj/nQ": "Family/Ages 6-8",
     "4n8OJn": "Restart Discord",
+    "4nEZLk": "Discover",
     "4nbjL0": "Allows members to be more easily heard in this channel's threads. When activated, the volume of others without this permission will be automatically lowered. Priority Speaker is activated by using the **{keybind}** keybind.",
     "4neDM+": "Manage Subscription",
     "4nlpei": "Stream HD resolutions at {fps} frames per second, get access to chat perks, and more with Discord Nitro!",
@@ -7340,6 +7375,7 @@
     "5INZa3": "Update Server",
     "5IlFpu": "Add some friends to start chatting, playing games, and more!",
     "5Iw19e": "Stay organized, never forget a follow-up",
+    "5J59hU": "Hex color code",
     "5JpDYR": "{count, plural, one {**{value}** Film Logged This Year} other {**{value}** Films Logged This Year}}",
     "5Jvu1R": "You can enable access in privacy settings.",
     "5Jy2FY": "Voice channels are where people hang out and talk over voice and video.",
@@ -7965,7 +8001,6 @@
     "9JceHN": "Learn More",
     "9JoKQb": "Customize your badges",
     "9JpRfC": "Try Orbs",
-    "9KFC98": "Membership In Review",
     "9KeUbY": "Gifts You Purchased",
     "9L47Fr": "Deafen Members",
     "9LSuy3": "Medium (P2)",
@@ -8078,6 +8113,7 @@
     "A35LyL": "Block specific language in your member's usernames.",
     "A4BfLn": "Nitro Plans",
     "A4Mnst": "An internal server error has occurred.",
+    "A4O3eO": "Report Call",
     "A4PJ1o": "Tap to change poll duration",
     "A4UTjH": "Boosting a server activates a 7-day cooldown. You may not use this Boost on another server until this cooldown is finished. [Learn more about Server Boosting.]({helpdeskArticle})",
     "A53l87": "Members are automatically kicked when they disconnect unless a role is assigned.",
@@ -8168,6 +8204,7 @@
     "Alcf2G": "Read messages that mention you",
     "Alcl/e": "Let's customize your experience",
     "Am9YHi": "Security",
+    "Amioqg": "Pick a game to continue.",
     "Amy1fz": "Receive notifications about your friends' gaming activity.",
     "Anr1Dg": "You've reached the limit for reminders ({max, number} total). To add more, please delete a few reminders.",
     "Ao41ri": "Archives",
@@ -8786,6 +8823,7 @@
     "Ek+51n": "Game has ended.",
     "EkDo1i": "Not a valid value.",
     "EkOVg+": "Very Positive",
+    "EkdZ+M": "Selected Voice Channel",
     "EkokLy": "Required",
     "EkxXhe": "Announcements and Update Emails",
     "El4aXl": "The information you provide is only used to confirm your age group, then it's deleted",
@@ -9742,6 +9780,7 @@
     "Kw7K2z": "Dark teal",
     "Kx5W0V": "Transfer Error",
     "KxO2Yl": "Sent a video",
+    "KyJJ2U": "Thanks for helping make Discord safer.",
     "KyTwIh": "{username}'s Progress",
     "KyUKhT": "Undo",
     "Kz8Pwr": "Accept DM",
@@ -10257,6 +10296,7 @@
     "OGUjmt": "its current channel",
     "OGdz4x": "aesthetic",
     "OGiMXJ": "Channels",
+    "OI28bW": "Report Submitted",
     "OI6MG2": "**Cleared** the rules channel",
     "OIDkcp": "Full Screen",
     "OIWSJe": "View Help Article",
@@ -11104,6 +11144,7 @@
     "TTj7ME": "You must claim your item within {numDays, plural, one {# day} other {# days}}. After this period, we may not be able to provide support if you experience problems accessing your items.",
     "TTzyzW": "Discord does not have access to this photo.",
     "TUKMak": "Share your activity status in this server",
+    "TUtm8/": "Leaves {channelName}",
     "TVZdKh": "Search Roles & Members",
     "TWtV8E": "$[{defaultPrice}](defaultPriceHook) $[{premiumPrice}](premiumPriceHook) with Nitro",
     "TWz/S+": "Discord can connect you with your friends and help them find you. Your contacts will be regularly sent to us. [Learn more]({onClick})",
@@ -11229,6 +11270,7 @@
     "UGei0j": "{partySize, number} Listening",
     "UGg603": "Violations of the Developer Policy such as spam, targeted advertising, impersonation, etc.",
     "UH/EQL": "{sender} gifted you a Profile Frame!",
+    "UHz/AS": "Leave the call",
     "UIBqsS": "Discord does not have access to system wide keyboard input required for Push to Talk",
     "UIltXd": "Date Posted",
     "UIsxUw": "Show content",
@@ -12002,6 +12044,7 @@
     "ZDtA0T": "**View Channels** permission required to create this private channel.",
     "ZEiY1D": "No Bans",
     "ZEvHF+": "Thanks to another generous human, you now have access to enhanced chat perks and Server Boosts for {intervalCount, plural, one {# year} other {# years}}.",
+    "ZF+8W4": "Your purchase is taking longer than expected to process, and will be available shortly.",
     "ZFR9LF": "Like what you see? Get profile themes, animated avatars, profile banners, and more with Nitro!",
     "ZFWofo": "Account Scheduled for Deletion",
     "ZFeonu": "This is the channel where Discord will send relevant updates for Community admins and moderators. As some info might be sensitive, we recommend selecting a role-restricted channel.",
@@ -12249,6 +12292,7 @@
     "akHScA": "The reason for timing them out, if any",
     "akd6Sx": "Your {deviceType} isn’t responding",
     "al+5qH": "video",
+    "al5EXL": "Server Shop",
     "amGM7K": "Everything members can do, and:",
     "amZ5vn": "Allows members to deafen other members in these voice channels, which means they won’t be able to speak or hear others.",
     "amjnaI": "{days, number} {days, plural, one {day} other {days}} ago",
@@ -12575,6 +12619,7 @@
     "cvSt1J": "Remove Friend",
     "cvoikF": "Continue anyway",
     "cvvVUV": "Enjoy your trip to spain!",
+    "cw57ar": "Library",
     "cwZA7u": "Social",
     "cy4G4y": "Not Sharing",
     "cyL7DJ": "Release to Send",
@@ -13678,6 +13723,7 @@
     "k1CYxv": "Popular Entertainment Servers",
     "k1Cjqr": "You need to verify your email or phone before you can send messages here.",
     "k1K15p": "You've maxed out your pending outgoing friend requests.",
+    "k2Kyqz": "You're all set, we already have your report from this call.",
     "k2UNz+": "{days, plural, one {# day} other {# days}}",
     "k2ibMz": "Be the MVP of the group chat by giving someone a 2-week trial.",
     "k4W40P": "Inbox",
@@ -14360,6 +14406,7 @@
     "oblMYa": "OS Version Requirement",
     "oc2kce": "Compare the numbers below with **{username}**. If they match, mark them as verified.",
     "ocdS+f": "{count} {count, plural, one {day} other {days}} ago",
+    "oclz3Z": "Members",
     "oczvRI": "{newValue, plural, =0 {Removed default hide duration} one {Changed default hide duration to **# minute**} other {Changed default hide duration to **# minutes**}}",
     "odUCPE": "Your activity is shared with friends and any server you join with 200 or fewer members.",
     "oeBTVF": "Reset Game (Staff)",
@@ -14636,6 +14683,7 @@
     "qKmu3w": "Manager",
     "qMDAP0": "I have read and agree to Discord's [Terms of Service]({termsURL}) and [Privacy Policy]({privacyURL}).",
     "qNhNk4": "Emerald",
+    "qNorwt": "Pick a time to continue.",
     "qODBkW": "Compare the numbers below with your friends. If they match, this stream is end-to-end encrypted.",
     "qOdyDe": "{years, plural, one {# Year} =6 {#+ Years} other {# Years}}",
     "qP/i6k": "Change Online Status",
@@ -16549,6 +16597,7 @@
     "GAME_NOTIFICATION_SETTINGS": "/users/@me/notification-settings/muted-games",
     "GAME_NOTIFICATION_SETTING_UPDATE": "/users/@me/notification-settings/muted-games/:param",
     "GAME_ORGANIZATION": "/guilds/:param/game-organizations",
+    "GAME_ORGANIZATIONS": "/game-organizations",
     "GAME_ORGANIZATIONS_INVITABLE": "/game-organizations/invitable/@me",
     "GAME_ORGANIZATION_INVITE": "/game-organization-invites/:param",
     "GAME_ORGANIZATION_INVITES": "/game-organizations/:param/:param/invites",
