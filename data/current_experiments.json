@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-05T00-36-01-147Z_687715_2om8s2",
-  "buildNumber": "687715",
-  "updatedAt": "2026-12-05T00:36:01.147Z",
-  "count": 393,
+  "runId": "2026-12-05T00-45-46-007Z_687736_ik7zdh",
+  "buildNumber": "687736",
+  "updatedAt": "2026-12-05T00:45:46.007Z",
+  "count": 394,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -20783,6 +20783,58 @@
         "value": null
       },
       "fingerprint": "02f3d8211cef4dec3d5bbc18bd73e5d6967db211b088f34352885aa2eff7c697"
+    },
+    {
+      "id": "2026-12-steam-streaming-audio-device-warning",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 2,
+      "raw": {
+        "id": "2026-12-steam-streaming-audio-device-warning",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "enabled": false
+        },
+        "variations": {
+          "0": {
+            "enabled": false
+          },
+          "1": {
+            "enabled": true
+          }
+        },
+        "variationCount": 2,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "e55d8b6d9777b0672878d5fb313d5d04049d55247eb42ee1d6550a2026c76a2e"
     },
     {
       "id": "2026-12-super-lettuce",
