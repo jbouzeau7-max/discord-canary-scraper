@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-05T07-51-40-957Z_687977_i7y36u",
-  "buildNumber": "687977",
-  "updatedAt": "2026-12-05T07:51:40.957Z",
-  "count": 395,
+  "runId": "2026-12-05T08-05-57-306Z_687979_yu8zxb",
+  "buildNumber": "687979",
+  "updatedAt": "2026-12-05T08:05:57.306Z",
+  "count": 394,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -15523,58 +15523,6 @@
         "value": null
       },
       "fingerprint": "18393cee2dd16904cb44fd48b404a04e99ec4969802717ed431f8a2689c9d0a9"
-    },
-    {
-      "id": "2026-10-meta-quest-app-upsell-coachmark",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "label": null,
-      "title": null,
-      "description": null,
-      "defaultConfig": {
-        "showCoachmark": false
-      },
-      "variations": {
-        "0": {
-          "showCoachmark": false
-        },
-        "1": {
-          "showCoachmark": true
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 2,
-      "raw": {
-        "id": "2026-10-meta-quest-app-upsell-coachmark",
-        "type": "user",
-        "kind": "user",
-        "label": null,
-        "system": "apex",
-        "defaultConfig": {
-          "showCoachmark": false
-        },
-        "variations": {
-          "0": {
-            "showCoachmark": false
-          },
-          "1": {
-            "showCoachmark": true
-          }
-        },
-        "variationCount": 2,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "fingerprint": "6ea3eb76c067b87eff5c2866b3588ed814377be8bd3e076d89814f74095d5168"
     },
     {
       "id": "2026-10-native-markdown-setting",
