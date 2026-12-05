@@ -13,6 +13,10 @@ function normalize(state) {
 
 function addPoint(state, position, isIn) {
   if (!Number.isInteger(position) || position < 0 || position >= SPACE || typeof isIn !== 'boolean') return state;
+  // Un état null/corrompu ne doit pas jeter TypeError : rien à enregistrer.
+  if (!state || !validMap(state.map)) return state;
+  if (!Number.isSafeInteger(state.points) || state.points < 0) state.points = 0;
+  if (!Number.isSafeInteger(state.conflicts) || state.conflicts < 0) state.conflicts = 0;
   const want = isIn ? 'I' : 'O';
   const cur = state.map[position];
   state.points++;

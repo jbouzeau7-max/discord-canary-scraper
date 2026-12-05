@@ -51,7 +51,15 @@ async function writeJsonAtomic(file, value, spaces = 2) {
   try {
     // Même sérialisation que fs.writeJson (jsonfile) : JSON + fin de ligne.
     // spaces == null → compact (comportement historique de fs-extra sans option).
-    const json = JSON.stringify(value, null, spaces == null ? undefined : spaces);
+    // Un appelant qui passe un objet par erreur ({ spaces: 2 }) était
+    // silencieusement sérialisé en compact : on retombe sur l'indentation par
+    // défaut (2) au lieu d'ignorer l'intention.
+    const indent = spaces == null
+      ? undefined
+      : Number.isSafeInteger(spaces) && spaces >= 0
+        ? spaces
+        : 2;
+    const json = JSON.stringify(value, null, indent);
     await fsp.writeFile(tmp, String(json) + '\n', 'utf8');
     await fsyncFile(tmp);
     await fsp.rename(tmp, file);
@@ -86,7 +94,9 @@ function envInt(name, fallback, min, max) {
   if (raw == null || raw === '') return fallback;
   const value = Number(raw);
   if (!Number.isFinite(value) || !Number.isInteger(value)) return fallback;
-  return Math.min(max, Math.max(min, value));
+  const lo = Number.isFinite(min) ? min : -Number.MAX_SAFE_INTEGER;
+  const hi = Number.isFinite(max) ? max : Number.MAX_SAFE_INTEGER;
+  return Math.min(hi, Math.max(lo, value));
 }
 
 module.exports = { writeJsonAtomic, writeFileAtomic, envInt, fsyncFile, fsyncDir };

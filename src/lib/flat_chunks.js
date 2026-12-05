@@ -112,7 +112,21 @@ async function publishFlatChunks({ assetsDir, repoRoot, build }) {
   await fs.ensureDir(tmpChunks);
   await fs.ensureDir(tmpCss);
 
-  const names = (await fs.readdir(assetsDir)).filter(
+  // Pas de dossier d'assets (run sans téléchargement) : ne rien publier plutôt
+  // que d'échouer sur ENOENT.
+  let entries;
+  try {
+    entries = await fs.readdir(assetsDir);
+  } catch (e) {
+    if (e && e.code === 'ENOENT') {
+      console.warn('flat_chunks: assets dir missing', assetsDir);
+      try { await fs.remove(tmpChunks); } catch {}
+      try { await fs.remove(tmpCss); } catch {}
+      return null;
+    }
+    throw e;
+  }
+  const names = entries.filter(
     (f) => f.endsWith('.js') || f.endsWith('.css'),
   );
 
@@ -218,15 +232,17 @@ async function publishFlatChunks({ assetsDir, repoRoot, build }) {
     manifest.totalMB, 'MB',
   );
 
-  // Swap atomique des dossiers
+  // Swap atomique des dossiers. Si le swap échoue, le contenu publié ne
+  // correspond pas au manifeste : on s'arrête sans réécrire info.json ni
+  // chunk_manifest.json (sinon la publication annoncerait un build absent).
   try {
     await swapDirs(chunksDir, tmpChunks);
     await swapDirs(cssDir, tmpCss);
   } catch (e) {
     console.warn('flat_chunks: swap échoué:', e.message);
-    // Nettoyer les dossiers temporaires
     try { await fs.remove(tmpChunks); } catch {}
     try { await fs.remove(tmpCss); } catch {}
+    return null;
   }
 
   // Écrire info.json à la racine du repo

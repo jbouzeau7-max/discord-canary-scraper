@@ -99,7 +99,10 @@ function parsePopulation(population) {
     const typeId = filter[0];
     const typeName = FILTER_TYPES[typeId] || FILTER_TYPES[String(typeId)] || 'unknown_filter';
     const entry = { type: typeName };
-    for (const data of filter[1] || []) {
+    // filter[1] peut être un scalaire/objet selon les versions de l'API :
+    // l'itérer directement faisait planter tout le décodage.
+    const filterData = Array.isArray(filter[1]) ? filter[1] : [];
+    for (const data of filterData) {
       if (!Array.isArray(data)) continue;
       const key = DATA_KEYS[data[0]] || DATA_KEYS[String(data[0])] || 'data_' + data[0];
       entry[key] = data[1];
@@ -159,7 +162,9 @@ function decodeGuildExperiment(tuple, hashMap) {
     ? overridesFormattedRaw.flat().map(parsePopulation)
     : [];
 
-  const overrides = {};
+  // Objet sans prototype : une clé « __proto__ » du wire restait un setter
+  // de prototype et disparaissait des overrides.
+  const overrides = Object.create(null);
   for (const o of overridesArr) {
     if (o && typeof o === 'object' && !Array.isArray(o)) {
       overrides[o.b] = o.k;

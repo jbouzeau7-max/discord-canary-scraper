@@ -108,6 +108,8 @@ async function loadState(dataDir) {
  * @returns {Promise<string[]>} noms des dossiers supprimés
  */
 async function pruneStaleStaging(stagingRoot, opts = {}) {
+  // opts = null (appelant explicite) ne doit pas planter sur opts.maxAgeMs.
+  opts = opts && typeof opts === 'object' ? opts : {};
   const maxAgeMs = Number.isFinite(Number(opts.maxAgeMs)) ? Number(opts.maxAgeMs) : 6 * 3600 * 1000;
   const keep = opts.keep != null ? String(opts.keep) : null;
   const now = Number.isFinite(Number(opts.now)) ? Number(opts.now) : Date.now();

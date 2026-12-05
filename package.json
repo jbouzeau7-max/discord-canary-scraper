@@ -23,7 +23,7 @@
     "test": "node --test --test-concurrency=1 test/*.test.js",
     "lint": "eslint . --max-warnings=0",
     "verify": "npm run check && npm run lint && npm test",
-    "coverage": "node --test --test-concurrency=1 --experimental-test-coverage --test-coverage-include=src/** --test-coverage-include=scripts/** test/*.test.js"
+    "coverage": "node --test --test-concurrency=1 --experimental-test-coverage test/*.test.js"
   },
   "engines": {
     "node": ">=20.18.1"
