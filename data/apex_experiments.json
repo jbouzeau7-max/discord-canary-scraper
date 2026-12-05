@@ -1973,25 +1973,6 @@
   },
   {
     "kind": "user",
-    "name": "2026-07-desktop-channel-tabs",
-    "defaultConfig": {
-      "enabled": false,
-      "newTabExperience": "popout"
-    },
-    "variations": {
-      "1": {
-        "enabled": true,
-        "newTabExperience": "popout"
-      },
-      "2": {
-        "enabled": true,
-        "newTabExperience": "friends"
-      }
-    },
-    "label": null
-  },
-  {
-    "kind": "user",
     "name": "2026-07-expressive-modal-v2",
     "defaultConfig": {
       "enabled": false
@@ -5908,6 +5889,29 @@
       },
       "1": {
         "enabled": true
+      }
+    },
+    "label": null
+  },
+  {
+    "kind": "user",
+    "name": "2026-12-desktop-channel-tabs",
+    "defaultConfig": {
+      "enabled": false,
+      "newTabExperience": "popout"
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "newTabExperience": "popout"
+      },
+      "1": {
+        "enabled": true,
+        "newTabExperience": "popout"
+      },
+      "2": {
+        "enabled": true,
+        "newTabExperience": "friends"
       }
     },
     "label": null

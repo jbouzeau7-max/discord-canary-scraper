@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-05T00-14-14-134Z_687683_x6mqvk",
-  "buildNumber": "687683",
-  "updatedAt": "2026-12-05T00:14:14.134Z",
+  "runId": "2026-12-05T00-20-29-163Z_687688_w9cyjn",
+  "buildNumber": "687688",
+  "updatedAt": "2026-12-05T00:20:29.163Z",
   "count": 394,
   "data": {
     "2021-02_staff_qc_debugging": {
@@ -3414,31 +3414,6 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "3512a4528f415cbc8a511f2796ee519933fd19faaaffc2c4674abe428363bd99"
-    },
-    "2026-07-desktop-channel-tabs": {
-      "id": "2026-07-desktop-channel-tabs",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "variationCount": 2,
-      "variations": {
-        "1": {
-          "enabled": true,
-          "newTabExperience": "popout"
-        },
-        "2": {
-          "enabled": true,
-          "newTabExperience": "friends"
-        }
-      },
-      "defaultConfig": {
-        "enabled": false,
-        "newTabExperience": "popout"
-      },
-      "system": "apex",
-      "guildPercentage": null,
-      "userPercentage": null,
-      "fp": "c52e19a9193400c8a2aedba8434efa23c78e347b46da2ae0b76b55712cfeb48d"
     },
     "2026-07-expressive-modal-v2": {
       "id": "2026-07-expressive-modal-v2",
@@ -8765,6 +8740,35 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "2ea3dc4530ec4bf3b6e677ec76964e8b36b2a1ed5bfb885d89140787361ca9b9"
+    },
+    "2026-12-desktop-channel-tabs": {
+      "id": "2026-12-desktop-channel-tabs",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 3,
+      "variations": {
+        "0": {
+          "enabled": false,
+          "newTabExperience": "popout"
+        },
+        "1": {
+          "enabled": true,
+          "newTabExperience": "popout"
+        },
+        "2": {
+          "enabled": true,
+          "newTabExperience": "friends"
+        }
+      },
+      "defaultConfig": {
+        "enabled": false,
+        "newTabExperience": "popout"
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "4111a20d4855d12c1446e1fdf76774bfc197e8551bd1fa7bf10f437d46aaab85"
     },
     "2026-12-gift-nitro-expiration-winback": {
       "id": "2026-12-gift-nitro-expiration-winback",
