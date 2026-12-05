@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05T00:06:31.748Z",
+  "fetchedAt": "2026-12-05T00:26:18.858Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        80
+        57.14
       ],
       "confidence": "low",
-      "samples": 1,
+      "samples": 3,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 1
+        "0": 3
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 1,
+      "fpSamples": 3,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 1
+        "0": 3
       }
     },
     {
@@ -1886,16 +1886,6 @@
       "hash": 2495784603,
       "type": "user",
       "title": "2026-07-custom-app-store-overlay",
-      "percentage": null,
-      "status": "no_rollout_data",
-      "source": "client_bundle",
-      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
-    },
-    {
-      "id": "2026-07-desktop-channel-tabs",
-      "hash": 3762073653,
-      "type": "user",
-      "title": "2026-07-desktop-channel-tabs",
       "percentage": null,
       "status": "no_rollout_data",
       "source": "client_bundle",
@@ -4240,6 +4230,16 @@
       "status": "no_rollout_data",
       "source": "client_bundle",
       "note": "No rollout data found in the Discord API."
+    },
+    {
+      "id": "2026-12-desktop-channel-tabs",
+      "hash": 2585849795,
+      "type": "user",
+      "title": "2026-12-desktop-channel-tabs",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
       "id": "2026-12-gift-nitro-expiration-winback",
