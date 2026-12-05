@@ -10,6 +10,13 @@ on:
 permissions:
   contents: write
 
+# Les fichiers d'état générés par ce workflow sont des snapshots complets : si
+# un run concurrent a déjà poussé une version du même JSON, le contenu produit
+# ici (plus récent) est conservé au lieu de faire échouer la persistance.
+# Tout conflit hors périmètre ou non JSON reste fail-closed.
+env:
+  COMMIT_STATE_CONFLICT: local
+
 concurrency:
   group: x-watch
   cancel-in-progress: false
