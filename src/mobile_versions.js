@@ -28,6 +28,7 @@
 const fetch = require('node-fetch');
 const fs = require('fs-extra');
 const path = require('path');
+const http = require('./lib/http');
 const { sendWebhook, withComponentsUrl } = require('./lib/webhook');
 const {
   IS_COMPONENTS_V2_FLAG,
@@ -39,7 +40,9 @@ const {
 const { writeJsonAtomic } = require('./lib/atomic');
 const { DEFAULT_BOT_NAME: BOT_NAME, DEFAULT_MOBILE_AVATAR: BOT_AVATAR, DEFAULT_UA, trimRecent } = require('./lib/utils');
 
-const DATA_DIR = path.join(__dirname, '..', 'data');
+const DATA_DIR = process.env.MOBILE_VERSIONS_DATA_DIR
+  ? path.resolve(process.env.MOBILE_VERSIONS_DATA_DIR)
+  : path.join(__dirname, '..', 'data');
 const STATE_FILE = path.join(DATA_DIR, 'mobile_versions.json');
 const EXTERNAL_FILE = path.join(DATA_DIR, 'external_versions.json');
 // Webhook UNIQUE pour les versions mobiles : la première var définie gagne.
@@ -102,18 +105,47 @@ function versionFingerprint(c) {
 
 // ── HTTP helpers ──────────────────────────────────────
 
-async function fetchText(url, opts = {}) {
-  const res = await fetch(url, {
-    timeout: 22000,
-    headers: { 'User-Agent': DEFAULT_UA, Accept: '*/*', ...(opts.headers || {}) },
-    ...opts,
-  });
-  if (!res.ok) throw new Error(`${url} → ${res.status}`);
-  return res.text();
+// Implémentation de fetch remplaçable : les tests injectent une source
+// déterministe sans toucher au réseau.
+let fetchImpl = fetch;
+function setFetchImpl(fn) {
+  fetchImpl = typeof fn === 'function' ? fn : fetch;
+}
+function resetFetchImpl() {
+  fetchImpl = fetch;
 }
 
+const HTTP_DEFAULTS = {
+  timeoutMs: 15000,
+  maxAttempts: 3,
+  baseDelayMs: 400,
+  maxDelayMs: 8000,
+  maxRetryAfterMs: 30000,
+  label: 'mobile',
+};
+
+/** GET texte avec retry (429/5xx/erreurs réseau) et plafond de body. */
+async function fetchText(url, opts = {}) {
+  const text = await http.fetchTextWithRetry(url, {
+    ...HTTP_DEFAULTS,
+    headers: { 'User-Agent': DEFAULT_UA, Accept: '*/*', ...(opts.headers || {}) },
+    ...opts,
+    fetch: fetchImpl,
+  });
+  if (text == null) throw new Error(`${url} → réponse non exploitable`);
+  return text;
+}
+
+/** GET JSON avec retry ; rejette explicitement si le body n'est pas du JSON. */
 async function fetchJson(url, opts = {}) {
-  return JSON.parse(await fetchText(url, opts));
+  const value = await http.fetchJsonWithRetry(url, {
+    ...HTTP_DEFAULTS,
+    headers: { 'User-Agent': DEFAULT_UA, Accept: '*/*', ...(opts.headers || {}) },
+    ...opts,
+    fetch: fetchImpl,
+  });
+  if (value == null) throw new Error(`${url} → JSON invalide ou statut HTTP en erreur`);
+  return value;
 }
 
 // ── iOS stable (App Store) ────────────────────────────
@@ -124,6 +156,9 @@ async function iosStable() {
   );
   const r = data.results?.[0];
   if (!r) throw new Error('iTunes: no result');
+  if (!/^\d{1,4}(\.\d{1,4}){0,3}$/.test(String(r.version || ''))) {
+    throw new Error(`iTunes: version invalide (${String(r.version).slice(0, 40)})`);
+  }
   return {
     platform: 'ios',
     channel: 'stable',
@@ -142,64 +177,154 @@ async function iosStable() {
 
 // ── OTA manifest probing ──────────────────────────────
 
-async function probeOta(platform, centerMajor) {
-  const found = [];
-  const seen = new Set();
+const OTA_FALLBACK_MAJOR = 346;
 
-  const majors = [];
-  for (let m = centerMajor + 5; m >= Math.max(180, centerMajor - 15); m--)
-    majors.push(m);
+/** Ne garde que des majeures plausibles (trois chiffres, 100–999). */
+function normalizeOtaCenters(input) {
+  const list = Array.isArray(input) ? input : [input];
+  const out = [];
+  for (const raw of list) {
+    const n = Number(raw);
+    if (Number.isFinite(n) && n >= 100 && n <= 999) out.push(Math.floor(n));
+  }
+  return [...new Set(out)];
+}
+
+/**
+ * Majeures autour desquelles sonder les manifestes OTA.
+ *
+ * Avant, la sonde était centrée sur la version du store iOS, ou sur 346 si
+ * iTunes échouait : une panne iTunes faisait alors sonder une plage périmée et
+ * les versions OTA (donc bêta/alpha Android) disparaissaient du run. On prend
+ * maintenant aussi les majeures de l'état précédent et une surcharge d'env.
+ */
+function otaCenterMajors({ storeVersion = null, previous = null, env = process.env } = {}) {
+  const centers = [];
+  const push = (value) => {
+    if (!value) return;
+    const major = parseVersion(value)[0];
+    if (Number.isFinite(major) && major >= 100 && major <= 999) centers.push(major);
+  };
+  push(storeVersion);
+  for (const channel of previous?.channels || []) push(channel?.version);
+  for (const platform of ['ios', 'android']) {
+    for (const entry of previous?.otaIndex?.[platform] || []) push(entry?.version);
+  }
+  const override = Number(env?.MOBILE_OTA_CENTER_MAJOR);
+  if (Number.isFinite(override) && override >= 100 && override <= 999) {
+    centers.push(Math.floor(override));
+  }
+  if (!centers.length) centers.push(OTA_FALLBACK_MAJOR);
+  return [...new Set(centers)].sort((a, b) => b - a).slice(0, 4);
+}
+
+/**
+ * Sonde les manifestes OTA de Discord.
+ *
+ * @param {'ios'|'android'} platform
+ * @param {number|number[]} centerMajors majeure(s) autour desquelles chercher
+ * @param {object} [opts]
+ * @param {number} [opts.maxDurationMs=180000] budget temps de la sonde
+ * @param {number} [opts.maxRequests=600] budget de requêtes
+ * @param {number} [opts.batchSize=8] requêtes simultanées
+ * @param {string} [opts.urlTemplate] modèle d'URL (tests)
+ */
+async function probeOta(platform, centerMajors, opts = {}) {
+  const centers = normalizeOtaCenters(centerMajors);
+  if (!centers.length) centers.push(OTA_FALLBACK_MAJOR);
+  const maxDurationMs = Number.isFinite(opts.maxDurationMs) ? Math.max(0, opts.maxDurationMs) : 180000;
+  const maxRequests = Number.isFinite(opts.maxRequests) ? Math.max(1, Math.floor(opts.maxRequests)) : 600;
+  const batchSize = Number.isFinite(opts.batchSize) ? Math.max(1, Math.floor(opts.batchSize)) : 8;
+  const urlTemplate = opts.urlTemplate || `https://discord.com/${platform}/{version}/manifest.json`;
+  const deadline = Date.now() + maxDurationMs;
+
+  const groups = centers.map((center) => {
+    const majors = [];
+    for (let major = center + 3; major >= Math.max(180, center - 12); major--) majors.push(major);
+    return { center, majors };
+  });
 
   const minors =
     platform === 'android'
-      ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
-      : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
+      ? Array.from({ length: 31 }, (_, i) => i)
+      : Array.from({ length: 21 }, (_, i) => i);
 
-  let emptyMajors = 0;
+  const found = [];
+  const seen = new Set();
+  let requests = 0;
+  let budgetWarned = false;
 
-  for (const major of majors) {
-    let hits = 0;
-    const batchSize = 8;
-
-    for (let i = 0; i < minors.length; i += batchSize) {
-      const slice = minors.slice(i, i + batchSize);
-      const results = await Promise.all(
-        slice.map(async (minor) => {
-          const version = `${major}.${minor}`;
-          try {
-            const data = await fetchJson(
-              `https://discord.com/${platform}/${version}/manifest.json`,
-            );
-            const meta = data.metadata || data || {};
-            return {
-              version,
-              build:
-                meta.build != null
-                  ? String(meta.build)
-                  : meta.native_build != null
-                    ? String(meta.native_build)
-                    : null,
-              commit: meta.commit || null,
-              releaseName: meta.release_name || null,
-            };
-          } catch {
-            return null;
-          }
-        }),
-      );
-      for (const r of results) {
-        if (!r || seen.has(r.version)) continue;
-        seen.add(r.version);
-        found.push(r);
-        hits++;
+  const budgetReached = () => {
+    if (requests >= maxRequests || Date.now() >= deadline) {
+      if (!budgetWarned) {
+        console.warn(
+          `OTA ${platform}: budget atteint (${requests} requêtes, ${Math.round(maxDurationMs / 1000)}s) — résultats partiels: ${found.length}`,
+        );
+        budgetWarned = true;
       }
+      return true;
     }
+    return false;
+  };
 
-    if (hits === 0) {
-      emptyMajors++;
-      if (found.length && emptyMajors >= 4) break;
-    } else {
-      emptyMajors = 0;
+  for (const group of groups) {
+    let groupHits = 0;
+    let emptyMajors = 0;
+
+    for (const major of group.majors) {
+      let hits = 0;
+
+      for (let i = 0; i < minors.length; i += batchSize) {
+        if (budgetReached()) {
+          found.sort((a, b) => cmpVersion(b.version, a.version));
+          return found;
+        }
+        const remaining = maxRequests - requests;
+        const slice = minors.slice(i, i + Math.min(batchSize, remaining));
+        requests += slice.length;
+        const results = await Promise.all(
+          slice.map(async (minor) => {
+            const version = `${major}.${minor}`;
+            try {
+              const data = await fetchJson(urlTemplate.replace('{version}', version), {
+                timeoutMs: opts.timeoutMs ?? 8000,
+                maxAttempts: opts.maxAttempts ?? 2,
+                label: `ota ${platform}`,
+              });
+              const meta = (data && (data.metadata || data)) || {};
+              return {
+                version,
+                build:
+                  meta.build != null
+                    ? String(meta.build)
+                    : meta.native_build != null
+                      ? String(meta.native_build)
+                      : null,
+                commit: meta.commit || null,
+                releaseName: meta.release_name || null,
+              };
+            } catch {
+              return null;
+            }
+          }),
+        );
+        for (const result of results) {
+          if (!result || seen.has(result.version)) continue;
+          seen.add(result.version);
+          found.push(result);
+          hits++;
+        }
+      }
+
+      if (hits === 0) {
+        emptyMajors++;
+        // Ne coupe que la plage du centre courant : avec plusieurs centres
+        // (état précédent + store), les autres plages restent à sonder.
+        if (groupHits && emptyMajors >= 4) break;
+      } else {
+        emptyMajors = 0;
+        groupHits += hits;
+      }
     }
   }
 
@@ -302,8 +427,9 @@ function mergeExternalVersionData(previous, update) {
   const nextAndroid = nextData.android && typeof nextData.android === 'object' ? nextData.android : {};
   const oldIos = oldData.ios && typeof oldData.ios === 'object' ? oldData.ios : {};
   const nextIos = nextData.ios && typeof nextData.ios === 'object' ? nextData.ios : {};
-  const keepTrack = (key) =>
-    nextAndroid[key]?.version ? nextAndroid[key] : oldAndroid[key] || null;
+  // Même règle que pour iOS : une réponse de miroir périmée ne doit pas
+  // faire reculer une version déjà connue (sinon re-notification au run suivant).
+  const keepTrack = (key) => preferNewerTrackVersion(oldAndroid[key], nextAndroid[key]);
   return {
     ...oldData,
     ...nextData,
@@ -615,16 +741,18 @@ function classifyIosChannels(storeVersion, iosStoreData, otaVersions, fallbackBe
   return channels;
 }
 
-function classifyAndroidChannels(storeVersion, otaVersions, externalBeta, externalAlpha) {
+function classifyAndroidChannels(storeVersion, otaVersions, externalBeta, externalAlpha, opts = {}) {
   const channels = [];
-  const otaLatest = otaVersions[0] || null;
+  const ota = Array.isArray(otaVersions) ? otaVersions.filter(Boolean) : [];
+  const otaLatest = ota[0] || null;
+  const storeSource = opts && opts.storeSource ? String(opts.storeSource) : 'store';
 
   // Android stable — prefer store version, fall back to OTA
   let stableVersion = storeVersion;
   let stableBuild = null;
   let stableCommit = null;
   let stableReleaseName = null;
-  let stableSource = 'store';
+  let stableSource = storeSource;
 
   if (otaLatest && storeVersion && cmpVersion(otaLatest.version, storeVersion) === 0) {
     // OTA latest matches store → use OTA metadata (has build/commit)
@@ -667,7 +795,7 @@ function classifyAndroidChannels(storeVersion, otaVersions, externalBeta, extern
 
   // Versions OTA en avance sur la stable
   const ahead = stableVersion
-    ? otaVersions.filter((v) => cmpVersion(v.version, stableVersion) > 0)
+    ? ota.filter((v) => v.version && cmpVersion(v.version, stableVersion) > 0)
     : [];
 
   // Track EXACT décodé du build number : MMM T NN PPPPPPP → T
@@ -695,7 +823,7 @@ function classifyAndroidChannels(storeVersion, otaVersions, externalBeta, extern
   if (otaBeta) {
     channels.push(otaEntry(otaBeta, 'Track bêta décodé du build number', 'beta'));
   } else if (externalBeta && externalBeta.version) {
-    const otaMatch = otaVersions.find((v) => v.version === externalBeta.version);
+    const otaMatch = ota.find((v) => v.version === externalBeta.version);
     channels.push({
       platform: 'android',
       channel: 'beta',
@@ -728,7 +856,7 @@ function classifyAndroidChannels(storeVersion, otaVersions, externalBeta, extern
   if (otaAlpha) {
     channels.push(otaEntry(otaAlpha, 'Track alpha décodé du build number', 'alpha'));
   } else if (externalAlpha && externalAlpha.version) {
-    const otaMatch = otaVersions.find((v) => v.version === externalAlpha.version);
+    const otaMatch = ota.find((v) => v.version === externalAlpha.version);
     channels.push({
       platform: 'android',
       channel: 'alpha',
@@ -764,7 +892,7 @@ function classifyAndroidChannels(storeVersion, otaVersions, externalBeta, extern
 
 // ── Main collection ───────────────────────────────────
 
-async function collectAll() {
+async function collectAll(previous = null, opts = {}) {
   const checkedAt = new Date().toISOString();
   const channels = [];
   const otaIndex = { ios: [], android: [] };
@@ -781,8 +909,9 @@ async function collectAll() {
     console.warn('iOS stable fail', e.message);
   }
 
-  // Center the OTA search around the iOS stable major (or a fallback)
-  const centerMajor = iosStoreVersion ? parseVersion(iosStoreVersion)[0] : 346;
+  // Centre la recherche OTA sur les majeures connues (store + état précédent),
+  // pas seulement sur le store : une panne iTunes ne doit pas figer la sonde.
+  const otaCenters = otaCenterMajors({ storeVersion: iosStoreVersion, previous });
 
   // Les sources restantes sont indépendantes les unes des autres : elles sont
   // lancées ENSEMBLE puis consommées dans l'ordre d'origine (mêmes logs, même
@@ -794,8 +923,8 @@ async function collectAll() {
     if (r.error) throw r.error;
     return r.value;
   };
-  const iosOtaTask = settle(probeOta('ios', centerMajor));
-  const androidOtaTask = settle(probeOta('android', centerMajor));
+  const iosOtaTask = settle(probeOta('ios', otaCenters, opts.ota));
+  const androidOtaTask = settle(probeOta('android', otaCenters, opts.ota));
   const androidStoreTask = settle(androidFromStores());
   const aptoideTask = settle(androidFromAptoide());
   const datamineTask = settle(androidFromDataminingRepo());
@@ -825,6 +954,7 @@ async function collectAll() {
 
   // 4. Android store version
   let androidStoreVersion = null;
+  let androidStoreSource = 'store';
   try {
     const androidStore = await take(androidStoreTask);
     if (androidStore) {
@@ -849,6 +979,14 @@ async function collectAll() {
     if (aptoideData.alpha) {
       externalAlpha = { version: aptoideData.alpha.version, source: 'aptoide', date: aptoideData.alpha.date };
       console.log('Android alpha (Aptoide)', aptoideData.alpha.version);
+    }
+    // Si toutes les boutiques/OTA échouent, la page Aptoide donne encore la
+    // version stable : sans cela le canal stable devenait « indisponible »
+    // alors qu'une version publique était connue.
+    if (!androidStoreVersion && aptoideData.stable?.version) {
+      androidStoreVersion = aptoideData.stable.version;
+      androidStoreSource = 'aptoide';
+      console.log('Android stable (Aptoide fallback)', androidStoreVersion);
     }
     // Une page peut être accessible mais ne contenir qu'un seul track. Garder
     // la valeur sauvegardée pour tout track omis, sans régression de version.
@@ -981,6 +1119,7 @@ async function collectAll() {
   // 9. Classify Android channels (stable + beta + alpha)
   const androidClassified = classifyAndroidChannels(
     androidStoreVersion, androidOta, externalBeta, externalAlpha,
+    { storeSource: androidStoreSource },
   );
   for (const c of androidClassified) {
     channels.push({ ...c, checkedAt });
@@ -1039,8 +1178,8 @@ function detectChanges(previous, snapshot) {
     if (c && c.version) prevMap.set(channelKey(c), c);
   }
 
-  for (const c of snapshot.channels) {
-    if (!c.version || c.stale) continue;
+  for (const c of snapshot?.channels || []) {
+    if (!c?.version || c.stale) continue;
     const key = channelKey(c);
     const fp = versionFingerprint(c);
     if (!fp) continue;
@@ -1097,6 +1236,35 @@ function preserveUnavailableChannels(previous, snapshot) {
     });
   }
   snapshot.channels = result;
+  return snapshot;
+}
+
+/**
+ * Une version qui recule est un artefact de source (miroir périmé, réponse
+ * partielle), pas une release. La conserver évite de réécrire un état plus bas
+ * puis de re-notifier la même version au run suivant.
+ */
+function preserveRegressedChannels(previous, snapshot) {
+  const current = Array.isArray(snapshot?.channels) ? snapshot.channels : [];
+  const previousByKey = new Map(
+    (Array.isArray(previous?.channels) ? previous.channels : [])
+      .filter((channel) => channel && channel.version)
+      .map((channel) => [channelKey(channel), channel]),
+  );
+  snapshot.channels = current.map((channel) => {
+    if (!channel || !channel.version) return channel;
+    const old = previousByKey.get(channelKey(channel));
+    if (!old || !old.version) return channel;
+    if (cmpVersion(channel.version, old.version) >= 0) return channel;
+    console.warn(
+      `Mobile ${channelKey(channel)}: version régressée ignorée (${channel.version} < ${old.version})`,
+    );
+    return {
+      ...old,
+      stale: true,
+      staleReason: `Version régressée ignorée (${channel.version})`,
+    };
+  });
   return snapshot;
 }
 
@@ -1418,7 +1586,10 @@ async function main() {
 
   console.log('=== Mobile Versions ===');
   console.log('Webhook:', WEBHOOK_URL ? 'set (' + WEBHOOK_SOURCE + ')' : 'MISSING');
-  const snapshot = preserveUnavailableChannels(previous, await collectAll());
+  const snapshot = preserveRegressedChannels(
+    previous,
+    preserveUnavailableChannels(previous, await collectAll(previous)),
+  );
 
   const hadPriorState =
     previous &&
@@ -1512,6 +1683,16 @@ if (require.main === module) {
 
 module.exports = {
   parseVersion,
+  fetchText,
+  fetchJson,
+  setFetchImpl,
+  resetFetchImpl,
+  probeOta,
+  otaCenterMajors,
+  iosStable,
+  androidFromStores,
+  collectAll,
+  preserveRegressedChannels,
   cmpVersion,
   bumpKind,
   decodeAndroidBuild,
