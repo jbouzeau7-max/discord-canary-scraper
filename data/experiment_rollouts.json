@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05T00:32:48.870Z",
+  "fetchedAt": "2026-12-05T00:39:22.694Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -3802,16 +3802,6 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
-      "id": "2026-11-linux-steam-sku-detection",
-      "hash": 3788255873,
-      "type": "user",
-      "title": "2026-11-linux-steam-sku-detection",
-      "percentage": null,
-      "status": "no_rollout_data",
-      "source": "client_bundle",
-      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
-    },
-    {
       "id": "2026-11-mana-global-banner",
       "hash": 2408741419,
       "type": "user",
@@ -4283,11 +4273,11 @@
     }
   ],
   "summary": {
-    "total": 398,
+    "total": 397,
     "guild": 41,
-    "user": 357,
+    "user": 356,
     "withPercentage": 8,
-    "withoutPercentage": 390,
+    "withoutPercentage": 389,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
