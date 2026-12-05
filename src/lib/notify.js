@@ -184,8 +184,8 @@ const EXP_TAG_RULES = [
   [/quest|orb|reward/i, 'quests'],
   [/sticker|emoji|expression/i, 'emoji'],
   [/mobile|ios|android/i, 'mobile'],
-  [/web\\b|browser/i, 'web'],
-  [/dm\\b|gdm|group.?dm|message/i, 'chat'],
+  [/web(?:[-_]|$)|browser/i, 'web'],
+  [/dm(?:[-_]|$)|gdm|group.?dm|message/i, 'chat'],
   [/moderat|automod|safety|report/i, 'safety'],
   [/onboard|welcome|tutorial/i, 'onboarding'],
   [/search|discovery|directory/i, 'discovery'],
@@ -811,11 +811,13 @@ async function post(url, body, dedupeKey, identity) {
 }
 
 module.exports = {
+  experimentTags,
+  sectionEmbeds,
+  chunkLines,
   notifyAll,
   notifyUrgent,
   notifyNormal,
   post,
-  sectionEmbeds,
   sendSectionEmbeds,
   sendDismissible,
   COMPONENT_FIELD_MAX,

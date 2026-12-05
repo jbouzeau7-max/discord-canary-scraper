@@ -214,6 +214,7 @@ const TYPE_EMOJI = { user: '👤', guild: '🏠' };
 
 /** Embed groupé des nouvelles expériences mobiles (triées user → guild). */
 function experimentsEmbed(newExps, meta) {
+  meta = meta && typeof meta === 'object' ? meta : {};
   const sorted = [...newExps].sort((a, b) =>
     String(a.type || 'user').localeCompare(String(b.type || 'user')) || a.id.localeCompare(b.id));
   const shown = sorted.slice(0, 25);
@@ -227,13 +228,14 @@ function experimentsEmbed(newExps, meta) {
     description: lines.join('\n').slice(0, 4000),
     color: 0xeb459e,
     fields,
-    footer: { text: `Datamining · Mobile files · ${meta.commit}` },
+    footer: { text: `Datamining · Mobile files${meta.commit ? ` · ${meta.commit}` : ''}` },
     timestamp: new Date().toISOString(),
   };
 }
 
 /** Embed des nouvelles strings mobiles (bloc diff). */
 function stringsEmbed(added, meta) {
+  meta = meta && typeof meta === 'object' ? meta : {};
   const entries = Object.entries(added || {});
   const shown = entries.slice(0, 35);
   const body = shown.map(([k, v]) => `+ ${k}: ${String(v).replace(/\s+/g, ' ').slice(0, 90)}`).join('\n');
@@ -242,7 +244,7 @@ function stringsEmbed(added, meta) {
     title: `📝 Mobile Strings · ${entries.length} added`,
     description: ('```diff\n' + body.slice(0, 3700) + '\n```' + more),
     color: 0x57f287,
-    footer: { text: `Datamining · Mobile files · ${meta.commit}` },
+    footer: { text: `Datamining · Mobile files${meta.commit ? ` · ${meta.commit}` : ''}` },
     timestamp: new Date().toISOString(),
   };
 }
@@ -321,6 +323,9 @@ const countMap = (d) =>
  * @returns {{expDiff, strDiff, rtDiff, seeded:boolean, degraded:string|null}}
  */
 function computeMobileDiff(previous, findings, opts = {}) {
+  // opts = null (appelant explicite) ne doit pas planter sur opts.knownIds.
+  opts = opts && typeof opts === 'object' ? opts : {};
+  findings = findings && typeof findings === 'object' ? findings : {};
   const known = opts.knownIds instanceof Set ? opts.knownIds : new Set(opts.knownIds || []);
   const prevFormat = previous && previous.format === STATE_FORMAT;
   const prevExps = (previous && previous.experiments) || [];

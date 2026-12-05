@@ -64,13 +64,15 @@ function sleep(ms) {
  * @param {{min?: number, max?: number, int?: boolean}} [opts]
  * @returns {number}
  */
-function envNumber(name, fallback, opts = {}) {
+function envNumber(name, fallback, opts) {
+  // opts = null (appelant explicite) ne doit pas planter sur opts.int.
+  const o = opts && typeof opts === 'object' ? opts : {};
   const raw = process.env[name];
   let v = raw == null || String(raw).trim() === '' ? NaN : Number(raw);
   if (!Number.isFinite(v)) v = fallback;
-  if (opts.int && Number.isFinite(v)) v = Math.trunc(v);
-  if (opts.min != null) v = Math.max(opts.min, v);
-  if (opts.max != null) v = Math.min(opts.max, v);
+  if (o.int && Number.isFinite(v)) v = Math.trunc(v);
+  if (o.min != null) v = Math.max(o.min, v);
+  if (o.max != null) v = Math.min(o.max, v);
   return v;
 }
 

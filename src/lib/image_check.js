@@ -18,14 +18,26 @@ function looksRenderable(url) {
   return true;
 }
 
+// Cache borné : en run long, des milliers d'URLs distinctes (blogs, quêtes)
+// faisaient grossir la Map sans limite. FIFO simple, l'ordre d'insertion
+// suffit (les URL revues sont re-mises en fin de file).
+const CACHE_MAX = 500;
 const cache = new Map();
+
+function cacheSet(url, value) {
+  if (cache.has(url)) cache.delete(url);
+  cache.set(url, value);
+  while (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value);
+}
 
 async function probe(url, method, timeout) {
   const headers = { 'user-agent': 'Mozilla/5.0 (discord-canary-scraper)' };
   if (method === 'GET') headers.range = 'bytes=0-0';
   const res = await fetch(url, { method, headers, timeout, redirect: 'follow' });
   try {
-    if (method === 'GET' && res.body && res.body.destroy) res.body.destroy();
+    // Ferme aussi le corps d'un HEAD inattendu : sans cela la socket reste
+    // ouverte jusqu'au timeout de l'agent.
+    if (res.body && typeof res.body.destroy === 'function') res.body.destroy();
   } catch (_) {}
   return { ok: res.ok || res.status === 206, type: res.headers.get('content-type') || '' };
 }
@@ -41,7 +53,7 @@ async function isRenderableImage(url, { timeout = 8000 } = {}) {
   } catch (_) {
     ok = false;
   }
-  cache.set(url, ok);
+  cacheSet(url, ok);
   return ok;
 }
 

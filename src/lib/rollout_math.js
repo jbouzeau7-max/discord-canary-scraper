@@ -193,7 +193,9 @@ function classifyChange(oldPct, newPct, minDelta = 1) {
     return { changeType: 'ROLLOUT_DATA_DEGRADED', change: null };
   }
   const delta = Math.round((n - o) * 100) / 100;
-  if (Math.abs(delta) < md) return { changeType: null, change: 0 };
+  // Avec minDelta = 0, un delta nul tombait dans ROLLOUT_CHANGED avec
+  // change: 0 : un « changement » annoncé alors que rien n'a bougé.
+  if (delta === 0 || Math.abs(delta) < md) return { changeType: null, change: 0 };
   if (o > 0 && n <= 0) return { changeType: 'ROLLOUT_REMOVED', change: delta };
   if (o < 100 && n >= 100) return { changeType: 'ROLLOUT_COMPLETED', change: delta };
   if (delta > 0) return { changeType: 'ROLLOUT_INCREASED', change: delta };

@@ -34,7 +34,19 @@ async function archiveBuildChunks({ build, assetsDir, buildsDir }) {
   await fs.ensureDir(outDir);
   if (COPY_ALL) await fs.ensureDir(filesDir);
 
-  const names = (await fs.readdir(assetsDir)).filter(
+  // assetsDir absent (run sans téléchargement) : ne pas faire échouer tout le
+  // scrape sur un ENOENT, il n'y a simplement rien à archiver.
+  let entries;
+  try {
+    entries = await fs.readdir(assetsDir);
+  } catch (e) {
+    if (e && e.code === 'ENOENT') {
+      console.warn('archive: assets dir missing', assetsDir);
+      return null;
+    }
+    throw e;
+  }
+  const names = entries.filter(
     (f) => f.endsWith('.js') || f.endsWith('.css'),
   );
 
@@ -129,7 +141,7 @@ async function archiveBuildChunks({ build, assetsDir, buildsDir }) {
       totalMB: manifest.totalMB,
       updatedAt: manifest.archivedAt,
     },
-    { spaces: 2 },
+    2,
   );
 
   console.log('Archived build', bn, {
@@ -144,12 +156,24 @@ async function archiveBuildChunks({ build, assetsDir, buildsDir }) {
 }
 
 async function pruneOldBuilds(buildsDir, keep) {
-  const entries = await fs.readdir(buildsDir);
+  let entries;
+  try {
+    entries = await fs.readdir(buildsDir);
+  } catch (e) {
+    if (e && e.code === 'ENOENT') return;
+    throw e;
+  }
   const dirs = [];
   for (const name of entries) {
     if (!/^\d+$/.test(name)) continue;
     const p = path.join(buildsDir, name);
-    const st = await fs.stat(p);
+    // Un dossier supprimé entre readdir et stat ne doit pas casser la purge.
+    let st;
+    try {
+      st = await fs.stat(p);
+    } catch {
+      continue;
+    }
     if (st.isDirectory()) dirs.push({ name, n: Number(name) });
   }
   dirs.sort((a, b) => b.n - a.n);
@@ -176,7 +200,7 @@ async function writeZipHint(buildsDir, buildNumber, manifest) {
       totalMB: manifest && manifest.totalMB,
       fileCount: manifest && manifest.fileCount,
     },
-    { spaces: 2 },
+    2,
   );
 }
 
