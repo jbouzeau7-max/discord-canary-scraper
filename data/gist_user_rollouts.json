@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261205T204221_gist",
- "scrapedAt": "2026-12-05T20:42:21.670Z",
+ "runId": "20261205T210935_gist",
+ "scrapedAt": "2026-12-05T21:09:35.685Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
   "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw",
   "updatedAt": null,
   "revision": null,
-  "fetchedAt": "2026-12-05T20:42:21.670Z",
+  "fetchedAt": "2026-12-05T21:09:35.685Z",
   "fallback": false,
   "rawFallback": true,
   "canonicalId": null
@@ -20,14 +20,22 @@
   "gistId": "192b2ce20539ce1021b5c8cb01b17ff0",
   "diverged": true,
   "divergingIds": [
+   "2026-12-desktop-channel-tabs",
+   "2026-12-word-count-upsell-brand-refresh",
+   "2026-11-return-full-quest-status-in-decision",
+   "2026-11-video-background-tile-brand-refresh",
+   "2026-11-super-react-upsell-brand-refresh",
+   "2026-11-subscription-management-settings-brand-refresh",
+   "2026-11-server-cap-upsell-brand-refresh",
+   "2026-11-nitro-trials-brand-refresh",
+   "2026-11-quest-home-hero-shared-ad-refresh",
+   "2026-11-notify-friends-on-custom-status-update",
    "2026-11-profile-widget-add-animation",
    "2026-11-quest-home-tile-single-elements",
-   "2026-11-return-full-quest-status-in-decision",
    "2026-11-wishlist-countdown",
    "2026-11-profile-edit-sheet-nitro-updates",
    "2026-11-android-nitro-gift-orders",
    "2026-11-nitro-upload-badge",
-   "2026-11-notify-friends-on-custom-status-update",
    "2026-11-iar-guild-reporting-desktop",
    "2026-11-quest-bar-expand-rate-asset-cta",
    "2026-11-voicemod-3p",
@@ -47,8 +55,8 @@
    "2026-11-soundboard-upsells-brand-refresh",
    "2026-11-mobile-did-background-app-native",
    "2026-11-screen-share-dtx",
-   "2026-10-android-mobile-onboarding-friction-negative-test",
    "2026-10-orbchievements-mobile",
+   "2026-10-android-mobile-onboarding-friction-negative-test",
    "2026-10-gifted-subscriptions",
    "2026-10-badges-unread-state",
    "2026-10-collectibles-upgraded-search",
@@ -151,9 +159,9 @@
   ]
  },
  "stats": {
-  "total": 1096,
-  "user": 365,
-  "userData": 192,
+  "total": 1104,
+  "user": 373,
+  "userData": 200,
   "guild": 40,
   "unclassified": 691,
   "noData": 264
@@ -214,10 +222,14 @@
    "variantsCount": 2
   },
   "2026-11-return-full-quest-status-in-decision": {
-   "key": "1e70f3a43ffcb582",
+   "key": "3ee6781cce6a92c2",
    "hasData": true,
-   "sig": "1:treatment",
+   "sig": "0:control|1:treatment",
    "byVariant": {
+    "0": {
+     "pct": 1,
+     "role": "control"
+    },
     "1": {
      "pct": 1,
      "role": "treatment"
@@ -227,14 +239,14 @@
     "pct": 1
    },
    "control": {
-    "pct": 0
+    "pct": 1
    },
    "notEligible": {
     "pct": 0
    },
    "projectedCoverage": null,
    "projected": false,
-   "variantsCount": 1
+   "variantsCount": 2
   },
   "2026-10-web-streaming-optimizations": {
    "key": "a8fbcd888ee52c64",
@@ -2095,17 +2107,17 @@
    }
   },
   "2026-08-web-filter-tag-group-migration": {
-   "key": "6dc35c17c61f3cb7",
+   "key": "95f46bfc73a52751",
    "hasData": true,
    "sig": "1:treatment",
    "byVariant": {
     "1": {
-     "pct": 50,
+     "pct": 100,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 50
+    "pct": 100
    },
    "control": {
     "pct": 0
@@ -21856,24 +21868,24 @@
    "variantsCount": 2
   },
   "2026-11-notify-friends-on-custom-status-update": {
-   "key": "3e512a40b2210ef9",
+   "key": "e8f737ca78fc1eb7",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 25,
+     "pct": 50,
      "role": "control"
     },
     "1": {
-     "pct": 25,
+     "pct": 50,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 25
+    "pct": 50
    },
    "control": {
-    "pct": 25
+    "pct": 50
    },
    "notEligible": {
     "pct": 0
@@ -22466,24 +22478,24 @@
    "variantsCount": 2
   },
   "2026-10-orbchievements-mobile": {
-   "key": "b3b9adcf2eca826f",
+   "key": "f19384d9db70dab8",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 5,
+     "pct": 25,
      "role": "control"
     },
     "1": {
-     "pct": 5,
+     "pct": 25,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 5
+    "pct": 25
    },
    "control": {
-    "pct": 5
+    "pct": 25
    },
    "notEligible": {
     "pct": 0
@@ -22518,22 +22530,228 @@
    "projectedCoverage": null,
    "projected": false,
    "variantsCount": 2
+  },
+  "2026-12-word-count-upsell-brand-refresh": {
+   "key": "e2ab4be1fb953170",
+   "hasData": true,
+   "sig": "0:control|1:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 2.5,
+     "role": "control"
+    },
+    "1": {
+     "pct": 2.5,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 2.5
+   },
+   "control": {
+    "pct": 2.5
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
+  },
+  "2026-12-desktop-channel-tabs": {
+   "key": "025dee709115326f",
+   "hasData": true,
+   "sig": "0:control",
+   "byVariant": {
+    "0": {
+     "pct": 10,
+     "role": "control"
+    }
+   },
+   "treatment": {
+    "pct": 0
+   },
+   "control": {
+    "pct": 10
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 1
+  },
+  "2026-11-video-background-tile-brand-refresh": {
+   "key": "e2ab4be1fb953170",
+   "hasData": true,
+   "sig": "0:control|1:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 2.5,
+     "role": "control"
+    },
+    "1": {
+     "pct": 2.5,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 2.5
+   },
+   "control": {
+    "pct": 2.5
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
+  },
+  "2026-11-super-react-upsell-brand-refresh": {
+   "key": "e2ab4be1fb953170",
+   "hasData": true,
+   "sig": "0:control|1:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 2.5,
+     "role": "control"
+    },
+    "1": {
+     "pct": 2.5,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 2.5
+   },
+   "control": {
+    "pct": 2.5
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
+  },
+  "2026-11-subscription-management-settings-brand-refresh": {
+   "key": "469a05d69b58dde5",
+   "hasData": true,
+   "sig": "0:control|1:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 2,
+     "role": "control"
+    },
+    "1": {
+     "pct": 3,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 3
+   },
+   "control": {
+    "pct": 2
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
+  },
+  "2026-11-server-cap-upsell-brand-refresh": {
+   "key": "e2ab4be1fb953170",
+   "hasData": true,
+   "sig": "0:control|1:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 2.5,
+     "role": "control"
+    },
+    "1": {
+     "pct": 2.5,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 2.5
+   },
+   "control": {
+    "pct": 2.5
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
+  },
+  "2026-11-quest-home-hero-shared-ad-refresh": {
+   "key": "78cf8da9e1b9f8b6",
+   "hasData": true,
+   "sig": "1:treatment|2:treatment",
+   "byVariant": {
+    "1": {
+     "pct": 10,
+     "role": "treatment"
+    },
+    "2": {
+     "pct": 10,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 20
+   },
+   "control": {
+    "pct": 0
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
+  },
+  "2026-11-nitro-trials-brand-refresh": {
+   "key": "e2ab4be1fb953170",
+   "hasData": true,
+   "sig": "0:control|1:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 2.5,
+     "role": "control"
+    },
+    "1": {
+     "pct": 2.5,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 2.5
+   },
+   "control": {
+    "pct": 2.5
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
   }
  },
  "lastRun": {
-  "changes": 0,
-  "delivered": 0,
+  "changes": 12,
+  "delivered": 12,
   "firstRun": false,
   "semanticsMigrated": 0,
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-04T20:52:32.219Z",
-   "revision": "2e08918a9a18d5b3c28d5b35f6244b8062365690",
-   "changes": 0,
-   "delivered": 0
-  },
   {
    "at": "2026-12-04T21:21:40.822Z",
    "revision": "2e08918a9a18d5b3c28d5b35f6244b8062365690",
@@ -22827,6 +23045,12 @@
    "revision": null,
    "changes": 0,
    "delivered": 0
+  },
+  {
+   "at": "2026-12-05T21:09:35.685Z",
+   "revision": null,
+   "changes": 12,
+   "delivered": 12
   }
  ]
 }

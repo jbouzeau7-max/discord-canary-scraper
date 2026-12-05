@@ -1,27 +1,34 @@
 # Rollouts user — couverture gist (v1)
 
-> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-05 20:42 UTC
+> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-05 21:09 UTC
 
 **Sémantique** : couvertures calculées exactement à partir des plages fournies par la source (0-10000), à 0,01 point près. Totaux par rôle = UNION des plages (un bucket appartient à un rôle s'il tombe dans l'union de ses plages). Quand la structure révèle plusieurs populations aplaties (drapeau `multi_population`) ou des rôles conflictuels/inconnus, l'agrégation est indéterminée (poids des populations absents du gist) : totaux principaux indisponibles, l'union est montrée en métrique secondaire étiquetée « projetée » (non pondérée). L'absence du drapeau ne prouve PAS une population unique — le gist n'en garde pas les frontières. Cohérent avec notre décodage wire apex (mêmes plages → mêmes nombres). Ce n'est ni une estimation statistique, ni la proportion de vrais utilisateurs éligibles, ni une mesure d'accès réel. Les expériences `guild` sont exclues (mesurées à part par le décodage wire apex).
 
-**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision ? · MAJ ? · 1096 expériences au catalogue (365 user dont 192 avec données, 40 guild, 691 type inconnu, 264 sans données)
+**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision ? · MAJ ? · 1104 expériences au catalogue (373 user dont 200 avec données, 40 guild, 691 type inconnu, 264 sans données)
 
-⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-11-profile-widget-add-animation, 2026-11-quest-home-tile-single-elements, 2026-11-return-full-quest-status-in-decision, 2026-11-wishlist-countdown, 2026-11-profile-edit-sheet-nitro-updates, 2026-11-android-nitro-gift-orders, 2026-11-nitro-upload-badge, 2026-11-notify-friends-on-custom-status-update, 2026-11-iar-guild-reporting-desktop, 2026-11-quest-bar-expand-rate-asset-cta…
+⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-desktop-channel-tabs, 2026-12-word-count-upsell-brand-refresh, 2026-11-return-full-quest-status-in-decision, 2026-11-video-background-tile-brand-refresh, 2026-11-super-react-upsell-brand-refresh, 2026-11-subscription-management-settings-brand-refresh, 2026-11-server-cap-upsell-brand-refresh, 2026-11-nitro-trials-brand-refresh, 2026-11-quest-home-hero-shared-ad-refresh, 2026-11-notify-friends-on-custom-status-update…
 
-## Expériences user avec données (192)
+## Expériences user avec données (200)
 
 | Expérience | Treatment | Control | Non éligible | Espace non décrit | Particularités |
 |---|---:|---:|---:|---:|---|
+| 2026-12-word-count-upsell-brand-refresh | **2,50 %** | 2,50 % | 0,00 % | 95,00 % | — |
+| 2026-12-desktop-channel-tabs | **0,00 %** | 10,00 % | 0,00 % | 90,00 % | — |
 | 2026-11-wishlist-countdown | **66,66 %** | 33,33 % | 0,00 % | 0,01 % | — |
 | 2026-11-voicemod-non-sub-marketing | **94,75 %** | 5,25 % | 0,00 % | 0,00 % | — |
 | 2026-11-voicemod-3p | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
+| 2026-11-video-background-tile-brand-refresh | **2,50 %** | 2,50 % | 0,00 % | 95,00 % | — |
 | 2026-11-three-month-nitro-gifting-no-copy-change | **20,00 %** | 20,00 % | 0,00 % | 60,00 % | — |
+| 2026-11-super-react-upsell-brand-refresh | **2,50 %** | 2,50 % | 0,00 % | 95,00 % | — |
+| 2026-11-subscription-management-settings-brand-refresh | **3,00 %** | 2,00 % | 0,00 % | 95,00 % | — |
 | 2026-11-soundboard-upsells-brand-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-shop-this-look-full-profile-button | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-shop-promotion-expiry-refetch | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
+| 2026-11-server-cap-upsell-brand-refresh | **2,50 %** | 2,50 % | 0,00 % | 95,00 % | — |
 | 2026-11-screen-share-dtx | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
-| 2026-11-return-full-quest-status-in-decision | **1,00 %** | 0,00 % | 0,00 % | 99,00 % | — |
+| 2026-11-return-full-quest-status-in-decision | **1,00 %** | 1,00 % | 0,00 % | 98,00 % | — |
 | 2026-11-quest-home-tile-single-elements | **12,50 %** | 2,50 % | 0,00 % | 85,00 % | — |
+| 2026-11-quest-home-hero-shared-ad-refresh | **20,00 %** | 0,00 % | 0,00 % | 80,00 % | — |
 | 2026-11-quest-bar-start-quest-on-click | **20,00 %** | 20,00 % | 0,00 % | 60,00 % | — |
 | 2026-11-quest-bar-expand-rate-asset-cta | **20,00 %** | 4,00 % | 0,00 % | 76,00 % | — |
 | 2026-11-profile-widget-add-animation | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
@@ -29,9 +36,10 @@
 | 2026-11-premium-group-continuation-40 | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-phoenix-app-access | **0,00 %** | 100,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-payment-element-accordion-layout | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
-| 2026-11-notify-friends-on-custom-status-update | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
+| 2026-11-notify-friends-on-custom-status-update | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-norbs | **69,90 %** | 0,10 % | 0,00 % | 30,00 % | — |
 | 2026-11-nitro-upload-badge | **5,00 %** | 5,00 % | 0,00 % | 90,00 % | — |
+| 2026-11-nitro-trials-brand-refresh | **2,50 %** | 2,50 % | 0,00 % | 95,00 % | — |
 | 2026-11-mobile-orb-redemption-thru-orders | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-mobile-did-background-app-native | **1,00 %** | 1,00 % | 0,00 % | 98,00 % | — |
 | 2026-11-mana-global-banner | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
@@ -57,7 +65,7 @@
 | 2026-10-profile-nitro-upsell-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-profile-default-tab-with-content | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-pinot-member | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
-| 2026-10-orbchievements-mobile | **5,00 %** | 5,00 % | 0,00 % | 90,00 % | — |
+| 2026-10-orbchievements-mobile | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
 | 2026-10-nitro-tab-remove-account-age-restriction | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-nitro-settings-marketing-page-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-nitro-home-badge-directory | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
@@ -137,7 +145,7 @@
 | 2026-09-default-emojis | **20,00 %** | 20,00 % | 0,00 % | 60,00 % | — |
 | 2026-09-clips-editor-image-track | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-09-autoclips | **9,00 %** | 1,00 % | 0,00 % | 90,00 % | — |
-| 2026-08-web-filter-tag-group-migration | **50,00 %** | 0,00 % | 0,00 % | 50,00 % | — |
+| 2026-08-web-filter-tag-group-migration | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-08-vq-remaining-time-truncation | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-08-user-bio-max-length | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-08-tiny-bronco | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -448,6 +456,13 @@
 
 ## Détail par variante (user)
 
+### 2026-12-word-count-upsell-brand-refresh
+- Variant 0 (control) : 2,50 % · plages 0 – 250
+- Variant 1 (treatment) : 2,50 % · plages 250 – 500
+
+### 2026-12-desktop-channel-tabs
+- Variant 0 (control) : 10,00 % · plages 0 – 1000
+
 ### 2026-11-wishlist-countdown
 - Variant 0 (control) : 33,33 % · plages 0 – 1000 , 3000 – 5333
 - Variant 1 (treatment) : 33,33 % · plages 1000 – 2000 , 5333 – 7666
@@ -460,9 +475,21 @@
 ### 2026-11-voicemod-3p
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
+### 2026-11-video-background-tile-brand-refresh
+- Variant 0 (control) : 2,50 % · plages 0 – 250
+- Variant 1 (treatment) : 2,50 % · plages 250 – 500
+
 ### 2026-11-three-month-nitro-gifting-no-copy-change
 - Variant 0 (control) : 20,00 % · plages 0 – 500 , 1000 – 2500
 - Variant 1 (treatment) : 20,00 % · plages 500 – 1000 , 2500 – 4000
+
+### 2026-11-super-react-upsell-brand-refresh
+- Variant 0 (control) : 2,50 % · plages 0 – 250
+- Variant 1 (treatment) : 2,50 % · plages 250 – 500
+
+### 2026-11-subscription-management-settings-brand-refresh
+- Variant 0 (control) : 2,00 % · plages 0 – 200
+- Variant 1 (treatment) : 3,00 % · plages 200 – 500
 
 ### 2026-11-soundboard-upsells-brand-refresh
 - Variant 0 (control) : 50,00 % · plages 0 – 500 , 1000 – 1500 , 2000 – 3500 , 5000 – 7500
@@ -475,12 +502,17 @@
 ### 2026-11-shop-promotion-expiry-refetch
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
+### 2026-11-server-cap-upsell-brand-refresh
+- Variant 0 (control) : 2,50 % · plages 0 – 250
+- Variant 1 (treatment) : 2,50 % · plages 250 – 500
+
 ### 2026-11-screen-share-dtx
 - Variant 0 (control) : 10,00 % · plages 0 – 1000
 - Variant 1 (treatment) : 10,00 % · plages 1000 – 2000
 
 ### 2026-11-return-full-quest-status-in-decision
-- Variant 1 (treatment) : 1,00 % · plages 0 – 100
+- Variant 0 (control) : 1,00 % · plages 450 – 500 , 5750 – 5800
+- Variant 1 (treatment) : 1,00 % · plages 5550 – 5600 , 6150 – 6200
 
 ### 2026-11-quest-home-tile-single-elements
 - Variant 0 (control) : 2,50 % · plages 0 – 250
@@ -489,6 +521,10 @@
 - Variant 3 (treatment) : 2,50 % · plages 750 – 1000
 - Variant 4 (treatment) : 2,50 % · plages 1000 – 1250
 - Variant 5 (treatment) : 2,50 % · plages 1250 – 1500
+
+### 2026-11-quest-home-hero-shared-ad-refresh
+- Variant 1 (treatment) : 10,00 % · plages 0 – 1000
+- Variant 2 (treatment) : 10,00 % · plages 1000 – 2000
 
 ### 2026-11-quest-bar-start-quest-on-click
 - Variant 0 (control) : 20,00 % · plages 0 – 500 , 1000 – 1500 , 2000 – 3000
@@ -522,8 +558,8 @@
 - Variant 1 (treatment) : 25,00 % · plages 1000 – 2000 , 3500 – 5000
 
 ### 2026-11-notify-friends-on-custom-status-update
-- Variant 0 (control) : 25,00 % · plages 0 – 100 , 200 – 1100 , 2000 – 3500
-- Variant 1 (treatment) : 25,00 % · plages 100 – 200 , 1100 – 2000 , 3500 – 5000
+- Variant 0 (control) : 50,00 % · plages 0 – 100 , 200 – 1100 , 2000 – 3500 , 5000 – 7500
+- Variant 1 (treatment) : 50,00 % · plages 100 – 200 , 1100 – 2000 , 3500 – 5000 , 7500 – 10000
 
 ### 2026-11-norbs
 - Variant 0 (control) : 0,10 % · plages 500 – 510
@@ -532,6 +568,10 @@
 ### 2026-11-nitro-upload-badge
 - Variant 0 (control) : 5,00 % · plages 0 – 500
 - Variant 1 (treatment) : 5,00 % · plages 500 – 1000
+
+### 2026-11-nitro-trials-brand-refresh
+- Variant 0 (control) : 2,50 % · plages 0 – 250
+- Variant 1 (treatment) : 2,50 % · plages 250 – 500
 
 ### 2026-11-mobile-orb-redemption-thru-orders
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
@@ -627,8 +667,8 @@
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-10-orbchievements-mobile
-- Variant 0 (control) : 5,00 % · plages 0 – 500
-- Variant 1 (treatment) : 5,00 % · plages 500 – 1000
+- Variant 0 (control) : 25,00 % · plages 0 – 500 , 1000 – 1500 , 2000 – 3500
+- Variant 1 (treatment) : 25,00 % · plages 500 – 1000 , 1500 – 2000 , 3500 – 5000
 
 ### 2026-10-nitro-tab-remove-account-age-restriction
 - Variant 0 (control) : 50,00 % · plages 0 – 1250 , 2500 – 3750 , 5000 – 6500 , 8000 – 9000
@@ -910,7 +950,7 @@
 - Variant 2 (treatment) : 9,00 % · plages 50 – 100 , 150 – 1000
 
 ### 2026-08-web-filter-tag-group-migration
-- Variant 1 (treatment) : 50,00 % · plages 0 – 5000
+- Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-08-vq-remaining-time-truncation
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
