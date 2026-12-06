@@ -1,27 +1,27 @@
 {
   "format": 2,
-  "scrapedAt": "2026-12-05T20:42:08.909Z",
+  "scrapedAt": "2026-12-06T10:29:19.333Z",
   "sourceRepo": "https://github.com/Wumpus-Central/discord-mobile-datamining.git",
-  "sourceCommit": "9364ce71",
-  "sourceCommitFull": "9364ce719a16ff0651ba32b479cc37f05045111d",
-  "sourceMessage": "358.6 (358206) runtime",
-  "build": "358.6 (358206)",
+  "sourceCommit": "15b2dc42",
+  "sourceCommitFull": "15b2dc423c28fe39447a2d1cb2402336916f6d08",
+  "sourceMessage": "358.7 (358207) runtime",
+  "build": "358.7 (358207)",
   "experimentCount": 338,
-  "stringCount": 9950,
+  "stringCount": 9951,
   "routeCount": 1097,
   "lastDiff": {
     "experiments": {
-      "added": 4,
-      "modified": 1,
-      "removed": 2,
+      "added": 0,
+      "modified": 0,
+      "removed": 0,
       "categoryChanged": 0
     },
     "strings": {
-      "added": 16,
-      "removed": 2
+      "added": 1,
+      "removed": 0
     },
     "routes": {
-      "added": 1,
+      "added": 0,
       "modified": 0,
       "removed": 0
     }
@@ -696,7 +696,7 @@
       "system": "apex",
       "defaultConfig": {
         "timeoutMs": "JSON",
-        "hidden": "JSON"
+        "hidden": null
       },
       "variations": {
         "1": {},
@@ -7254,6 +7254,7 @@
     "4YLtzC": "Removed channel from Active Now",
     "4YTHKw": "Oops! You're unable to accept this gift because you're already subscribed to {planName}.",
     "4Z9Fbb": "Automated moderation makes monitoring text chat in voice channels easier. [Enable AutoMod]({setUpAutomod})",
+    "4ZT33b": "Notification removed",
     "4ZwD5G": "You can not chat, reply, react, or join voice channels during timeout. [Learn more]({link})",
     "4aF92R": "{username} invited you to chat",
     "4bDptI": "Blocked",
