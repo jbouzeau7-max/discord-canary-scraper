@@ -39,7 +39,7 @@ test('chaque identité a un badge public distinct et adapté à son domaine', ()
   const { webhookIdentity, IDENTITIES: identities, AVATAR_URLS } = require('../src/lib/webhook_identity');
   const entries = Object.entries(identities);
   const avatars = entries.map(([, [, avatar]]) => avatar);
-  assert.equal(entries.length, 29);
+  assert.equal(entries.length, 35);
   assert.equal(new Set(avatars).size, entries.length, 'aucune identité ne doit partager son avatar');
   assert.equal(Object.keys(AVATAR_URLS).length, entries.length);
 
@@ -47,8 +47,14 @@ test('chaque identité a un badge public distinct et adapté à son domaine', ()
     const identity = webhookIdentity(key);
     assert.equal(identity.username, `Datamining · ${label}`);
     assert.equal(identity.avatar_url, avatar);
-    assert.match(avatar, /^https:\/\/files\.manuscdn\.com\/user_upload_by_module\/session_file\/.+\.png$/);
-    const imagePath = path.join(__dirname, '..', 'assets', 'webhook-avatars', `${key}.png`);
+    assert.match(
+      avatar,
+      /^(?:https:\/\/files\.manuscdn\.com\/user_upload_by_module\/session_file\/.+\.png|https:\/\/raw\.githubusercontent\.com\/jbouzeau7-max\/discord-canary-scraper\/main\/media\/news-[a-z]+\.png)$/,
+      key,
+    );
+    const imagePath = /^https:\/\/raw\.githubusercontent\.com\//.test(avatar)
+      ? path.join(__dirname, '..', 'media', path.basename(new URL(avatar).pathname))
+      : path.join(__dirname, '..', 'assets', 'webhook-avatars', `${key}.png`);
     const image = fs.readFileSync(imagePath);
     assert.deepEqual([...image.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
     assert.ok(identity.username.length <= 80);

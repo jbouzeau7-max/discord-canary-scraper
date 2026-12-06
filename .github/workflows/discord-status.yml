@@ -1,0 +1,50 @@
+name: Discord Status
+
+on:
+  schedule:
+    # Toutes les 5 minutes (minimum GitHub). Le job reste ensuite en veille
+    # ~4 min 30 en sondant summary.json toutes les 25 s : la latence réelle
+    # de détection tourne autour de 25 secondes, pas de 5 minutes.
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [trigger-discord-status]
+
+permissions:
+  contents: write
+
+# Un seul job à la fois : le run suivant attend la fin du précédent au lieu de
+# sonder en parallèle (sinon deux runs pourraient notifier le même incident).
+concurrency:
+  group: discord-status
+  cancel-in-progress: false
+
+env:
+  COMMIT_STATE_CONFLICT: local
+  COMMIT_STATE_LOCAL_PATHS: data/discord_status.json
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - uses: ./.github/actions/setup
+
+      - name: Watch discordstatus.com
+        env:
+          DISCORD_STATUS_WEBHOOK_URL: ${{ secrets.DISCORD_STATUS_WEBHOOK_URL }}
+          STATUS_WEBHOOK_URL: ${{ secrets.STATUS_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          ORBIT_BOT_NAME: Datamining
+          DISCORD_STATUS_WATCH_MS: '270000'
+          DISCORD_STATUS_TICK_MS: '25000'
+        run: node src/discord_status.js
+
+      - name: Save status state
+        if: always()
+        run: |
+          bash scripts/commit-state.sh "status: état discord" data/discord_status.json

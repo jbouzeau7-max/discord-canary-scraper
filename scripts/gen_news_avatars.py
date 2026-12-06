@@ -14,6 +14,7 @@ Usage : python3 scripts/gen_news_avatars.py  (requiert Pillow)
 import io
 import math
 import os
+import sys
 import urllib.request
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
@@ -44,6 +45,14 @@ AV = {
     'tennis':  ('1f3be', (40, 70, 0),    (190, 242, 100)),
     'mma':     ('1f94a', (60, 0, 10),    (220, 38, 38)),
     'auto':    ('1f697', (15, 25, 35),   (148, 163, 184)),
+    # Régions du monde (salon Actus · Monde)
+    'europe':      ('1f1ea_1f1fa', (10, 30, 90),  (59, 130, 246)),
+    'ameriques':   ('1f5fd',       (80, 40, 0),   (245, 158, 11)),
+    'asie':        ('1f5fc',       (0, 60, 55),   (20, 184, 166)),
+    'afrique':     ('1f418',       (70, 25, 0),   (249, 115, 22)),
+    'moyenorient': ('1f3dc',       (75, 55, 0),   (234, 179, 8)),
+    # Statut Discord (discordstatus.com)
+    'discordstatus': ('1f6a8',     (25, 15, 70),  (88, 101, 242)),
 }
 
 
@@ -182,18 +191,23 @@ def make(name, code, c1, c2):
 
 
 def main():
-    for n, (code, c1, c2) in AV.items():
+    only = [a for a in sys.argv[1:] if not a.startswith('-')]
+    items = {n: v for n, v in AV.items() if not only or n in only}
+    missing = [n for n in only if n not in AV]
+    if missing:
+        raise SystemExit('avatars inconnus: ' + ', '.join(missing))
+    for n, (code, c1, c2) in items.items():
         d = make(n, code, c1, c2)
         print(n, 'rayon max emoji = %.3f' % d)
         assert d <= SAFE + 0.01, n + ' dépasse la zone sûre du cercle'
     # aperçu : grille recadrée en cercle comme dans Discord
     cols, cell, sz = 6, 200, 180
-    rows = math.ceil(len(AV) / cols)
+    rows = math.ceil(len(items) / cols)
     prev = Image.new('RGB', (cols * cell, rows * cell), (49, 51, 56))
     mask = Image.new('L', (sz * 4, sz * 4), 0)
     ImageDraw.Draw(mask).ellipse((0, 0, sz * 4 - 1, sz * 4 - 1), fill=255)
     mask = mask.resize((sz, sz), Image.LANCZOS)
-    for i, n in enumerate(AV):
+    for i, n in enumerate(items):
         im = Image.open(os.path.join(OUT, f'news-{n}.png')).resize((sz, sz), Image.LANCZOS)
         prev.paste(im, ((i % cols) * cell + 10, (i // cols) * cell + 10), mask)
     prev.save(os.path.join(OUT, 'news-avatars-preview.png'), optimize=True)

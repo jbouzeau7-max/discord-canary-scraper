@@ -26,7 +26,8 @@ Variables d’environnement utiles :
 | `npm run mobile` | Versions mobiles |
 | `npm run mirrors` | Versions beta/alpha Android depuis APKMirror (navigateur) |
 | `npm run shop` | Boutique |
-| `npm run news` | Actus RSS |
+| `npm run news` | Actus RSS (monde, régions, foot, tech…) |
+| `npm run status` | Statut Discord (discordstatus.com) |
 | `npm test` | Tests unitaires |
 | `npm run lint` | ESLint |
 | `npm run verify` | check + lint + test |
@@ -40,7 +41,8 @@ Variables d’environnement utiles :
 - `src/lib/notify.js` + `webhook*.js` — notifications Discord
 - `src/lib/state.js` / `atomic.js` — persistance
 - `scripts/` — triggers Python, commit-state, utilitaires
-- `.github/workflows/` — jobs planifiés (scrape, news, shop, quests, mobile, pages…)
+- `src/discord_status.js` — incidents Discord en quasi temps réel (discordstatus.com)
+- `.github/workflows/` — jobs planifiés (scrape, news, status, shop, quests, mobile, pages…)
 
 ## Versions mobiles (stable / beta / alpha)
 

@@ -1,12 +1,21 @@
 /**
  * Actus générales → Discord webhook
  *
- * Catégories : monde · réseaux sociaux · football · iPhone & Android · Spotify ·
- *   jeux vidéo · cinéma & séries · F1 · basket/NBA · science & espace · crypto ·
- *   rap · IA · anime & manga · tennis · MMA & boxe · auto
+ * Catégories : monde (+ europe · amériques · asie · afrique · moyen-orient) ·
+ *   réseaux sociaux · football · iPhone & Android · Spotify · jeux vidéo ·
+ *   cinéma & séries · F1 · basket/NBA · science & espace · crypto · rap · IA ·
+ *   anime & manga · tennis · MMA & boxe · auto
  *   (filtrable : NEWS_CATEGORIES=foot,tech,gaming)
  * Sources : flux RSS publics uniquement — aucune API, aucun token.
- *   monde           : BBC World, Al Jazeera, France 24, Le Monde, Google News FR
+ *   monde           : BBC World, Al Jazeera, France 24, Le Monde, Guardian,
+ *                     DW, Euronews, Sky News, CNN, NYT, Courrier international,
+ *                     Le Figaro, 20 Minutes, Google News FR
+ *   europe          : BBC Europe, Guardian Europe, Google News FR
+ *   amériques       : BBC US & Canada, BBC Latin America, Guardian Americas,
+ *                     Google News FR
+ *   asie            : BBC Asia, Guardian Asia-Pacific, Google News FR
+ *   afrique         : BBC Africa, Guardian Africa, Google News FR
+ *   moyen-orient    : BBC Middle East, Guardian Middle East, Google News FR
  *   réseaux sociaux : TechCrunch Social, Google News FR
  *   football        : BBC Sport, Sky Sports, L'Équipe, RMC Sport, Google News FR
  *   iPhone & Android : iPhon.fr, Frandroid, 9to5Mac, 9to5Google
@@ -40,7 +49,7 @@ const SEEN_FILE = path.join(DATA, 'seen_news.json');
 const MAX_SEEN = 8000; // 17 catégories ≈ 1 700 clés actives par run
 
 // Anti-spam — plafonds par run (le workflow tourne toutes les 10 minutes)
-const MAX_PER_RUN = Number(process.env.NEWS_MAX_PER_RUN || 8);
+const MAX_PER_RUN = Number(process.env.NEWS_MAX_PER_RUN || 10);
 const MAX_PER_CATEGORY = Number(process.env.NEWS_MAX_PER_CATEGORY || 2);
 const MAX_PER_SOURCE = Number(process.env.NEWS_MAX_PER_SOURCE || 2);
 const MAX_AGE_HOURS = Number(process.env.NEWS_MAX_AGE_HOURS || 12);
@@ -54,6 +63,11 @@ const FUTURE_SLACK_MS = 2 * 3600 * 1000;
 
 const CATEGORY = {
   monde: { label: 'Monde', color: 0x5865f2, identity: 'newsMonde' },
+  europe: { label: 'Europe', color: 0x3b82f6, identity: 'newsEurope' },
+  ameriques: { label: 'Amériques', color: 0xf59e0b, identity: 'newsAmeriques' },
+  asie: { label: 'Asie & Océanie', color: 0x14b8a6, identity: 'newsAsie' },
+  afrique: { label: 'Afrique', color: 0xf97316, identity: 'newsAfrique' },
+  moyenorient: { label: 'Moyen-Orient', color: 0xeab308, identity: 'newsMoyenorient' },
   social: { label: 'Réseaux sociaux', color: 0xeb459e, identity: 'newsSocial' },
   foot: { label: 'Football', color: 0x57f287, identity: 'newsFoot' },
   tech: { label: 'iPhone & Android', color: 0x3498db, identity: 'newsTech' },
@@ -91,7 +105,38 @@ const SOURCES = [
   { id: 'aljazeera', cat: 'monde', name: 'Al Jazeera', url: 'https://www.aljazeera.com/xml/rss/all.xml' },
   { id: 'france24', cat: 'monde', name: 'France 24', url: 'https://www.france24.com/fr/rss' },
   { id: 'lemonde-intl', cat: 'monde', name: 'Le Monde', url: 'https://www.lemonde.fr/international/rss_full.xml' },
+  { id: 'guardian-world', cat: 'monde', name: 'The Guardian', url: 'https://www.theguardian.com/world/rss' },
+  { id: 'dw-world', cat: 'monde', name: 'DW', url: 'https://rss.dw.com/rdf/rss-en-world' },
+  { id: 'euronews', cat: 'monde', name: 'Euronews', url: 'https://www.euronews.com/rss?level=theme&name=news' },
+  { id: 'sky-world', cat: 'monde', name: 'Sky News', url: 'https://feeds.skynews.com/feeds/rss/world.xml' },
+  { id: 'cbs-world', cat: 'monde', name: 'CBS News', url: 'https://www.cbsnews.com/latest/rss/world' },
+  { id: 'npr-world', cat: 'monde', name: 'NPR', url: 'https://feeds.npr.org/1004/rss.xml' },
+  { id: 'nyt-world', cat: 'monde', name: 'The New York Times', url: 'https://rss.nytimes.com/services/xml/rss/nyt/World.xml' },
+  { id: 'courrier-intl', cat: 'monde', name: 'Courrier international', url: 'https://www.courrierinternational.com/feed/all/rss.xml' },
+  { id: 'figaro-intl', cat: 'monde', name: 'Le Figaro', url: 'https://www.lefigaro.fr/rss/figaro_international.xml' },
+  { id: '20minutes-monde', cat: 'monde', name: '20 Minutes', url: 'https://www.20minutes.fr/feeds/rss-monde.xml' },
   { id: 'gn-monde-fr', cat: 'monde', name: 'Google News', url: googleNews('actualités internationales', 'fr') },
+  // Europe
+  { id: 'bbc-europe', cat: 'europe', name: 'BBC News', url: 'https://feeds.bbci.co.uk/news/world/europe/rss.xml' },
+  { id: 'guardian-europe', cat: 'europe', name: 'The Guardian', url: 'https://www.theguardian.com/world/europe-news/rss' },
+  { id: 'gn-europe-fr', cat: 'europe', name: 'Google News', url: googleNews('Europe actualité', 'fr') },
+  // Amériques
+  { id: 'bbc-us-canada', cat: 'ameriques', name: 'BBC News', url: 'https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml' },
+  { id: 'bbc-latam', cat: 'ameriques', name: 'BBC News', url: 'https://feeds.bbci.co.uk/news/world/latin_america/rss.xml' },
+  { id: 'guardian-americas', cat: 'ameriques', name: 'The Guardian', url: 'https://www.theguardian.com/world/americas/rss' },
+  { id: 'gn-ameriques-fr', cat: 'ameriques', name: 'Google News', url: googleNews('Amériques actualité', 'fr') },
+  // Asie & Océanie
+  { id: 'bbc-asia', cat: 'asie', name: 'BBC News', url: 'https://feeds.bbci.co.uk/news/world/asia/rss.xml' },
+  { id: 'guardian-asia', cat: 'asie', name: 'The Guardian', url: 'https://www.theguardian.com/world/asia-pacific/rss' },
+  { id: 'gn-asie-fr', cat: 'asie', name: 'Google News', url: googleNews('Asie Océanie actualité', 'fr') },
+  // Afrique
+  { id: 'bbc-africa', cat: 'afrique', name: 'BBC News', url: 'https://feeds.bbci.co.uk/news/world/africa/rss.xml' },
+  { id: 'guardian-africa', cat: 'afrique', name: 'The Guardian', url: 'https://www.theguardian.com/world/africa/rss' },
+  { id: 'gn-afrique-fr', cat: 'afrique', name: 'Google News', url: googleNews('Afrique actualité', 'fr') },
+  // Moyen-Orient
+  { id: 'bbc-middle-east', cat: 'moyenorient', name: 'BBC News', url: 'https://feeds.bbci.co.uk/news/world/middle_east/rss.xml' },
+  { id: 'guardian-middle-east', cat: 'moyenorient', name: 'The Guardian', url: 'https://www.theguardian.com/world/middleeast/rss' },
+  { id: 'gn-moyenorient-fr', cat: 'moyenorient', name: 'Google News', url: googleNews('Moyen-Orient actualité', 'fr') },
   // Réseaux sociaux
   { id: 'tc-social', cat: 'social', name: 'TechCrunch', url: 'https://techcrunch.com/category/social/feed/' },
   { id: 'gn-social-fr', cat: 'social', name: 'Google News', url: googleNews('réseaux sociaux OR Instagram OR TikTok OR Snapchat OR WhatsApp', 'fr') },
@@ -190,10 +235,13 @@ const POLITICS_MONDE = [
   /\b(macron|trump|biden|poutine|putin|scholz|merkel)\b/i,
 ];
 
+// Catégories « actualité du monde » : la blocklist stricte s'y applique aussi.
+const WORLD_CATS = new Set(['monde', 'europe', 'ameriques', 'asie', 'afrique', 'moyenorient']);
+
 function isPolitical(title, desc, cat) {
   const text = (String(title || '') + ' ' + String(desc || '')).toLowerCase();
   for (const re of POLITICS_GLOBAL) if (re.test(text)) return true;
-  if (cat === 'monde') for (const re of POLITICS_MONDE) if (re.test(text)) return true;
+  if (WORLD_CATS.has(cat)) for (const re of POLITICS_MONDE) if (re.test(text)) return true;
   return false;
 }
 
@@ -791,6 +839,7 @@ if (require.main === module) {
 
 module.exports = {
   main,
+  WORLD_CATS,
   postWebhook,
   CATEGORY,
   SOURCES,
