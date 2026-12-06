@@ -28,7 +28,7 @@ const fs = require('fs-extra');
 const path = require('path');
 const { createHash } = require('crypto');
 const { sendWebhook, withComponentsUrl } = require('./lib/webhook');
-const { IS_COMPONENTS_V2_FLAG, textDisplay, container, mediaGalleryFromUrls, linkButton } = require('./lib/components_v2');
+const { IS_COMPONENTS_V2_FLAG, textDisplay, separator, container, linkButton } = require('./lib/components_v2');
 const { writeJsonAtomic } = require('./lib/atomic');
 const { fetchTextWithRetry } = require('./lib/http');
 const { DEFAULT_UA, trimRecent } = require('./lib/utils');
@@ -515,44 +515,198 @@ async function fetchAll(now, sources = activeSources(), fetcher = fetchSource) {
   return results.flat();
 }
 
-function escapeMd(t) {
-  return String(t || '').replace(/([\\*_`~|\[\]])/g, '\\$1');
+// — Rendu du message (Components V2) —
+
+const MAX_TITLE = 160;
+const MAX_SUMMARY = 300;
+const MAX_ALT = 1000;
+const MAX_BUTTON_URL = 512;
+const MAX_MEDIA_URL = 2048;
+
+const FALLBACK_CATEGORY = { label: 'Actu', color: 0x5865f2, identity: 'newsMonde' };
+
+function categoryOf(cat) {
+  return Object.prototype.hasOwnProperty.call(CATEGORY, cat) ? CATEGORY[cat] : FALLBACK_CATEGORY;
 }
 
-/** Message Components V2 : en-tête, titre cliquable, image, résumé, heure relative, bouton. */
-function buildComponents(it) {
-  const cat = CATEGORY[it.cat];
-  const title = it.title.length > 250 ? it.title.slice(0, 250) + '…' : it.title;
-  const unix = Math.floor(it.date / 1000);
-  const head = (it.breaking ? '🔴 **URGENT** · ' : '') + '**' + escapeMd(it.publisher || it.sourceName) + '** · ' + cat.label;
-  const inner = [textDisplay(head), textDisplay('### [' + escapeMd(title) + '](' + String(it.url).replace(/\(/g, '%28').replace(/\)/g, '%29') + ')')];
-  const gallery = it.image ? mediaGalleryFromUrls([it.image]) : null;
+/** Espaces (dont insécables et retours ligne) aplatis : une carte = des lignes nettes. */
+function collapseSpace(t) {
+  return String(t == null ? '' : t)
+    .replace(/[\s\u00a0\u202f]+/gu, ' ')
+    .trim();
+}
+
+/** Tronque proprement : pas de mot coupé, pas de paire de substituts cassée. */
+function clampText(text, max, ellipsis = '…') {
+  let s = typeof text === 'string' ? text : String(text == null ? '' : text);
+  s = typeof s.toWellFormed === 'function' ? s.toWellFormed() : s;
+  if (s.length <= max) return s;
+  if (max <= 0) return '';
+  let cut = s.slice(0, Math.max(1, max - ellipsis.length));
+  if (/[\uD800-\uDBFF]$/u.test(cut)) cut = cut.slice(0, -1);
+  cut = cut.replace(/[\s,;:.!?–—]+$/u, '');
+  if (!cut) cut = s.slice(0, Math.max(1, max - ellipsis.length));
+  return cut + ellipsis;
+}
+
+/** Résumé : coupe à la fin de phrase si possible, sinon au mot, avec « … ». */
+function summarize(text, max = MAX_SUMMARY) {
+  const s = collapseSpace(text);
+  if (s.length <= max) return s;
+  const window = s.slice(0, max + 1);
+  const at = Math.max(window.lastIndexOf('. '), window.lastIndexOf('! '), window.lastIndexOf('? '));
+  if (at >= Math.floor(max / 3)) return window.slice(0, at + 1);
+  return clampText(s, max);
+}
+
+/** Échappe le Markdown : caractères inline + marqueurs en début de ligne. */
+function escapeMd(t) {
+  return String(t == null ? '' : t)
+    .replace(/([\\*_`~|\[\]<>])/g, '\\$1')
+    .replace(/^([ \t]*)([>#])/gm, '$1\\$2')
+    .replace(/^([ \t]*)(\d+)([.)])(\s)/gm, '$1$2\\$3$4');
+}
+
+/** URL d'article acceptée par Discord (parenthèses encodées), sinon null. */
+function safeArticleUrl(url) {
+  if (typeof url !== 'string') return null;
+  const s = url.trim();
+  if (!s || s.length > 2048) return null;
+  if (/[\s<>"']/.test(s) || !/^https?:\/\//i.test(s)) return null;
+  return s.replace(/\(/g, '%28').replace(/\)/g, '%29');
+}
+
+/** URL d'image : http(s), sans espace ni chevron, hôte plausible. */
+function safeMediaUrl(url) {
+  if (typeof url !== 'string') return null;
+  const s = url.trim();
+  if (!s || s.length > MAX_MEDIA_URL) return null;
+  if (/[\s<>"']/.test(s) || !/^https?:\/\//i.test(s)) return null;
+  try {
+    const parsed = new URL(s);
+    if (!parsed.hostname) return null;
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
+function imageGallery(it, alt) {
+  const url = safeMediaUrl(it && it.image);
+  if (!url) return null;
+  const item = { media: { url } };
+  const description = clampText(collapseSpace(alt), MAX_ALT);
+  if (description) item.description = description;
+  return { type: 12, items: [item] };
+}
+
+function quoteBlock(text) {
+  return String(text)
+    .split('\n')
+    .map((line) => (line ? '> ' + line : '>'))
+    .join('\n');
+}
+
+function formatAlsoBy(alsoBy) {
+  if (!Array.isArray(alsoBy)) return [];
+  const out = [];
+  for (const name of alsoBy) {
+    const clean = collapseSpace(name);
+    if (!clean || out.includes(clean)) continue;
+    out.push(clean);
+    if (out.length >= 3) break;
+  }
+  return out;
+}
+
+/**
+ * Carte d'une actu : bandeau catégorie, titre cliquable, image plein cadre,
+ * résumé en citation, heure relative + provenances, bouton d'ouverture.
+ * options.stage : 'full' (défaut) · 'no-image' · 'minimal'.
+ */
+function buildComponents(it, options = {}) {
+  const stage = options.stage === 'no-image' || options.stage === 'minimal' ? options.stage : 'full';
+  const item = it && typeof it === 'object' ? it : {};
+  const cat = categoryOf(item.cat);
+
+  const url = safeArticleUrl(item.url);
+  const title = clampText(collapseSpace(item.title) || 'Actualité', MAX_TITLE);
+  const publisher = collapseSpace(item.publisher) || collapseSpace(item.sourceName);
+  const sourceName = collapseSpace(item.sourceName);
+
+  const inner = [];
+
+  const eyebrow = [cat.label.toUpperCase()];
+  if (item.breaking) eyebrow.unshift('URGENT');
+  if (publisher) eyebrow.push(escapeMd(clampText(publisher, 80)));
+  inner.push(textDisplay('-# ' + eyebrow.join(' · ')));
+
+  const heading = url
+    ? '## [' + escapeMd(title) + '](' + url + ')'
+    : '## ' + escapeMd(title);
+  inner.push(textDisplay(heading));
+
+  const gallery = stage === 'full' ? imageGallery(item, title) : null;
   if (gallery) inner.push(gallery);
-  if (it.desc) inner.push(textDisplay(escapeMd(it.desc)));
-  const more = it.alsoBy && it.alsoBy.length ? ' · aussi : ' + it.alsoBy.slice(0, 3).map(escapeMd).join(', ') : '';
-  const via = it.publisher && it.publisher !== it.sourceName ? ' · via ' + escapeMd(it.sourceName) : '';
-  inner.push(textDisplay('-# Publié <t:' + unix + ':R>' + via + more));
-  const cards = [container(inner, it.breaking ? 0xed4245 : cat.color)];
-  if (it.url.length <= 512) cards.push({ type: 1, components: [linkButton("Lire l'article", it.url)] });
+
+  const summary = stage === 'minimal' ? '' : summarize(item.desc);
+  if (summary) {
+    inner.push(separator(true, 1));
+    inner.push(textDisplay(quoteBlock(escapeMd(summary))));
+  }
+
+  const meta = [];
+  if (Number.isFinite(item.date)) meta.push('<t:' + Math.floor(item.date / 1000) + ':R>');
+  if (sourceName && sourceName !== publisher) meta.push('via ' + escapeMd(clampText(sourceName, 60)));
+  const also = formatAlsoBy(item.alsoBy);
+  if (also.length) meta.push('aussi : ' + also.map((n) => escapeMd(n)).join(', '));
+  if (meta.length) inner.push(textDisplay('-# ' + meta.join(' · ')));
+
+  const cards = [container(inner, item.breaking ? 0xed4245 : cat.color)];
+  if (url && url.length <= MAX_BUTTON_URL) {
+    cards.push({ type: 1, components: [linkButton("Lire l'article", url)] });
+  }
   return cards;
 }
 
-async function postWebhook(it) {
-  const cat = CATEGORY[it.cat];
-  const send = (components) =>
+function makeSender(it) {
+  const cat = categoryOf(it && it.cat);
+  return (components) =>
     sendWebhook(
       withComponentsUrl(WEBHOOK),
       { flags: IS_COMPONENTS_V2_FLAG, components },
-      { identity: cat.identity, label: 'news ' + it.cat, timeoutMs: 15000, minGapMs: 100 },
+      { identity: cat.identity, label: 'news ' + (it && it.cat), timeoutMs: 15000, minGapMs: 100 },
     );
-  let r = await send(buildComponents(it));
-  // Image refusée par Discord (400 sur le media) → renvoi sans image
-  if (!r.ok && r.status === 400 && it.image) {
-    console.warn('news 400 avec image — renvoi sans image');
-    r = await send(buildComponents({ ...it, image: null }));
+}
+
+/**
+ * Envoie la carte en repli progressif : complète → sans image → minimale.
+ * Un 400 isolé (image refusée, composant invalide) ne doit jamais perdre l'actu.
+ */
+async function postWebhook(it, send) {
+  const sendFn = typeof send === 'function' ? send : makeSender(it);
+  const stages = ['full'];
+  if (imageGallery(it, it && it.title)) stages.push('no-image');
+  stages.push('minimal');
+
+  let last = null;
+  for (const stage of stages) {
+    try {
+      last = await sendFn(buildComponents(it, { stage }), stage);
+    } catch (e) {
+      console.warn('webhook exception (' + stage + '):', String((e && e.message) || e).slice(0, 120));
+      return false;
+    }
+    if (last && last.ok) {
+      if (stage !== 'full') console.warn('news envoyée en repli (' + stage + ')');
+      console.log('webhook', last.status, (it && it.cat) || '?', String((it && it.title) || '').slice(0, 60));
+      return true;
+    }
+    const status = last && last.status;
+    if (status !== 400) return false;
+    console.warn('webhook 400 (' + stage + ') — repli suivant');
   }
-  console.log('webhook', r.status, it.cat, it.title.slice(0, 60));
-  return r.ok;
+  return false;
 }
 
 async function main() {
@@ -637,6 +791,7 @@ if (require.main === module) {
 
 module.exports = {
   main,
+  postWebhook,
   CATEGORY,
   SOURCES,
   activeSources,
