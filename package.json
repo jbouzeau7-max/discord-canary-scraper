@@ -19,6 +19,7 @@
     "shop": "node src/shop.js",
     "blog": "node src/blog_tracker.js",
     "news": "node src/news.js",
+    "status": "node src/discord_status.js",
     "check": "node scripts/check.js",
     "test": "node --test --test-concurrency=1 test/*.test.js",
     "lint": "eslint . --max-warnings=0",
