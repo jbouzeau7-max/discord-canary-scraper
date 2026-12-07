@@ -1,24 +1,24 @@
 {
   "format": 2,
-  "scrapedAt": "2026-12-06T10:29:19.333Z",
+  "scrapedAt": "2026-12-07T23:34:25.717Z",
   "sourceRepo": "https://github.com/Wumpus-Central/discord-mobile-datamining.git",
-  "sourceCommit": "15b2dc42",
-  "sourceCommitFull": "15b2dc423c28fe39447a2d1cb2402336916f6d08",
-  "sourceMessage": "358.7 (358207) runtime",
-  "build": "358.7 (358207)",
+  "sourceCommit": "8bd03b6a",
+  "sourceCommitFull": "8bd03b6a00f1cf57a11fedc19e0221880711aaf9",
+  "sourceMessage": "359.1 (359201) runtime",
+  "build": "359.1 (359201)",
   "experimentCount": 338,
-  "stringCount": 9951,
+  "stringCount": 9975,
   "routeCount": 1097,
   "lastDiff": {
     "experiments": {
-      "added": 0,
+      "added": 1,
       "modified": 0,
-      "removed": 0,
+      "removed": 1,
       "categoryChanged": 0
     },
     "strings": {
-      "added": 1,
-      "removed": 0
+      "added": 25,
+      "removed": 1
     },
     "routes": {
       "added": 0,
@@ -45,6 +45,7 @@
     "2026-06-bounties-shop-carousel",
     "2026-06-server-theme-apex-shadow",
     "2026-07-clips-game-events-on-player",
+    "2026-07-custom-typing-indicator",
     "2026-07-desktop-channel-tabs",
     "2026-07-nitro-acom-discounts",
     "2026-07-personal-widget",
@@ -2594,41 +2595,6 @@
         }
       },
       "file": "discord_app/modules/quests/experiments/index.tsx",
-      "source": "mobile_files"
-    },
-    {
-      "id": "2026-07-custom-typing-indicator",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "defaultConfig": {
-        "canSet": false,
-        "canView": false,
-        "entryPoint": null
-      },
-      "variations": {
-        "0": {
-          "canSet": false,
-          "canView": false,
-          "entryPoint": null
-        },
-        "1": {
-          "canSet": true,
-          "canView": true,
-          "entryPoint": "settings"
-        },
-        "2": {
-          "canSet": true,
-          "canView": true,
-          "entryPoint": "profile"
-        },
-        "3": {
-          "canSet": false,
-          "canView": true,
-          "entryPoint": null
-        }
-      },
-      "file": "discord_app/modules/custom_typing_indicator/CustomTypingIndicatorExperiment.tsx",
       "source": "mobile_files"
     },
     {
@@ -5933,6 +5899,25 @@
       "source": "mobile_files"
     },
     {
+      "id": "2026-11-redeemed-discount-from-api",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/premium/experiments/RedeemedDiscountFromApiExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
       "id": "2026-11-return-full-quest-status-in-decision",
       "kind": "user",
       "type": "user",
@@ -6667,6 +6652,7 @@
     "0aNQo9": "You’re in control. To compare your options for reducing unwanted interactions, [explore our feature guide]({helpArticle})",
     "0acM2Y": "{gameName} is available on multiple platforms. Pick the one best for you.",
     "0aydCN": "Welcome to $[{guildName}](guildNameHook)",
+    "0bB1fR": "Fixed",
     "0bK0B1": "Does not repeat",
     "0bU4FO": "{number, plural, one {# ignored user} other {# ignored users}} in this Stage",
     "0cCDKP": "Open App",
@@ -6692,6 +6678,7 @@
     "0l2EjL": "Allows members to pin or unpin any message in this channel.",
     "0lTLTv": "View Server Subscription Insights",
     "0lpCFG": "Allowed",
+    "0m7MEt": "In progress",
     "0mTJ3j": "Mutual Friends",
     "0morVD": "Boost Progress Bar",
     "0mvtKL": "Link",
@@ -6954,6 +6941,7 @@
     "2bfiLk": "No Results",
     "2bprXx": "By creating a server, you agree to Discord's **[Community Guidelines]({guidelinesURL})**.",
     "2cxQ7G": "$[**{user}**](userHook) created a thread $[**{target}**](targetHook)",
+    "2d7Mkg": "Hue",
     "2dThMM": "You must verify your identity by phone before you can send messages in this server.",
     "2dVCLl": "Send Nitro trials",
     "2dz2AL": "You now have $[balance](balanceHook) Orbs. That's enough Orbs to claim a $[profileDeco](profileDecoHook) from the Shop!",
@@ -7306,6 +7294,7 @@
     "4tSWQg": "Added to Favorites!",
     "4tVt6P": "Updating your Server Tag will require all of your members to manually reapply the tag to their profile. We do this to prevent abuse.",
     "4te8Ao": "self-improvement",
+    "4tgZFj": "Decrease saturation",
     "4uTwgO": "Last week",
     "4vb3/6": "Allows members to edit or remove custom emoji, stickers, and sounds in this server.",
     "4voaxZ": "Maps & Navigation",
@@ -7997,6 +7986,7 @@
     "9E74Dx": "Download an authenticator app",
     "9EQix0": "{numMembers} / {maxMemberLimit} member limit",
     "9FaEzi": "In a call",
+    "9FoDB/": "{index} of {total}. Double tap to focus",
     "9GPbsV": "Invites to this server are currently permanently disabled.",
     "9GpDYK": "Light grey",
     "9JceHN": "Learn More",
@@ -8726,6 +8716,7 @@
     "E6UmXa": "Blur added to mature sexual media",
     "E6yaM+": "Kosovo",
     "E76jz8": "An exclusive new role in that server",
+    "E7JBwL": "Screenshot {index}",
     "E7oO8u": "This post has been locked. Only moderators can send messages.",
     "E8CgCh": "{user} invited the channel to play {game}",
     "E8euSk": "Join on Xbox",
@@ -8975,6 +8966,7 @@
     "FdDTni": "website",
     "FdLNDK": "Joined {guildName}: {date}",
     "FdsI7l": "Developer Tools",
+    "Feh0EL": "Increase hue",
     "FfjF15": "Please make your message of {currentLength} characters shorter. We've set the limit at {maxLength} characters to be courteous to others.",
     "Fg/TNW": "Choose Color",
     "FhJ74j": "Nitro Credits apply automatically for the stated credit duration, either immediately or, if you have an active Nitro subscription, at the end of your current billing cycle.",
@@ -9441,6 +9433,7 @@
     "IVKcrB": "drawing",
     "IWkAq7": "Server boosting since {date, date, medium}",
     "IWntYg": "Slowmode is enabled. Members can send one message every {seconds, plural, one {# second} other {# seconds}}.",
+    "IXl42j": "Discord couldn't read what was shared. Try sharing it again.",
     "IZg0VQ": "has flagged a message in $[**{channelName}**](channelHook)",
     "Ia0ska": "Low (P3)",
     "IaYdtW": "Join Event",
@@ -9483,6 +9476,7 @@
     "IoLViw": "Sherbet Dreamsicle",
     "IpijXA": "This must be {minNum}-{maxNum} characters.",
     "IpoqqA": "Use the Discord desktop or web app to watch the video and earn {questReward}.",
+    "IprHdI": "{label}, {value}",
     "Ipxkog": "Nitro",
     "IqU818": "Burkina Faso",
     "IqlCSq": "Friends of Friends",
@@ -9796,6 +9790,7 @@
     "L/aQij": "Unable to upload storage diagnostics. Try again.",
     "L0K5ci": "Common",
     "L1yi/U": "Play for {count, plural, one {# Orb} other {# Orbs}}",
+    "L25KAJ": "Improved",
     "L2FyVq": "$[{username}](usernameHook) removed $[{otherUsername}](otherUsernameHook) from the group.",
     "L2hmYy": "Only **@mentions**",
     "L2nkMg": "learning",
@@ -9901,7 +9896,6 @@
     "LkKGZ2": "Monthly Price",
     "Lkp2fB": "Post contains a blocked message",
     "LktEtN": "Gif Saved",
-    "Ll40SK": "25MB",
     "Lm2nFc": "Select Friends",
     "LmYuHT": "Active activities in this channel: {activeActivities}",
     "Lmq+rj": "1 week",
@@ -10030,6 +10024,7 @@
     "Mb0AX6": "[{a}]({aOnClick}), [{b}]({bOnClick}) +{count, number} sent messages in game but haven't linked their Discord accounts yet.",
     "MbX5Hu": "All posts will be displayed by the specified option by default. Members will still be able to toggle between these options.",
     "Mbbwmo": "Lebanon",
+    "Mc6zVt": "New",
     "McIzwj": "You will have chat perks and a Boost discount **as soon as your payment processes.** We will send you an email as soon as it does",
     "MceZJ6": "{count, plural, one {# Team Fortress 2 item} other {# Team Fortress 2 items}} in inventory",
     "Me5lVK": "Voice privacy",
@@ -11119,6 +11114,7 @@
     "TGg/2k": "Your username is invalid or contains invalid characters. You must update your username before you can change other user settings.",
     "TGrUmi": "changed their status",
     "THExKa": "{username} unignored",
+    "THciW3": "Decrease brightness",
     "TI8qgg": "Share Trials",
     "TK6E1H": "With no color",
     "TKDIZg": "Posting to $[](channelHook)",
@@ -11442,6 +11438,7 @@
     "VPxzCd": "Ukraine",
     "VQKK5O": "System storage snapshot",
     "VQq92a": "your game",
+    "VRczbQ": "{count, plural, =0 {No mention suggestions} one {# mention suggestion available} other {# mention suggestions available}}",
     "VRh/QL": "Monaco",
     "VS14ga": "Must also be registered on Discord for longer than {min} minutes.",
     "VS6ey0": "Get notified when friends react to your messages.",
@@ -12478,6 +12475,7 @@
     "bzMn46": "Your Highest Score: {score, number}",
     "bzdtxI": "Iceland",
     "c+JVEB": "{numberOfBlockedUsers, plural, one {# blocked account} other {# blocked accounts}}",
+    "c+eVbX": "Choose a color",
     "c/k4SW": "They're not on your friends list. Click 'Confirm' below if you're sure you want to speak to them in a DM.",
     "c0m8bK": "A server template is an easy way to share your server setup and help anyone create a server instantly.When someone uses your server template link, they create a new server pre-filled with the same channels, roles, permissions, and settings as yours.",
     "c0oFDw": "Show games in autocomplete results",
@@ -12549,6 +12547,7 @@
     "cSgdvE": "Double tap to view profile",
     "cSyXJk": "When disabled, only moderators and the thread creator can add new members to this thread.",
     "cTQI5t": "Voice Privacy Code",
+    "cTVCIK": "Your client is out of date",
     "cTaRxF": "Oh no!",
     "cTbdgu": "Included in bundle",
     "cU0t1F": "user added to the group",
@@ -13662,6 +13661,7 @@
     "jZeaoW": "$[**{user}**](userHook) moved {count, plural, =1 {**a role**} other {**# roles**}}",
     "ja3kGS": "$[**{user}**](userHook) updated an invite $[**{target}**](targetHook)",
     "jaNpQH": "Do Not Disturb",
+    "jb6ad9": "Unable to share.",
     "jbIRBE": "Better than you",
     "jbV6MM": "Recent Mentions",
     "jbdHj3": "Update Scheduled Message",
@@ -13745,6 +13745,7 @@
     "kCN9i0": "This conversation may not be safe.",
     "kCdS4d": "Mint Apple",
     "kCt2zG": "Recent Servers",
+    "kEJnd+": "{index, number} of {total, number}",
     "kEfv89": "External Browser",
     "kEk9pr": "{size, number}KB",
     "kEqgr7": "Manage Threads",
@@ -13842,6 +13843,7 @@
     "kv8ULD": "Widget editing isn't available on mobile yet. Try the web or desktop app!",
     "kw8/Ec": "Have Questions?",
     "kwc8Us": "Chroma Glow",
+    "kweNBL": "Log in to Discord to share.",
     "kwmYkt": "Message forwarded!",
     "kwyWNX": "Cannot reopen post",
     "kz2Av3": "Please enter at least one keyword or one regex pattern.",
@@ -13850,6 +13852,7 @@
     "kzToEh": "Most satisfying game mechanic?",
     "l+LQ33": "Finance",
     "l0gNlp": "Oops! We encountered an error when trying to kick that user.",
+    "l0mChp": "Saturation and brightness",
     "l1Jc1n": "Sharing roles with {numSharedRoleMembers} other members",
     "l1dkSD": "Announcement Channel",
     "l1jCM/": "Completed on {date}",
@@ -13926,6 +13929,7 @@
     "lRPRwS": "Remove Item from Home",
     "lRX1nz": "Set the status to **Active**",
     "lS/PDL": "Cuba",
+    "lS0xTe": "Thumbnail preview",
     "lSLMaU": "Log out",
     "lSWVTM": "Confirm you're an adult to speak",
     "lT0ZNS": "Create exclusive perks and digital products on Discord",
@@ -13968,6 +13972,7 @@
     "lkm/a8": "They can interact with you in GDMs and servers",
     "llTkqr": "Your message could not be delivered. Send a friend request first and start the conversation once they've accepted.\n\nHere is the full list of reasons why your message could not be delivered: {helpUrl}",
     "lm1UKt": "Resend Verification Email",
+    "lmPwG5": "Increase brightness",
     "lpNrPu": "Discord Nitro",
     "lprV7V": "Server Notification Settings",
     "lqK//z": "Nevermind, I'll keep it",
@@ -15643,6 +15648,7 @@
     "wKknJ0": "You're now logged in on your other device.",
     "wKxADe": "A new code is generated when people join or leave this call. [Learn more about end-to-end encryption.]({helpArticle})",
     "wKy7MA": "I have an invite link",
+    "wKyPGI": "Decrease hue",
     "wM7uRI": "Search Channels",
     "wMWyci": "Favorites",
     "wN1Cw6": "Guatemala",
@@ -15738,6 +15744,7 @@
     "x/ERbV": "Chart",
     "x/FIRX": "Rolling...",
     "x0bFvn": "Your {subscriptionName} Price Is Changing",
+    "x18RUs": "Your issue might already be fixed. Please refresh your client to get the latest update and confirm before submitting a report.",
     "x1UXGR": "Game has ended. Start a new one?",
     "x25mZR": "You have a pending boost cancellation. You have to uncancel it before buying boosts.",
     "x2CN/Z": "[{username}]({usernameOnClick}) removed a deleted application. See our [help center]({helpCenterLink}) for more info.",
@@ -15823,6 +15830,7 @@
     "xUeO0j": "Congrats on the {gameName} run, keep playing to unlock the next reward.",
     "xUqheM": "Deauthorize",
     "xV9hVh": "Server Folder",
+    "xVq7HE": "Clear {label}",
     "xVrb6z": "basketball",
     "xXb78j": "You've Boosted this server {numSubscriptions, plural, one {# time} other {# times!}}",
     "xYXsr6": "Confirm your age",
@@ -16059,6 +16067,7 @@
     "zBcKoA": "{a} and {b} are currently speaking",
     "zBoHlf": "Copy Message ID",
     "zBpoc7": "Something went wrong! Please try again later.",
+    "zCUVwC": "Increase saturation",
     "zDGAfl": "Scan the QR Code to add **{name}** as a friend",
     "zE/nMU": "Diamond badge",
     "zFKbrF": "24 Hours",
