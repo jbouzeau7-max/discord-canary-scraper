@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-07T22-23-48-926Z_688957_ufzuks",
-  "buildNumber": "688957",
-  "scrapedAt": "2026-12-07T22:23:48.926Z",
+  "runId": "2026-12-07T22-25-57-819Z_688966_4n7nah",
+  "buildNumber": "688966",
+  "scrapedAt": "2026-12-07T22:25:57.819Z",
   "totals": {
-    "all": 395
+    "all": 396
   },
   "experiments": [
     {
@@ -9267,6 +9267,23 @@
         }
       },
       "variationCount": 2,
+      "source": "discord"
+    },
+    {
+      "id": "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "variationCount": 1,
       "source": "discord"
     },
     {

@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-07T22-23-48-926Z_688957_ufzuks",
-  "buildNumber": "688957",
-  "updatedAt": "2026-12-07T22:23:48.926Z",
-  "count": 395,
+  "runId": "2026-12-07T22-25-57-819Z_688966_4n7nah",
+  "buildNumber": "688966",
+  "updatedAt": "2026-12-07T22:25:57.819Z",
+  "count": 396,
   "data": {
     "2021-02_staff_qc_debugging": {
       "id": "2021-02_staff_qc_debugging",
@@ -8702,6 +8702,25 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "2ea3dc4530ec4bf3b6e677ec76964e8b36b2a1ed5bfb885d89140787361ca9b9"
+    },
+    "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal": {
+      "id": "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 1,
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "defaultConfig": {
+        "enabled": false
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "72bd4b538f52ce73dc74e8622aa7c6936b19fbcbc376efe093526fb3760317ad"
     },
     "2026-12-desktop-channel-tabs": {
       "id": "2026-12-desktop-channel-tabs",
