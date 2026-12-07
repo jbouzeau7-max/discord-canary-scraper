@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-07T16-21-08-232Z_688387_tlyx2l",
-  "buildNumber": "688387",
-  "updatedAt": "2026-12-07T16:21:08.232Z",
-  "count": 394,
+  "runId": "2026-12-07T16-46-25-880Z_688401_ovka5c",
+  "buildNumber": "688401",
+  "updatedAt": "2026-12-07T16:46:25.880Z",
+  "count": 395,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -18066,6 +18066,52 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "af27d52cde00d4de0d43242e8da85595e49419948c0796c22bed360e68f61dda"
+    },
+    {
+      "id": "2026-11-gifting-post-purchase-modal",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 1,
+      "raw": {
+        "id": "2026-11-gifting-post-purchase-modal",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "enabled": false
+        },
+        "variations": {
+          "1": {
+            "enabled": true
+          }
+        },
+        "variationCount": 1,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "2db15defa6404af7daeff2f639ba166e9062c73cd320af16dc286a32ad0370f4"
     },
     {
       "id": "2026-11-holiday-ringtone",

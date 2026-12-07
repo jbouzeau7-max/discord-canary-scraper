@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-07T16-21-08-232Z_688387_tlyx2l",
-  "buildNumber": "688387",
-  "scrapedAt": "2026-12-07T16:21:08.232Z",
+  "runId": "2026-12-07T16-46-25-880Z_688401_ovka5c",
+  "buildNumber": "688401",
+  "scrapedAt": "2026-12-07T16:46:25.880Z",
   "totals": {
-    "all": 394,
+    "all": 395,
     "legacy": 24,
-    "apex": 370
+    "apex": 371
   },
   "experiments": [
     {
@@ -8035,6 +8035,23 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "af27d52cde00d4de0d43242e8da85595e49419948c0796c22bed360e68f61dda"
+    },
+    {
+      "id": "2026-11-gifting-post-purchase-modal",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "variationCount": 1,
+      "source": "discord"
     },
     {
       "id": "2026-11-holiday-ringtone",
