@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-07T23:34:07.158Z",
+  "scrapedAt": "2026-12-07T23:41:04.884Z",
   "channels": [
     {
       "platform": "ios",
@@ -44,7 +44,7 @@
       "source": "discord_ota_manifest",
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
-      "checkedAt": "2026-12-07T23:34:07.158Z",
+      "checkedAt": "2026-12-07T23:41:04.884Z",
       "artwork": null
     },
     {
@@ -58,7 +58,7 @@
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
       "note": "Track-labeled on apkmirror",
-      "checkedAt": "2026-12-07T23:34:07.158Z",
+      "checkedAt": "2026-12-07T23:41:04.884Z",
       "artwork": null
     },
     {
@@ -72,7 +72,7 @@
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
       "note": "Track-labeled on datamining_commits",
-      "checkedAt": "2026-12-07T23:34:07.158Z",
+      "checkedAt": "2026-12-07T23:41:04.884Z",
       "artwork": null
     }
   ],
@@ -143,12 +143,6 @@
         "build": "114274",
         "commit": "f0bfb42d275d901867fcab83a1e4c136339df154",
         "releaseName": null
-      },
-      {
-        "version": "346.0",
-        "build": "114113",
-        "commit": "ae0014cb3ae98c705e5608e533aea89f01fd9db3",
-        "releaseName": null
       }
     ],
     "android": [
@@ -217,18 +211,12 @@
         "build": "34701200449686",
         "commit": "7064a0dd81579fec1192be85c906759902a70e09",
         "releaseName": "discord_android@347.12.449686-0+34701200449686"
-      },
-      {
-        "version": "346.13",
-        "build": "34601300444005",
-        "commit": "1f9a897535599a0596f0000fcdafc07592930161",
-        "releaseName": "discord_android@346.13.444005-0+34601300444005"
       }
     ]
   },
   "sources": {
     "externalFallback": true,
-    "externalFallbackDate": "2026-12-06T10:29:00.154Z",
+    "externalFallbackDate": "2026-12-07T23:34:07.158Z",
     "dataminingCommits": true,
     "androidTrackVersions": {
       "beta": [],
@@ -513,7 +501,7 @@
       "build": "35301100485321"
     }
   ],
-  "previousScrapedAt": "2026-12-07T23:27:29.437Z",
+  "previousScrapedAt": "2026-12-07T23:34:07.158Z",
   "notifiedFingerprints": [
     "android|stable|353.11|35301100485321",
     "android|alpha|355.5",
@@ -551,15 +539,7 @@
     "android|beta|355.6",
     "android|alpha|359.1"
   ],
-  "changes": [
-    {
-      "type": "updated",
-      "key": "android/alpha",
-      "from": "358.7",
-      "to": "359.1",
-      "build": null
-    }
-  ],
+  "changes": [],
   "paused": false,
   "notifyOk": true
 }
