@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-07T23-15-25-051Z_689048_k7c9y4",
-  "buildNumber": "689048",
-  "updatedAt": "2026-12-07T23:15:25.051Z",
-  "count": 395,
+  "runId": "2026-12-07T23-17-32-668Z_689061_9e3hnh",
+  "buildNumber": "689061",
+  "updatedAt": "2026-12-07T23:17:32.668Z",
+  "count": 396,
   "data": {
     "2021-02_staff_qc_debugging": {
       "id": "2021-02_staff_qc_debugging",
@@ -8583,6 +8583,25 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "0db04650f5fc1634ee7bcc2cddd6ba95cb8465d671a22e3ef12f45aad938445a"
+    },
+    "2026-12-age-verification-rate-limit-ux": {
+      "id": "2026-12-age-verification-rate-limit-ux",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 1,
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "defaultConfig": {
+        "enabled": false
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "ed61cfbddbccb080596ed924340222f7123050b708a24673cf70673b42507159"
     },
     "2026-12-amp-up-your-profile-negative-test": {
       "id": "2026-12-amp-up-your-profile-negative-test",

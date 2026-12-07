@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-07T23-15-25-051Z_689048_k7c9y4",
-  "buildNumber": "689048",
-  "updatedAt": "2026-12-07T23:15:25.051Z",
-  "count": 395,
+  "runId": "2026-12-07T23-17-32-668Z_689061_9e3hnh",
+  "buildNumber": "689061",
+  "updatedAt": "2026-12-07T23:17:32.668Z",
+  "count": 396,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -20369,6 +20369,52 @@
         "value": null
       },
       "fingerprint": "0db04650f5fc1634ee7bcc2cddd6ba95cb8465d671a22e3ef12f45aad938445a"
+    },
+    {
+      "id": "2026-12-age-verification-rate-limit-ux",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 1,
+      "raw": {
+        "id": "2026-12-age-verification-rate-limit-ux",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "enabled": false
+        },
+        "variations": {
+          "1": {
+            "enabled": true
+          }
+        },
+        "variationCount": 1,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "ed61cfbddbccb080596ed924340222f7123050b708a24673cf70673b42507159"
     },
     {
       "id": "2026-12-amp-up-your-profile-negative-test",

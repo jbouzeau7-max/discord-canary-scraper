@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-07T23-15-25-051Z_689048_k7c9y4",
-  "buildNumber": "689048",
-  "scrapedAt": "2026-12-07T23:15:25.051Z",
+  "runId": "2026-12-07T23-17-32-668Z_689061_9e3hnh",
+  "buildNumber": "689061",
+  "scrapedAt": "2026-12-07T23:17:32.668Z",
   "totals": {
-    "all": 395
+    "all": 396
   },
   "experiments": [
     {
@@ -9156,6 +9156,23 @@
         }
       },
       "variationCount": 3,
+      "source": "discord"
+    },
+    {
+      "id": "2026-12-age-verification-rate-limit-ux",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "variationCount": 1,
       "source": "discord"
     },
     {
