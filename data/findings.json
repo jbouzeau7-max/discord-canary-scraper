@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-07T21-48-09-661Z_688884_883cn6",
-  "buildNumber": "688884",
-  "scrapedAt": "2026-12-07T21:48:09.661Z",
+  "runId": "2026-12-07T21-56-46-180Z_688906_qv8u7s",
+  "buildNumber": "688906",
+  "scrapedAt": "2026-12-07T21:56:46.180Z",
   "totals": {
-    "all": 393
+    "all": 395
   },
   "experiments": [
     {
@@ -933,6 +933,26 @@
         }
       },
       "variationCount": 1,
+      "source": "discord"
+    },
+    {
+      "id": "2025-12-katsudon",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "variationCount": 2,
       "source": "discord"
     },
     {
@@ -8661,6 +8681,26 @@
         }
       },
       "variationCount": 1,
+      "source": "discord"
+    },
+    {
+      "id": "2026-11-redeemed-discount-from-api",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "variationCount": 2,
       "source": "discord"
     },
     {

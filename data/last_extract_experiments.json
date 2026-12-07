@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-07T21-48-09-661Z_688884_883cn6",
-  "buildNumber": "688884",
-  "updatedAt": "2026-12-07T21:48:09.661Z",
-  "count": 393,
+  "runId": "2026-12-07T21-56-46-180Z_688906_qv8u7s",
+  "buildNumber": "688906",
+  "updatedAt": "2026-12-07T21:56:46.180Z",
+  "count": 395,
   "data": {
     "2021-02_staff_qc_debugging": {
       "id": "2021-02_staff_qc_debugging",
@@ -874,6 +874,28 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "2d96cb0b6465fcf98e32d3c49f52314a642bf86f3b065360a05e4aaf163099b0"
+    },
+    "2025-12-katsudon": {
+      "id": "2025-12-katsudon",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 2,
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "defaultConfig": {
+        "enabled": false
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "0902507f85f45ef6e8fbd0e1371aa24d838c1a0c54eabc5c1aa9f9734d03ea3a"
     },
     "2025-12-proportional-vad-indicator": {
       "id": "2025-12-proportional-vad-indicator",
@@ -8170,6 +8192,28 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "ea2be152278b6b5f63b6c1752105c5025dab07ba6ae50306583dd769de933d70"
+    },
+    "2026-11-redeemed-discount-from-api": {
+      "id": "2026-11-redeemed-discount-from-api",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 2,
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "defaultConfig": {
+        "enabled": false
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "8e4a684e0aa115aea41c9a8d627b94293afb93df0a35d32568cfb2e439627020"
     },
     "2026-11-return-full-quest-status-in-decision": {
       "id": "2026-11-return-full-quest-status-in-decision",
