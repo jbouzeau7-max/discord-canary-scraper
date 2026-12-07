@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-07T17:38:09.662Z",
+ "generatedAt": "2026-12-07T18:46:51.201Z",
  "semantics": "couverture de l'espace de buckets (gist agnonotdev) — ni une proportion d'utilisateurs, ni une mesure d'accès réel ; multi-populations = couverture projetée non pondérée",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "updatedAt": "2026-12-07T17:37:10Z",
-  "revision": "8ce52120c78301e747385afb4b519c34a3de9c58"
+  "updatedAt": "2026-12-07T18:46:27Z",
+  "revision": "203e7a51f3e39f0959a55467b990e537aaa9645d"
  },
  "stats": {
-  "total": 1104,
-  "user": 373,
+  "total": 1105,
+  "user": 374,
   "userData": 200,
   "guild": 40,
   "unclassified": 691,
-  "noData": 264
+  "noData": 265
  },
  "experiments": [
   {
@@ -1564,15 +1564,19 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 0,
+   "treatmentPct": 15,
    "projectedTreatmentPct": null,
-   "controlPct": 30,
+   "controlPct": 15,
    "notEligiblePct": 0,
    "unassignedPct": 70,
    "byVariant": {
     "0": {
-     "pct": 30,
+     "pct": 15,
      "role": "control"
+    },
+    "1": {
+     "pct": 15,
+     "role": "treatment"
     }
    }
   },
@@ -2497,14 +2501,14 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 30,
+   "treatmentPct": 50,
    "projectedTreatmentPct": null,
    "controlPct": 0,
    "notEligiblePct": 0,
-   "unassignedPct": 70,
+   "unassignedPct": 50,
    "byVariant": {
     "1": {
-     "pct": 30,
+     "pct": 50,
      "role": "treatment"
     }
    }
@@ -2607,6 +2611,31 @@
    "notEligiblePct": null,
    "unassignedPct": null,
    "byVariant": {}
+  },
+  {
+   "id": "2026-10-android-call-wifi-lock",
+   "title": "2026-10-android-call-wifi-lock",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 10,
+   "projectedTreatmentPct": null,
+   "controlPct": 10,
+   "notEligiblePct": 0,
+   "unassignedPct": 80,
+   "byVariant": {
+    "0": {
+     "pct": 10,
+     "role": "control"
+    },
+    "1": {
+     "pct": 10,
+     "role": "treatment"
+    }
+   }
   },
   {
    "id": "2026-09-youtube-3p-nagbar",
@@ -3558,18 +3587,18 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 25,
+   "treatmentPct": 37.5,
    "projectedTreatmentPct": null,
-   "controlPct": 25,
+   "controlPct": 37.5,
    "notEligiblePct": 0,
-   "unassignedPct": 50,
+   "unassignedPct": 25,
    "byVariant": {
     "0": {
-     "pct": 25,
+     "pct": 37.5,
      "role": "control"
     },
     "1": {
-     "pct": 25,
+     "pct": 37.5,
      "role": "treatment"
     }
    }
@@ -3640,14 +3669,14 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 35,
+   "treatmentPct": 50,
    "projectedTreatmentPct": null,
    "controlPct": 0,
    "notEligiblePct": 0,
-   "unassignedPct": 65,
+   "unassignedPct": 50,
    "byVariant": {
     "1": {
-     "pct": 35,
+     "pct": 50,
      "role": "treatment"
     }
    }
@@ -4188,22 +4217,19 @@
    "id": "2026-08-profile-embed-rendering",
    "title": "2026-08-profile-embed-rendering",
    "type": "user",
-   "hasData": true,
-   "totalsAvailable": true,
+   "hasData": false,
+   "totalsAvailable": false,
    "ambiguous": false,
    "projected": false,
-   "flags": [],
-   "treatmentPct": 100,
+   "flags": [
+    "no_data"
+   ],
+   "treatmentPct": null,
    "projectedTreatmentPct": null,
-   "controlPct": 0,
-   "notEligiblePct": 0,
-   "unassignedPct": 0,
-   "byVariant": {
-    "1": {
-     "pct": 100,
-     "role": "treatment"
-    }
-   }
+   "controlPct": null,
+   "notEligiblePct": null,
+   "unassignedPct": null,
+   "byVariant": {}
   },
   {
    "id": "2026-08-no-fill-logging",

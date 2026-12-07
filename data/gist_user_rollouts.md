@@ -1,10 +1,10 @@
 # Rollouts user — couverture gist (v1)
 
-> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-07 18:25 UTC
+> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-07 18:46 UTC
 
 **Sémantique** : couvertures calculées exactement à partir des plages fournies par la source (0-10000), à 0,01 point près. Totaux par rôle = UNION des plages (un bucket appartient à un rôle s'il tombe dans l'union de ses plages). Quand la structure révèle plusieurs populations aplaties (drapeau `multi_population`) ou des rôles conflictuels/inconnus, l'agrégation est indéterminée (poids des populations absents du gist) : totaux principaux indisponibles, l'union est montrée en métrique secondaire étiquetée « projetée » (non pondérée). L'absence du drapeau ne prouve PAS une population unique — le gist n'en garde pas les frontières. Cohérent avec notre décodage wire apex (mêmes plages → mêmes nombres). Ce n'est ni une estimation statistique, ni la proportion de vrais utilisateurs éligibles, ni une mesure d'accès réel. Les expériences `guild` sont exclues (mesurées à part par le décodage wire apex).
 
-**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision 8ce52120 · MAJ 2026-12-07T17:37:10Z · 1104 expériences au catalogue (373 user dont 200 avec données, 40 guild, 691 type inconnu, 264 sans données)
+**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision 203e7a51 · MAJ 2026-12-07T18:46:27Z · 1105 expériences au catalogue (374 user dont 200 avec données, 40 guild, 691 type inconnu, 265 sans données)
 
 ⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-desktop-channel-tabs, 2026-12-word-count-upsell-brand-refresh, 2026-11-android-nitro-gift-orders, 2026-11-return-full-quest-status-in-decision, 2026-11-video-background-tile-brand-refresh, 2026-11-super-react-upsell-brand-refresh, 2026-11-subscription-management-settings-brand-refresh, 2026-11-server-cap-upsell-brand-refresh, 2026-11-nitro-trials-brand-refresh, 2026-11-quest-home-hero-shared-ad-refresh…
 
@@ -71,7 +71,7 @@
 | 2026-10-nitro-home-badge-directory | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-mobile-timestamp-updating | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
 | 2026-10-mobile-rtc-v2 | **30,00 %** | 15,00 % | 0,00 % | 55,00 % | — |
-| 2026-10-mobile-media-playback | **0,00 %** | 30,00 % | 0,00 % | 70,00 % | — |
+| 2026-10-mobile-media-playback | **15,00 %** | 15,00 % | 0,00 % | 70,00 % | — |
 | 2026-10-media-viewer-video-perf-android | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
 | 2026-10-media-viewer-improvements | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
 | 2026-10-media-viewer-entrance-jank | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
@@ -102,10 +102,11 @@
 | 2026-10-badges-unread-state | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-badge-directory-updates | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-avx512-entropy-histogram | **15,00 %** | 15,00 % | 0,00 % | 70,00 % | — |
-| 2026-10-app-store-consent-reinstate-endpoint | **30,00 %** | 0,00 % | 0,00 % | 70,00 % | — |
+| 2026-10-app-store-consent-reinstate-endpoint | **50,00 %** | 0,00 % | 0,00 % | 50,00 % | — |
 | 2026-10-animated-shop-bundle-previews | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-android-stop-and-pause-video | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-android-seamless-pip | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
+| 2026-10-android-call-wifi-lock | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
 | 2026-09-youtube-3p-nagbar | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-09-youtube-3p | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-09-web-sticker-picker-upsell-restyle | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -135,9 +136,9 @@
 | 2026-09-mobile-nitro-orbs-delivered-modal | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-09-ios-anchored-chat-scroller | **11,50 %** | 11,50 % | 0,00 % | 77,00 % | — |
 | 2026-09-invite-accept-age-group-errors | **30,00 %** | 0,00 % | 0,00 % | 70,00 % | — |
-| 2026-09-improved-mobile-shop-loading | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
+| 2026-09-improved-mobile-shop-loading | **37,50 %** | 37,50 % | 0,00 % | 25,00 % | — |
 | 2026-09-hexagon-campaign-client | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
-| 2026-09-game-search-row | **35,00 %** | 0,00 % | 0,00 % | 65,00 % | — |
+| 2026-09-game-search-row | **50,00 %** | 0,00 % | 0,00 % | 50,00 % | — |
 | 2026-09-game-profiles-v3-communities-tab | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-09-friends-sidebar | **5,00 %** | 5,00 % | 0,00 % | 90,00 % | — |
 | 2026-09-edit-profile-collectibles-ordering | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -154,7 +155,6 @@
 | 2026-08-shop-standalone-pdp-mobile | **15,00 %** | 15,00 % | 0,00 % | 70,00 % | — |
 | 2026-08-rive-web-perf | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-08-profile-embed-share-button | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
-| 2026-08-profile-embed-rendering | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-08-no-fill-logging | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-08-mark-channel-unread | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
 | 2026-08-find-coded-links-regex | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -691,7 +691,8 @@
 - Variant 2 (treatment) : 15,00 % · plages 2000 – 3000 , 4000 – 4500
 
 ### 2026-10-mobile-media-playback
-- Variant 0 (control) : 30,00 % · plages 0 – 3000
+- Variant 0 (control) : 15,00 % · plages 0 – 1500
+- Variant 1 (treatment) : 15,00 % · plages 1500 – 3000
 
 ### 2026-10-media-viewer-video-perf-android
 - Variant 0 (control) : 10,00 % · plages 0 – 100 , 200 – 600 , 1000 – 1500
@@ -805,7 +806,7 @@
 - Variant 1 (treatment) : 15,00 % · plages 500 – 1000 , 2000 – 3000
 
 ### 2026-10-app-store-consent-reinstate-endpoint
-- Variant 1 (treatment) : 30,00 % · plages 0 – 3000
+- Variant 1 (treatment) : 50,00 % · plages 0 – 5000
 
 ### 2026-10-animated-shop-bundle-previews
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
@@ -815,6 +816,10 @@
 
 ### 2026-10-android-seamless-pip
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
+
+### 2026-10-android-call-wifi-lock
+- Variant 0 (control) : 10,00 % · plages 0 – 1000
+- Variant 1 (treatment) : 10,00 % · plages 1000 – 2000
 
 ### 2026-09-youtube-3p-nagbar
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
@@ -915,14 +920,14 @@
 - Variant 1 (treatment) : 30,00 % · plages 0 – 3000
 
 ### 2026-09-improved-mobile-shop-loading
-- Variant 0 (control) : 25,00 % · plages 0 – 250 , 500 – 750 , 1000 – 1500 , 2000 – 3000 , 4000 – 4500
-- Variant 1 (treatment) : 25,00 % · plages 250 – 500 , 750 – 1000 , 1500 – 2000 , 3000 – 4000 , 4500 – 5000
+- Variant 0 (control) : 37,50 % · plages 0 – 250 , 500 – 750 , 1000 – 1500 , 2000 – 3000 , 4000 – 4500 , 5000 – 6250
+- Variant 1 (treatment) : 37,50 % · plages 250 – 500 , 750 – 1000 , 1500 – 2000 , 3000 – 4000 , 4500 – 5000 , 6250 – 7500
 
 ### 2026-09-hexagon-campaign-client
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-09-game-search-row
-- Variant 1 (treatment) : 35,00 % · plages 1000 – 2000 , 3500 – 6000
+- Variant 1 (treatment) : 50,00 % · plages 1000 – 2000 , 3500 – 7500
 
 ### 2026-09-game-profiles-v3-communities-tab
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
@@ -974,9 +979,6 @@
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-08-profile-embed-share-button
-- Variant 1 (treatment) : 100,00 % · plages 0 – 10000
-
-### 2026-08-profile-embed-rendering
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-08-no-fill-logging

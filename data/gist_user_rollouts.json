@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261207T182546_gist",
- "scrapedAt": "2026-12-07T18:25:46.034Z",
+ "runId": "20261207T184651_gist",
+ "scrapedAt": "2026-12-07T18:46:51.186Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/14f98be63aa19491f57d5894ab0565e5d9119103/rollouts-tag.json",
-  "updatedAt": "2026-12-07T17:37:10Z",
-  "revision": "8ce52120c78301e747385afb4b519c34a3de9c58",
-  "fetchedAt": "2026-12-07T18:25:46.034Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/ce24b5d11d70a6604f49a7587ec314bae25398b3/rollouts-tag.json",
+  "updatedAt": "2026-12-07T18:46:27Z",
+  "revision": "203e7a51f3e39f0959a55467b990e537aaa9645d",
+  "fetchedAt": "2026-12-07T18:46:51.186Z",
   "fallback": false,
   "rawFallback": false,
   "canonicalId": null
@@ -55,6 +55,9 @@
    "2026-11-soundboard-upsells-brand-refresh",
    "2026-11-mobile-did-background-app-native",
    "2026-11-screen-share-dtx",
+   "2026-10-mobile-media-playback",
+   "2026-10-app-store-consent-reinstate-endpoint",
+   "2026-10-android-call-wifi-lock",
    "2026-10-summary-reminder-notif-re-revival",
    "2026-10-orbchievements-mobile",
    "2026-10-android-mobile-onboarding-friction-negative-test",
@@ -65,7 +68,6 @@
    "2026-10-maple-syrup-3",
    "2026-10-maple-syrup-1",
    "2026-10-maple-syrup-2",
-   "2026-10-mobile-media-playback",
    "2026-10-shop-twelve-days-promo",
    "2026-10-mobile-timestamp-updating",
    "2026-10-user-profile-mobile-save-prompt",
@@ -73,7 +75,6 @@
    "2026-10-game-profiles-v3-communities-tab-mobile",
    "2026-10-nitro-settings-marketing-page-refresh",
    "2026-10-soundboard-new-sounds-badge",
-   "2026-10-app-store-consent-reinstate-endpoint",
    "2026-10-mobile-rtc-v2",
    "2026-10-fix-soundboard-muting-iconography",
    "2026-10-interest-picker",
@@ -109,6 +110,7 @@
    "2026-10-android-stop-and-pause-video",
    "2026-10-android-fastimage-apng",
    "2026-09-improved-mobile-shop-loading",
+   "2026-09-game-search-row",
    "2026-09-voice-server-update-immediate-mobile",
    "2026-09-mobile-roadblock-offer-cta",
    "2026-09-quest-home-bounties-feature-gate",
@@ -129,11 +131,11 @@
    "2026-09-guild-spaces",
    "2026-09-hexagon-campaign-client",
    "2026-09-safety-warning-age-text",
-   "2026-09-game-search-row",
    "2026-09-ios-anchored-chat-scroller",
    "2026-09-silp-desktop-app-upsell",
    "2026-09-game-profiles-v3-communities-tab",
    "2026-09-friends-sidebar",
+   "2026-08-profile-embed-rendering",
    "2026-08-web-filter-tag-group-migration",
    "2026-08-shop-standalone-pdp-mobile",
    "2026-08-social-layer-storefront-mobile-embed",
@@ -159,12 +161,12 @@
   ]
  },
  "stats": {
-  "total": 1104,
-  "user": 373,
+  "total": 1105,
+  "user": 374,
   "userData": 200,
   "guild": 40,
   "unclassified": 691,
-  "noData": 264
+  "noData": 265
  },
  "acknowledged": {
   "2026-11-soundboard-upsells-brand-refresh": {
@@ -1882,17 +1884,17 @@
    }
   },
   "2026-09-game-search-row": {
-   "key": "504eb145e94c0376",
+   "key": "d13e4a8828a7ed76",
    "hasData": true,
    "sig": "1:treatment",
    "byVariant": {
     "1": {
-     "pct": 35,
+     "pct": 50,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 35
+    "pct": 50
    },
    "control": {
     "pct": 0
@@ -2307,27 +2309,12 @@
    "variantsCount": 1
   },
   "2026-08-profile-embed-rendering": {
-   "key": "95f46bfc73a52751",
-   "hasData": true,
-   "sig": "1:treatment",
-   "byVariant": {
-    "1": {
-     "pct": 100,
-     "role": "treatment"
-    }
-   },
+   "key": "no_data",
+   "hasData": false,
+   "sig": "",
    "treatment": {
-    "pct": 100
-   },
-   "control": {
-    "pct": 0
-   },
-   "notEligible": {
-    "pct": 0
-   },
-   "projectedCoverage": null,
-   "projected": false,
-   "variantsCount": 1
+    "pct": null
+   }
   },
   "2026-08-no-fill-logging": {
    "key": "16e432fd014af240",
@@ -5737,24 +5724,24 @@
    "variantsCount": 1
   },
   "2026-09-improved-mobile-shop-loading": {
-   "key": "895839b613517f83",
+   "key": "7c376a9f128020dd",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 25,
+     "pct": 37.5,
      "role": "control"
     },
     "1": {
-     "pct": 25,
+     "pct": 37.5,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 25
+    "pct": 37.5
    },
    "control": {
-    "pct": 25
+    "pct": 37.5
    },
    "notEligible": {
     "pct": 0
@@ -21949,17 +21936,17 @@
    "variantsCount": 2
   },
   "2026-10-app-store-consent-reinstate-endpoint": {
-   "key": "c52c1a195a61c67e",
+   "key": "6dc35c17c61f3cb7",
    "hasData": true,
    "sig": "1:treatment",
    "byVariant": {
     "1": {
-     "pct": 30,
+     "pct": 50,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 30
+    "pct": 50
    },
    "control": {
     "pct": 0
@@ -22223,27 +22210,31 @@
    "variantsCount": 2
   },
   "2026-10-mobile-media-playback": {
-   "key": "ba556803b635aab2",
+   "key": "eb8dce761bc0b516",
    "hasData": true,
-   "sig": "0:control",
+   "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 30,
+     "pct": 15,
      "role": "control"
+    },
+    "1": {
+     "pct": 15,
+     "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 0
+    "pct": 15
    },
    "control": {
-    "pct": 30
+    "pct": 15
    },
    "notEligible": {
     "pct": 0
    },
    "projectedCoverage": null,
    "projected": false,
-   "variantsCount": 1
+   "variantsCount": 2
   },
   "2026-10-gifted-subscriptions": {
    "key": "9a5394202075e88f",
@@ -22738,6 +22729,33 @@
    "projectedCoverage": null,
    "projected": false,
    "variantsCount": 2
+  },
+  "2026-10-android-call-wifi-lock": {
+   "key": "dc6996c724bb242e",
+   "hasData": true,
+   "sig": "0:control|1:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 10,
+     "role": "control"
+    },
+    "1": {
+     "pct": 10,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 10
+   },
+   "control": {
+    "pct": 10
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
   }
  },
  "lastRun": {
@@ -22748,24 +22766,6 @@
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-06T19:04:40.614Z",
-   "revision": "745afeaa2eca3a3ff5c4e9f43eecc0869f361d2e",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-06T19:33:50.584Z",
-   "revision": "745afeaa2eca3a3ff5c4e9f43eecc0869f361d2e",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-06T20:03:00.414Z",
-   "revision": "745afeaa2eca3a3ff5c4e9f43eecc0869f361d2e",
-   "changes": 0,
-   "delivered": 0
-  },
   {
    "at": "2026-12-06T20:32:08.729Z",
    "revision": "745afeaa2eca3a3ff5c4e9f43eecc0869f361d2e",
@@ -23045,6 +23045,24 @@
   {
    "at": "2026-12-07T18:25:46.034Z",
    "revision": "8ce52120c78301e747385afb4b519c34a3de9c58",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-07T18:46:37.475Z",
+   "revision": "203e7a51f3e39f0959a55467b990e537aaa9645d",
+   "changes": 6,
+   "delivered": 6
+  },
+  {
+   "at": "2026-12-07T18:46:41.127Z",
+   "revision": "203e7a51f3e39f0959a55467b990e537aaa9645d",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-07T18:46:51.186Z",
+   "revision": "203e7a51f3e39f0959a55467b990e537aaa9645d",
    "changes": 0,
    "delivered": 0
   }
