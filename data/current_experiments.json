@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-07T18-22-32-420Z_688528_720u7x",
-  "buildNumber": "688528",
-  "updatedAt": "2026-12-07T18:22:32.421Z",
-  "count": 394,
+  "runId": "2026-12-07T18-24-41-198Z_688532_59st03",
+  "buildNumber": "688532",
+  "updatedAt": "2026-12-07T18:24:41.198Z",
+  "count": 393,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -10231,72 +10231,6 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "3d6654230e86df7e8e318c06d03e94996c439448bf36738633b352ff9bfb8d44"
-    },
-    {
-      "id": "2026-09-a11y-chassis-target-size",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "label": null,
-      "title": null,
-      "description": null,
-      "defaultConfig": {
-        "enabled": false,
-        "rtcLargerTarget": false
-      },
-      "variations": {
-        "0": {
-          "enabled": false,
-          "rtcLargerTarget": false
-        },
-        "1": {
-          "enabled": true,
-          "rtcLargerTarget": false
-        },
-        "2": {
-          "enabled": true,
-          "rtcLargerTarget": true
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 3,
-      "raw": {
-        "id": "2026-09-a11y-chassis-target-size",
-        "type": "user",
-        "kind": "user",
-        "label": null,
-        "system": "apex",
-        "defaultConfig": {
-          "enabled": false,
-          "rtcLargerTarget": false
-        },
-        "variations": {
-          "0": {
-            "enabled": false,
-            "rtcLargerTarget": false
-          },
-          "1": {
-            "enabled": true,
-            "rtcLargerTarget": false
-          },
-          "2": {
-            "enabled": true,
-            "rtcLargerTarget": true
-          }
-        },
-        "variationCount": 3,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "fingerprint": "db5a2575494ce498c0d5891063855796b9dc6fe529727893bf6d6e5d6f0041bb"
     },
     {
       "id": "2026-09-agc2-mobile",

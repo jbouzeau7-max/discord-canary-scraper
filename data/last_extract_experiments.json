@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-07T18-22-32-420Z_688528_720u7x",
-  "buildNumber": "688528",
-  "updatedAt": "2026-12-07T18:22:32.421Z",
-  "count": 394,
+  "runId": "2026-12-07T18-24-41-198Z_688532_59st03",
+  "buildNumber": "688532",
+  "updatedAt": "2026-12-07T18:24:41.198Z",
+  "count": 393,
   "data": {
     "2021-02_staff_qc_debugging": {
       "id": "2021-02_staff_qc_debugging",
@@ -4309,35 +4309,6 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "b0bf7eb76c4086d265762ae61995966f36e2ff9de48da7bb89ab9efac35d0c8d"
-    },
-    "2026-09-a11y-chassis-target-size": {
-      "id": "2026-09-a11y-chassis-target-size",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "variationCount": 3,
-      "variations": {
-        "0": {
-          "enabled": false,
-          "rtcLargerTarget": false
-        },
-        "1": {
-          "enabled": true,
-          "rtcLargerTarget": false
-        },
-        "2": {
-          "enabled": true,
-          "rtcLargerTarget": true
-        }
-      },
-      "defaultConfig": {
-        "enabled": false,
-        "rtcLargerTarget": false
-      },
-      "system": "apex",
-      "guildPercentage": null,
-      "userPercentage": null,
-      "fp": "db5a2575494ce498c0d5891063855796b9dc6fe529727893bf6d6e5d6f0041bb"
     },
     "2026-09-agc2-mobile": {
       "id": "2026-09-agc2-mobile",

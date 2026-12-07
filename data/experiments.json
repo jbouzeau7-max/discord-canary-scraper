@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-07T18-22-32-420Z_688528_720u7x",
-  "buildNumber": "688528",
-  "scrapedAt": "2026-12-07T18:22:32.421Z",
+  "runId": "2026-12-07T18-24-41-198Z_688532_59st03",
+  "buildNumber": "688532",
+  "scrapedAt": "2026-12-07T18:24:41.198Z",
   "totals": {
-    "all": 394,
+    "all": 393,
     "legacy": 24,
-    "apex": 370
+    "apex": 369
   },
   "experiments": [
     {
@@ -4483,33 +4483,6 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "3d6654230e86df7e8e318c06d03e94996c439448bf36738633b352ff9bfb8d44"
-    },
-    {
-      "id": "2026-09-a11y-chassis-target-size",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false,
-        "rtcLargerTarget": false
-      },
-      "variations": {
-        "0": {
-          "enabled": false,
-          "rtcLargerTarget": false
-        },
-        "1": {
-          "enabled": true,
-          "rtcLargerTarget": false
-        },
-        "2": {
-          "enabled": true,
-          "rtcLargerTarget": true
-        }
-      },
-      "variationCount": 3,
-      "source": "discord"
     },
     {
       "id": "2026-09-agc2-mobile",
