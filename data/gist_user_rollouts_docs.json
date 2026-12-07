@@ -1,11 +1,11 @@
 {
- "generatedAt": "2026-12-07T13:05:01.001Z",
+ "generatedAt": "2026-12-07T17:38:09.662Z",
  "semantics": "couverture de l'espace de buckets (gist agnonotdev) — ni une proportion d'utilisateurs, ni une mesure d'accès réel ; multi-populations = couverture projetée non pondérée",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "updatedAt": "2026-12-05T21:09:25Z",
-  "revision": "745afeaa2eca3a3ff5c4e9f43eecc0869f361d2e"
+  "updatedAt": "2026-12-07T17:37:10Z",
+  "revision": "8ce52120c78301e747385afb4b519c34a3de9c58"
  },
  "stats": {
   "total": 1104,
@@ -887,18 +887,14 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 25,
+   "treatmentPct": 100,
    "projectedTreatmentPct": null,
-   "controlPct": 25,
+   "controlPct": 0,
    "notEligiblePct": 0,
-   "unassignedPct": 50,
+   "unassignedPct": 0,
    "byVariant": {
-    "0": {
-     "pct": 25,
-     "role": "control"
-    },
     "1": {
-     "pct": 25,
+     "pct": 100,
      "role": "treatment"
     }
    }
@@ -1020,14 +1016,14 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 39.25,
+   "treatmentPct": 80,
    "projectedTreatmentPct": null,
    "controlPct": 0,
    "notEligiblePct": 0,
-   "unassignedPct": 60.75,
+   "unassignedPct": 20,
    "byVariant": {
     "1": {
-     "pct": 39.25,
+     "pct": 80,
      "role": "treatment"
     }
    }

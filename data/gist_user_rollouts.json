@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261207T172729_gist",
- "scrapedAt": "2026-12-07T17:27:29.751Z",
+ "runId": "20261207T173809_gist",
+ "scrapedAt": "2026-12-07T17:38:09.653Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/1e7888ac2c320ae1e49907b37635e13293d6c64f/rollouts-tag.json",
-  "updatedAt": "2026-12-05T21:09:25Z",
-  "revision": "745afeaa2eca3a3ff5c4e9f43eecc0869f361d2e",
-  "fetchedAt": "2026-12-07T17:27:29.751Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/14f98be63aa19491f57d5894ab0565e5d9119103/rollouts-tag.json",
+  "updatedAt": "2026-12-07T17:37:10Z",
+  "revision": "8ce52120c78301e747385afb4b519c34a3de9c58",
+  "fetchedAt": "2026-12-07T17:38:09.653Z",
   "fallback": false,
   "rawFallback": false,
   "canonicalId": null
@@ -22,6 +22,7 @@
   "divergingIds": [
    "2026-12-desktop-channel-tabs",
    "2026-12-word-count-upsell-brand-refresh",
+   "2026-11-android-nitro-gift-orders",
    "2026-11-return-full-quest-status-in-decision",
    "2026-11-video-background-tile-brand-refresh",
    "2026-11-super-react-upsell-brand-refresh",
@@ -34,7 +35,6 @@
    "2026-11-quest-home-tile-single-elements",
    "2026-11-wishlist-countdown",
    "2026-11-profile-edit-sheet-nitro-updates",
-   "2026-11-android-nitro-gift-orders",
    "2026-11-nitro-upload-badge",
    "2026-11-iar-guild-reporting-desktop",
    "2026-11-quest-bar-expand-rate-asset-cta",
@@ -55,6 +55,7 @@
    "2026-11-soundboard-upsells-brand-refresh",
    "2026-11-mobile-did-background-app-native",
    "2026-11-screen-share-dtx",
+   "2026-10-summary-reminder-notif-re-revival",
    "2026-10-orbchievements-mobile",
    "2026-10-android-mobile-onboarding-friction-negative-test",
    "2026-10-gifted-subscriptions",
@@ -65,7 +66,6 @@
    "2026-10-maple-syrup-1",
    "2026-10-maple-syrup-2",
    "2026-10-mobile-media-playback",
-   "2026-10-summary-reminder-notif-re-revival",
    "2026-10-shop-twelve-days-promo",
    "2026-10-mobile-timestamp-updating",
    "2026-10-user-profile-mobile-save-prompt",
@@ -4593,17 +4593,17 @@
    "variantsCount": 1
   },
   "2026-10-summary-reminder-notif-re-revival": {
-   "key": "a549a459b910bd54",
+   "key": "9a4a1897f3fe4783",
    "hasData": true,
    "sig": "1:treatment",
    "byVariant": {
     "1": {
-     "pct": 39.25,
+     "pct": 80,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 39.25
+    "pct": 80
    },
    "control": {
     "pct": 0
@@ -22146,31 +22146,27 @@
    "variantsCount": 3
   },
   "2026-11-android-nitro-gift-orders": {
-   "key": "3e512a40b2210ef9",
+   "key": "95f46bfc73a52751",
    "hasData": true,
-   "sig": "0:control|1:treatment",
+   "sig": "1:treatment",
    "byVariant": {
-    "0": {
-     "pct": 25,
-     "role": "control"
-    },
     "1": {
-     "pct": 25,
+     "pct": 100,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 25
+    "pct": 100
    },
    "control": {
-    "pct": 25
+    "pct": 0
    },
    "notEligible": {
     "pct": 0
    },
    "projectedCoverage": null,
    "projected": false,
-   "variantsCount": 2
+   "variantsCount": 1
   },
   "2026-10-nitro-settings-marketing-page-refresh": {
    "key": "67937feb13617a53",
@@ -22745,19 +22741,13 @@
   }
  },
  "lastRun": {
-  "changes": 0,
-  "delivered": 0,
+  "changes": 2,
+  "delivered": 2,
   "firstRun": false,
   "semanticsMigrated": 0,
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-06T17:37:12.002Z",
-   "revision": "745afeaa2eca3a3ff5c4e9f43eecc0869f361d2e",
-   "changes": 0,
-   "delivered": 0
-  },
   {
    "at": "2026-12-06T18:06:22.101Z",
    "revision": null,
@@ -23051,6 +23041,12 @@
    "revision": "745afeaa2eca3a3ff5c4e9f43eecc0869f361d2e",
    "changes": 0,
    "delivered": 0
+  },
+  {
+   "at": "2026-12-07T17:38:09.653Z",
+   "revision": "8ce52120c78301e747385afb4b519c34a3de9c58",
+   "changes": 2,
+   "delivered": 2
   }
  ]
 }
