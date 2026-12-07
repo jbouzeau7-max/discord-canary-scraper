@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-07T22-48-20-109Z_689013_b7kpvh",
-  "buildNumber": "689013",
-  "updatedAt": "2026-12-07T22:48:20.109Z",
-  "count": 396,
+  "runId": "2026-12-07T22-59-16-958Z_689028_uui7th",
+  "buildNumber": "689028",
+  "updatedAt": "2026-12-07T22:59:16.958Z",
+  "count": 395,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -9274,126 +9274,6 @@
         "value": null
       },
       "fingerprint": "23ed9f1aa31c22fcca296da4c4c8ad074a96b356856fa1aabf497e74057bd7a8"
-    },
-    {
-      "id": "2026-08-bounties-mobile-quest-bar",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "label": null,
-      "title": null,
-      "description": null,
-      "defaultConfig": {
-        "enabled": false,
-        "ctrVariant": 0,
-        "hapticFeedbackOnRewardEarnedEnabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true,
-          "illustration": "illustration1",
-          "ctrVariant": 0,
-          "hapticFeedbackOnRewardEarnedEnabled": false
-        },
-        "2": {
-          "enabled": true,
-          "illustration": "illustration2",
-          "ctrVariant": 0,
-          "hapticFeedbackOnRewardEarnedEnabled": false
-        },
-        "3": {
-          "enabled": true,
-          "illustration": "illustration3",
-          "ctrVariant": 0,
-          "hapticFeedbackOnRewardEarnedEnabled": false
-        },
-        "4": {
-          "enabled": true,
-          "ctrVariant": 2,
-          "hapticFeedbackOnRewardEarnedEnabled": false
-        },
-        "5": {
-          "enabled": true,
-          "ctrVariant": 3,
-          "hapticFeedbackOnRewardEarnedEnabled": false
-        },
-        "6": {
-          "enabled": true,
-          "ctrVariant": 1,
-          "hapticFeedbackOnRewardEarnedEnabled": false
-        },
-        "7": {
-          "enabled": true,
-          "ctrVariant": 0,
-          "hapticFeedbackOnRewardEarnedEnabled": true
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 7,
-      "raw": {
-        "id": "2026-08-bounties-mobile-quest-bar",
-        "type": "user",
-        "kind": "user",
-        "label": null,
-        "system": "apex",
-        "defaultConfig": {
-          "enabled": false,
-          "ctrVariant": 0,
-          "hapticFeedbackOnRewardEarnedEnabled": false
-        },
-        "variations": {
-          "1": {
-            "enabled": true,
-            "illustration": "illustration1",
-            "ctrVariant": 0,
-            "hapticFeedbackOnRewardEarnedEnabled": false
-          },
-          "2": {
-            "enabled": true,
-            "illustration": "illustration2",
-            "ctrVariant": 0,
-            "hapticFeedbackOnRewardEarnedEnabled": false
-          },
-          "3": {
-            "enabled": true,
-            "illustration": "illustration3",
-            "ctrVariant": 0,
-            "hapticFeedbackOnRewardEarnedEnabled": false
-          },
-          "4": {
-            "enabled": true,
-            "ctrVariant": 2,
-            "hapticFeedbackOnRewardEarnedEnabled": false
-          },
-          "5": {
-            "enabled": true,
-            "ctrVariant": 3,
-            "hapticFeedbackOnRewardEarnedEnabled": false
-          },
-          "6": {
-            "enabled": true,
-            "ctrVariant": 1,
-            "hapticFeedbackOnRewardEarnedEnabled": false
-          },
-          "7": {
-            "enabled": true,
-            "ctrVariant": 0,
-            "hapticFeedbackOnRewardEarnedEnabled": true
-          }
-        },
-        "variationCount": 7,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "fingerprint": "c2b477672352a5423619077a2e325c144c249554a65a613a59852a1ee29d0263"
     },
     {
       "id": "2026-08-dcf-new-user-cooldown",
