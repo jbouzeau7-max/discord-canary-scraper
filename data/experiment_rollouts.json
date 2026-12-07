@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-07T22:21:06.537Z",
+  "fetchedAt": "2026-12-07T22:27:49.539Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        57.14
+        66.67
       ],
       "confidence": "low",
-      "samples": 3,
+      "samples": 2,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 3
+        "0": 2
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 3,
+      "fpSamples": 2,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 3
+        "0": 2
       }
     },
     {
@@ -4222,6 +4222,16 @@
       "note": "No rollout data found in the Discord API."
     },
     {
+      "id": "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
+      "hash": 975302770,
+      "type": "user",
+      "title": "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-12-desktop-channel-tabs",
       "hash": 2585849795,
       "type": "user",
@@ -4293,11 +4303,11 @@
     }
   ],
   "summary": {
-    "total": 399,
+    "total": 400,
     "guild": 41,
-    "user": 358,
+    "user": 359,
     "withPercentage": 8,
-    "withoutPercentage": 391,
+    "withoutPercentage": 392,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
