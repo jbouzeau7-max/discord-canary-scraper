@@ -14,9 +14,6 @@ node src/index.js
 Variables d’environnement utiles :
 
 - `WEBHOOK_URL` / `DISCORD_WEBHOOK_URL` — notifications Discord
-- `PHOENIX_BUILD_WEBHOOK_URL` — webhook optionnel dédié à `Phoenix Desktop Build Update` (sinon `DISCORD_WEBHOOK_URL`)
-- `PHOENIX_COMMIT_URL` — URL de commit utilisée par le bouton « Voir le commit »
-- `PHOENIX_BRANCH` / `PHOENIX_NATIVE_VERSION` — métadonnées facultatives de l’en-tête
 - Aucune authentification par compte Discord n’est utilisée ; seules les sources publiques et les webhooks configurés sont employés.
 - `NEWS_WEBHOOK_URL`, `SHOP_WEBHOOK_URL`, `QUEST_WEBHOOK_URL`, etc.
 
@@ -42,7 +39,6 @@ Variables d’environnement utiles :
 - `src/lib/download.js` — téléchargement robuste
 - `src/lib/extract.js` — expériences / routes / strings
 - `src/lib/notify.js` + `webhook*.js` — notifications Discord
-- `src/lib/phoenix_build_update.js` — carte de synthèse Phoenix Desktop, dédupliquée par build
 - `src/lib/state.js` / `atomic.js` — persistance
 - `scripts/` — triggers Python, commit-state, utilitaires
 - `src/discord_status.js` — incidents Discord en quasi temps réel (discordstatus.com)

@@ -43,11 +43,6 @@ jobs:
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
           # Compatibilité avec le secret historique WEBHOOK_URL.
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL || secrets.WEBHOOK_URL }}
-          # Optionnel : salon dédié à la carte Phoenix Desktop Build Update.
-          PHOENIX_BUILD_WEBHOOK_URL: ${{ secrets.PHOENIX_BUILD_WEBHOOK_URL }}
-          PHOENIX_COMMIT_URL: ${{ vars.PHOENIX_COMMIT_URL }}
-          PHOENIX_BRANCH: ${{ vars.PHOENIX_BRANCH }}
-          PHOENIX_NATIVE_VERSION: ${{ vars.PHOENIX_NATIVE_VERSION }}
           ORBIT_BOT_NAME: Datamining
           # Watcher : sonde version.canary.json toutes les 0,5 s et lance le
           # scrape dès qu'un build sort (runner déjà chaud → pas de 30 s+ de
