@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-08T00-27-16-566Z_689183_ib7eq0",
-  "buildNumber": "689183",
-  "scrapedAt": "2026-12-08T00:27:16.566Z",
+  "runId": "2026-12-08T01-20-47-572Z_689255_yifb4z",
+  "buildNumber": "689255",
+  "scrapedAt": "2026-12-08T01:20:47.572Z",
   "totals": {
-    "all": 396
+    "all": 397
   },
   "experiments": [
     {
@@ -8281,21 +8281,9 @@
       "kind": "user",
       "label": null,
       "system": "apex",
-      "defaultConfig": {
-        "forcedClient": null
-      },
-      "variations": {
-        "0": {
-          "forcedClient": null
-        },
-        "1": {
-          "id": 1
-        },
-        "2": {
-          "id": 2
-        }
-      },
-      "variationCount": 3,
+      "defaultConfig": null,
+      "variations": null,
+      "variationCount": 0,
       "source": "discord"
     },
     {
@@ -9347,6 +9335,17 @@
         }
       },
       "variationCount": 11,
+      "source": "discord"
+    },
+    {
+      "id": "2026-12-phoenix-rollout-desktop",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": null,
+      "variations": null,
+      "variationCount": 0,
       "source": "discord"
     },
     {

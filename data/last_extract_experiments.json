@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-08T00-27-16-566Z_689183_ib7eq0",
-  "buildNumber": "689183",
-  "updatedAt": "2026-12-08T00:27:16.566Z",
-  "count": 396,
+  "runId": "2026-12-08T01-20-47-572Z_689255_yifb4z",
+  "buildNumber": "689255",
+  "updatedAt": "2026-12-08T01:20:47.572Z",
+  "count": 397,
   "data": {
     "2021-02_staff_qc_debugging": {
       "id": "2021-02_staff_qc_debugging",
@@ -7806,25 +7806,13 @@
       "type": "user",
       "kind": "user",
       "label": null,
-      "variationCount": 3,
-      "variations": {
-        "0": {
-          "forcedClient": null
-        },
-        "1": {
-          "id": 1
-        },
-        "2": {
-          "id": 2
-        }
-      },
-      "defaultConfig": {
-        "forcedClient": null
-      },
+      "variationCount": 0,
+      "variations": null,
+      "defaultConfig": null,
       "system": "apex",
       "guildPercentage": null,
       "userPercentage": null,
-      "fp": "9d7ff64d5c58c2ce20555e617501b2f437e687f39391a58092de79b0e120db00"
+      "fp": "25280b3007e515926c05c09db00a384f8024a7d50e741ef8a7c6b9e65b6a8306"
     },
     "2026-11-phoenix-switch-entrypoint": {
       "id": "2026-11-phoenix-switch-entrypoint",
@@ -8780,6 +8768,19 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "9cfd7a1a4e60ebd97888f54c002b9e37f70ef2c1b6652df0378781b9311e590e"
+    },
+    "2026-12-phoenix-rollout-desktop": {
+      "id": "2026-12-phoenix-rollout-desktop",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 0,
+      "variations": null,
+      "defaultConfig": null,
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "7ab16a50541ee2d8db9a1501b54158b9eb8ffa9f1baafeb9787f71bb529d3e95"
     },
     "2026-12-steam-streaming-audio-device-warning": {
       "id": "2026-12-steam-streaming-audio-device-warning",

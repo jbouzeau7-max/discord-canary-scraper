@@ -5166,20 +5166,8 @@
   {
     "kind": "user",
     "name": "2026-11-phoenix-rollout",
-    "defaultConfig": {
-      "forcedClient": null
-    },
-    "variations": {
-      "0": {
-        "forcedClient": null
-      },
-      "1": {
-        "id": 1
-      },
-      "2": {
-        "id": 2
-      }
-    },
+    "defaultConfig": null,
+    "variations": null,
     "label": null
   },
   {
@@ -5913,6 +5901,13 @@
         "id": 10
       }
     },
+    "label": null
+  },
+  {
+    "kind": "user",
+    "name": "2026-12-phoenix-rollout-desktop",
+    "defaultConfig": null,
+    "variations": null,
     "label": null
   },
   {
