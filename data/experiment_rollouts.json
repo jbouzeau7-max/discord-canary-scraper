@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-08T20:48:16.652Z",
+  "fetchedAt": "2026-12-08T20:54:51.951Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        44.44
+        80
       ],
       "confidence": "low",
-      "samples": 5,
+      "samples": 1,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 5
+        "0": 1
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 5,
+      "fpSamples": 1,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 5
+        "0": 1
       }
     },
     {
@@ -2166,16 +2166,6 @@
       "hash": 3937878727,
       "type": "user",
       "title": "2026-08-mute-aware-noise-cancellation",
-      "percentage": null,
-      "status": "no_rollout_data",
-      "source": "client_bundle",
-      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
-    },
-    {
-      "id": "2026-08-profile-embed-rendering",
-      "hash": 4129306389,
-      "type": "user",
-      "title": "2026-08-profile-embed-rendering",
       "percentage": null,
       "status": "no_rollout_data",
       "source": "client_bundle",
@@ -4303,11 +4293,11 @@
     }
   ],
   "summary": {
-    "total": 400,
+    "total": 399,
     "guild": 41,
-    "user": 359,
+    "user": 358,
     "withPercentage": 8,
-    "withoutPercentage": 392,
+    "withoutPercentage": 391,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
