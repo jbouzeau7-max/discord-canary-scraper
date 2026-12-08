@@ -8,8 +8,9 @@
  * - Présentation : titre « Routes · Build N », listes en blocs ```diff
  *   (+ vert / - rouge), libellés en français, pied de page horodaté
  */
-const { sendEmbeds } = require('./webhook');
+const { sendEmbeds, sendWebhook, withComponentsUrl } = require('./webhook');
 const { DEFAULT_BOT_NAME, DEFAULT_AVATAR_URL } = require('./utils');
+const { buildPhoenixBuildUpdate } = require('./phoenix_build_update');
 
 const BOT = process.env.WEBHOOK_BOT_NAME || DEFAULT_BOT_NAME;
 const AVATAR = process.env.WEBHOOK_AVATAR_URL || DEFAULT_AVATAR_URL;
@@ -73,6 +74,52 @@ const HIGHLIGHT_COUNT = 5;
 async function notifyAll(opts) {
   const [a, b] = await Promise.all([notifyUrgent(opts), notifyNormal(opts)]);
   return a && b;
+}
+
+/** Publie une synthèse Phoenix une seule fois par build, avec reprise sûre. */
+async function notifyPhoenixBuildUpdate({
+  build,
+  stats,
+  strDiff,
+  rtDiff,
+  expDiff,
+  webhookUrl,
+  commitUrl,
+  branch,
+  nativeVersion,
+  timestamp = new Date().toISOString(),
+} = {}) {
+  if (!webhookUrl) return true;
+  const bn = String((build && (build.buildNumber || build.number)) || '?');
+  const key = `phoenix-build:${bn}`;
+  const claimed = await claimBatch(key, 'Phoenix build update');
+  if (claimed !== null) return claimed;
+  let body;
+  try {
+    body = buildPhoenixBuildUpdate({
+      build, stats, strDiff, rtDiff, expDiff, commitUrl, branch, nativeVersion, timestamp,
+    });
+  } catch (error) {
+    await markFailed(key, `render: ${String(error && error.message || error).slice(0, 180)}`);
+    console.warn('Phoenix build update render failed', error.message);
+    return false;
+  }
+  const result = await sendWebhook(withComponentsUrl(webhookUrl), {
+    ...body,
+    username: process.env.PHOENIX_BUILD_BOT_NAME || 'Phoenix Build',
+    avatar_url: process.env.PHOENIX_BUILD_AVATAR_URL || AVATAR,
+  }, {
+    identity: 'phoenixBuild',
+    label: 'Phoenix Desktop Build Update',
+    plainFallback: true,
+  });
+  if (result.ok) {
+    await markPosted(key);
+    return true;
+  }
+  await markFailed(key, `HTTP ${result.status}: ${String(result.text || '').slice(0, 180)}`);
+  console.warn('Phoenix build update failed', result.status, result.text);
+  return false;
 }
 
 async function notifyUrgent({ build, expDiff, webhookUrl, scope }) {
@@ -815,6 +862,7 @@ module.exports = {
   sectionEmbeds,
   chunkLines,
   notifyAll,
+  notifyPhoenixBuildUpdate,
   notifyUrgent,
   notifyNormal,
   post,

@@ -6,7 +6,7 @@ const path = require('path');
 const { fetchBuild } = require('./lib/canary');
 const { analyzeAssets } = require('./lib/extract');
 const { loadState, makeRunId } = require('./lib/state');
-const { notifyUrgent, notifyNormal } = require('./lib/notify');
+const { notifyUrgent, notifyNormal, notifyPhoenixBuildUpdate } = require('./lib/notify');
 const {
   hasMapDiff,
   hasExperimentDiff,
@@ -728,10 +728,13 @@ async function main() {
   alreadyBuild =
     (typeof alreadyBuild !== 'undefined' && alreadyBuild) ||
     (await wasBuildAnnounced(build.buildNumber));
+  const phoenixWebhook = process.env.PHOENIX_BUILD_WEBHOOK_URL || process.env.DISCORD_WEBHOOK_URL;
+  const hadBuildUpdate = Boolean(phoenixWebhook && isNewBuild && !alreadyBuild);
 
   let okN = true;
   let okExp = true;
-  if (process.env.DISCORD_WEBHOOK_URL) {
+  let okBuild = true;
+  if (process.env.DISCORD_WEBHOOK_URL || process.env.PHOENIX_BUILD_WEBHOOK_URL) {
     try {
       if (!urgentSent) {
         const okU = await notifyUrgent({
@@ -792,6 +795,27 @@ async function main() {
         }
       }
 
+      if (isNewBuild && !alreadyBuild) {
+        okBuild = await notifyPhoenixBuildUpdate({
+          build,
+          stats: {
+            strings: extractedStrCount,
+            routes: extractedRtCount,
+            experiments: extractedExpCount,
+            sourcePaths: findings.sourcePathCount ?? findings.sourcePaths,
+            models: findings.modelCount ?? findings.models,
+            peImports: findings.peImportCount ?? findings.peImports,
+            codeDiff: findings.codeDiff,
+          },
+          strDiff,
+          rtDiff,
+          expDiff,
+          webhookUrl: phoenixWebhook,
+          commitUrl: process.env.PHOENIX_COMMIT_URL,
+          branch: process.env.PHOENIX_BRANCH || process.env.GITHUB_REF_NAME,
+          nativeVersion: process.env.PHOENIX_NATIVE_VERSION,
+        });
+      }
       okN = await notifyNormal({
         build,
         isNewBuild: false,
@@ -808,16 +832,17 @@ async function main() {
       } else {
         console.warn('NORMAL webhook failed — NOT marking known str/rt');
       }
-      if (isNewBuild && !alreadyBuild && okN) {
+      if (isNewBuild && !alreadyBuild && okN && okBuild) {
         await markBuild(build.buildNumber);
         alreadyBuild = true;
         console.log('BUILD marked after successful notifies', build.buildNumber);
-      } else if (isNewBuild && !alreadyBuild && !okN) {
+      } else if (isNewBuild && !alreadyBuild && (!okN || !okBuild)) {
         console.warn('BUILD NOT marked — normal webhook failed (will retry)');
       }
     } catch (e) {
       okN = false;
       okExp = false;
+      okBuild = false;
       console.warn('notify failed', e.message);
     }
   } else if (hadNormalDiff || hadExpDiff) {
@@ -861,11 +886,13 @@ async function main() {
   // Avant : un échec d'envoi des EXPÉRIENCES n'empêchait pas d'avancer
   // last_extract_experiments → elles étaient perdues définitivement.
   const notifyCriticalOk = canAdvanceNotificationState({
-    webhookConfigured: Boolean(process.env.DISCORD_WEBHOOK_URL),
+    webhookConfigured: Boolean(
+      process.env.DISCORD_WEBHOOK_URL || process.env.PHOENIX_BUILD_WEBHOOK_URL,
+    ),
     hasNormalDiff: hadNormalDiff,
-    hasExpDiff: hadExpDiff,
+    hasExpDiff: hadExpDiff || hadBuildUpdate,
     normalNotifyOk: strRtOk,
-    experimentNotifyOk: okExp,
+    experimentNotifyOk: okExp && okBuild,
   });
 
   if (!notifyCriticalOk) {

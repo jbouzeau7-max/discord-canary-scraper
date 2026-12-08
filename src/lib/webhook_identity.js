@@ -38,6 +38,7 @@ const LABELS = Object.freeze({
   mobile: 'Mobile',
   quests: 'Quêtes',
   shop: 'Boutique',
+  phoenixBuild: 'Phoenix Build',
 });
 
 // Chaque système possède son propre PNG public, pour que Discord puisse le
@@ -79,6 +80,7 @@ const AVATAR_URLS = Object.freeze({
   mobile: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519664084355346/XfXzRBihOPeGILmf.png',
   quests: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519664084355346/idPQTgyHDcSbyDyn.png',
   shop: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519664084355346/WNhDgXIYJNrXzLAZ.png',
+  phoenixBuild: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519664125504600/BRLFTxfRvVHLculR.png',
 });
 
 function avatarEnvName(key) {
