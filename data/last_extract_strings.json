@@ -1,10 +1,10 @@
 {
-  "runId": "2026-12-08T21-57-43-102Z_690091_l16ffk",
-  "buildNumber": "690091",
+  "runId": "2026-12-08T21-59-54-315Z_690101_npipfg",
+  "buildNumber": "690101",
   "pendingRemovals": [],
   "extractVersion": 3,
-  "updatedAt": "2026-12-08T21:57:43.102Z",
-  "count": 29527,
+  "updatedAt": "2026-12-08T21:59:54.315Z",
+  "count": 29531,
   "data": {
     "/cp93l": "Next month",
     "raS6yf": "Previous month",
@@ -29532,6 +29532,10 @@
     "W1dflN": "{label}: All games",
     "0OD+7O": "Open Project",
     "VXcQmF": "Check it under Server Settings → AutoMod. Admins and mods with Manage Server are exempt, so test with a regular member account.",
-    "JZvIcM": "AutoMod rule preview"
+    "JZvIcM": "AutoMod rule preview",
+    "tPn7DK": "Update the app so it doesn’t need these server permissions: {permissions}.",
+    "cfst54": "Your project relies on server permissions that aren’t enabled: {permissions}. [Allow]({onAllow}) them, or [click here]({onRemove}) to have me update your app to not need them.",
+    "SKdPYf": "{count, plural, one {Your project needs a server permission that isn’t enabled: {permissions}. [Click here]({onRemove}) to have me update your app to not need it.} other {Your project needs server permissions that aren’t enabled: {permissions}. [Click here]({onRemove}) to have me update your app to not need them.}}",
+    "R/h9HT": "{count, plural, one {Your app still uses {permissions}, which is turned off. [Click here]({onRemove}) to have me update your app to not need it.} other {Your app still uses {permissions}, which are turned off. [Click here]({onRemove}) to have me update your app to not need them.}}"
   }
 }
