@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-08T18-59-32-603Z_689796_wc8nij",
-  "buildNumber": "689796",
-  "scrapedAt": "2026-12-08T18:59:32.603Z",
+  "runId": "2026-12-08T19-02-39-446Z_689800_cjhgrk",
+  "buildNumber": "689800",
+  "scrapedAt": "2026-12-08T19:02:39.446Z",
   "totals": {
-    "all": 395,
+    "all": 396,
     "legacy": 24,
-    "apex": 371
+    "apex": 372
   },
   "experiments": [
     {
@@ -7978,6 +7978,23 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "802c2cdfc54db86a657e58bc93d71f401b490d2f9bfe4a5c668eff063cc4bd75"
+    },
+    {
+      "id": "2026-11-media-picture-in-picture",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "available": false
+      },
+      "variations": {
+        "1": {
+          "available": true
+        }
+      },
+      "variationCount": 1,
+      "source": "discord"
     },
     {
       "id": "2026-11-nitro-default-sounds",
