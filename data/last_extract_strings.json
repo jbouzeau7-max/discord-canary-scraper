@@ -1,10 +1,12 @@
 {
-  "runId": "2026-12-08T22-07-56-581Z_690111_zd8g1t",
-  "buildNumber": "690111",
-  "pendingRemovals": [],
+  "runId": "2026-12-08T22-10-12-086Z_690116_vkmerl",
+  "buildNumber": "690116",
+  "pendingRemovals": [
+    "gvL7QS"
+  ],
   "extractVersion": 3,
-  "updatedAt": "2026-12-08T22:07:56.581Z",
-  "count": 29531,
+  "updatedAt": "2026-12-08T22:10:12.086Z",
+  "count": 29542,
   "data": {
     "/cp93l": "Next month",
     "raS6yf": "Previous month",
@@ -29536,6 +29538,17 @@
     "tPn7DK": "Update the app so it doesn’t need these server permissions: {permissions}.",
     "cfst54": "Your project relies on server permissions that aren’t enabled: {permissions}. [Allow]({onAllow}) them, or [click here]({onRemove}) to have me update your app to not need them.",
     "SKdPYf": "{count, plural, one {Your project needs a server permission that isn’t enabled: {permissions}. [Click here]({onRemove}) to have me update your app to not need it.} other {Your project needs server permissions that aren’t enabled: {permissions}. [Click here]({onRemove}) to have me update your app to not need them.}}",
-    "R/h9HT": "{count, plural, one {Your app still uses {permissions}, which is turned off. [Click here]({onRemove}) to have me update your app to not need it.} other {Your app still uses {permissions}, which are turned off. [Click here]({onRemove}) to have me update your app to not need them.}}"
+    "R/h9HT": "{count, plural, one {Your app still uses {permissions}, which is turned off. [Click here]({onRemove}) to have me update your app to not need it.} other {Your app still uses {permissions}, which are turned off. [Click here]({onRemove}) to have me update your app to not need them.}}",
+    "08CnFY": "Invite",
+    "hu9tJJ": "Allow collaborators",
+    "TWZLHf": "Collaborators",
+    "OFOZdo": "Work on this project with people in your server.",
+    "pOV8et": "Owner",
+    "yKH2Ha": "{name} (You)",
+    "jzv67E": "Remove {role}",
+    "hNgDMY": "Add a role",
+    "LMW1ao": "No roles found",
+    "L9xsqm": "Search…",
+    "zUcO9c": "Invite collaborators"
   }
 }
