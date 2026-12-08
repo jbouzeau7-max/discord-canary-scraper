@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-08T20-48-26-975Z_690002_rsh563",
-  "buildNumber": "690002",
-  "updatedAt": "2026-12-08T20:48:26.975Z",
-  "count": 396,
+  "runId": "2026-12-08T20-53-10-932Z_690005_zkmdxk",
+  "buildNumber": "690005",
+  "updatedAt": "2026-12-08T20:53:10.932Z",
+  "count": 395,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -9560,52 +9560,6 @@
         "value": null
       },
       "fingerprint": "a009d46c682b2dc48f46f33d9aa28517ad03e3bb42f252a2a8289e19bfdd082e"
-    },
-    {
-      "id": "2026-08-profile-embed-rendering",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "label": null,
-      "title": null,
-      "description": null,
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 1,
-      "raw": {
-        "id": "2026-08-profile-embed-rendering",
-        "type": "user",
-        "kind": "user",
-        "label": null,
-        "system": "apex",
-        "defaultConfig": {
-          "enabled": false
-        },
-        "variations": {
-          "1": {
-            "enabled": true
-          }
-        },
-        "variationCount": 1,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "fingerprint": "17dc94f04fa0278c31709588edce71bec5f091cbec387d02ff81eb529cc1e28b"
     },
     {
       "id": "2026-08-profile-embed-share-button",
