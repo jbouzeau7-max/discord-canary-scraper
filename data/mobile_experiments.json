@@ -1,24 +1,24 @@
 {
   "format": 2,
-  "scrapedAt": "2026-12-07T23:34:25.717Z",
+  "scrapedAt": "2026-12-08T11:54:56.909Z",
   "sourceRepo": "https://github.com/Wumpus-Central/discord-mobile-datamining.git",
-  "sourceCommit": "8bd03b6a",
-  "sourceCommitFull": "8bd03b6a00f1cf57a11fedc19e0221880711aaf9",
-  "sourceMessage": "359.1 (359201) runtime",
-  "build": "359.1 (359201)",
-  "experimentCount": 338,
-  "stringCount": 9975,
+  "sourceCommit": "d63098c1",
+  "sourceCommitFull": "d63098c1da68562b34cbbf9823f9dd89078866df",
+  "sourceMessage": "359.4 (359204) runtime",
+  "build": "359.4 (359204)",
+  "experimentCount": 340,
+  "stringCount": 9982,
   "routeCount": 1097,
   "lastDiff": {
     "experiments": {
-      "added": 1,
+      "added": 2,
       "modified": 0,
-      "removed": 1,
+      "removed": 0,
       "categoryChanged": 0
     },
     "strings": {
-      "added": 25,
-      "removed": 1
+      "added": 7,
+      "removed": 0
     },
     "routes": {
       "added": 0,
@@ -6075,6 +6075,22 @@
       "source": "mobile_files"
     },
     {
+      "id": "2026-12-age-verification-rate-limit-ux",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/age_assurance/AgeVerificationRateLimitExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
       "id": "2026-12-amp-up-your-profile-negative-test",
       "kind": "user",
       "type": "user",
@@ -6107,6 +6123,22 @@
         }
       },
       "file": "discord_app/modules/in_app_reports/IarCallReportingExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
+      "id": "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/dismissible_content/experiments/DcfUnchangedPoolRemovalExperiment.tsx",
       "source": "mobile_files"
     },
     {
@@ -6620,6 +6652,7 @@
     "0PhAOH": "Receive notifications for DM or join activity that exceeds usual numbers for your server.",
     "0PhgpK": "File upload limit reached",
     "0Q61kF": "View Perks",
+    "0Q67BD": "Server muted",
     "0Q7uk0": "Welcome to your new group! Invite friends whenever you're ready.",
     "0QUDYf": "This feature is temporarily limited for this server",
     "0R/Toc": "Discord failed to unpin that message for some reason. Sorry about that.",
@@ -6789,6 +6822,7 @@
     "1UatJ0": "Close",
     "1UgGdm": "Invite friends to {groupname}",
     "1VF/0x": "Cannot modify permission to deny yourself access!",
+    "1VnJY9": "Start Console Heartbeat",
     "1Vyb5J": "Positive",
     "1W7mCt": "Select Template",
     "1WjMbC": "Download",
@@ -6965,6 +6999,7 @@
     "2m/g2c": "Your progress",
     "2mIlKQ": "Prune",
     "2nYlT2": "Allow",
+    "2noI/e": "Reset Quest Seen",
     "2ofdMc": "Puerto Rico",
     "2okkZV": "Send Discord audio to your Xbox!",
     "2p07FR": "Main Profile",
@@ -9853,6 +9888,7 @@
     "LRmNAl": "What's New",
     "LSNOYf": "No apps or commands match your search",
     "LSoXK5": "(Optional) Send me emails with Discord updates, tips, and special offers. We track opens and clicks to learn what’s useful.",
+    "LT8Yck": "Set Random Quest Progress",
     "LTaxu9": "Show Up The Way You Want",
     "LTr+x9": "You find yourself in a strange place. You don't have access to any text channels, or there are none in this server.",
     "LUo0Q8": "Invite Channel",
@@ -10118,6 +10154,7 @@
     "NCxXUW": "$[**{user}**](userHook) unpinned a message by $[**{target}**](targetHook) in $[**{channel}**](channelHook)",
     "ND1my3": "Turn on video anyway",
     "NEzEws": "Display Name Style",
+    "NFFOs1": "Stop Console Heartbeat",
     "NG43/6": "Online",
     "NGNfj8": "Ecuador",
     "NGg/fm": "Ongoing Call",
@@ -11301,6 +11338,7 @@
     "UUn5V+": "{name} reaction could not be added",
     "UVkUVk": "Search your direct messages",
     "UVl5Hz": "Preview personalized messages on incoming friend requests",
+    "UW1Eqt": "Show in Quest Bar",
     "UWEIVr": "Haiti",
     "UXoQTp": "This feature is not available on this OS at this time",
     "UXxPGB": "Output",
@@ -11512,6 +11550,7 @@
     "VsY8ZW": "See All Badges",
     "Vsxqmz": "Get the game",
     "Vt4cn+": "Application Date",
+    "Vtxuz2": "Server unmuted",
     "Vtyn/7": "Learn more about this policy",
     "Vv0abJ": "Offline",
     "VvNgHX": "$[**{user}**](userHook) created a forum channel $[**{target}**](targetHook)",
