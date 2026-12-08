@@ -2813,21 +2813,17 @@
     "kind": "user",
     "name": "2026-09-hexagon-campaign-client",
     "defaultConfig": {
-      "enabled": false,
-      "questHomeRedirect": false
+      "enabled": false
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "questHomeRedirect": false
+        "enabled": false
       },
       "1": {
-        "enabled": true,
-        "questHomeRedirect": true
+        "enabled": true
       },
       "2": {
-        "enabled": true,
-        "questHomeRedirect": false
+        "enabled": true
       }
     },
     "label": null
