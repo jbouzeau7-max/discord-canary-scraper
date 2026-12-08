@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-08T18-17-30-072Z_689705_awl1sw",
-  "buildNumber": "689705",
-  "updatedAt": "2026-12-08T18:17:30.073Z",
-  "count": 396,
+  "runId": "2026-12-08T18-21-37-757Z_689709_r8mgf7",
+  "buildNumber": "689709",
+  "updatedAt": "2026-12-08T18:21:37.757Z",
+  "count": 395,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -10802,59 +10802,6 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "5c8d9d594c543c2ad000efa2c79a3d938084415e4cbd2e1908616bc047039ea6"
-    },
-    {
-      "id": "2026-09-game-search-row",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "label": null,
-      "title": null,
-      "description": null,
-      "defaultConfig": {
-        "extraChromeEnabled": false
-      },
-      "variations": {
-        "0": {
-          "extraChromeEnabled": false
-        },
-        "1": {
-          "extraChromeEnabled": true
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 2,
-      "raw": {
-        "id": "2026-09-game-search-row",
-        "type": "user",
-        "kind": "user",
-        "label": null,
-        "system": "apex",
-        "defaultConfig": {
-          "extraChromeEnabled": false
-        },
-        "variations": {
-          "0": {
-            "extraChromeEnabled": false
-          },
-          "1": {
-            "extraChromeEnabled": true
-          }
-        },
-        "variationCount": 2,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 100,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "23eda31b68e23029be202fb34f5d27a33b9dd1353b02aaac39e2210f4a299886"
     },
     {
       "id": "2026-09-guild-spaces",
