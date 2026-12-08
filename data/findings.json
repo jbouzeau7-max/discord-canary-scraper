@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-08T18-07-59-296Z_689684_z3izik",
-  "buildNumber": "689684",
-  "scrapedAt": "2026-12-08T18:07:59.296Z",
+  "runId": "2026-12-08T18-13-02-003Z_689689_zgaau6",
+  "buildNumber": "689689",
+  "scrapedAt": "2026-12-08T18:13:02.004Z",
   "totals": {
     "all": 396
   },
@@ -4460,10 +4460,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 9,
+        "value": 28,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "955ab6885e29a035ef2193da5942d35603bea4511fc5b366fe82328277d8bc8d"
+      "fingerprint": "ff63410c83dac4fd3ec946a0a7315b37a052a873a7f926396045775aef4a4f4b"
     },
     {
       "id": "2026-09-automod-application-rules",
@@ -4749,10 +4749,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 50,
+        "value": 100,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "fdd50df21d053e64bbb053a8379f395ba8b5ab2b213e17015e3a0a8df9a7f9dc"
+      "fingerprint": "23eda31b68e23029be202fb34f5d27a33b9dd1353b02aaac39e2210f4a299886"
     },
     {
       "id": "2026-09-guild-spaces",
@@ -5157,17 +5157,7 @@
         }
       },
       "variationCount": 2,
-      "source": "discord",
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 100,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "feb208d64574aa9891a574de98f4c2794935af4e9739d51cf0aa17e88e9510ba"
+      "source": "discord"
     },
     {
       "id": "2026-09-orbs-hero-carousel",
@@ -6677,10 +6667,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 3,
+        "value": 10,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "50acbee3b3cbf583fa31e4634c193e39b7b013ca849c92c46c2a0522160ba85b"
+      "fingerprint": "59455a360dab363f38f12e62cf0860fb0a21d33122aebc51ca8c8350ee7ab511"
     },
     {
       "id": "2026-10-gsh-change-payment-method",
@@ -8094,10 +8084,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 5,
+        "value": 15,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "2e879a847ffa7d941554d0196d302f24d6fcd236a45b310ef8c27c155dd0259c"
+      "fingerprint": "c6c6695fb84b1a1e058d55ff664b091517d587436bf047446fb565fae2b25a73"
     },
     {
       "id": "2026-11-norbs",
@@ -8251,7 +8241,17 @@
       "defaultConfig": null,
       "variations": null,
       "variationCount": 0,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 2,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "178ccb289e17341df802436ded2a2a06554e92de92c4c42b018d35a294515d08"
     },
     {
       "id": "2026-11-phoenix-switch-entrypoint",
@@ -9234,10 +9234,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 6,
+        "value": 20,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "e37ffb7dfc365a06f9308d1240257a3d2161c139717efa1da58375996a8c2cfc"
+      "fingerprint": "e852567d526823bfb105eff68112308a0e68ecdb83fbe26fb6cd966aa18438e7"
     },
     {
       "id": "2026-12-gift-nitro-expiration-winback",
