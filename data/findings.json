@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-08T10-15-22-355Z_689499_3kr37r",
-  "buildNumber": "689499",
-  "scrapedAt": "2026-12-08T10:15:22.355Z",
+  "runId": "2026-12-08T16-20-26-475Z_689582_3efcd2",
+  "buildNumber": "689582",
+  "scrapedAt": "2026-12-08T16:20:26.475Z",
   "totals": {
-    "all": 397
+    "all": 396
   },
   "experiments": [
     {
@@ -1964,39 +1964,6 @@
       },
       "variationCount": 3,
       "source": "discord"
-    },
-    {
-      "id": "2026-03-new-server-boost-system-messages",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false,
-        "showCta": true
-      },
-      "variations": {
-        "1": {
-          "enabled": true,
-          "showCta": true
-        },
-        "2": {
-          "enabled": true,
-          "showCta": false
-        }
-      },
-      "variationCount": 2,
-      "source": "discord",
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 10,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "4ffc3d85265e6bc65d5ec4fcc2cdbf03625fcf80cdbd5e495222fbf718dae6e7"
     },
     {
       "id": "2026-03-overlay-default-keybind",
