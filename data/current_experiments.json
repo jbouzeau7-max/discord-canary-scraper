@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-08T00-18-09-025Z_689165_mqxicn",
-  "buildNumber": "689165",
-  "updatedAt": "2026-12-08T00:18:09.025Z",
+  "runId": "2026-12-08T00-22-44-510Z_689173_k9yx8w",
+  "buildNumber": "689173",
+  "updatedAt": "2026-12-08T00:22:44.510Z",
   "count": 396,
   "experiments": [
     {
@@ -18093,21 +18093,19 @@
       "label": null,
       "title": null,
       "description": null,
-      "defaultConfig": {
-        "placement": "off"
-      },
+      "defaultConfig": null,
       "variations": {
         "0": {
-          "placement": "off"
+          "id": 0
         },
         "1": {
-          "placement": "action_bar"
+          "id": 1
         },
         "2": {
-          "placement": "picker_carousel"
+          "id": 2
         },
         "3": {
-          "placement": "quick_access_takeover"
+          "id": 3
         }
       },
       "treatments": null,
@@ -18119,21 +18117,19 @@
         "kind": "user",
         "label": null,
         "system": "apex",
-        "defaultConfig": {
-          "placement": "off"
-        },
+        "defaultConfig": null,
         "variations": {
           "0": {
-            "placement": "off"
+            "id": 0
           },
           "1": {
-            "placement": "action_bar"
+            "id": 1
           },
           "2": {
-            "placement": "picker_carousel"
+            "id": 2
           },
           "3": {
-            "placement": "quick_access_takeover"
+            "id": 3
           }
         },
         "variationCount": 4,

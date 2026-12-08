@@ -5027,21 +5027,19 @@
   {
     "kind": "user",
     "name": "2026-11-nitro-default-sounds",
-    "defaultConfig": {
-      "placement": "off"
-    },
+    "defaultConfig": null,
     "variations": {
       "0": {
-        "placement": "off"
+        "id": 0
       },
       "1": {
-        "placement": "action_bar"
+        "id": 1
       },
       "2": {
-        "placement": "picker_carousel"
+        "id": 2
       },
       "3": {
-        "placement": "quick_access_takeover"
+        "id": 3
       }
     },
     "label": null
