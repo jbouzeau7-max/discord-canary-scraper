@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-08T18:26:28.985Z",
+  "scrapedAt": "2026-12-08T18:33:32.013Z",
   "channels": [
     {
       "platform": "ios",
@@ -37,14 +37,14 @@
     {
       "platform": "android",
       "channel": "stable",
-      "version": "356.11",
-      "build": null,
-      "commit": null,
-      "releaseName": null,
-      "source": "store",
+      "version": "357.13",
+      "build": "35701300497841",
+      "commit": "e843a00593421e0d0f58bafae26156f1ef7d0524",
+      "releaseName": "discord_android@357.13.497841-0+35701300497841",
+      "source": "discord_ota_manifest",
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
-      "checkedAt": "2026-12-08T18:26:28.985Z",
+      "checkedAt": "2026-12-08T18:33:32.013Z",
       "artwork": null
     },
     {
@@ -58,7 +58,7 @@
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
       "note": "Track-labeled on apkmirror",
-      "checkedAt": "2026-12-08T18:26:28.985Z",
+      "checkedAt": "2026-12-08T18:33:32.013Z",
       "artwork": null
     },
     {
@@ -72,7 +72,7 @@
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
       "note": "Track-labeled on datamining_commits",
-      "checkedAt": "2026-12-08T18:26:28.985Z",
+      "checkedAt": "2026-12-08T18:33:32.013Z",
       "artwork": null
     }
   ],
@@ -288,6 +288,13 @@
     "discordMinVersion": "388"
   },
   "history": [
+    {
+      "at": "2026-12-08T18:33:32.013Z",
+      "key": "android/stable",
+      "from": "356.11",
+      "to": "357.13",
+      "build": "35701300497841"
+    },
     {
       "at": "2026-12-08T11:54:36.985Z",
       "key": "android/alpha",
@@ -520,7 +527,7 @@
       "build": "35301100485321"
     }
   ],
-  "previousScrapedAt": "2026-12-08T18:19:42.359Z",
+  "previousScrapedAt": "2026-12-08T18:26:28.985Z",
   "notifiedFingerprints": [
     "android|stable|353.11|35301100485321",
     "android|alpha|355.5",
@@ -553,13 +560,22 @@
     "android|alpha|358.6",
     "android|alpha|358.7",
     "android|alpha|359.1",
+    "android|stable|356.11",
     "ios|stable|356.0",
     "ios|beta|355.0",
-    "android|stable|356.11",
+    "android|stable|357.13",
     "android|beta|355.6",
     "android|alpha|359.4"
   ],
-  "changes": [],
+  "changes": [
+    {
+      "type": "updated",
+      "key": "android/stable",
+      "from": "356.11",
+      "to": "357.13",
+      "build": "35701300497841"
+    }
+  ],
   "paused": false,
   "notifyOk": true
 }
