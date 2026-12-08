@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-07T22:11:17.885Z",
+ "generatedAt": "2026-12-08T18:07:56.036Z",
  "semantics": "couverture de l'espace de buckets (gist agnonotdev) — ni une proportion d'utilisateurs, ni une mesure d'accès réel ; multi-populations = couverture projetée non pondérée",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "updatedAt": "2026-12-07T20:52:24Z",
-  "revision": "6cc2fb1b3db90b31d476878e4701e03758bbf761"
+  "updatedAt": "2026-12-08T17:29:21Z",
+  "revision": "cad00776ad84d6ac60d92f98869f31ab76cc468b"
  },
  "stats": {
-  "total": 1106,
-  "user": 375,
+  "total": 1107,
+  "user": 376,
   "userData": 202,
   "guild": 40,
   "unclassified": 691,
-  "noData": 262
+  "noData": 263
  },
  "experiments": [
   {
@@ -50,22 +50,22 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 6,
+   "treatmentPct": 20,
    "projectedTreatmentPct": null,
-   "controlPct": 3,
+   "controlPct": 10,
    "notEligiblePct": 0,
-   "unassignedPct": 91,
+   "unassignedPct": 70,
    "byVariant": {
     "0": {
-     "pct": 3,
+     "pct": 10,
      "role": "control"
     },
     "1": {
-     "pct": 3,
+     "pct": 10,
      "role": "treatment"
     },
     "2": {
-     "pct": 3,
+     "pct": 10,
      "role": "treatment"
     }
    }
@@ -599,6 +599,31 @@
    }
   },
   {
+   "id": "2026-11-phoenix-rollout",
+   "title": "2026-11-phoenix-rollout",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 2,
+   "projectedTreatmentPct": null,
+   "controlPct": 0,
+   "notEligiblePct": 0,
+   "unassignedPct": 98,
+   "byVariant": {
+    "1": {
+     "pct": 1,
+     "role": "treatment"
+    },
+    "2": {
+     "pct": 1,
+     "role": "treatment"
+    }
+   }
+  },
+  {
    "id": "2026-11-phoenix-app-access",
    "title": "2026-11-phoenix-app-access",
    "type": "user",
@@ -607,15 +632,15 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 0,
+   "treatmentPct": 2,
    "projectedTreatmentPct": null,
-   "controlPct": 100,
+   "controlPct": 0,
    "notEligiblePct": 0,
-   "unassignedPct": 0,
+   "unassignedPct": 98,
    "byVariant": {
-    "0": {
-     "pct": 100,
-     "role": "control"
+    "1": {
+     "pct": 2,
+     "role": "treatment"
     }
    }
   },
@@ -703,18 +728,18 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 5,
+   "treatmentPct": 15,
    "projectedTreatmentPct": null,
-   "controlPct": 5,
+   "controlPct": 15,
    "notEligiblePct": 0,
-   "unassignedPct": 90,
+   "unassignedPct": 70,
    "byVariant": {
     "0": {
-     "pct": 5,
+     "pct": 15,
      "role": "control"
     },
     "1": {
-     "pct": 5,
+     "pct": 15,
      "role": "treatment"
     }
    }
@@ -1884,18 +1909,18 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 3,
+   "treatmentPct": 10,
    "projectedTreatmentPct": null,
-   "controlPct": 3,
+   "controlPct": 10,
    "notEligiblePct": 0,
-   "unassignedPct": 94,
+   "unassignedPct": 80,
    "byVariant": {
     "0": {
-     "pct": 3,
+     "pct": 10,
      "role": "control"
     },
     "1": {
-     "pct": 3,
+     "pct": 10,
      "role": "treatment"
     }
    }
@@ -3336,22 +3361,19 @@
    "id": "2026-09-non-nitro-file-upload-marketing",
    "title": "2026-09-non-nitro-file-upload-marketing",
    "type": "user",
-   "hasData": true,
-   "totalsAvailable": true,
+   "hasData": false,
+   "totalsAvailable": false,
    "ambiguous": false,
    "projected": false,
-   "flags": [],
-   "treatmentPct": 100,
+   "flags": [
+    "no_data"
+   ],
+   "treatmentPct": null,
    "projectedTreatmentPct": null,
-   "controlPct": 0,
-   "notEligiblePct": 0,
-   "unassignedPct": 0,
-   "byVariant": {
-    "1": {
-     "pct": 100,
-     "role": "treatment"
-    }
-   }
+   "controlPct": null,
+   "notEligiblePct": null,
+   "unassignedPct": null,
+   "byVariant": {}
   },
   {
    "id": "2026-09-nitro-file-upload-rollout",
@@ -3624,18 +3646,14 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 37.5,
+   "treatmentPct": 50,
    "projectedTreatmentPct": null,
-   "controlPct": 37.5,
+   "controlPct": 0,
    "notEligiblePct": 0,
-   "unassignedPct": 25,
+   "unassignedPct": 50,
    "byVariant": {
-    "0": {
-     "pct": 37.5,
-     "role": "control"
-    },
     "1": {
-     "pct": 37.5,
+     "pct": 50,
      "role": "treatment"
     }
    }
@@ -3706,14 +3724,14 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 50,
+   "treatmentPct": 100,
    "projectedTreatmentPct": null,
    "controlPct": 0,
    "notEligiblePct": 0,
-   "unassignedPct": 50,
+   "unassignedPct": 0,
    "byVariant": {
     "1": {
-     "pct": 50,
+     "pct": 100,
      "role": "treatment"
     }
    }
@@ -3933,18 +3951,18 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 9,
+   "treatmentPct": 28,
    "projectedTreatmentPct": null,
-   "controlPct": 1,
+   "controlPct": 2,
    "notEligiblePct": 0,
-   "unassignedPct": 90,
+   "unassignedPct": 70,
    "byVariant": {
     "0": {
-     "pct": 1,
+     "pct": 2,
      "role": "control"
     },
     "2": {
-     "pct": 9,
+     "pct": 28,
      "role": "treatment"
     }
    }
