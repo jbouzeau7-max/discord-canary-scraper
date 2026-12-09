@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-09T20-26-02-944Z_691149_b0mru9",
-  "buildNumber": "691149",
+  "runId": "2026-12-09T20-32-54-353Z_691155_vaqsoc",
+  "buildNumber": "691155",
   "extractVersion": 3,
-  "updatedAt": "2026-12-09T20:26:02.944Z",
+  "updatedAt": "2026-12-09T20:32:54.353Z",
   "count": 1126,
   "data": {
     "DEV_LANDING": "/build",
@@ -1015,6 +1015,7 @@
     "GUILD_MEMBER_BANNER": "/guilds/:param/users/:param/banners/:param.:param",
     "UPDATE_VOICE_STATE": "/guilds/:param/voice-states/:param",
     "HOME": "/home/web_user",
+    "PROFILE_READ_STATE": "/users/@me/profile-read-states/:param",
     "APP": "/app",
     "ACTIVITY": "/activity",
     "ACTIVITIES_HAPPENING_NOW": "/activities/happening-now",
@@ -1129,7 +1130,6 @@
     "SUMMARIES": "/guilds/:param/discoverable-content/summaries",
     "SUMMARY": "/guilds/:param/discoverable-content/summaries/:param",
     "REMOVE_SUMMARY": "/guilds/:param/discoverable-content/summaries/:param/remove",
-    "DISCOVERABLE_CONTENT": "/guilds/:param/discoverable-content",
-    "PROFILE_READ_STATE": "/users/@me/profile-read-states/:param"
+    "DISCOVERABLE_CONTENT": "/guilds/:param/discoverable-content"
   }
 }
