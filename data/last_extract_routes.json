@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-09T12-58-13-117Z_690735_q2nhv3",
-  "buildNumber": "690735",
+  "runId": "2026-12-09T13-33-40-423Z_690741_xzgv05",
+  "buildNumber": "690741",
   "extractVersion": 3,
-  "updatedAt": "2026-12-09T12:58:13.118Z",
+  "updatedAt": "2026-12-09T13:33:40.423Z",
   "count": 1125,
   "data": {
     "DEV_LANDING": "/build",
@@ -1017,9 +1017,9 @@
     "SUMMARY": "/guilds/:param/discoverable-content/summaries/:param",
     "REMOVE_SUMMARY": "/guilds/:param/discoverable-content/summaries/:param/remove",
     "DISCOVERABLE_CONTENT": "/guilds/:param/discoverable-content",
+    "PROFILE_READ_STATE": "/users/@me/profile-read-states/:param",
     "HOME": "/home/web_user",
     "JSNLOG_URL": "/openvidu/elk/openvidu-browser-logs",
-    "PROFILE_READ_STATE": "/users/@me/profile-read-states/:param",
     "APP": "/app",
     "ACTIVITY": "/activity",
     "ACTIVITIES_HAPPENING_NOW": "/activities/happening-now",
