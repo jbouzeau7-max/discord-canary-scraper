@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-09T22:36:58.156Z",
+  "fetchedAt": "2026-12-09T22:50:58.954Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        57.14
+        66.67
       ],
       "confidence": "low",
-      "samples": 3,
+      "samples": 2,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 3
+        "0": 2
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 3,
+      "fpSamples": 2,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 3
+        "0": 2
       }
     },
     {
@@ -4132,6 +4132,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-12-account-popout-hide-badges-menu-item",
+      "hash": 1839951193,
+      "type": "user",
+      "title": "2026-12-account-popout-hide-badges-menu-item",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-12-age-verification-rate-limit-ux",
       "hash": 2104718873,
       "type": "user",
@@ -4273,11 +4283,11 @@
     }
   ],
   "summary": {
-    "total": 397,
+    "total": 398,
     "guild": 41,
-    "user": 356,
+    "user": 357,
     "withPercentage": 8,
-    "withoutPercentage": 389,
+    "withoutPercentage": 390,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
