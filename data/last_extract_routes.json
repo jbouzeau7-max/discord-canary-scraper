@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-09T00-21-50-163Z_690362_2rdj2i",
-  "buildNumber": "690362",
+  "runId": "2026-12-09T00-24-02-743Z_690364_udxu1o",
+  "buildNumber": "690364",
   "extractVersion": 3,
-  "updatedAt": "2026-12-09T00:21:50.163Z",
+  "updatedAt": "2026-12-09T00:24:02.743Z",
   "count": 1125,
   "data": {
     "DEV_LANDING": "/build",
@@ -1014,6 +1014,7 @@
     "GUILD_MEMBER_BANNER": "/guilds/:param/users/:param/banners/:param.:param",
     "UPDATE_VOICE_STATE": "/guilds/:param/voice-states/:param",
     "HOME": "/home/web_user",
+    "JSNLOG_URL": "/openvidu/elk/openvidu-browser-logs",
     "PROFILE_READ_STATE": "/users/@me/profile-read-states/:param",
     "SUMMARIES": "/guilds/:param/discoverable-content/summaries",
     "SUMMARY": "/guilds/:param/discoverable-content/summaries/:param",
@@ -1128,7 +1129,6 @@
     "GAME_PROFILE": "/games/:param",
     "POWERUP_STORE": "/channels/:param/boosts",
     "CONFERENCE_MODE_VOICE": "/conference-mode/voice/:param/:param",
-    "QUEST_PREVIEW_TOOL_2": "/quest-home?tab=preview_tool&quest_id=:param",
-    "JSNLOG_URL": "/openvidu/elk/openvidu-browser-logs"
+    "QUEST_PREVIEW_TOOL_2": "/quest-home?tab=preview_tool&quest_id=:param"
   }
 }
