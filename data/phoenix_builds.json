@@ -2,15 +2,6 @@
   "version": 1,
   "seeded": true,
   "targets": {
-    "canary/win/x64": {
-      "version": "2.0.101257",
-      "sha256": "3ce131871347c7af8b317911ec5217bcf3cdd278233f8dc5a22c0f266cd3e6a6",
-      "size": 222340002,
-      "seenAt": "2026-12-09T19:48:48.832Z",
-      "firstSeenAt": "2026-12-09T19:48:48.832Z",
-      "deltaFrom": "2.0.101223",
-      "deltaSize": 45692499
-    },
     "canary/win/arm64": {
       "version": "2.0.101223",
       "sha256": "5f4a3f588d8820b543664aa84600717c8919083544af0eaa1cd2a562ca1ce4f8",
@@ -19,24 +10,6 @@
       "firstSeenAt": "2026-12-09T19:44:48.532Z",
       "deltaFrom": "2.0.101209",
       "deltaSize": 32313230
-    },
-    "canary/osx/x64": {
-      "version": "2.0.101257",
-      "sha256": "da0fae0aa1ec84b4cca30ffdf894176478a40b50f0842c39a6a2a9b4b182cd34",
-      "size": 328704555,
-      "seenAt": "2026-12-09T19:48:48.832Z",
-      "firstSeenAt": "2026-12-09T19:48:48.832Z",
-      "deltaFrom": "2.0.101223",
-      "deltaSize": 90746574
-    },
-    "canary/osx/arm64": {
-      "version": "2.0.101257",
-      "sha256": "1df2c20c282fce0dc1b8e1ef28f67dea9f8e060b2261715a98a47c01030c0530",
-      "size": 307478052,
-      "seenAt": "2026-12-09T19:48:48.832Z",
-      "firstSeenAt": "2026-12-09T19:48:48.832Z",
-      "deltaFrom": "2.0.101223",
-      "deltaSize": 65637864
     },
     "canary/linux/x64": {
       "version": "2.0.101257",

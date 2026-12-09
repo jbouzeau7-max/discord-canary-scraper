@@ -892,8 +892,10 @@ async function runOnce(state, deps = {}) {
     prepared.push(await enrich(event, true));
   }
   if (!hasWebhook) {
-    console.warn('webhook Phoenix manquant — soft skip');
-    return { state: nextState, events: prepared, sent: 0 };
+    // Sans webhook on ne consomme pas l'événement : l'état reste tel quel, et
+    // le build sera annoncé dès qu'un webhook sera configuré.
+    console.warn('webhook Phoenix manquant — soft skip, état inchangé');
+    return { state, events: prepared, sent: 0 };
   }
   for (const event of prepared) {
     const ok = await postEvent(event, deps.send);

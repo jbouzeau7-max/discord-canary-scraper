@@ -781,7 +781,8 @@ test('runOnce n’envoie rien sans webhook', async () => {
   });
   assert.equal(result.sent, 0);
   assert.equal(result.events.length, 1);
-  assert.equal(result.state.targets['canary/win/x64'].version, '2.0.101240');
+  // L'état ne bouge pas : le build sera annoncé au prochain passage avec webhook.
+  assert.equal(result.state.targets['canary/win/x64'].version, '2.0.101223');
 });
 
 test('runOnce continue quand l’analyse échoue', async () => {
