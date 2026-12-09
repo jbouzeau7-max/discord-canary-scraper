@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-09T02:04:45.834Z",
+  "fetchedAt": "2026-12-09T02:11:27.859Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        66.67
+        80
       ],
       "confidence": "low",
-      "samples": 2,
+      "samples": 1,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 2
+        "0": 1
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 2,
+      "fpSamples": 1,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 2
+        "0": 1
       }
     },
     {
@@ -3972,6 +3972,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-11-remote-voice-controls",
+      "hash": 1652594910,
+      "type": "user",
+      "title": "2026-11-remote-voice-controls",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-11-return-full-quest-status-in-decision",
       "hash": 681027080,
       "type": "user",
@@ -4212,6 +4222,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-12-eea-uk-immediate-delivery-checkbox",
+      "hash": 529670277,
+      "type": "user",
+      "title": "2026-12-eea-uk-immediate-delivery-checkbox",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-12-gift-nitro-expiration-winback",
       "hash": 3194091174,
       "type": "user",
@@ -4283,11 +4303,11 @@
     }
   ],
   "summary": {
-    "total": 398,
+    "total": 400,
     "guild": 41,
-    "user": 357,
+    "user": 359,
     "withPercentage": 8,
-    "withoutPercentage": 390,
+    "withoutPercentage": 392,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
