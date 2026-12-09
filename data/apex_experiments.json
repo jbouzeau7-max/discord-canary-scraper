@@ -5385,6 +5385,22 @@
   },
   {
     "kind": "user",
+    "name": "2026-11-remote-voice-controls",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false
+      },
+      "1": {
+        "enabled": true
+      }
+    },
+    "label": null
+  },
+  {
+    "kind": "user",
     "name": "2026-11-return-full-quest-status-in-decision",
     "defaultConfig": {
       "enabled": false

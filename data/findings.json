@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-09T02-07-17-369Z_690525_b44799",
-  "buildNumber": "690525",
-  "scrapedAt": "2026-12-09T02:07:17.369Z",
+  "runId": "2026-12-09T02-09-26-993Z_690527_v01sfq",
+  "buildNumber": "690527",
+  "scrapedAt": "2026-12-09T02:09:26.993Z",
   "totals": {
-    "all": 395
+    "all": 396
   },
   "experiments": [
     {
@@ -8523,6 +8523,26 @@
     },
     {
       "id": "2026-11-redeemed-discount-from-api",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "variationCount": 2,
+      "source": "discord"
+    },
+    {
+      "id": "2026-11-remote-voice-controls",
       "type": "user",
       "kind": "user",
       "label": null,
