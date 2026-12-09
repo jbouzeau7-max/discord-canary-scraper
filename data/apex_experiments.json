@@ -5345,14 +5345,21 @@
     "kind": "user",
     "name": "2026-11-remote-voice-controls",
     "defaultConfig": {
-      "enabled": false
+      "enabled": false,
+      "remoteControls": false
     },
     "variations": {
       "0": {
-        "enabled": false
+        "enabled": false,
+        "remoteControls": false
       },
       "1": {
-        "enabled": true
+        "enabled": true,
+        "remoteControls": false
+      },
+      "2": {
+        "enabled": true,
+        "remoteControls": true
       }
     },
     "label": null

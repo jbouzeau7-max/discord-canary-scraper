@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-09T21-13-39-629Z_691221_wcieu4",
-  "buildNumber": "691221",
-  "updatedAt": "2026-12-09T21:13:39.629Z",
+  "runId": "2026-12-09T21-19-00-990Z_691224_h1z7ld",
+  "buildNumber": "691224",
+  "updatedAt": "2026-12-09T21:19:00.990Z",
   "count": 393,
   "data": {
     "2021-02_staff_qc_debugging": {
@@ -8020,22 +8020,29 @@
       "type": "user",
       "kind": "user",
       "label": null,
-      "variationCount": 2,
+      "variationCount": 3,
       "variations": {
         "0": {
-          "enabled": false
+          "enabled": false,
+          "remoteControls": false
         },
         "1": {
-          "enabled": true
+          "enabled": true,
+          "remoteControls": false
+        },
+        "2": {
+          "enabled": true,
+          "remoteControls": true
         }
       },
       "defaultConfig": {
-        "enabled": false
+        "enabled": false,
+        "remoteControls": false
       },
       "system": "apex",
       "guildPercentage": null,
       "userPercentage": null,
-      "fp": "da56fcc6f191640257305fc61b2bfdf27a0e7f9d6b56f6a63981b88f007a10e5"
+      "fp": "a0899a27848f3853e9247525f9249df45a17d53c4e24c267726a492eeb5f2ef1"
     },
     "2026-11-return-full-quest-status-in-decision": {
       "id": "2026-11-return-full-quest-status-in-decision",
