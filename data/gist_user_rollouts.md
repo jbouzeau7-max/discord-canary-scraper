@@ -1,12 +1,12 @@
 # Rollouts user — couverture gist (v1)
 
-> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-09 15:03 UTC
+> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-09 15:19 UTC
 
 **Sémantique** : couvertures calculées exactement à partir des plages fournies par la source (0-10000), à 0,01 point près. Totaux par rôle = UNION des plages (un bucket appartient à un rôle s'il tombe dans l'union de ses plages). Quand la structure révèle plusieurs populations aplaties (drapeau `multi_population`) ou des rôles conflictuels/inconnus, l'agrégation est indéterminée (poids des populations absents du gist) : totaux principaux indisponibles, l'union est montrée en métrique secondaire étiquetée « projetée » (non pondérée). L'absence du drapeau ne prouve PAS une population unique — le gist n'en garde pas les frontières. Cohérent avec notre décodage wire apex (mêmes plages → mêmes nombres). Ce n'est ni une estimation statistique, ni la proportion de vrais utilisateurs éligibles, ni une mesure d'accès réel. Les expériences `guild` sont exclues (mesurées à part par le décodage wire apex).
 
-**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision cad00776 · MAJ 2026-12-08T17:29:21Z · 1107 expériences au catalogue (376 user dont 202 avec données, 40 guild, 691 type inconnu, 263 sans données)
+**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision 784a86f7 · MAJ 2026-12-09T15:19:04Z · 1109 expériences au catalogue (376 user dont 202 avec données, 40 guild, 693 type inconnu, 263 sans données)
 
-⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-desktop-channel-tabs, 2026-12-word-count-upsell-brand-refresh, 2026-11-nitro-upload-badge, 2026-11-phoenix-rollout, 2026-11-phoenix-app-access, 2026-11-video-background-tile-brand-refresh, 2026-11-super-react-upsell-brand-refresh, 2026-11-subscription-management-settings-brand-refresh, 2026-11-server-cap-upsell-brand-refresh, 2026-11-nitro-trials-brand-refresh…
+⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-phoenix-app-access-desktop, 2026-12-desktop-channel-tabs, 2026-12-word-count-upsell-brand-refresh, 2026-11-phoenix-public-bug-reporter, 2026-11-nitro-upload-badge, 2026-11-phoenix-rollout, 2026-11-phoenix-app-access, 2026-11-video-background-tile-brand-refresh, 2026-11-super-react-upsell-brand-refresh, 2026-11-subscription-management-settings-brand-refresh…
 
 ## Expériences user avec données (202)
 
@@ -215,13 +215,15 @@
 | Safety Experience Unauthenticated Report Form | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | Inferno Spam Redaction | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 
-## Type inconnu — suivi séparé, non notifié (608)
+## Type inconnu — suivi séparé, non notifié (610)
 
 > Absents de nos métadonnées locales au moment du calcul : à reclassifier au prochain scrape.
 | Expérience | Treatment | Espace non décrit | Particularités |
 |---|---:|---:|---|
 | hash:1765194502 | 100,00 % | 0,00 % | — |
 | hash:1443876045 | 100,00 % | 0,00 % | — |
+| 2026-12-phoenix-app-access-desktop | 20,00 % | 80,00 % | — |
+| 2026-11-phoenix-public-bug-reporter | 100,00 % | 0,00 % | — |
 | 2026-10-purchase-history | 100,00 % | 0,00 % | — |
 | 2026-10-game-profile-mobile-reviews | 100,00 % | 0,00 % | — |
 | 2026-10-android-photo-picker | 50,00 % | 0,00 % | — |
@@ -418,8 +420,6 @@
 | 2025-12-active-timestamp-styling | 100,00 % | 0,00 % | — |
 | 2025-12-09-ptt-education | 100,00 % | 0,00 % | — |
 | 2025-12_winter_holiday | 100,00 % | 0,00 % | — |
-| 2025-12_guild_permission_changes | 100,00 % | 0,00 % | — |
-| 2025-12_direct_message_status_indicators | 100,00 % | 0,00 % | — |
 | 2025-01_guild_settings_foundation | 100,00 % (projeté) | — | ℹ projeté (multi-populations), overlapping_variants |
 | 2024-11_member_verification_rollout | 100,00 % (projeté) | — | ℹ projeté (multi-populations), overlapping_variants |
 | 2024-09_league_of_legends_leaderboard | 100,00 % (projeté) | — | ℹ projeté (multi-populations), repeated_variant, overlapping_variants |
