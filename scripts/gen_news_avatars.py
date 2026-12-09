@@ -53,6 +53,8 @@ AV = {
     'moyenorient': ('1f3dc',       (75, 55, 0),   (234, 179, 8)),
     # Statut Discord (discordstatus.com)
     'discordstatus': ('1f6a8',     (25, 15, 70),  (88, 101, 242)),
+    # Builds Phoenix (client natif Rust de Discord)
+    'phoenix':     ('1f985',       (60, 8, 25),   (249, 115, 22)),
 }
 
 

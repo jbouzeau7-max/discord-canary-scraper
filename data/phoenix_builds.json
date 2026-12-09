@@ -1,0 +1,1775 @@
+{
+  "version": 1,
+  "seeded": true,
+  "targets": {
+    "canary/win/x64": {
+      "version": "2.0.101223",
+      "sha256": "7537537f52d7ebf6d59dd8c006c603b0fd418c14e421a789fd9112bd54abffbe",
+      "size": 222187669,
+      "seenAt": "2026-12-09T19:44:48.532Z",
+      "firstSeenAt": "2026-12-09T19:44:48.532Z",
+      "deltaFrom": "2.0.101209",
+      "deltaSize": 40951968
+    },
+    "canary/win/arm64": {
+      "version": "2.0.101223",
+      "sha256": "5f4a3f588d8820b543664aa84600717c8919083544af0eaa1cd2a562ca1ce4f8",
+      "size": 206224129,
+      "seenAt": "2026-12-09T19:44:48.532Z",
+      "firstSeenAt": "2026-12-09T19:44:48.532Z",
+      "deltaFrom": "2.0.101209",
+      "deltaSize": 32313230
+    },
+    "canary/osx/x64": {
+      "version": "2.0.101223",
+      "sha256": "34d6c5fa8d2d81fce31971918ef52ccc311607d52fc642393c14a7bad4424e19",
+      "size": 324564098,
+      "seenAt": "2026-12-09T19:44:48.532Z",
+      "firstSeenAt": "2026-12-09T19:44:48.532Z",
+      "deltaFrom": "2.0.101209",
+      "deltaSize": 86603857
+    },
+    "canary/osx/arm64": {
+      "version": "2.0.101223",
+      "sha256": "0efc67d7d23dd644ea21eade56030a277ee226b08872be946749792dbbb46b77",
+      "size": 308548158,
+      "seenAt": "2026-12-09T19:44:48.532Z",
+      "firstSeenAt": "2026-12-09T19:44:48.532Z",
+      "deltaFrom": "2.0.101209",
+      "deltaSize": 79319755
+    },
+    "canary/linux/x64": {
+      "version": "2.0.101257",
+      "sha256": "ebf9d6813ea8286987497d5218c8aaab492712b0c16e86421975ed3fad7273be",
+      "size": 335432198,
+      "seenAt": "2026-12-09T19:44:48.532Z",
+      "firstSeenAt": "2026-12-09T19:44:48.532Z",
+      "deltaFrom": "2.0.101223",
+      "deltaSize": 28581587
+    }
+  },
+  "metrics": {
+    "canary|2.0.101257|linux/x64": {
+      "at": "2026-12-09T19:44:48.532Z",
+      "files": [
+        {
+          "name": "DiscordCanary",
+          "size": 58
+        },
+        {
+          "name": "bin/discord-phoenix",
+          "size": 415675760
+        },
+        {
+          "name": "discord-packaging.json",
+          "size": 146
+        },
+        {
+          "name": "lib/discord-phoenix/discord-desktop-crash-handler",
+          "size": 8350144
+        },
+        {
+          "name": "lib/discord-phoenix/discord-openh264-helper",
+          "size": 518432
+        },
+        {
+          "name": "lib/discord-phoenix/discord_media",
+          "size": 2275048
+        },
+        {
+          "name": "lib/discord-phoenix/krisp-bvc-o-pro-v3.kef",
+          "size": 15122004
+        },
+        {
+          "name": "lib/discord-phoenix/krisp-nc-o-lite-v1.kef",
+          "size": 2895574
+        },
+        {
+          "name": "lib/discord-phoenix/krisp-nc-o-med-v7.kef",
+          "size": 5880640
+        },
+        {
+          "name": "lib/discord-phoenix/krisp-nc-o-nb-v2.kef",
+          "size": 2822586
+        },
+        {
+          "name": "lib/discord-phoenix/krisp-vad-o-v2.kef",
+          "size": 592233
+        },
+        {
+          "name": "lib/discord-phoenix/libdiscord_media_core.so",
+          "size": 111811376
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/cef-manifest.json",
+          "size": 38014
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/chrome_100_percent.pak",
+          "size": 582702
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/chrome_200_percent.pak",
+          "size": 945407
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/discord-phoenix-cef-helper",
+          "size": 4362128
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/icudtl.dat",
+          "size": 10824576
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/libcef.so",
+          "size": 276958464
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/libffmpeg.so",
+          "size": 1725240
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/libvk_swiftshader.so",
+          "size": 4025704
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/libvulkan.so.1",
+          "size": 703944
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/licenses/cef/LICENSE.txt",
+          "size": 1662
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/licenses/chromium/about_credits.html",
+          "size": 5426098
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/licenses/ffmpeg/COPYING.LGPLv2.1",
+          "size": 26517
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/licenses/ffmpeg/CREDITS.chromium",
+          "size": 52392
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/af.pak",
+          "size": 641869
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/af_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/af_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/af_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/am.pak",
+          "size": 1037328
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/am_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/am_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/am_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ar.pak",
+          "size": 1152312
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ar_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ar_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ar_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/bg.pak",
+          "size": 1190248
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/bg_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/bg_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/bg_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/bn.pak",
+          "size": 1522732
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/bn_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/bn_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/bn_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ca.pak",
+          "size": 733311
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ca_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ca_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ca_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/cs.pak",
+          "size": 754558
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/cs_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/cs_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/cs_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/da.pak",
+          "size": 678820
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/da_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/da_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/da_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/de.pak",
+          "size": 737105
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/de_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/de_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/de_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/el.pak",
+          "size": 1308423
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/el_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/el_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/el_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/en-GB.pak",
+          "size": 585905
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/en-GB_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/en-GB_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/en-GB_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/en-US.pak",
+          "size": 593324
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/en-US_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/en-US_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/en-US_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/es-419.pak",
+          "size": 717938
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/es-419_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/es-419_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/es-419_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/es.pak",
+          "size": 712854
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/es_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/es_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/es_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/et.pak",
+          "size": 653448
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/et_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/et_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/et_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fa.pak",
+          "size": 1077048
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fa_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fa_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fa_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fi.pak",
+          "size": 664428
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fi_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fi_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fi_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fil.pak",
+          "size": 749836
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fil_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fil_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fil_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fr.pak",
+          "size": 780266
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fr_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fr_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fr_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/gu.pak",
+          "size": 1509745
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/gu_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/gu_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/gu_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/he.pak",
+          "size": 946085
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/he_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/he_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/he_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/hi.pak",
+          "size": 1612324
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/hi_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/hi_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/hi_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/hr.pak",
+          "size": 725952
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/hr_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/hr_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/hr_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/hu.pak",
+          "size": 776224
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/hu_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/hu_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/hu_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/id.pak",
+          "size": 644199
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/id_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/id_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/id_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/it.pak",
+          "size": 708843
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/it_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/it_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/it_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ja.pak",
+          "size": 858435
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ja_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ja_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ja_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/kn.pak",
+          "size": 1732317
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/kn_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/kn_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/kn_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ko.pak",
+          "size": 732161
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ko_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ko_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ko_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/lt.pak",
+          "size": 788804
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/lt_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/lt_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/lt_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/lv.pak",
+          "size": 785424
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/lv_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/lv_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/lv_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ml.pak",
+          "size": 1779602
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ml_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ml_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ml_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/mr.pak",
+          "size": 1477609
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/mr_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/mr_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/mr_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ms.pak",
+          "size": 678343
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ms_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ms_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ms_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/nb.pak",
+          "size": 644582
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/nb_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/nb_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/nb_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/nl.pak",
+          "size": 673274
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/nl_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/nl_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/nl_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/pl.pak",
+          "size": 754509
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/pl_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/pl_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/pl_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/pt-BR.pak",
+          "size": 706611
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/pt-BR_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/pt-BR_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/pt-BR_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/pt-PT.pak",
+          "size": 710242
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/pt-PT_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/pt-PT_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/pt-PT_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ro.pak",
+          "size": 734779
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ro_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ro_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ro_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ru.pak",
+          "size": 1215718
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ru_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ru_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ru_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sk.pak",
+          "size": 766962
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sk_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sk_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sk_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sl.pak",
+          "size": 731453
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sl_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sl_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sl_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sr.pak",
+          "size": 1123865
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sr_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sr_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sr_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sv.pak",
+          "size": 656138
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sv_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sv_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sv_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sw.pak",
+          "size": 693765
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sw_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sw_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sw_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ta.pak",
+          "size": 1772965
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ta_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ta_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ta_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/te.pak",
+          "size": 1643370
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/te_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/te_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/te_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/th.pak",
+          "size": 1374748
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/th_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/th_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/th_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/tr.pak",
+          "size": 708043
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/tr_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/tr_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/tr_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/uk.pak",
+          "size": 1225093
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/uk_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/uk_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/uk_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ur.pak",
+          "size": 1055996
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ur_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ur_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ur_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/vi.pak",
+          "size": 840531
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/vi_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/vi_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/vi_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/zh-CN.pak",
+          "size": 602157
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/zh-CN_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/zh-CN_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/zh-CN_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/zh-TW.pak",
+          "size": 596054
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/zh-TW_FEMININE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/zh-TW_MASCULINE.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/zh-TW_NEUTER.pak",
+          "size": 18
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/resources.pak",
+          "size": 24687990
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/v8_context_snapshot.bin",
+          "size": 753352
+        },
+        {
+          "name": "lib/discord-phoenix/modules/discord_cef-0/discord_cef/vk_swiftshader_icd.json",
+          "size": 107
+        },
+        {
+          "name": "lib/discord-phoenix/video-codec-probe",
+          "size": 4715752
+        },
+        {
+          "name": "share/doc/discord-phoenix/ThirdPartyNotices.html",
+          "size": 1513584
+        }
+      ],
+      "fileCount": 251,
+      "installSize": 954609753,
+      "hashes": {
+        "DiscordCanary": "ff85c5511f05b6444ea7119ed9ff1ffc950e49c43d1e48eb61d742fe03334441",
+        "bin/discord-phoenix": "14c851310d22a0f5959ed110800794dbd5550490aaf929bee88bfbbe7c8120ae",
+        "discord-packaging.json": "22f92607433b565191dfbf7500ebc9c448fb7df057e2b95003ac854f0aabb5bb",
+        "lib/discord-phoenix/discord-desktop-crash-handler": "710e374c81da6417eb9ad643780eb7f96e06c058e5ac0765b1390d99d6418940",
+        "lib/discord-phoenix/discord-openh264-helper": "c1582d3d6903563c9805a3ceaad00c7aa8dc8606f52821bff94885483be27aa9",
+        "lib/discord-phoenix/discord_media": "3d0b03971371387ec3cc819b654c995f0c68268a506e99b2134f1a89d8a6a6d0",
+        "lib/discord-phoenix/krisp-bvc-o-pro-v3.kef": "3f65d975ee4487931aff462e71e740a37b581817f9bad860590b194409688859",
+        "lib/discord-phoenix/krisp-nc-o-lite-v1.kef": "7fdff67057090f402fb7688b29bf0afbd65cb1ed6a6956d2e304b5f3d84afa48",
+        "lib/discord-phoenix/krisp-nc-o-med-v7.kef": "1b421bd27f892c6aef041496c939da4f31360fda36d55b83e48435cae89d246f",
+        "lib/discord-phoenix/krisp-nc-o-nb-v2.kef": "b3d2737fae2e6f900f7efb33aa17a3b6e6548e48ebcfbf5bd2f0746eec04c086",
+        "lib/discord-phoenix/krisp-vad-o-v2.kef": "092c397f12443e5f2bdd07428b9e193ce359f6a08bfb403807c540f18647b3f3",
+        "lib/discord-phoenix/libdiscord_media_core.so": "7ae441d8e0875a8d8c03efa65a882152426d0b86c29cd2322655ee5ff43a4cc3",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/cef-manifest.json": "b2bb5ac156f95f3ad49ec2a4c2116b3fd7fd852e17503b4d0d062d342359c21a",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/chrome_100_percent.pak": "f07dcd6b646bec53473addbe91f2cb7eb41616c6c1a3823e74d7d06e862e6736",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/chrome_200_percent.pak": "8571df572f4a8039541df140e95fbc03f3ee8c024798ec53c61a6ee63b89d60d",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/discord-phoenix-cef-helper": "9d7f5291a49188ebd898a3f5c2b98adf1b129adbc220945a5f7c3692d6417111",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/icudtl.dat": "e1ed8f674bb8449731b79cae956042da59f9ecbd37c8d3f86586a22b4836e5b2",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/libcef.so": "5476908e3d99a80869b2eaa3d17248c4f4f0e191a67d84a3527500014cb78490",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/libffmpeg.so": "d42998bfd1df3591226b34a5bfe88b100bb9a1696da24a21e9248adb364dafcf",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/libvk_swiftshader.so": "52fda157323c87127c066e61382de33a18f73483750296a4770c6664d2a651a8",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/libvulkan.so.1": "6126df8f170b850d5e454b0c5ac0dbf5271928947593381171962dde04c39b9c",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/licenses/cef/LICENSE.txt": "058c3827ffb827ff3edda471ae7e1bb1d1aa5931985f0126043ccd33409e792f",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/licenses/chromium/about_credits.html": "a722034fa05f5a6911b02adbfbf2c14b2adfb4d5e64253cb044537a6f80e820a",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/licenses/ffmpeg/COPYING.LGPLv2.1": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/licenses/ffmpeg/CREDITS.chromium": "e554a019cedfebb79aaca99937761e77e73a07045d35ebbbb7e2f543ab4fbf06",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/af.pak": "3c125ceba40979e02f13cd2b46f1715b6a7d68b6c38c2be5082f688bf296dfe7",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/af_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/af_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/af_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/am.pak": "0a7e6b78f68e8076cb8c9ae31ef9dffe1eb636c2167767951dbe9c5057731cbd",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/am_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/am_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/am_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ar.pak": "cdff24cb75804ff970b65d0e9a1a8d37e017765ec5f51c5ca5e4dc72ffb93711",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ar_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ar_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ar_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/bg.pak": "b1daa6d0f5540f1aa3254fa420e77deeb56e4256203caed03876e88243af451d",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/bg_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/bg_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/bg_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/bn.pak": "72d024cc630796e5668da3d48ec7c0df4e0cf9a21576d471ca51ef360794a378",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/bn_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/bn_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/bn_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ca.pak": "42d9b5ead0e598e97f9e6c7fb6cc28a6f1b9b94f84effceeb9b088dcc7e7bc65",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ca_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ca_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ca_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/cs.pak": "29f8e7890b7ec1b0ba07a988124b5a412218a386cf0d559a038d2ac1d263761e",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/cs_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/cs_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/cs_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/da.pak": "776a318629d6fb7560a2f3f3cd9c8a123bde26b80c1c41dd55031d76e80180f8",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/da_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/da_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/da_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/de.pak": "abe06787cf7bac51e3dd7578131b8af067b64610ac5faf41ef655f047d320e04",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/de_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/de_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/de_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/el.pak": "b20f64b09d785df53e00b0453e546923b030d5ea6ff8cb9290deb1aeaf3c2ce0",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/el_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/el_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/el_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/en-GB.pak": "4e05d3d3346667013e16748cd146dd6306446b443e90c1139e94b2b18b38d4e6",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/en-GB_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/en-GB_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/en-GB_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/en-US.pak": "1ac75e25c0d591614168b2265405bd1a8eb5eac84c6463da3dcc4ef850d411c1",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/en-US_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/en-US_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/en-US_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/es-419.pak": "c4c5c0ee3049487369ea450c59900fc7d52e542d78496208d3a47a3260f768e7",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/es-419_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/es-419_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/es-419_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/es.pak": "d8b85502c5e9d65746e2b40a7892f64cdb1925bcae7ad75c08fd6113d41beb0a",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/es_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/es_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/es_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/et.pak": "7367899e21f9f6602bffd8b4adb4186729643aea7d89c2ba6481f699e8dd37ca",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/et_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/et_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/et_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fa.pak": "7d032e1adba6b0250629f49ac5b0d3afa3d3d83f3987d3117ff9697c5453f5f0",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fa_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fa_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fa_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fi.pak": "f1f98a438ab2c8906a08603785366f47396e0657f0c363a34e50fdc62a3394cc",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fi_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fi_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fi_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fil.pak": "60d0196baea97971c41769755f1f3a6adb5a9cc711ef749833228a360ef360ff",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fil_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fil_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fil_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fr.pak": "84c9457214dc56fbe06e1a56fc6e44b296ce164a7b459cbd9e3c3f29460d795c",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fr_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fr_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/fr_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/gu.pak": "383257689600cd55de46ffa46085d86214b744b80fc95a934b6d90565948fac9",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/gu_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/gu_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/gu_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/he.pak": "6df3eb6a8a6c6b318b03eaa20ad119f67b3f5fe882c3e0fe6997a153c7405fc6",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/he_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/he_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/he_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/hi.pak": "b0c21a2a6d114326c1c40c1a0827a7025369f11769e8a76f4c501f9163f3388a",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/hi_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/hi_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/hi_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/hr.pak": "b29d83f075eb97e54405a2dab40096fdd934110efc5bb70128c2f085fb790b6e",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/hr_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/hr_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/hr_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/hu.pak": "54d33d5268024a528fb35b7504218c87208a615da7ac5b10aee201641f0933d5",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/hu_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/hu_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/hu_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/id.pak": "9b045e8d1d02d623c47845163c7fc8b943ddf469c68789caf566f2be7163d281",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/id_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/id_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/id_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/it.pak": "c2ec22d037ef48d470e3b367dfcdddb731083aa7567447986b60ab73462927a4",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/it_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/it_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/it_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ja.pak": "443da75aa2e854fc67a6f319ca801a18f608c8adced7445a369d4863acc4a106",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ja_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ja_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ja_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/kn.pak": "595f76c19e1f419ce9ca6510042c215a5a14b4223076f7b20cf63be5745b947b",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/kn_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/kn_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/kn_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ko.pak": "3f46f4a2a5b07776c5a17bfcb92b3a83d3879c7ff0c26105e5871b0076699c93",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ko_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ko_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ko_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/lt.pak": "bda14d74528248a1915e0082affd89c839f49d9220851e89f232cc05490e3b3a",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/lt_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/lt_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/lt_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/lv.pak": "26783b233739e7dea6a577f389a14e4b1aa8efc009d057841403096c6a7fcb29",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/lv_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/lv_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/lv_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ml.pak": "e2730150f3e5e196e751df88937c8ef4357b82156bb4ccffe0c0c749d142e41d",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ml_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ml_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ml_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/mr.pak": "c3aacfc3806bde5bf0715f991a8ceabe2d626d950566bbf5b557bbd9157d38f0",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/mr_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/mr_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/mr_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ms.pak": "17a7a6e28c6f540952a11769476de4f3703ddf25e06fe79cfc696b9de71f7514",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ms_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ms_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ms_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/nb.pak": "33e6bd00d6055b8d68e1ee72493a1510af508bd0ff3299067cc94171b03933da",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/nb_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/nb_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/nb_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/nl.pak": "4b886d7dfb4d120d788a199d0d98aa2037133b75ac0195d33d0e7113b710f2a9",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/nl_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/nl_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/nl_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/pl.pak": "60d02cdef17559b3957c4fe113d7e88dcb7b1d3a9a96c1a0a24cd136ce2d4758",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/pl_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/pl_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/pl_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/pt-BR.pak": "c3df51d8b14bf7acfd4467d505a19715744f17a004a76c60b3d68611b3c69838",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/pt-BR_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/pt-BR_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/pt-BR_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/pt-PT.pak": "d9360f66fc272680d5cc869dec4215eb6d61d7c0f00c95987bd30d22e13a741d",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/pt-PT_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/pt-PT_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/pt-PT_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ro.pak": "7bb2c9b6835d6cf63b898523de79b04b7e26f4c38a8cd2c70b68f491625f72e9",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ro_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ro_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ro_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ru.pak": "01bd060ed18b051352000305882f5384a371edc5a27457f926e1cf15b65510ae",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ru_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ru_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ru_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sk.pak": "9578df55f6d2b778295a114cb88a9b794c8a334355b438a2f7f0e0a5104961e2",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sk_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sk_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sk_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sl.pak": "6f2b14f7f594240cc992e271761aa08059044164532022ce2fdedb729ddf29cd",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sl_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sl_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sl_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sr.pak": "1830afb7efb5232bb749bec5112704e39e41c86dc6e53b275a20fa194c6824b7",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sr_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sr_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sr_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sv.pak": "aa6222aec30b46bf17c3823d377893bc21a51effc9ce96c88f67ac4fe7fc3ce2",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sv_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sv_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sv_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sw.pak": "4d79ea42f3988b24241408a521ae5f79c00d09fa083563913d9b98f4188e9b22",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sw_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sw_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/sw_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ta.pak": "506da8183ffb27ea8c48235af340e00dbc44dc3c0f7488c3fc67275b5ae52dbb",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ta_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ta_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ta_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/te.pak": "fe24c0796f8c8ca2f59fabd9d9fda137f42d4bff2dc5a4c3c7a1b79dcbb085c8",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/te_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/te_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/te_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/th.pak": "589aaa40877f4014103c8030b797de812b8de94b94350aeb4f5ecab71d2da2da",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/th_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/th_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/th_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/tr.pak": "18edb31e8ca509f05af0591ccf530c050abfdacff2a8cc904c6f950637c3fdfe",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/tr_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/tr_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/tr_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/uk.pak": "60c6959151b7cc5d117c2a18fab25a8c12f1dbe0b0c7b7e43a1ca7b2bbfb14f9",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/uk_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/uk_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/uk_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ur.pak": "351e2237ed7aae83ba9eb6a452337cf0d958d9d28c26ab145d31d531505ba3d1",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ur_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ur_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/ur_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/vi.pak": "9cf9b0c791a98b46142ece86c948c16791b74f9c7034e77e7449b3d42a995a94",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/vi_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/vi_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/vi_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/zh-CN.pak": "60ffc7badbc3653d6fc6634d17f417f1c346910715ec2597fbd492f325e6a34c",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/zh-CN_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/zh-CN_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/zh-CN_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/zh-TW.pak": "45d3dd4102c9551b90c76ecbf8793eac3588c4490c6f2fd0d6297eafb7f268c4",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/zh-TW_FEMININE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/zh-TW_MASCULINE.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/locales/zh-TW_NEUTER.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/resources.pak": "f9dbdb84650770b9a0954c2513aba743483be12dd7f3dda534648d975bdab880",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/v8_context_snapshot.bin": "7e8d999df99ca78ea863d36abb7afd5560b393b83a70080f825b9328bf122c72",
+        "lib/discord-phoenix/modules/discord_cef-0/discord_cef/vk_swiftshader_icd.json": "c9eef28b6b984fec220ef0abfecc40b502d46946706e47bfe97707027cb818bd",
+        "lib/discord-phoenix/video-codec-probe": "5e37274b42457bc82c20848f301d10d064c2f78b40f14f79867b14d207fe12ea",
+        "share/doc/discord-phoenix/ThirdPartyNotices.html": "e9102f70e1908a5d6ec9941710809ced7176953c2577bdaa8f3faf006dd79cbf"
+      },
+      "binary": {
+        "devVersion": "0.1.0-dev.20261209182812.gd723ad9",
+        "commit": "d723ad9",
+        "branch": "release/phoenix_desktop",
+        "builtAt": "2026-12-09T18:28:12Z",
+        "sourcePaths": 7208,
+        "crates": 140,
+        "crateNames": [
+          "analytics",
+          "annotate",
+          "api",
+          "app-chrome",
+          "app-state",
+          "apps-model",
+          "asset-pack",
+          "assets",
+          "async-state",
+          "auth",
+          "boosting-model",
+          "channels",
+          "chat-model",
+          "chrono-node",
+          "client",
+          "clips",
+          "conjure",
+          "conjure-model",
+          "crash",
+          "crash-outbox",
+          "crash-reporter",
+          "dcf",
+          "dev",
+          "devtools-model",
+          "disk",
+          "emoji-data",
+          "errmon",
+          "exediff",
+          "experiments",
+          "expressions",
+          "feature-registry",
+          "games",
+          "games-scan",
+          "gateway",
+          "guild-admin",
+          "guild-discovery-model",
+          "guild-settings-model",
+          "hash",
+          "hdr",
+          "heartbeat-session",
+          "highlight",
+          "html-text",
+          "http",
+          "identity",
+          "inbox-model",
+          "intl",
+          "log",
+          "lottie",
+          "markup",
+          "matching",
+          "media",
+          "members",
+          "messaging",
+          "motion-math",
+          "mux-data",
+          "net",
+          "net-seam",
+          "net-trace",
+          "nexus-hub",
+          "nexus-notify",
+          "nexus-router",
+          "onboarding-model",
+          "ops-activity-frame",
+          "ops-analytics",
+          "ops-app-channels",
+          "ops-apps",
+          "ops-auth",
+          "ops-boosting",
+          "ops-chat",
+          "ops-clips",
+          "ops-conjure",
+          "ops-devtools",
+          "ops-discovery",
+          "ops-expressions",
+          "ops-external-reports",
+          "ops-family-center",
+          "ops-feedback",
+          "ops-forums",
+          "ops-friends",
+          "ops-game-profile",
+          "ops-guild-events",
+          "ops-guild-settings",
+          "ops-guild-space",
+          "ops-in-app-feedback",
+          "ops-inbox",
+          "ops-interactions",
+          "ops-invites",
+          "ops-onboarding",
+          "ops-overlay",
+          "ops-pinot",
+          "ops-premium",
+          "ops-profile",
+          "ops-quests",
+          "ops-safety",
+          "ops-search",
+          "ops-shop",
+          "ops-spotify",
+          "ops-store",
+          "ops-surfaces",
+          "ops-uploads",
+          "ops-user-settings",
+          "ops-voice",
+          "overlay-model",
+          "perf",
+          "phoenix-access",
+          "premium-model",
+          "process",
+          "profile-model",
+          "proto",
+          "push",
+          "qr",
+          "quests-model",
+          "reducers",
+          "reporting",
+          "rive-files",
+          "rn-strings",
+          "runtime-modules",
+          "safety-model",
+          "search",
+          "search-query",
+          "shop-asset-preview",
+          "shop-model",
+          "spellcheck",
+          "state",
+          "state-core",
+          "state-model",
+          "task",
+          "timeline",
+          "tls",
+          "types",
+          "types-foundation",
+          "types-models",
+          "ui-state-contract",
+          "user-settings",
+          "view-rules",
+          "views",
+          "voice",
+          "voice-device",
+          "ws",
+          "xxh64"
+        ],
+        "peImports": null,
+        "peDlls": null,
+        "exeSize": 415675760
+      }
+    },
+    "canary|2.0.101223|win/x64": {
+      "at": "2026-12-09T19:44:48.532Z",
+      "files": [
+        {
+          "name": "Discord Canary Helper (Crash Handler).exe",
+          "size": 7636920
+        },
+        {
+          "name": "DiscordCanary.exe",
+          "size": 501901240
+        },
+        {
+          "name": "DiscordHook.dll",
+          "size": 2081720
+        },
+        {
+          "name": "DiscordHook64.dll",
+          "size": 2443704
+        },
+        {
+          "name": "DiscordHookHelper.exe",
+          "size": 507320
+        },
+        {
+          "name": "DiscordHookHelper64.exe",
+          "size": 604088
+        },
+        {
+          "name": "DiscordSystemHelper.exe",
+          "size": 2247552
+        },
+        {
+          "name": "ThirdPartyNotices.html",
+          "size": 1515211
+        },
+        {
+          "name": "app.ico",
+          "size": 285478
+        },
+        {
+          "name": "discord-packaging.json",
+          "size": 1385
+        },
+        {
+          "name": "discord_media.exe",
+          "size": 2994104
+        },
+        {
+          "name": "discord_media_core.dll",
+          "size": 83710392
+        },
+        {
+          "name": "discord_wer.dll",
+          "size": 228280
+        },
+        {
+          "name": "krisp-bvc-o-pro-v3.kef",
+          "size": 15122004
+        },
+        {
+          "name": "krisp-nc-o-lite-v1.kef",
+          "size": 2895574
+        },
+        {
+          "name": "krisp-nc-o-med-v7.kef",
+          "size": 5880640
+        },
+        {
+          "name": "krisp-nc-o-nb-v2.kef",
+          "size": 2822586
+        },
+        {
+          "name": "krisp-vad-o-v2.kef",
+          "size": 592233
+        },
+        {
+          "name": "modules/discord_clips-0/discord_clips/discord_clips.exe",
+          "size": 17120696
+        },
+        {
+          "name": "modules/discord_clips-0/discord_clips/discord_clips_wer.dll",
+          "size": 228280
+        },
+        {
+          "name": "modules/discord_clips-0/discord_clips/msvcp140.dll",
+          "size": 557728
+        },
+        {
+          "name": "modules/discord_clips-0/discord_clips/msvcp140_1.dll",
+          "size": 35952
+        },
+        {
+          "name": "modules/discord_clips-0/discord_clips/onnxruntime.dll",
+          "size": 17253176
+        },
+        {
+          "name": "modules/discord_clips-0/discord_clips/vcruntime140.dll",
+          "size": 124544
+        },
+        {
+          "name": "modules/discord_clips-0/discord_clips/vcruntime140_1.dll",
+          "size": 49792
+        },
+        {
+          "name": "video-codec-probe.exe",
+          "size": 5230520
+        }
+      ],
+      "fileCount": 27,
+      "installSize": 674074230,
+      "hashes": {
+        "Discord Canary Helper (Crash Handler).exe": "4dcb4866fc2c516c075660f907074b8452e1bd0dfae073adb4d239d8a4959370",
+        "DiscordCanary.exe": "f2a9bf75ba57927d8873960f9b2b00ad9512f80b40adf978c4541018c8a3d5a4",
+        "DiscordHook.dll": "14aececccdfacaf72316214f488a81d141c76f9f93117f3487b1da67ad445ad6",
+        "DiscordHook64.dll": "afe9419d0b56f4fa8391b25600fa0adee94667e8a6a9c6144839e99954f518f1",
+        "DiscordHookHelper.exe": "b606a170ff5bc47c7148bb259eeea2069ee9617df4017ce4a303fd55e2153b86",
+        "DiscordHookHelper64.exe": "2407e708c3e6ff954d4e9dc95d84d14a57883ef5acd4d0d1e53b4aa42ca07688",
+        "DiscordSystemHelper.exe": "e8192a5370052db40f545f83fb87088c662cbd816812231df525a6cea4551322",
+        "ThirdPartyNotices.html": "90c4daae194cd81fdc5e17186609d3dd4dce2b3d30847049f91d6ebbdae19f3d",
+        "app.ico": "2dcb94cc54982584dd3137bf32c0757ae246757a66e8b45b9ac27829de729ea2",
+        "discord-packaging.json": "c37a2de179a57131739177dc8d698d4c5064ff35ed10696139ab374edab2597b",
+        "discord_media.exe": "c34dc30c1253c53d134517f3385e0f99f870d4250803b2149b77b6951b14a655",
+        "discord_media_core.dll": "90d96d914faf945a8d662f9364da35b4b6a65620868d3219c03f2a52646e45df",
+        "discord_wer.dll": "a3ef7c3077aa56e5b5d90adc84f8b594c0d9c76c2f400f876b71c568fb5a3289",
+        "krisp-bvc-o-pro-v3.kef": "3f65d975ee4487931aff462e71e740a37b581817f9bad860590b194409688859",
+        "krisp-nc-o-lite-v1.kef": "7fdff67057090f402fb7688b29bf0afbd65cb1ed6a6956d2e304b5f3d84afa48",
+        "krisp-nc-o-med-v7.kef": "1b421bd27f892c6aef041496c939da4f31360fda36d55b83e48435cae89d246f",
+        "krisp-nc-o-nb-v2.kef": "b3d2737fae2e6f900f7efb33aa17a3b6e6548e48ebcfbf5bd2f0746eec04c086",
+        "krisp-vad-o-v2.kef": "092c397f12443e5f2bdd07428b9e193ce359f6a08bfb403807c540f18647b3f3",
+        "modules/discord_clips-0/discord_clips/discord_clips.exe": "2da7c760206667efb88df335ee4e36e9a62a92a8e558091d34c113f340b0d4eb",
+        "modules/discord_clips-0/discord_clips/discord_clips_wer.dll": "5142544a1bcb846abd9be0e2c81365bf2db11484e5b635288f9de173fb18e7b2",
+        "modules/discord_clips-0/discord_clips/msvcp140.dll": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9",
+        "modules/discord_clips-0/discord_clips/msvcp140_1.dll": "bfad5aef4c63a669e3c140655cdfdf395b6c979b400a447bd5dcb65ed8826c3d",
+        "modules/discord_clips-0/discord_clips/onnxruntime.dll": "0c42dc4e278f0968fdf9ebf1b1e54a74c657a9942e70803e453c91993451cf4c",
+        "modules/discord_clips-0/discord_clips/vcruntime140.dll": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+        "modules/discord_clips-0/discord_clips/vcruntime140_1.dll": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f",
+        "video-codec-probe.exe": "648061e1a0ca0af1009f3235430a9a5261f5783ac331e7a90186cd5c09b54d16"
+      },
+      "binary": {
+        "devVersion": "0.1.0-dev.20261209143904.g620dd16",
+        "commit": "620dd16",
+        "branch": "release/phoenix_desktop",
+        "builtAt": "2026-12-09T14:39:04Z",
+        "sourcePaths": 6861,
+        "crates": 146,
+        "crateNames": [
+          "analytics",
+          "annotate",
+          "api",
+          "app-chrome",
+          "app-state",
+          "apps-model",
+          "asset-pack",
+          "async-state",
+          "auth",
+          "boosting-model",
+          "channels",
+          "chat-model",
+          "chrono-node",
+          "client",
+          "clips",
+          "cloudsync",
+          "conjure",
+          "conjure-model",
+          "cpu-sampler",
+          "crash",
+          "crash-outbox",
+          "crash-reporter",
+          "crash-wer",
+          "dcf",
+          "dev",
+          "devtools-model",
+          "disk",
+          "dispatch",
+          "emoji-data",
+          "errmon",
+          "exediff",
+          "experiments",
+          "expressions",
+          "feature-registry",
+          "games",
+          "games-scan",
+          "gateway",
+          "guild-admin",
+          "guild-discovery-model",
+          "guild-settings-model",
+          "hash",
+          "hdr",
+          "heartbeat-session",
+          "highlight",
+          "hook-inject",
+          "hook-ipc",
+          "html-text",
+          "http",
+          "identity",
+          "inbox-model",
+          "intl",
+          "log",
+          "lottie",
+          "markup",
+          "matching",
+          "media",
+          "members",
+          "messaging",
+          "motion-math",
+          "mux-data",
+          "net",
+          "net-seam",
+          "net-trace",
+          "nexus-hub",
+          "nexus-notify",
+          "nexus-router",
+          "onboarding-model",
+          "ops-activity-frame",
+          "ops-analytics",
+          "ops-app-channels",
+          "ops-apps",
+          "ops-auth",
+          "ops-boosting",
+          "ops-chat",
+          "ops-clips",
+          "ops-conjure",
+          "ops-devtools",
+          "ops-discovery",
+          "ops-expressions",
+          "ops-external-reports",
+          "ops-family-center",
+          "ops-feedback",
+          "ops-forums",
+          "ops-friends",
+          "ops-game-profile",
+          "ops-guild-events",
+          "ops-guild-settings",
+          "ops-guild-space",
+          "ops-in-app-feedback",
+          "ops-inbox",
+          "ops-interactions",
+          "ops-invites",
+          "ops-onboarding",
+          "ops-overlay",
+          "ops-pinot",
+          "ops-premium",
+          "ops-profile",
+          "ops-quests",
+          "ops-safety",
+          "ops-search",
+          "ops-shop",
+          "ops-spotify",
+          "ops-store",
+          "ops-surfaces",
+          "ops-uploads",
+          "ops-user-settings",
+          "ops-voice",
+          "overlay-model",
+          "overlay-proto",
+          "perf",
+          "phoenix-access",
+          "premium-model",
+          "process",
+          "profile-model",
+          "proto",
+          "push",
+          "qr",
+          "quests-model",
+          "reducers",
+          "reporting",
+          "rive-files",
+          "rn-strings",
+          "runtime-modules",
+          "safety-model",
+          "search",
+          "search-query",
+          "shop-asset-preview",
+          "shop-model",
+          "spellcheck",
+          "state",
+          "state-core",
+          "state-model",
+          "task",
+          "timeline",
+          "tls",
+          "types",
+          "types-foundation",
+          "types-models",
+          "ui-state-contract",
+          "user-settings",
+          "view-rules",
+          "views",
+          "voice",
+          "voice-device",
+          "ws",
+          "xxh64"
+        ],
+        "peImports": 766,
+        "peDlls": 43,
+        "exeSize": 501901240
+      }
+    }
+  },
+  "builds": [
+    {
+      "channel": "canary",
+      "version": "2.0.101223",
+      "at": "2026-12-09T19:44:48.532Z"
+    },
+    {
+      "channel": "canary",
+      "version": "2.0.101257",
+      "at": "2026-12-09T19:44:48.532Z"
+    }
+  ]
+}
