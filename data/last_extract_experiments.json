@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-09T22-36-05-778Z_691387_k8gccl",
-  "buildNumber": "691387",
-  "updatedAt": "2026-12-09T22:36:05.778Z",
-  "count": 393,
+  "runId": "2026-12-09T22-44-42-489Z_691410_j9kuzm",
+  "buildNumber": "691410",
+  "updatedAt": "2026-12-09T22:44:42.489Z",
+  "count": 394,
   "data": {
     "2021-02_staff_qc_debugging": {
       "id": "2021-02_staff_qc_debugging",
@@ -8468,6 +8468,28 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "0db04650f5fc1634ee7bcc2cddd6ba95cb8465d671a22e3ef12f45aad938445a"
+    },
+    "2026-12-account-popout-hide-badges-menu-item": {
+      "id": "2026-12-account-popout-hide-badges-menu-item",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 2,
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "defaultConfig": {
+        "enabled": false
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "2491a99e12c19738b3f9d5260499c8a30fa90c41312bcb9890135bba7429c5e1"
     },
     "2026-12-age-verification-rate-limit-ux": {
       "id": "2026-12-age-verification-rate-limit-ux",

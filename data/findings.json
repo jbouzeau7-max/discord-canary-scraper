@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-09T22-36-05-778Z_691387_k8gccl",
-  "buildNumber": "691387",
-  "scrapedAt": "2026-12-09T22:36:05.778Z",
+  "runId": "2026-12-09T22-44-42-489Z_691410_j9kuzm",
+  "buildNumber": "691410",
+  "scrapedAt": "2026-12-09T22:44:42.489Z",
   "totals": {
-    "all": 393
+    "all": 394
   },
   "experiments": [
     {
@@ -9011,6 +9011,26 @@
         }
       },
       "variationCount": 3,
+      "source": "discord"
+    },
+    {
+      "id": "2026-12-account-popout-hide-badges-menu-item",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "variationCount": 2,
       "source": "discord"
     },
     {
