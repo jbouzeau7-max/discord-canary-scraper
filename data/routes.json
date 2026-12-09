@@ -1123,5 +1123,6 @@
   "ACTIVITY_TRACE_GRANT": "/activities/trace-grant",
   "CONJURE_USER_PROJECTS": "/conjure/users/@me/projects",
   "GAME_ORGANIZATIONS": "/game-organizations",
-  "GAME_ORGANIZATION_LINK": "/game-organizations/:param"
+  "GAME_ORGANIZATION_LINK": "/game-organizations/:param",
+  "QUESTS_IN_PLATFORM_CHECK": "/quests/:param/in-platform/check"
 }
