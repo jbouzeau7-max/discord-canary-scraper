@@ -1,0 +1,53 @@
+name: Builds Phoenix
+
+on:
+  schedule:
+    # Les builds Phoenix tombent par vagues (souvent plusieurs par heure).
+    # 10 min suffit à ne pas rater de numéro et garde le quota d'API bas.
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [trigger-phoenix-builds]
+
+permissions:
+  contents: write
+
+# Un seul run à la fois : un build ne doit jamais être annoncé deux fois.
+concurrency:
+  group: phoenix-builds
+  cancel-in-progress: false
+
+env:
+  COMMIT_STATE_CONFLICT: local
+  COMMIT_STATE_LOCAL_PATHS: data/phoenix_builds.json
+
+jobs:
+  builds:
+    runs-on: ubuntu-latest
+    # Téléchargement (222 Mo) + décompression (674 Mo) + analyse du binaire :
+    # large marge, mais un run bloqué ne doit pas geler la file.
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - uses: ./.github/actions/setup
+
+      - name: Détecter les nouveaux builds
+        env:
+          PHOENIX_WEBHOOK_URL: ${{ secrets.PHOENIX_WEBHOOK_URL }}
+          BUILD_WEBHOOK_URL: ${{ secrets.BUILD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          ORBIT_BOT_NAME: Datamining
+          PHOENIX_CHANNELS: canary
+          PHOENIX_PLATFORMS: win,osx,linux
+          PHOENIX_ARCHS: x64,arm64
+          PHOENIX_ANALYZE: '1'
+          PHOENIX_ANALYZE_TARGET: win/x64
+        run: node src/phoenix_builds.js
+
+      - name: Enregistrer l'état
+        if: always()
+        run: |
+          bash scripts/commit-state.sh "phoenix: builds" data/phoenix_builds.json

@@ -39,7 +39,7 @@ test('chaque identité a un badge public distinct et adapté à son domaine', ()
   const { webhookIdentity, IDENTITIES: identities, AVATAR_URLS } = require('../src/lib/webhook_identity');
   const entries = Object.entries(identities);
   const avatars = entries.map(([, [, avatar]]) => avatar);
-  assert.equal(entries.length, 35);
+  assert.equal(entries.length, 36);
   assert.equal(new Set(avatars).size, entries.length, 'aucune identité ne doit partager son avatar');
   assert.equal(Object.keys(AVATAR_URLS).length, entries.length);
 

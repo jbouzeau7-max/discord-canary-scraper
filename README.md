@@ -28,6 +28,7 @@ Variables d’environnement utiles :
 | `npm run shop` | Boutique |
 | `npm run news` | Actus RSS (monde, régions, foot, tech…) |
 | `npm run status` | Statut Discord (discordstatus.com) |
+| `npm run phoenix` | Builds du client natif Phoenix (Rust/GPUI) : manifestes, mesures du binaire, carte Components V2 |
 | `npm test` | Tests unitaires |
 | `npm run lint` | ESLint |
 | `npm run verify` | check + lint + test |
@@ -42,7 +43,9 @@ Variables d’environnement utiles :
 - `src/lib/state.js` / `atomic.js` — persistance
 - `scripts/` — triggers Python, commit-state, utilitaires
 - `src/discord_status.js` — incidents Discord en quasi temps réel (discordstatus.com)
-- `.github/workflows/` — jobs planifiés (scrape, news, status, shop, quests, mobile, pages…)
+- `src/phoenix_builds.js` — builds Phoenix (client natif) : manifestes officiels, mesures, carte Discord
+- `src/lib/phoenix_distro.js` / `phoenix_binary.js` — lecture des paquets `.distro` et analyse statique du binaire
+- `.github/workflows/` — jobs planifiés (scrape, news, status, shop, quests, mobile, phoenix, pages…)
 
 ## Versions mobiles (stable / beta / alpha)
 
@@ -89,3 +92,28 @@ Ce dépôt a été reconstruit progressivement à partir du ZIP source. Certains
 ## Licence
 
 Voir le dépôt.
+
+## Builds Phoenix (client natif)
+
+Phoenix est le client Discord réécrit en Rust (interface GPUI), publié en
+parallèle des clients Electron et React Native. Les manifestes sont publics :
+
+```
+https://updates.discord.com/distributions/phoenix/manifests/latest?channel=canary&platform=win&arch=x64
+```
+
+Le job télécharge le paquet `.distro` (un flux Brotli contenant un tar), vérifie
+son SHA-256, puis en tire des mesures reproductibles : chemins de sources,
+crates internes, imports PE, taille de l'exécutable, fichiers modifiés et delta
+disponible depuis la version précédente. Le premier passage amorce l'état sans
+rien publier ; ensuite chaque nouveau build (ou republication, ou retour
+arrière) produit une carte Components V2.
+
+| Variable | Défaut | Rôle |
+|----------|--------|------|
+| `PHOENIX_WEBHOOK_URL` | `BUILD_WEBHOOK_URL` → `DISCORD_WEBHOOK_URL` | webhook de destination |
+| `PHOENIX_CHANNELS` | `canary` | canaux suivis |
+| `PHOENIX_PLATFORMS` / `PHOENIX_ARCHS` | `win,osx,linux` / `x64,arm64` | cibles interrogées |
+| `PHOENIX_ANALYZE` | `1` | analyse du paquet (mesures) |
+| `PHOENIX_ANALYZE_TARGET` | `win/x64` | cible analysée en priorité |
+| `PHOENIX_MAX_EVENTS` | `4` | messages maximum par passage |
