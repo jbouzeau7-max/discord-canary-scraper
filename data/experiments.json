@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-09T11-27-14-178Z_690717_g4xab7",
-  "buildNumber": "690717",
-  "scrapedAt": "2026-12-09T11:27:14.178Z",
+  "runId": "2026-12-09T12-58-13-117Z_690735_q2nhv3",
+  "buildNumber": "690735",
+  "scrapedAt": "2026-12-09T12:58:13.118Z",
   "totals": {
-    "all": 396,
+    "all": 393,
     "legacy": 24,
-    "apex": 372
+    "apex": 369
   },
   "experiments": [
     {
@@ -745,23 +745,6 @@
       "type": "user",
       "kind": "user",
       "label": "Calendar",
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "variationCount": 1,
-      "source": "discord"
-    },
-    {
-      "id": "2025-11-age-verification-expressive-everywhere",
-      "type": "user",
-      "kind": "user",
-      "label": null,
       "system": "apex",
       "defaultConfig": {
         "enabled": false
@@ -1639,23 +1622,6 @@
         }
       },
       "variationCount": 2,
-      "source": "discord"
-    },
-    {
-      "id": "2026-03-age-verification-google-wallet",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "variationCount": 1,
       "source": "discord"
     },
     {
@@ -3445,36 +3411,6 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "b1b7d837843779bf5c3b595efde07b37c7be6f01b51c70cddaf47940f3b1ac44"
-    },
-    {
-      "id": "2026-07-expressive-modal-v2",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        },
-        "2": {
-          "enabled": true
-        }
-      },
-      "variationCount": 2,
-      "source": "discord",
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 100,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "5a7cc14ac7b15226d26611652a347a978eadd086503764ab7cea44ef68662bf2"
     },
     {
       "id": "2026-07-ios-attribution",

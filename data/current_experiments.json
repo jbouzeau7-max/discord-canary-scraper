@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-09T11-27-14-178Z_690717_g4xab7",
-  "buildNumber": "690717",
-  "updatedAt": "2026-12-09T11:27:14.178Z",
-  "count": 396,
+  "runId": "2026-12-09T12-58-13-117Z_690735_q2nhv3",
+  "buildNumber": "690735",
+  "updatedAt": "2026-12-09T12:58:13.118Z",
+  "count": 393,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -1628,52 +1628,6 @@
         "value": null
       },
       "fingerprint": "4cd6e36cf01d92d497323b38018e31a3098d0d9fa78b206dfcecdf2a62a976f7"
-    },
-    {
-      "id": "2025-11-age-verification-expressive-everywhere",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "label": null,
-      "title": null,
-      "description": null,
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 1,
-      "raw": {
-        "id": "2025-11-age-verification-expressive-everywhere",
-        "type": "user",
-        "kind": "user",
-        "label": null,
-        "system": "apex",
-        "defaultConfig": {
-          "enabled": false
-        },
-        "variations": {
-          "1": {
-            "enabled": true
-          }
-        },
-        "variationCount": 1,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "fingerprint": "3f9917b67d1b54d54f45bd3546d81e4f6b3b4d23184cd486d76059e4e2fe0a32"
     },
     {
       "id": "2025-11-global-frame-pool-lock",
@@ -3667,52 +3621,6 @@
         "value": null
       },
       "fingerprint": "c1c77adb8b268ab5e1657ba0ce6692e06b104596088ea36070e6fda61897079a"
-    },
-    {
-      "id": "2026-03-age-verification-google-wallet",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "label": null,
-      "title": null,
-      "description": null,
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 1,
-      "raw": {
-        "id": "2026-03-age-verification-google-wallet",
-        "type": "user",
-        "kind": "user",
-        "label": null,
-        "system": "apex",
-        "defaultConfig": {
-          "enabled": false
-        },
-        "variations": {
-          "1": {
-            "enabled": true
-          }
-        },
-        "variationCount": 1,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "fingerprint": "03d173982ea03b1b7c5543bb72b3009efee298129196949be9b41546cd12d8e9"
     },
     {
       "id": "2026-03-app-guild-validation",
@@ -8043,59 +7951,6 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "b1b7d837843779bf5c3b595efde07b37c7be6f01b51c70cddaf47940f3b1ac44"
-    },
-    {
-      "id": "2026-07-expressive-modal-v2",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "label": null,
-      "title": null,
-      "description": null,
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        },
-        "2": {
-          "enabled": true
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 2,
-      "raw": {
-        "id": "2026-07-expressive-modal-v2",
-        "type": "user",
-        "kind": "user",
-        "label": null,
-        "system": "apex",
-        "defaultConfig": {
-          "enabled": false
-        },
-        "variations": {
-          "1": {
-            "enabled": true
-          },
-          "2": {
-            "enabled": true
-          }
-        },
-        "variationCount": 2,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 100,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "5a7cc14ac7b15226d26611652a347a978eadd086503764ab7cea44ef68662bf2"
     },
     {
       "id": "2026-07-ios-attribution",
