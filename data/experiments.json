@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-09T01-53-14-548Z_690509_t4g6mi",
-  "buildNumber": "690509",
-  "scrapedAt": "2026-12-09T01:53:14.548Z",
+  "runId": "2026-12-09T02-00-39-900Z_690520_rhc32e",
+  "buildNumber": "690520",
+  "scrapedAt": "2026-12-09T02:00:39.900Z",
   "totals": {
-    "all": 394,
+    "all": 395,
     "legacy": 24,
-    "apex": 370
+    "apex": 371
   },
   "experiments": [
     {
@@ -9179,6 +9179,23 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "e852567d526823bfb105eff68112308a0e68ecdb83fbe26fb6cd966aa18438e7"
+    },
+    {
+      "id": "2026-12-eea-uk-immediate-delivery-checkbox",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "variationCount": 1,
+      "source": "discord"
     },
     {
       "id": "2026-12-gift-nitro-expiration-winback",
