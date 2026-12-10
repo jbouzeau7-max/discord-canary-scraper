@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-10T20-46-48-338Z_692329_39apvn",
-  "buildNumber": "692329",
-  "scrapedAt": "2026-12-10T20:46:48.338Z",
+  "runId": "2026-12-10T20-48-51-788Z_692333_52rq0n",
+  "buildNumber": "692333",
+  "scrapedAt": "2026-12-10T20:48:51.788Z",
   "totals": {
     "all": 398
   },
@@ -4141,7 +4141,17 @@
         }
       },
       "variationCount": 2,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 100,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "69667e9de0f420f2a205ab69369b4d4a262f387bf441c956f98b079657c80e85"
     },
     {
       "id": "2026-08-tiny-bronco",
