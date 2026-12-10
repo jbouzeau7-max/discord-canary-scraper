@@ -579,6 +579,9 @@ function sampleEvent(overrides = {}) {
         sourcePaths: 6861,
         crates: 146,
         crateNames: ['api', 'task'],
+        strings: 600560,
+        routes: 807,
+        experiments: 507,
         peImports: 766,
         peDlls: 43,
         topDlls: [
@@ -597,6 +600,9 @@ function sampleEvent(overrides = {}) {
         sourcePaths: 6840,
         crates: 145,
         crateNames: ['api'],
+        strings: 599000,
+        routes: 804,
+        experiments: 508,
         peImports: 760,
         exeSize: 501800000,
       },
@@ -788,6 +794,19 @@ test('buildCard détaille le binaire avec ses écarts', () => {
   assert.match(text, /\*\*Fichiers source\*\* 6\u202f861 \(`\+21`\) · \*\*Briques Rust\*\* 146 \(`\+1`\)/);
   assert.match(text, /\*\*Imports Windows\*\* 766 fonctions dans 43 DLL \(`\+6`\)/);
   assert.match(text, /\*\*Exécutable\*\* 501,9 Mo \(`\+101,2 Ko`\)/);
+});
+
+test('buildCard compte les textes, routes et expériences du client', () => {
+  const text = cardText(builds.buildCard(sampleEvent()));
+  assert.match(text, /\*\*Chaînes\*\* 600\u202f560 \(`\+1\u202f560`\) · \*\*Routes\*\* 807 \(`\+3`\) · \*\*Expériences\*\* 507 \(`-1`\)/);
+});
+
+test('buildCard affiche les compteurs de textes sans build précédent', () => {
+  const event = sampleEvent();
+  delete event.previous;
+  const text = cardText(builds.buildCard(event));
+  assert.match(text, /\*\*Chaînes\*\* 600\u202f560 · \*\*Routes\*\* 807 · \*\*Expériences\*\* 507/);
+  assert.doesNotMatch(text, /Chaînes\*\* 600\u202f560 \(`/);
 });
 
 test('buildCard nomme les DLL les plus sollicitées en minuscules', () => {

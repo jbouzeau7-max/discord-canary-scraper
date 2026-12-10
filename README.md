@@ -104,8 +104,9 @@ https://updates.discord.com/distributions/phoenix/manifests/latest?channel=canar
 
 Le job télécharge le paquet `.distro` (un flux Brotli contenant un tar), vérifie
 son SHA-256, puis en tire des mesures reproductibles : chemins de sources,
-crates internes, imports PE, taille de l'exécutable, fichiers modifiés et delta
-disponible depuis la version précédente. Le premier passage amorce l'état sans
+crates internes, imports PE, chaînes lisibles, routes littérales, mentions
+d'expérimentation, taille de l'exécutable, fichiers modifiés et delta disponible
+depuis la version précédente. Le premier passage amorce l'état sans
 rien publier ; ensuite chaque nouveau build (ou republication, ou retour
 arrière) produit une carte Components V2.
 
