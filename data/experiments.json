@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-10T23-08-55-499Z_692526_mv6nw6",
-  "buildNumber": "692526",
-  "scrapedAt": "2026-12-10T23:08:55.499Z",
+  "runId": "2026-12-10T23-13-28-661Z_692531_7mun8x",
+  "buildNumber": "692531",
+  "scrapedAt": "2026-12-10T23:13:28.661Z",
   "totals": {
-    "all": 398,
+    "all": 397,
     "legacy": 24,
-    "apex": 374
+    "apex": 373
   },
   "experiments": [
     {
@@ -5424,42 +5424,6 @@
       },
       "variationCount": 1,
       "source": "discord"
-    },
-    {
-      "id": "2026-09-soundboard-quick-action",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false,
-        "showQuickAccess": false,
-        "showOnRTCHover": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true,
-          "showQuickAccess": true,
-          "showOnRTCHover": true
-        },
-        "2": {
-          "enabled": true,
-          "showQuickAccess": false,
-          "showOnRTCHover": true
-        }
-      },
-      "variationCount": 2,
-      "source": "discord",
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 95,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "1268025c02c4b9cc70a3c18da7f63394209d09fad9d6de7e4ca9e6dbd4714b9c"
     },
     {
       "id": "2026-09-try-display-name-style",
