@@ -118,6 +118,39 @@ test('fetchShopSnapshot retries 429 only after Retry-After', async () => {
   assert.equal(result.etag, '"new"');
 });
 
+test('fetchShopSnapshot réessaie un timeout réseau transitoire', async () => {
+  let calls = 0;
+  const waits = [];
+  const result = await fetchShopSnapshot({
+    fetchImpl: async () => {
+      calls++;
+      if (calls === 1) throw new Error('network timeout at: ' + SHOP_API_URL);
+      return response(200, payload(), { etag: '"retry-ok"' });
+    },
+    sleepImpl: async (ms) => waits.push(ms),
+  });
+  assert.equal(calls, 2);
+  assert.deepEqual(waits, [1000]);
+  assert.equal(result.etag, '"retry-ok"');
+});
+
+test('fetchShopSnapshot échoue clairement après épuisement des retries réseau', async () => {
+  let calls = 0;
+  const waits = [];
+  await assert.rejects(
+    fetchShopSnapshot({
+      fetchImpl: async () => {
+        calls++;
+        throw new Error('network timeout at: ' + SHOP_API_URL);
+      },
+      sleepImpl: async (ms) => waits.push(ms),
+    }),
+    /network error after 3 attempts/,
+  );
+  assert.equal(calls, 3);
+  assert.deepEqual(waits, [1000, 2000]);
+});
+
 test('fetchShopSnapshot abandons un corps streaming au-delà de la limite', async () => {
   const chunk = Buffer.alloc(5 * 1024 * 1024, 0x61);
   const largeResponse = {

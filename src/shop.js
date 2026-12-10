@@ -188,7 +188,20 @@ async function fetchShopSnapshot({ fetchImpl = fetch, etag = null, sleepImpl = s
   if (etag) headers['If-None-Match'] = etag;
 
   for (let attempt = 0; attempt < API_RETRIES; attempt++) {
-    const response = await fetchImpl(SHOP_API_URL, { headers, timeout: 25000 });
+    let response;
+    try {
+      response = await fetchImpl(SHOP_API_URL, { headers, timeout: 25000 });
+    } catch (error) {
+      // Panne réseau transitoire (timeout, DNS, reset) : sans ce retry, un
+      // simple timeout du runner faisait échouer tout le run.
+      if (attempt + 1 >= API_RETRIES) {
+        throw new Error(`itemshop.gg API network error after ${API_RETRIES} attempts: ${error && error.message ? error.message : error}`);
+      }
+      const wait = Math.min(30000, 1000 * (2 ** attempt));
+      console.warn('itemshop.gg API network error, retry in', wait, 'ms:', error && error.message ? error.message : error);
+      await sleepImpl(wait);
+      continue;
+    }
     if (response.status === 304) {
       return { notModified: true, etag: response.headers && response.headers.get('etag') || etag };
     }
