@@ -1,14 +1,14 @@
 # Rollouts user — couverture gist (v1)
 
-> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-10 20:27 UTC
+> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-10 20:41 UTC
 
 **Sémantique** : couvertures calculées exactement à partir des plages fournies par la source (0-10000), à 0,01 point près. Totaux par rôle = UNION des plages (un bucket appartient à un rôle s'il tombe dans l'union de ses plages). Quand la structure révèle plusieurs populations aplaties (drapeau `multi_population`) ou des rôles conflictuels/inconnus, l'agrégation est indéterminée (poids des populations absents du gist) : totaux principaux indisponibles, l'union est montrée en métrique secondaire étiquetée « projetée » (non pondérée). L'absence du drapeau ne prouve PAS une population unique — le gist n'en garde pas les frontières. Cohérent avec notre décodage wire apex (mêmes plages → mêmes nombres). Ce n'est ni une estimation statistique, ni la proportion de vrais utilisateurs éligibles, ni une mesure d'accès réel. Les expériences `guild` sont exclues (mesurées à part par le décodage wire apex).
 
-**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision c9955aac · MAJ 2026-12-10T20:17:11Z · 1118 expériences au catalogue (385 user dont 211 avec données, 40 guild, 693 type inconnu, 263 sans données)
+**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision bd119c3b · MAJ 2026-12-10T20:41:08Z · 1118 expériences au catalogue (385 user dont 212 avec données, 40 guild, 693 type inconnu, 262 sans données)
 
 ⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-phoenix-app-access-desktop, 2026-12-word-count-upsell-brand-refresh, 2026-12-mega-lettuce, 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal, 2026-12-desktop-channel-tabs, 2026-11-phoenix-switch-entrypoint, 2026-11-waterwheels-discover, 2026-11-phoenix-app-access, 2026-11-badge-social-comparison-mobile, 2026-11-video-background-tile-brand-refresh…
 
-## Expériences user avec données (211)
+## Expériences user avec données (212)
 
 | Expérience | Treatment | Control | Non éligible | Espace non décrit | Particularités |
 |---|---:|---:|---:|---:|---|
@@ -161,6 +161,7 @@
 | 2026-08-user-bio-max-length | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-08-tiny-bronco | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-08-split-payments | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
+| 2026-08-social-layer-storefront-mobile-embed | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-08-show-expressive-modal-subtitle-alt | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-08-shop-standalone-pdp-mobile | **15,00 %** | 15,00 % | 0,00 % | 70,00 % | — |
 | 2026-08-rive-web-perf | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -1015,6 +1016,9 @@
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-08-split-payments
+- Variant 1 (treatment) : 100,00 % · plages 0 – 10000
+
+### 2026-08-social-layer-storefront-mobile-embed
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-08-show-expressive-modal-subtitle-alt

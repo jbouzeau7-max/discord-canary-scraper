@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261210T202722_gist",
- "scrapedAt": "2026-12-10T20:27:22.148Z",
+ "runId": "20261210T204146_gist",
+ "scrapedAt": "2026-12-10T20:41:46.406Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/c547915e9d009de9310ea4dccd0d3d3145981248/rollouts-tag.json",
-  "updatedAt": "2026-12-10T20:17:11Z",
-  "revision": "c9955aacec0a6db294e186ecdca3473cd9e47b28",
-  "fetchedAt": "2026-12-10T20:27:22.148Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/6ff8d3d7d373bd46e4a82e3a6c9a926c9122cc1c/rollouts-tag.json",
+  "updatedAt": "2026-12-10T20:41:08Z",
+  "revision": "bd119c3beeb7ee452c8b9847d3d807cb5d49e502",
+  "fetchedAt": "2026-12-10T20:41:46.406Z",
   "fallback": false,
   "rawFallback": false,
   "canonicalId": null
@@ -153,9 +153,9 @@
    "2026-09-silp-desktop-app-upsell",
    "2026-09-game-profiles-v3-communities-tab",
    "2026-09-friends-sidebar",
+   "2026-08-social-layer-storefront-mobile-embed",
    "2026-08-web-filter-tag-group-migration",
    "2026-08-shop-standalone-pdp-mobile",
-   "2026-08-social-layer-storefront-mobile-embed",
    "2026-08-rive-web-perf",
    "2026-08-custom-typing-indicator-holdout",
    "2026-08-badge-management",
@@ -182,10 +182,10 @@
  "stats": {
   "total": 1118,
   "user": 385,
-  "userData": 211,
+  "userData": 212,
   "guild": 40,
   "unclassified": 693,
-  "noData": 263
+  "noData": 262
  },
  "acknowledged": {
   "2026-11-soundboard-upsells-brand-refresh": {
@@ -21696,12 +21696,27 @@
    "variantsCount": 1
   },
   "2026-08-social-layer-storefront-mobile-embed": {
-   "key": "no_data",
-   "hasData": false,
-   "sig": "",
+   "key": "95f46bfc73a52751",
+   "hasData": true,
+   "sig": "1:treatment",
+   "byVariant": {
+    "1": {
+     "pct": 100,
+     "role": "treatment"
+    }
+   },
    "treatment": {
-    "pct": null
-   }
+    "pct": 100
+   },
+   "control": {
+    "pct": 0
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 1
   },
   "2026-11-shop-this-look-full-profile-button": {
    "key": "55e7c1437ea3c30a",
@@ -23113,24 +23128,6 @@
  },
  "history": [
   {
-   "at": "2026-12-10T03:42:52.382Z",
-   "revision": "784a86f7689ce28827916030dd99746028dfb6b6",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-10T04:12:01.429Z",
-   "revision": "784a86f7689ce28827916030dd99746028dfb6b6",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-10T04:41:12.258Z",
-   "revision": "784a86f7689ce28827916030dd99746028dfb6b6",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
    "at": "2026-12-10T05:10:19.883Z",
    "revision": "784a86f7689ce28827916030dd99746028dfb6b6",
    "changes": 0,
@@ -23409,6 +23406,24 @@
   {
    "at": "2026-12-10T20:27:22.148Z",
    "revision": "c9955aacec0a6db294e186ecdca3473cd9e47b28",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-10T20:41:32.122Z",
+   "revision": "bd119c3beeb7ee452c8b9847d3d807cb5d49e502",
+   "changes": 1,
+   "delivered": 1
+  },
+  {
+   "at": "2026-12-10T20:41:36.429Z",
+   "revision": "bd119c3beeb7ee452c8b9847d3d807cb5d49e502",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-10T20:41:46.406Z",
+   "revision": "bd119c3beeb7ee452c8b9847d3d807cb5d49e502",
    "changes": 0,
    "delivered": 0
   }
