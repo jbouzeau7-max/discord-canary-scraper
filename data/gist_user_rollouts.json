@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261210T195038_gist",
- "scrapedAt": "2026-12-10T19:50:38.723Z",
+ "runId": "20261210T201809_gist",
+ "scrapedAt": "2026-12-10T20:18:09.372Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/b33f737e2faf9b147bea2bc7dc8c72a1ae16db96/rollouts-tag.json",
-  "updatedAt": "2026-12-10T19:13:53Z",
-  "revision": "27efa7a83364e47a5fcc5737f9707b2bf0d94c65",
-  "fetchedAt": "2026-12-10T19:50:38.723Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/c547915e9d009de9310ea4dccd0d3d3145981248/rollouts-tag.json",
+  "updatedAt": "2026-12-10T20:17:11Z",
+  "revision": "c9955aacec0a6db294e186ecdca3473cd9e47b28",
+  "fetchedAt": "2026-12-10T20:18:09.372Z",
   "fallback": false,
   "rawFallback": false,
   "canonicalId": null
@@ -25,6 +25,7 @@
    "2026-12-mega-lettuce",
    "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
    "2026-12-desktop-channel-tabs",
+   "2026-11-phoenix-switch-entrypoint",
    "2026-11-waterwheels-discover",
    "2026-11-phoenix-app-access",
    "2026-11-badge-social-comparison-mobile",
@@ -179,9 +180,9 @@
   ]
  },
  "stats": {
-  "total": 1117,
-  "user": 384,
-  "userData": 210,
+  "total": 1118,
+  "user": 385,
+  "userData": 211,
   "guild": 40,
   "unclassified": 693,
   "noData": 263
@@ -23078,6 +23079,29 @@
    "projectedCoverage": null,
    "projected": false,
    "variantsCount": 2
+  },
+  "2026-11-phoenix-switch-entrypoint": {
+   "key": "16e432fd014af240",
+   "hasData": true,
+   "sig": "2:treatment",
+   "byVariant": {
+    "2": {
+     "pct": 100,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 100
+   },
+   "control": {
+    "pct": 0
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 1
   }
  },
  "lastRun": {
@@ -23088,48 +23112,6 @@
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-09T23:49:21.334Z",
-   "revision": "784a86f7689ce28827916030dd99746028dfb6b6",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-10T00:18:30.749Z",
-   "revision": "784a86f7689ce28827916030dd99746028dfb6b6",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-10T00:47:44.115Z",
-   "revision": "784a86f7689ce28827916030dd99746028dfb6b6",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-10T01:16:53.893Z",
-   "revision": "784a86f7689ce28827916030dd99746028dfb6b6",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-10T01:46:05.499Z",
-   "revision": "784a86f7689ce28827916030dd99746028dfb6b6",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-10T02:15:15.092Z",
-   "revision": "784a86f7689ce28827916030dd99746028dfb6b6",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-10T02:44:24.516Z",
-   "revision": "784a86f7689ce28827916030dd99746028dfb6b6",
-   "changes": 0,
-   "delivered": 0
-  },
   {
    "at": "2026-12-10T03:13:39.335Z",
    "revision": "784a86f7689ce28827916030dd99746028dfb6b6",
@@ -23385,6 +23367,48 @@
   {
    "at": "2026-12-10T19:50:38.723Z",
    "revision": "27efa7a83364e47a5fcc5737f9707b2bf0d94c65",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-10T20:17:15.011Z",
+   "revision": "c9955aacec0a6db294e186ecdca3473cd9e47b28",
+   "changes": 1,
+   "delivered": 1
+  },
+  {
+   "at": "2026-12-10T20:17:19.313Z",
+   "revision": "c9955aacec0a6db294e186ecdca3473cd9e47b28",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-10T20:17:24.434Z",
+   "revision": "c9955aacec0a6db294e186ecdca3473cd9e47b28",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-10T20:17:34.198Z",
+   "revision": "c9955aacec0a6db294e186ecdca3473cd9e47b28",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-10T20:17:39.162Z",
+   "revision": "c9955aacec0a6db294e186ecdca3473cd9e47b28",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-10T20:17:54.304Z",
+   "revision": "c9955aacec0a6db294e186ecdca3473cd9e47b28",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-10T20:18:09.372Z",
+   "revision": "c9955aacec0a6db294e186ecdca3473cd9e47b28",
    "changes": 0,
    "delivered": 0
   }
