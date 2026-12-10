@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-10T18-14-03-584Z_692092_qkrxa7",
-  "buildNumber": "692092",
-  "updatedAt": "2026-12-10T18:14:03.584Z",
-  "count": 396,
+  "runId": "2026-12-10T18-20-01-856Z_692100_94qxxk",
+  "buildNumber": "692100",
+  "updatedAt": "2026-12-10T18:20:01.856Z",
+  "count": 397,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -20795,6 +20795,58 @@
         "value": null
       },
       "fingerprint": "7ab16a50541ee2d8db9a1501b54158b9eb8ffa9f1baafeb9787f71bb529d3e95"
+    },
+    {
+      "id": "2026-12-quest-join-server-banner",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "showBanner": false
+      },
+      "variations": {
+        "0": {
+          "showBanner": false
+        },
+        "1": {
+          "showBanner": true
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 2,
+      "raw": {
+        "id": "2026-12-quest-join-server-banner",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "showBanner": false
+        },
+        "variations": {
+          "0": {
+            "showBanner": false
+          },
+          "1": {
+            "showBanner": true
+          }
+        },
+        "variationCount": 2,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "e621ed333ef836b6b3b83f3e14ad0e8fe4a0ff25dd86953278e17f480b5c8186"
     },
     {
       "id": "2026-12-steam-streaming-audio-device-warning",

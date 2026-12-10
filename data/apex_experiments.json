@@ -5902,6 +5902,22 @@
   },
   {
     "kind": "user",
+    "name": "2026-12-quest-join-server-banner",
+    "defaultConfig": {
+      "showBanner": false
+    },
+    "variations": {
+      "0": {
+        "showBanner": false
+      },
+      "1": {
+        "showBanner": true
+      }
+    },
+    "label": null
+  },
+  {
+    "kind": "user",
     "name": "2026-12-steam-streaming-audio-device-warning",
     "defaultConfig": {
       "enabled": false
