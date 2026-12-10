@@ -207,6 +207,18 @@ test('mode local : résolution valable aussi pour un périmètre dossier', () =>
   assert.equal(fs.readFileSync(path.join(b, 'data/local.json'), 'utf8').trim(), 'local');
 });
 
+test('mode local : périmètre avec slash final « data/ » résout le conflit', () => {
+  const { a, b } = setup();
+  sh(b, `echo '{"v":"remote"}' > data/s.json && echo remote > data/remote.json && git add data && git commit -qm remote && git push -q`);
+  sh(a, `echo '{"v":"local"}' > data/s.json`);
+  const result = run(a, `${SCRIPT} "state" data/`, { COMMIT_STATE_CONFLICT: 'local' });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.match(result.stdout + result.stderr, /conflit résolu/);
+  sh(b, 'git pull -q');
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(b, 'data/s.json'), 'utf8')), { v: 'local' });
+  assert.equal(fs.readFileSync(path.join(b, 'data/remote.json'), 'utf8').trim(), 'remote');
+});
+
 test('mode par défaut : aucun changement de comportement fail-closed', () => {
   const { a, b } = setup();
   sh(b, `echo '{"v":"remote"}' > data/s.json && git commit -qam remote && git push -q`);

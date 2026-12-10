@@ -69,7 +69,15 @@ RECOVERY_PATCH="${COMMIT_RECOVERY_PATCH:-${RUNNER_TEMP:-${TMPDIR:-/tmp}}/commit-
 # Le chemin appartient-il au périmètre demandé (fichier exact ou sous-dossier) ?
 in_scope() {
   local candidate="$1" spec
+  candidate="${candidate#./}"
   for spec in "${REQUESTED[@]}"; do
+    # Un périmètre dossier peut être écrit « data » ou « data/ » (les appels
+    # existants utilisent les deux). Sans normalisation, « data//* » ne
+    # matcherait jamais « data/x.json » et tout conflit deviendrait fail-closed.
+    spec="${spec#./}"
+    while [ "${#spec}" -gt 1 ] && [ "${spec%/}" != "$spec" ]; do
+      spec="${spec%/}"
+    done
     if [ "$candidate" = "$spec" ]; then
       return 0
     fi
