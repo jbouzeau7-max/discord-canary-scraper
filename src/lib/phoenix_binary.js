@@ -233,6 +233,14 @@ function analyzeBinary(buf) {
     crateNames: sources.crates,
     peImports: pe ? pe.functionCount : null,
     peDlls: pe ? pe.dllCount : null,
+    // Les DLL les plus sollicitées : parlant pour un lecteur non technique.
+    topDlls: pe
+      ? pe.dlls
+          .filter((d) => d.functions > 0)
+          .sort((a, b) => b.functions - a.functions)
+          .slice(0, 4)
+          .map((d) => ({ name: d.name, functions: d.functions }))
+      : null,
   };
 }
 

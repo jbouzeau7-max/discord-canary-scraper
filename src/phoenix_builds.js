@@ -412,6 +412,11 @@ function gapSincePreviousBuild(builds, channel, version) {
   return gap > 0 ? gap : null;
 }
 
+function buildsLast24h(builds, channel, now) {
+  const since = now - 24 * 3600 * 1000;
+  return (builds || []).filter((b) => b.channel === channel && (Date.parse(b.at) || 0) >= since).length;
+}
+
 function buildsToday(builds, channel, now) {
   const day = new Date(now).toISOString().slice(0, 10);
   return builds.filter((b) => b.channel === channel && String(b.at || '').startsWith(day)).length;
@@ -514,6 +519,7 @@ async function analyzeBuild(event, targetKeyName, opts = {}) {
           crateNames: binaryMetrics.crateNames,
           peImports: binaryMetrics.peImports,
           peDlls: binaryMetrics.peDlls,
+          topDlls: binaryMetrics.topDlls || null,
           exeSize: (summary.files.find((f) => f.name === exeName) || {}).size || null,
         }
       : null,
@@ -583,12 +589,6 @@ function frTime(unixSeconds) {
   return '<t:' + Math.floor(unixSeconds) + ':R>';
 }
 
-function metricLine(label, value, delta) {
-  const parts = ['**' + label + '** ' + value];
-  if (delta && delta.text) parts.push('`' + delta.text + '`');
-  return parts.join(' ');
-}
-
 function fileDiffLines(files, hashes, previousHashes, previousFiles) {
   if (!hashes || !Object.keys(hashes).length) return null;
   const changed = [];
@@ -603,7 +603,7 @@ function fileDiffLines(files, hashes, previousHashes, previousFiles) {
     }
     const sizeNow = (files.find((f) => f.name === name) || {}).size || 0;
     const sizeBefore = ((previousFiles || []).find((f) => f.name === name) || {}).size || 0;
-    changed.push({ name, delta: sizeNow - sizeBefore });
+    changed.push({ name, delta: sizeNow - sizeBefore, fresh: !before, size: sizeNow });
   }
   if (!changed.length) return null;
   changed.sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta));
@@ -639,33 +639,231 @@ function fitContainer(components) {
   return list;
 }
 
-function baseCard({ color, eyebrow, title, quote = [], sections = [], meta = [], buttons = [] }) {
-  const inner = [textDisplay('-# ' + eyebrow), textDisplay('## ' + escapeMd(title))];
-  if (quote.length) inner.push(textDisplay(quote.map((line) => '> ' + line).join('\n')));
-  for (const section of sections) {
-    if (!section || !section.body) continue;
-    inner.push(textDisplay((section.title ? '### ' + section.title + '\n' : '') + section.body));
+const DETAIL_COLOR = 0x2b2d31;
+const PRIMARY_ORDER = ['win/x64', 'win/arm64', 'osx/arm64', 'osx/x64', 'linux/x64', 'linux/arm64'];
+const PLATFORM_ORDER = ['win', 'osx', 'linux'];
+const OSX_ARCH_LABEL = Object.freeze({ x64: 'Intel', arm64: 'Apple Silicon' });
+
+/** Cible la plus parlante pour les chiffres mis en avant. */
+function primaryTarget(targets) {
+  for (const key of PRIMARY_ORDER) if (targets[key]) return targets[key];
+  const first = Object.keys(targets)[0];
+  return first ? targets[first] : null;
+}
+
+/** Plateformes présentes, dans l'ordre habituel. */
+function platformList(targets) {
+  const names = [];
+  for (const platform of PLATFORM_ORDER) {
+    if (Object.keys(targets).some((key) => key.startsWith(platform + '/'))) names.push(PLATFORM_LABEL[platform]);
   }
-  if (meta.length) inner.push(textDisplay('-# ' + meta.filter(Boolean).join(' · ')));
-  const cards = [container(fitContainer(inner), color)];
-  const row = buttons.filter(Boolean).slice(0, 5);
-  if (row.length) cards.push({ type: 1, components: row });
-  return cards;
+  for (const key of Object.keys(targets)) {
+    const platform = key.split('/').find((part) => PLATFORM_LABEL[part]);
+    if (!platform) continue;
+    const label = PLATFORM_LABEL[platform];
+    if (!names.includes(label)) names.push(label);
+  }
+  return names;
+}
+
+/** « Windows, macOS et Linux » */
+function enumerate(names) {
+  if (!names.length) return '';
+  if (names.length === 1) return names[0];
+  return names.slice(0, -1).join(', ') + ' et ' + names[names.length - 1];
+}
+
+function pctSaved(from, to) {
+  if (!from || !to || to >= from) return null;
+  return Math.round((1 - to / from) * 100);
+}
+
+/** Phrase de contexte : ce que le build change, en langage courant. */
+function summaryText(event, primary, metrics, deltaInfo) {
+  const bits = [];
+  const from = event.previousVersion;
+  if (event.kind === 'rollback' && from) {
+    bits.push('Le canal revient de la version ' + from + ' à ' + event.version + '.');
+  } else if (event.kind === 'republish') {
+    bits.push('Le paquet ' + event.version + ' a été reconstruit sans changer de numéro : le contenu diffère, pas la version.');
+  } else if (from) {
+    bits.push('Le build ' + event.version + ' remplace le build ' + from + '.');
+  } else {
+    bits.push('Première apparition du build ' + event.version + '.');
+  }
+
+  if (event.previousSize && primary && primary.size) {
+    const before = frSize(event.previousSize);
+    const after = frSize(primary.size);
+    if (before !== after) bits.push('Le téléchargement passe de ' + before + ' à ' + after + '.');
+    else bits.push('Le paquet garde la même taille (' + after + ').');
+  } else if (primary && primary.size) {
+    bits.push('Le paquet complet pèse ' + frSize(primary.size) + '.');
+  }
+
+  if (deltaInfo && primary && primary.size) {
+    const saved = pctSaved(primary.size, deltaInfo.size);
+    if (saved) {
+      bits.push(
+        'En mise à jour depuis ' + deltaInfo.from + ', ' + frSize(deltaInfo.size) + ' suffisent (' + saved + ' % de moins).',
+      );
+    }
+  }
+
+  if (metrics) {
+    const count = metrics.fileCount || (metrics.files || []).length;
+    const total = metrics.installSize || (metrics.files || []).reduce((a, f) => a + (f.size || 0), 0);
+    if (count && total) bits.push('Une fois installé, il occupe ' + frSize(total) + ' sur ' + frInt(count) + ' fichiers.');
+  }
+  return bits.join(' ');
+}
+
+/** Fichiers modifiés, un par ligne, avec leur poids. */
+function changeLines(event, metrics, previous) {
+  if (!metrics) return null;
+  const diff = fileDiffLines(metrics.files, metrics.hashes, previous && previous.hashes, previous && previous.files);
+  if (!diff) {
+    return event.kind === 'republish'
+      ? 'Aucun fichier ne diffère du build précédent : seule l’empreinte du paquet a changé.'
+      : null;
+  }
+  const items = diff.items.map((c) => {
+    if (c.removed) return '`' + c.name + '` **retiré**';
+    if (c.fresh && c.size) return '`' + c.name + '` **' + frSize(c.size) + '** (nouveau)';
+    if (!c.delta) return '`' + c.name + '` réécrit à l’identique';
+    const sign = c.delta > 0 ? '+' : '−';
+    return '`' + c.name + '` **' + sign + frSize(Math.abs(c.delta)) + '**';
+  });
+  if (diff.total > diff.items.length) items.push('et ' + (diff.total - diff.items.length) + ' autre' + (diff.total - diff.items.length > 1 ? 's' : ''));
+  return items.join('\n');
+}
+
+/** Briques Rust ajoutées ou retirées depuis le build précédent. */
+function crateLines(metrics, previous) {
+  if (!metrics || !metrics.binary || !previous || !previous.binary) return null;
+  const diff = crateDiff(metrics.binary.crateNames, previous.binary.crateNames);
+  const bits = [];
+  if (diff.added.length) {
+    const names = diff.added.slice(0, MAX_CRATE_NAMES).map((n) => '`' + n + '`').join(' ');
+    const more = diff.added.length > MAX_CRATE_NAMES ? ' +' + (diff.added.length - MAX_CRATE_NAMES) : '';
+    bits.push('nouvelles ' + names + more);
+  }
+  if (diff.removed.length) {
+    const names = diff.removed.slice(0, MAX_CRATE_NAMES).map((n) => '`' + n + '`').join(' ');
+    const more = diff.removed.length > MAX_CRATE_NAMES ? ' +' + (diff.removed.length - MAX_CRATE_NAMES) : '';
+    bits.push('retirées ' + names + more);
+  }
+  return bits.length ? bits.join(' · ') : null;
+}
+
+/** Détail du paquet : téléchargement, installation, mise à jour, empreinte. */
+function packageLines(event, primary, metrics, deltaInfo) {
+  const lines = [];
+  if (primary && primary.size) {
+    let head = '**Téléchargement** ' + frSize(primary.size);
+    if (event.previousSize) head += ' (`' + spanText(event.previousSize, primary.size) + '` face au build précédent)';
+    lines.push(head);
+  }
+  if (metrics) {
+    const count = metrics.fileCount || (metrics.files || []).length;
+    const total = metrics.installSize || (metrics.files || []).reduce((a, f) => a + (f.size || 0), 0);
+    if (count && total) {
+      const ratio = primary && primary.size ? total / primary.size : null;
+      const suffix = ratio && ratio > 1.2 ? ' (×' + ratio.toFixed(1).replace('.', ',') + ' une fois décompressé)' : '';
+      lines.push('**Installation** ' + frSize(total) + ' sur ' + frInt(count) + ' fichiers' + suffix);
+    }
+  }
+  if (deltaInfo && primary && primary.size) {
+    const saved = pctSaved(primary.size, deltaInfo.size);
+    if (saved) {
+      lines.push('**Mise à jour** ' + frSize(deltaInfo.size) + ' depuis `' + deltaInfo.from + '` (`-' + saved + ' %`)');
+    }
+  }
+  if (primary && primary.sha256) lines.push('**Empreinte** `' + primary.sha256.slice(0, 16) + '…` (SHA-256 du paquet)');
+  return lines.length ? lines.join('\n') : null;
+}
+
+/** Chiffres du binaire, avec les écarts par rapport au build précédent. */
+function binaryLines(metrics, previous) {
+  if (!metrics || !metrics.binary) return null;
+  const binary = metrics.binary;
+  const prev = previous && previous.binary;
+  const lines = [];
+
+  const sourceDelta = frDelta(prev && prev.sourcePaths, binary.sourcePaths);
+  const sources = '**Fichiers source** ' + frInt(binary.sourcePaths) + (sourceDelta && sourceDelta.text ? ' (`' + sourceDelta.text + '`)' : '');
+  const crateDelta = frDelta(prev && prev.crates, binary.crates);
+  const crates = '**Briques Rust** ' + frInt(binary.crates) + (crateDelta && crateDelta.text ? ' (`' + crateDelta.text + '`)' : '');
+  lines.push(sources + ' · ' + crates);
+
+  if (binary.peImports != null) {
+    const importDelta = frDelta(prev && prev.peImports, binary.peImports);
+    const imports = '**Imports Windows** ' + frInt(binary.peImports) + ' fonctions dans ' + frInt(binary.peDlls) + ' DLL';
+    lines.push(imports + (importDelta && importDelta.text ? ' (`' + importDelta.text + '`)' : ''));
+    if (Array.isArray(binary.topDlls) && binary.topDlls.length) {
+      const top = binary.topDlls
+        .slice(0, 3)
+        .map((d) => '`' + String(d.name).toLowerCase() + '` ' + frInt(d.functions))
+        .join(' · ');
+      lines.push('**DLL les plus sollicitées** ' + top);
+    }
+  } else if (binary.format && binary.format !== 'pe') {
+    lines.push('**Imports Windows** sans objet (' + (binary.format === 'elf' ? 'binaire Linux' : 'binaire macOS') + ')');
+  }
+
+  if (binary.exeSize) {
+    const sizeBits = ['**Exécutable** ' + frSize(binary.exeSize)];
+    if (prev && prev.exeSize) sizeBits.push('(`' + spanText(prev.exeSize, binary.exeSize) + '`)');
+    lines.push(sizeBits.join(' '));
+  }
+  lines.push('-# Une brique Rust (crate) = un module de code compilé dans l’exécutable.');
+  return lines.join('\n');
+}
+
+/** Tailles publiées, plateforme par plateforme (uniquement celles présentes). */
+function platformLines(targets) {
+  const lines = [];
+  for (const platform of PLATFORM_ORDER) {
+    const bits = [];
+    for (const arch of ['x64', 'arm64']) {
+      const target = targets[platform + '/' + arch];
+      if (!target || !target.size) continue;
+      const label = platform === 'osx' ? OSX_ARCH_LABEL[arch] : ARCH_LABEL[arch] || arch;
+      bits.push(frSize(target.size) + ' (' + label + ')');
+    }
+    if (bits.length) lines.push('**' + PLATFORM_LABEL[platform] + '** ' + bits.join(' · '));
+  }
+  return lines.length ? lines.join('\n') : null;
+}
+
+/** Rythme de publication du canal. */
+function rhythmLines(event) {
+  const lines = [];
+  const counts = [];
+  if (event.buildsToday) counts.push('**Aujourd’hui** ' + frInt(event.buildsToday) + (event.buildsToday > 1 ? ' builds' : ' build'));
+  if (event.buildsLast24h) counts.push('**24 dernières heures** ' + frInt(event.buildsLast24h));
+  if (counts.length) lines.push(counts.join(' · '));
+  const pace = [];
+  if (event.gapSincePrevious) pace.push('build précédent il y a ' + event.gapSincePrevious);
+  if (event.cadence) pace.push('cadence habituelle : un build toutes les ' + event.cadence);
+  if (pace.length) lines.push(pace.join(' · '));
+  return lines.length ? lines.join('\n') : null;
 }
 
 /**
- * Construit la carte d'un build.
- * `event.metrics` = résultat d'analyzeBuild ; `event.previous` = métriques du
- * build précédent pour la même cible.
+ * Carte d'un build : un conteneur d'en-tête (contexte + résumé), un conteneur
+ * de détails (changements, paquet, binaire, plateformes) et une rangée de
+ * boutons. `event.metrics` = résultat d'analyzeBuild, `event.previous` =
+ * métriques du build précédent pour la même cible.
  */
 function buildCard(event) {
   const style = channelStyle(event.channel);
   const metrics = event.metrics && (event.metrics.ok || event.metrics.files) ? event.metrics : null;
   const previous = event.previous || null;
   const binary = metrics && metrics.binary;
-  const prevBinary = previous && previous.binary;
-  const targetKeys = Object.keys(event.targets || {});
-  const primary = targetKeys[0] ? event.targets[targetKeys[0]] : null;
+  const targets = event.targets || {};
+  const primary = primaryTarget(targets);
+  const platforms = platformList(targets);
 
   const rollback = event.kind === 'rollback';
   const republish = event.kind === 'republish';
@@ -673,117 +871,81 @@ function buildCard(event) {
 
   const eyebrowParts = ['DATAMINING PHOENIX', 'CANAL ' + style.label.toUpperCase()];
   if (rollback) eyebrowParts.push('RETOUR ARRIÈRE');
-  else if (republish) eyebrowParts.push('BUILD REPUBLIÉ');
-  else if (event.buildsToday > 1) eyebrowParts.push(event.buildsToday + 'e build du jour');
+  else if (republish) eyebrowParts.push('EMPREINTE MODIFIÉE');
+  else if (event.buildsToday > 1) eyebrowParts.push(event.buildsToday + 'e BUILD DU JOUR');
 
-  const title = 'Phoenix ' + style.label + ' · ' + event.version;
+  const head = [textDisplay('-# ' + eyebrowParts.join(' · ')), textDisplay('## Phoenix ' + style.label + ' ' + escapeMd(event.version))];
 
+  const deltaInfo = primary && Array.isArray(primary.deltas) && primary.deltas.length ? primary.deltas[0] : null;
+
+  // — Contexte —
   const quote = [];
+  if (rollback) {
+    quote.push('**Retour arrière** : ' + (event.previousVersion || 'version inconnue') + ' → ' + event.version + (platforms.length ? ' sur ' + enumerate(platforms) : '') + '.');
+  } else if (republish) {
+    quote.push('**Contenu reconstruit** : même numéro de build, paquet différent' + (platforms.length ? ' sur ' + enumerate(platforms) : '') + '.');
+  } else {
+    quote.push('**Nouveau build**' + (platforms.length ? ' sur ' + enumerate(platforms) : '') + '.');
+  }
   if (binary && binary.commit) {
-    const bits = ['commit `g' + binary.commit.slice(0, 7) + '`'];
-    if (binary.branch) bits.push('`' + binary.branch + '`');
+    const bits = [];
     if (binary.builtAt) {
       const ts = Math.floor(Date.parse(binary.builtAt) / 1000);
-      if (Number.isFinite(ts)) bits.push('compilé ' + frTime(ts));
+      if (Number.isFinite(ts)) bits.push('Compilé ' + frTime(ts));
     }
+    bits.push('commit `g' + binary.commit.slice(0, 7) + '`');
+    if (binary.branch) bits.push('branche `' + binary.branch + '`');
     quote.push(bits.join(' · '));
+  } else {
+    quote.push('Contenu du paquet pas encore analysé pour ce build.');
   }
-  // Une ligne par plateforme, avec la taille réellement publiée.
-  const perPlatform = new Map();
-  for (const key of targetKeys) {
-    const [platform, arch] = key.split('/');
-    if (!perPlatform.has(platform) || arch === 'x64') perPlatform.set(platform, event.targets[key]);
-  }
-  const platformBits = [...perPlatform.entries()].map(([platform, t]) => {
-    const label = PLATFORM_LABEL[platform] || platform;
-    return t && t.size ? label + ' ' + frSize(t.size) : label;
-  });
-  const archs = [...new Set(targetKeys.map((k) => ARCH_LABEL[k.split('/')[1]] || k.split('/')[1]))];
-  if (platformBits.length) quote.push(platformBits.join(' · ') + (archs.length > 1 ? ' · ' + archs.join(' / ') : ''));
-  if (rollback && event.previousVersion) quote.push('retour depuis ' + event.previousVersion);
-  else if (republish) quote.push('même numéro de build, empreinte différente');
+  head.push(textDisplay(quote.map((line) => '> ' + line).join('\n')));
+  head.push(textDisplay(summaryText(event, primary, metrics, deltaInfo)));
 
-  const sections = [];
+  const meta = [];
+  if (event.at) meta.push('détecté ' + frTime(event.at / 1000));
+  if (!metrics) meta.push('mesures indisponibles');
+  head.push(textDisplay('-# ' + meta.join(' · ')));
 
-  if (binary) {
-    const lines = [];
-    lines.push(metricLine('Chemins de sources', frInt(binary.sourcePaths), frDelta(prevBinary && prevBinary.sourcePaths, binary.sourcePaths)));
-    lines.push(metricLine('Crates internes', frInt(binary.crates), frDelta(prevBinary && prevBinary.crates, binary.crates)));
-    if (binary.peImports != null) {
-      lines.push(
-        metricLine(
-          'Imports PE',
-          frInt(binary.peImports) + ' fonctions · ' + frInt(binary.peDlls) + ' DLL',
-          frDelta(prevBinary && prevBinary.peImports, binary.peImports),
-        ),
-      );
-    }
-    if (binary.exeSize) {
-      lines.push(
-        metricLine(
-          'Exécutable',
-          frSize(binary.exeSize),
-          prevBinary && prevBinary.exeSize ? { text: spanText(prevBinary.exeSize, binary.exeSize) } : null,
-        ),
-      );
-    }
-    sections.push({ title: 'Mesures', body: lines.join('\n') });
+  // — Détails —
+  const detail = [];
+  const files = changeLines(event, metrics, previous);
+  const crates = crateLines(metrics, previous);
+  if (files || crates) {
+    const body = [files, crates ? '**Briques Rust** ' + crates : null].filter(Boolean).join('\n');
+    const baseline = previous && previous.hashes && Object.keys(previous.hashes).length;
+    detail.push(textDisplay((baseline ? '### Ce qui change' : '### Le contenu du paquet') + '\n' + body));
   }
 
-  const packBits = [];
-  if (primary) packBits.push('**Installeur** ' + frSize(primary.size));
-  if (event.previousSize) packBits.push('`' + spanText(event.previousSize, primary.size) + '`');
-  if (metrics) {
-    const count = metrics.fileCount || (metrics.files || []).length;
-    const total = metrics.installSize || (metrics.files || []).reduce((a, f) => a + (f.size || 0), 0);
-    if (count) packBits.push('**Contenu** ' + frInt(count) + ' fichiers · ' + frSize(total));
-  }
-  const packLines = [];
-  if (packBits.length) packLines.push(packBits.join(' · '));
-  const deltaInfo = primary && primary.deltas && primary.deltas.length ? primary.deltas[0] : null;
-  if (deltaInfo && primary.size) {
-    const saved = Math.round((1 - deltaInfo.size / primary.size) * 100);
-    // Un delta plus gros que le paquet complet n'a aucun intérêt : on le tait.
-    if (saved > 0) {
-      packLines.push(
-        '**Delta** depuis `' + deltaInfo.from + '` : ' + frSize(deltaInfo.size) + ' au lieu de ' + frSize(primary.size) + ' (`-' + saved + ' %`)',
-      );
-    }
-  }
-  if (packLines.length) sections.push({ title: binary ? null : 'Paquet', body: packLines.join('\n') });
+  const pack = packageLines(event, primary, metrics, deltaInfo);
+  if (pack) detail.push(textDisplay('### Le paquet\n' + pack));
 
-  if (binary) {
-    const diff = fileDiffLines(metrics.files, metrics.hashes, previous && previous.hashes, previous && previous.files);
-    if (diff) {
-      const items = diff.items.map((c) => {
-        const label = '`' + c.name + '`';
-        if (c.removed) return label + ' supprimé';
-        if (!c.delta) return label + ' modifié';
-        return label + ' ' + spanText(0, c.delta);
-      });
-      const more = diff.total > diff.items.length ? ' +' + (diff.total - diff.items.length) + ' autres' : '';
-      sections.push({ title: 'Fichiers modifiés', body: items.join(' · ') + more });
-    }
-    const crates = crateDiff(binary.crateNames, prevBinary && prevBinary.crateNames);
-    if (crates.added.length || crates.removed.length) {
-      const bits = [];
-      if (crates.added.length) bits.push('+' + crates.added.slice(0, MAX_CRATE_NAMES).map((n) => '`' + n + '`').join(' '));
-      if (crates.removed.length) bits.push('−' + crates.removed.slice(0, MAX_CRATE_NAMES).map((n) => '`' + n + '`').join(' '));
-      sections.push({ title: 'Crates', body: bits.join('  ') });
-    }
-  }
+  const bin = binaryLines(metrics, previous);
+  if (bin) detail.push(textDisplay('### Le binaire\n' + bin));
 
-  const meta = ['détecté ' + frTime((event.at || Date.now()) / 1000)];
-  if (event.gapSincePrevious) meta.push('+' + event.gapSincePrevious + ' depuis le précédent');
-  if (event.cadence) meta.push('cadence ' + event.cadence);
-  if (!binary) meta.push('mesures indisponibles');
+  const plates = platformLines(targets);
+  if (plates) detail.push(textDisplay('### Les plateformes\n' + plates));
 
+  const rhythm = rhythmLines(event);
+  if (rhythm) detail.push(textDisplay('### Le rythme\n' + rhythm));
+
+  const cards = [container(fitContainer(head), color)];
+  if (detail.length) cards.push(container(fitContainer(detail), DETAIL_COLOR));
+
+  // — Boutons : une plateforme par bouton, puis les sources —
   const buttons = [];
-  if (primary) buttons.push(linkButton('Télécharger', primary.url));
-  if (event.manifestUrl) buttons.push(linkButton('Manifeste', event.manifestUrl));
+  for (const platform of PLATFORM_ORDER) {
+    const key = ['x64', 'arm64'].find((arch) => targets[platform + '/' + arch]);
+    const target = key ? targets[platform + '/' + key] : null;
+    if (!target || !target.url) continue;
+    const label = PLATFORM_LABEL[platform] + (target.size ? ' · ' + frSize(target.size) : '');
+    buttons.push(linkButton(label, target.url));
+  }
+  if (event.manifestUrl) buttons.push(linkButton('Manifeste officiel', event.manifestUrl));
   buttons.push(linkButton('Historique', HISTORY_URL));
-
-  return baseCard({ color, eyebrow: eyebrowParts.join(' · '), title, quote, sections, meta, buttons });
+  const row = buttons.filter(Boolean).slice(0, 5);
+  if (row.length) cards.push({ type: 1, components: row });
+  return cards;
 }
 
 function manifestUrlFor(channel) {
@@ -832,6 +994,7 @@ async function runOnce(state, deps = {}) {
     event.cadence = humanDuration(medianCadence(nextState.builds, event.channel, event.version));
     event.gapSincePrevious = humanDuration(gapSincePreviousBuild(nextState.builds, event.channel, event.version));
     event.buildsToday = buildsToday(nextState.builds, event.channel, now);
+    event.buildsLast24h = buildsLast24h(nextState.builds, event.channel, now);
     const prevTarget = event.previousVersion ? findTarget(nextState, event.channel, event.previousVersion, analyzeTargetPref) : null;
     event.previousSize = prevTarget ? prevTarget.size : null;
     if (!withMetrics || !doAnalyze) return event;
@@ -976,6 +1139,7 @@ module.exports = {
   gapSincePreviousBuild,
   humanDuration,
   buildsToday,
+  buildsLast24h,
   analyzeBuild,
   previousMetrics,
   buildCard,

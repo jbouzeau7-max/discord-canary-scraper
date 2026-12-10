@@ -524,8 +524,26 @@ function renderedText(card) {
   return JSON.stringify(card);
 }
 
+function cardText(card) {
+  return card
+    .filter((c) => c.type !== 1)
+    .flatMap((c) => c.components)
+    .map((c) => c.content || '')
+    .join('\n');
+}
+
 function sampleEvent(overrides = {}) {
   const compressed = distroBuffer();
+  const t = (platform, arch, size) => ({
+    channel: 'canary',
+    platform,
+    arch,
+    version: '2.0.101223',
+    sha256: sha256(compressed),
+    size,
+    url: 'https://example.test/' + platform + '/' + arch,
+    deltas: [{ from: '2.0.101209', size: 40951968, url: 'https://example.test/delta' }],
+  });
   return {
     kind: 'build',
     channel: 'canary',
@@ -535,23 +553,19 @@ function sampleEvent(overrides = {}) {
     gapSincePrevious: '1 j 2 h',
     cadence: '9 min',
     buildsToday: 3,
+    buildsLast24h: 7,
     manifestUrl: builds.manifestUrlFor('canary'),
     previousSize: 221000000,
     targets: {
-      'win/x64': {
-        channel: 'canary',
-        platform: 'win',
-        arch: 'x64',
-        version: '2.0.101223',
-        sha256: sha256(compressed),
-        size: 222187669,
-        url: 'https://example.test/full.distro',
-        deltas: [{ from: '2.0.101209', size: 40951968, url: 'https://example.test/delta' }],
-      },
+      'osx/arm64': t('osx', 'arm64', 308548158),
+      'win/x64': t('win', 'x64', 222187669),
+      'win/arm64': t('win', 'arm64', 206224129),
+      'linux/x64': t('linux', 'x64', 335432198),
+      'osx/x64': t('osx', 'x64', 324564098),
     },
     metrics: {
       ok: true,
-      fileCount: 4,
+      fileCount: 27,
       installSize: 674094080,
       files: [
         { name: 'DiscordCanary.exe', size: 501901240 },
@@ -567,6 +581,12 @@ function sampleEvent(overrides = {}) {
         crateNames: ['api', 'task'],
         peImports: 766,
         peDlls: 43,
+        topDlls: [
+          { name: 'KERNEL32.dll', functions: 210 },
+          { name: 'USER32.dll', functions: 96 },
+          { name: 'advapi32.dll', functions: 47 },
+          { name: 'ws2_32.dll', functions: 27 },
+        ],
         exeSize: 501901240,
       },
     },
@@ -585,78 +605,272 @@ function sampleEvent(overrides = {}) {
   };
 }
 
-test('buildCard produit un conteneur coloré et une rangée de boutons', () => {
+// — Structure —
+
+test('buildCard produit un en-tête coloré, un bloc de détails et des boutons', () => {
   const card = builds.buildCard(sampleEvent());
-  assert.equal(card.length, 2);
+  assert.equal(card.length, 3);
   assert.equal(card[0].type, 17);
   assert.equal(card[0].accent_color, builds.CHANNEL_STYLE.canary.color);
-  assert.equal(card[1].type, 1);
-  assert.equal(card[1].components.length, 3);
+  assert.equal(card[1].type, 17);
+  assert.equal(card[2].type, 1);
 });
 
-test('buildCard reste sous la limite de dix composants', () => {
+test('buildCard garde chaque conteneur sous la limite de dix composants', () => {
   const card = builds.buildCard(sampleEvent());
-  assert.ok(card[0].components.length <= 10);
+  for (const block of card.filter((c) => c.type === 17)) {
+    assert.ok(block.components.length <= 10, 'conteneur trop rempli');
+  }
 });
 
-test('buildCard titre, canal et compte du jour', () => {
-  const text = renderedText(builds.buildCard(sampleEvent()));
-  assert.match(text, /Phoenix Canary · 2\.0\.101223/);
+test('buildCard tient dans un seul message Discord', () => {
+  const text = cardText(builds.buildCard(sampleEvent()));
+  assert.ok(text.length < 3900, 'texte trop long : ' + text.length);
+  for (const block of builds.buildCard(sampleEvent()).filter((c) => c.type === 17)) {
+    for (const comp of block.components) assert.ok((comp.content || '').length <= 4000);
+  }
+});
+
+test('buildCard ne dépasse jamais cinq boutons', () => {
+  const card = builds.buildCard(sampleEvent());
+  assert.ok(card[2].components.length <= 5);
+});
+
+// — En-tête —
+
+test('buildCard affiche le canal, le numéro et le compteur du jour', () => {
+  const text = cardText(builds.buildCard(sampleEvent()));
   assert.match(text, /DATAMINING PHOENIX/);
   assert.match(text, /CANAL CANARY/);
-  assert.match(text, /3e build du jour/);
-  assert.match(text, /g620dd16/);
-  assert.match(text, /release\/phoenix_desktop/);
+  assert.match(text, /3e BUILD DU JOUR/);
+  assert.match(text, /## Phoenix Canary 2\.0\.101223/);
 });
 
-test('buildCard chiffre le paquet et l’économie du delta', () => {
-  const text = renderedText(builds.buildCard(sampleEvent()));
-  assert.match(text, /Installeur\*\* 222,2 Mo/);
-  assert.match(text, /41,0 Mo au lieu de 222,2 Mo/);
-  assert.match(text, /-82 %/);
-  assert.match(text, /674,1 Mo/);
-  assert.match(text, /6\u202f861/);
-  assert.match(text, /146/);
-  assert.match(text, /766 fonctions · 43 DLL/);
+test('buildCard résume les plateformes touchées en français', () => {
+  const text = cardText(builds.buildCard(sampleEvent()));
+  assert.match(text, /\*\*Nouveau build\*\* sur Windows, macOS et Linux\./);
 });
 
-test('buildCard affiche les écarts avec le build précédent', () => {
-  const text = renderedText(builds.buildCard(sampleEvent()));
-  assert.match(text, /`\+21`/); // 6861 - 6840 chemins
-  assert.match(text, /`\+6`/); // imports PE
+test('buildCard cite le commit, la branche et l’heure de compilation', () => {
+  const text = cardText(builds.buildCard(sampleEvent()));
+  assert.match(text, /Compilé <t:1796827144:R>/);
+  assert.match(text, /commit `g620dd16`/);
+  assert.match(text, /branche `release\/phoenix_desktop`/);
 });
 
-test('buildCard liste les fichiers modifiés et les crates', () => {
-  const text = renderedText(builds.buildCard(sampleEvent()));
-  assert.match(text, /Fichiers modifiés/);
-  assert.match(text, /DiscordCanary\.exe/);
-  assert.match(text, /Crates/);
-  assert.match(text, /`task`/);
+test('buildCard explique le build en une phrase compréhensible', () => {
+  const text = cardText(builds.buildCard(sampleEvent()));
+  assert.match(text, /Le build 2\.0\.101223 remplace le build 2\.0\.101209\./);
+  assert.match(text, /Le téléchargement passe de 221,0 Mo à 222,2 Mo\./);
+  assert.match(text, /41,0 Mo suffisent \(82 % de moins\)/);
+  assert.match(text, /674,1 Mo sur 27 fichiers\./);
 });
 
-test('buildCard utilise la couleur canari du canal', () => {
-  const dev = builds.buildCard(sampleEvent({ channel: 'development', kind: 'build' }));
+test('buildCard signale une taille de paquet inchangée', () => {
+  const event = sampleEvent({ previousSize: 222187669 });
+  assert.match(cardText(builds.buildCard(event)), /même taille \(222,2 Mo\)/);
+});
+
+test('buildCard écrit « première apparition » sans build précédent', () => {
+  const event = sampleEvent({ previousVersion: null, previousSize: null });
+  const text = cardText(builds.buildCard(event));
+  assert.match(text, /Première apparition du build 2\.0\.101223\./);
+  assert.doesNotMatch(text, /remplace le build/);
+});
+
+// — Détails : fichiers et briques —
+
+test('buildCard liste les fichiers modifiés avec leur poids signé', () => {
+  const text = cardText(builds.buildCard(sampleEvent()));
+  assert.match(text, /### Ce qui change/);
+  assert.match(text, /`DiscordCanary\.exe` \*\*\+101,2 Ko\*\*/);
+});
+
+test('buildCard signale les fichiers retirés', () => {
+  const event = sampleEvent();
+  event.metrics.hashes = { 'DiscordCanary.exe': 'bb' };
+  event.metrics.files = [{ name: 'DiscordCanary.exe', size: 501901240 }];
+  event.previous.hashes = { 'DiscordCanary.exe': 'bb', 'vieux.dll': 'x' };
+  assert.match(cardText(builds.buildCard(event)), /`vieux\.dll` \*\*retiré\*\*/);
+});
+
+test('buildCard montre le contenu sans écart quand aucun build n’a été mesuré avant', () => {
+  const event = sampleEvent();
+  delete event.previous;
+  delete event.previousSize;
+  event.previousVersion = null;
+  const text = cardText(builds.buildCard(event));
+  assert.match(text, /### Le contenu du paquet/);
+  assert.match(text, /`DiscordCanary\.exe` \*\*501,9 Mo\*\* \(nouveau\)/);
+  assert.match(text, /`discord_media_core\.dll` \*\*83,7 Mo\*\* \(nouveau\)/);
+  assert.doesNotMatch(text, /\+501,9 Mo/);
+});
+
+test('buildCard retrouve la plateforme même avec une clé préfixée', () => {
+  const event = sampleEvent();
+  const target = event.targets['win/x64'];
+  event.targets = { 'canary/win/x64': target };
+  const text = cardText(builds.buildCard(event));
+  assert.match(text, /\*\*Nouveau build\*\* sur Windows\./);
+  assert.doesNotMatch(text, /sur canary/);
+});
+
+test('buildCard compte les fichiers restants au-delà de la liste', () => {
+  const event = sampleEvent();
+  event.metrics.files = [];
+  event.metrics.hashes = {};
+  event.previous.files = [];
+  event.previous.hashes = {};
+  for (let i = 0; i < 9; i++) {
+    event.metrics.files.push({ name: 'f' + i + '.dll', size: 100 + i });
+    event.metrics.hashes['f' + i + '.dll'] = 'new';
+    event.previous.hashes['f' + i + '.dll'] = 'old';
+  }
+  assert.match(cardText(builds.buildCard(event)), /et 3 autres/);
+});
+
+test('buildCard explique une republication sans fichier modifié', () => {
+  const event = sampleEvent({ kind: 'republish', previousVersion: '2.0.101223' });
+  event.metrics = { ...event.metrics, hashes: { 'DiscordCanary.exe': 'same' } };
+  event.previous = { ...event.previous, hashes: { 'DiscordCanary.exe': 'same' } };
+  assert.match(cardText(builds.buildCard(event)), /seule l’empreinte du paquet a changé/);
+});
+
+test('buildCard liste les briques Rust ajoutées et retirées', () => {
+  const event = sampleEvent();
+  event.previous.binary.crateNames = ['api', 'ancienne'];
+  const text = cardText(builds.buildCard(event));
+  assert.match(text, /\*\*Briques Rust\*\* nouvelles `task` · retirées `ancienne`/);
+  
+});
+
+test('buildCard masque la ligne des briques quand rien ne bouge', () => {
+  const event = sampleEvent();
+  event.previous.binary.crateNames = ['api', 'task'];
+  assert.doesNotMatch(cardText(builds.buildCard(event)), /Briques Rust\*\* nouvelles/);
+});
+
+// — Détails : paquet —
+
+test('buildCard détaille téléchargement, installation et mise à jour', () => {
+  const text = cardText(builds.buildCard(sampleEvent()));
+  assert.match(text, /### Le paquet/);
+  assert.match(text, /\*\*Téléchargement\*\* 222,2 Mo \(`\+1,2 Mo` face au build précédent\)/);
+  assert.match(text, /\*\*Installation\*\* 674,1 Mo sur 27 fichiers \(×3,0 une fois décompressé\)/);
+  assert.match(text, /\*\*Mise à jour\*\* 41,0 Mo depuis `2\.0\.101209` \(`-82 %`\)/);
+});
+
+test('buildCard affiche une empreinte SHA-256 tronquée', () => {
+  const event = sampleEvent();
+  event.targets['win/x64'].sha256 = 'a1b2c3d4e5f60718293a4b5c6d7e8f90'.padEnd(64, '0');
+  assert.match(cardText(builds.buildCard(event)), /`a1b2c3d4e5f60718…`/);
+});
+
+test('buildCard tait une mise à jour plus lourde que le paquet', () => {
+  const event = sampleEvent();
+  event.targets['win/x64'].deltas = [{ from: '2.0.101209', size: 300000000 }];
+  assert.doesNotMatch(cardText(builds.buildCard(event)), /Mise à jour\*\*/);
+});
+
+test('buildCard omet l’installation sans mesures', () => {
+  const event = sampleEvent();
+  delete event.metrics;
+  const text = cardText(builds.buildCard(event));
+  assert.match(text, /\*\*Téléchargement\*\* 222,2 Mo/);
+  assert.doesNotMatch(text, /\*\*Installation\*\*/);
+});
+
+// — Détails : binaire —
+
+test('buildCard détaille le binaire avec ses écarts', () => {
+  const text = cardText(builds.buildCard(sampleEvent()));
+  assert.match(text, /### Le binaire/);
+  assert.match(text, /\*\*Fichiers source\*\* 6\u202f861 \(`\+21`\) · \*\*Briques Rust\*\* 146 \(`\+1`\)/);
+  assert.match(text, /\*\*Imports Windows\*\* 766 fonctions dans 43 DLL \(`\+6`\)/);
+  assert.match(text, /\*\*Exécutable\*\* 501,9 Mo \(`\+101,2 Ko`\)/);
+});
+
+test('buildCard nomme les DLL les plus sollicitées en minuscules', () => {
+  const text = cardText(builds.buildCard(sampleEvent()));
+  assert.match(text, /\*\*DLL les plus sollicitées\*\* `kernel32\.dll` 210 · `user32\.dll` 96 · `advapi32\.dll` 47/);
+  assert.doesNotMatch(text, /ws2_32/);
+});
+
+test('buildCard explique ce qu’est une brique Rust', () => {
+  assert.match(cardText(builds.buildCard(sampleEvent())), /Une brique Rust \(crate\) = un module de code compilé dans l’exécutable\./);
+});
+
+test('buildCard adapte la ligne des imports hors Windows', () => {
+  const event = sampleEvent();
+  event.metrics.binary = { ...event.metrics.binary, format: 'elf', peImports: null, peDlls: null, topDlls: null };
+  const text = cardText(builds.buildCard(event));
+  assert.match(text, /Imports Windows\*\* sans objet \(binaire Linux\)/);
+  assert.doesNotMatch(text, /DLL les plus sollicitées/);
+});
+
+test('buildCard affiche un binaire macOS sans imports', () => {
+  const event = sampleEvent();
+  event.metrics.binary = { ...event.metrics.binary, format: 'macho', peImports: null, peDlls: null, topDlls: null };
+  assert.match(cardText(builds.buildCard(event)), /sans objet \(binaire macOS\)/);
+});
+
+test('buildCard n’affiche aucune flèche d’écart sans mesures précédentes', () => {
+  const event = sampleEvent();
+  delete event.previous;
+  const text = cardText(builds.buildCard(event));
+  assert.match(text, /\*\*Fichiers source\*\* 6\u202f861 · /);
+  assert.doesNotMatch(text, /\(`\+21`\)/);
+});
+
+// — Détails : plateformes et rythme —
+
+test('buildCard liste chaque plateforme avec ses deux architectures', () => {
+  const text = cardText(builds.buildCard(sampleEvent()));
+  assert.match(text, /### Les plateformes/);
+  assert.match(text, /\*\*Windows\*\* 222,2 Mo \(x64\) · 206,2 Mo \(ARM64\)/);
+  assert.match(text, /\*\*macOS\*\* 324,6 Mo \(Intel\) · 308,5 Mo \(Apple Silicon\)/);
+  assert.match(text, /\*\*Linux\*\* 335,4 Mo \(x64\)/);
+});
+
+test('buildCard affiche le rythme de publication', () => {
+  const text = cardText(builds.buildCard(sampleEvent()));
+  assert.match(text, /### Le rythme/);
+  assert.match(text, /\*\*Aujourd’hui\*\* 3 builds · \*\*24 dernières heures\*\* 7/);
+  assert.match(text, /build précédent il y a 1 j 2 h · cadence habituelle : un build toutes les 9 min/);
+});
+
+test('buildCard supporte une seule plateforme', () => {
+  const event = sampleEvent();
+  event.targets = { 'win/x64': event.targets['win/x64'] };
+  const text = cardText(builds.buildCard(event));
+  assert.match(text, /\*\*Nouveau build\*\* sur Windows\./);
+  assert.match(text, /\*\*Windows\*\* 222,2 Mo \(x64\)/);
+  assert.doesNotMatch(text, /macOS/);
+});
+
+// — Variantes d'événement —
+
+test('buildCard utilise la couleur du canal development', () => {
+  const dev = builds.buildCard(sampleEvent({ channel: 'development' }));
   assert.equal(dev[0].accent_color, builds.CHANNEL_STYLE.development.color);
 });
 
-test('buildCard marque une republication en jaune', () => {
+test('buildCard marque une republication en jaune sans badge de compteur', () => {
   const card = builds.buildCard(sampleEvent({ kind: 'republish', previousVersion: '2.0.101223' }));
   assert.equal(card[0].accent_color, 0xfee75c);
-  assert.match(renderedText(card), /BUILD REPUBLIÉ/);
+  const text = cardText(card);
+  assert.match(text, /EMPREINTE MODIFIÉE/);
+  assert.match(text, /\*\*Contenu reconstruit\*\* : même numéro de build, paquet différent/);
+  assert.doesNotMatch(text, /BUILD DU JOUR/);
 });
 
-test('buildCard marque un retour arrière en rouge', () => {
+test('buildCard marque un retour arrière en rouge et l’explique', () => {
   const card = builds.buildCard(sampleEvent({ kind: 'rollback', previousVersion: '2.0.101300' }));
   assert.equal(card[0].accent_color, 0xed4245);
-  const text = renderedText(card);
+  const text = cardText(card);
   assert.match(text, /RETOUR ARRIÈRE/);
-  assert.match(text, /retour depuis 2\.0\.101300/);
-});
-
-test('buildCard tait un delta plus gros que le paquet', () => {
-  const event = sampleEvent();
-  event.targets['win/x64'].deltas = [{ from: '2.0.101209', size: 300000000 }];
-  assert.doesNotMatch(renderedText(builds.buildCard(event)), /\*\*Delta\*\*/);
+  assert.match(text, /\*\*Retour arrière\*\* : 2\.0\.101300 → 2\.0\.101223/);
+  assert.match(text, /Le canal revient de la version 2\.0\.101300 à 2\.0\.101223\./);
 });
 
 test('buildCard se rabat proprement sans mesures', () => {
@@ -664,24 +878,45 @@ test('buildCard se rabat proprement sans mesures', () => {
   delete event.metrics;
   delete event.previous;
   const card = builds.buildCard(event);
-  const text = renderedText(card);
-  assert.doesNotMatch(text, /### Mesures/);
+  const text = cardText(card);
+  assert.doesNotMatch(text, /### Le binaire/);
+  assert.match(text, /Contenu du paquet pas encore analysé pour ce build\./);
   assert.match(text, /mesures indisponibles/);
-  assert.match(text, /Delta\*\* depuis/);
-  assert.ok(card[0].components.length <= 10);
+  for (const block of card.filter((c) => c.type === 17)) assert.ok(block.components.length <= 10);
 });
 
-test('buildCard gère un événement sans cible', () => {
+test('buildCard n’invente pas de détails sans cible', () => {
   const card = builds.buildCard({ kind: 'build', channel: 'canary', version: '2.0.1', targets: {}, at: 0 });
-  const labels = card[1].components.map((c) => c.label);
-  assert.equal(labels.includes('Télécharger'), false);
+  const labels = card[card.length - 1].components.map((c) => c.label);
+  assert.equal(labels.some((l) => /Windows|macOS|Linux/.test(l)), false);
   assert.ok(labels.includes('Historique'));
-  assert.match(renderedText(card), /Phoenix Canary · 2\.0\.1/);
+  assert.doesNotMatch(cardText(card), /### Les plateformes/);
 });
 
-test('buildCard échappe le balisage Markdown du titre', () => {
+test('buildCard échappe le balisage Markdown du numéro', () => {
   const card = builds.buildCard({ kind: 'build', channel: 'canary', version: '2.0.1_*x*', targets: {}, at: 0 });
   assert.match(renderedText(card), /2\.0\.1\\\\_\\\\\*x\\\\\*/);
+});
+
+// — Boutons —
+
+test('buildCard propose un bouton par plateforme, avec la taille', () => {
+  const card = builds.buildCard(sampleEvent());
+  const labels = card[2].components.map((c) => c.label);
+  assert.deepEqual(labels, [
+    'Windows · 222,2 Mo',
+    'macOS · 324,6 Mo',
+    'Linux · 335,4 Mo',
+    'Manifeste officiel',
+    'Historique',
+  ]);
+});
+
+test('buildCard choisit la première architecture disponible pour le bouton', () => {
+  const event = sampleEvent();
+  delete event.targets['win/x64'];
+  const labels = builds.buildCard(event)[2].components.map((c) => c.label);
+  assert.ok(labels.includes('Windows · 206,2 Mo'));
 });
 
 test('postEvent réessaie en minimal quand Discord refuse la carte', async () => {
@@ -694,6 +929,7 @@ test('postEvent réessaie en minimal quand Discord refuse la carte', async () =>
   assert.equal(ok, true);
   assert.equal(calls.length, 2);
   assert.equal(calls[1].label, 'minimal');
+  assert.equal(calls[1].components.length, 1);
 });
 
 test('postEvent rend false quand tout échoue', async () => {
