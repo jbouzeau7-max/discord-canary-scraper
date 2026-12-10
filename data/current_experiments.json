@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-10T20-48-51-788Z_692333_52rq0n",
-  "buildNumber": "692333",
-  "updatedAt": "2026-12-10T20:48:51.788Z",
+  "runId": "2026-12-10T20-59-09-423Z_692346_ej5e5n",
+  "buildNumber": "692346",
+  "updatedAt": "2026-12-10T20:59:09.423Z",
   "count": 398,
   "experiments": [
     {
@@ -10584,11 +10584,14 @@
         },
         "1": {
           "enabled": true
+        },
+        "2": {
+          "enabled": true
         }
       },
       "treatments": null,
       "variationSource": "variations",
-      "variationCount": 2,
+      "variationCount": 3,
       "raw": {
         "id": "2026-09-guild-spaces",
         "type": "guild",
@@ -10604,9 +10607,12 @@
           },
           "1": {
             "enabled": true
+          },
+          "2": {
+            "enabled": true
           }
         },
-        "variationCount": 2,
+        "variationCount": 3,
         "source": "discord"
       },
       "guildPercentage": {
@@ -10617,7 +10623,7 @@
         "status": "unknown",
         "value": null
       },
-      "fingerprint": "3d0637d42993b753af6e57d05c7c35862bcf28bc93d861e93aed85b54c249a56"
+      "fingerprint": "c176645d9ff5f0db24972553a0f5ca5fb475be6c576845f64c083c02b0ec8626"
     },
     {
       "id": "2026-09-halloween-wishlisting-animation",
