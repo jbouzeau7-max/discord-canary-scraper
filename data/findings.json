@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-10T20-32-20-022Z_692301_qcfn5r",
-  "buildNumber": "692301",
-  "scrapedAt": "2026-12-10T20:32:20.022Z",
+  "runId": "2026-12-10T20-39-49-984Z_692315_9xf9ay",
+  "buildNumber": "692315",
+  "scrapedAt": "2026-12-10T20:39:49.984Z",
   "totals": {
-    "all": 397
+    "all": 398
   },
   "experiments": [
     {
@@ -8229,7 +8229,17 @@
         }
       },
       "variationCount": 2,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 100,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "72d659be71ccf4381563424068d9135bac6b7efbd099c2f6878f870c6918621e"
     },
     {
       "id": "2026-11-premium-group-continuation-40",
@@ -9316,6 +9326,23 @@
         }
       },
       "variationCount": 2,
+      "source": "discord"
+    },
+    {
+      "id": "2026-12-holiday-gift-card-marketing",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "variationCount": 1,
       "source": "discord"
     },
     {

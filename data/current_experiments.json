@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-10T20-32-20-022Z_692301_qcfn5r",
-  "buildNumber": "692301",
-  "updatedAt": "2026-12-10T20:32:20.022Z",
-  "count": 397,
+  "runId": "2026-12-10T20-39-49-984Z_692315_9xf9ay",
+  "buildNumber": "692315",
+  "updatedAt": "2026-12-10T20:39:49.984Z",
+  "count": 398,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -18381,10 +18381,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 100,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "902c15fa2b422d61a25d73e1e0bdbaf9b766e7c76a334f826ab19fe23de7b9ed"
+      "fingerprint": "72d659be71ccf4381563424068d9135bac6b7efbd099c2f6878f870c6918621e"
     },
     {
       "id": "2026-11-premium-group-continuation-40",
@@ -20666,6 +20667,52 @@
         "value": null
       },
       "fingerprint": "02f3d8211cef4dec3d5bbc18bd73e5d6967db211b088f34352885aa2eff7c697"
+    },
+    {
+      "id": "2026-12-holiday-gift-card-marketing",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 1,
+      "raw": {
+        "id": "2026-12-holiday-gift-card-marketing",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "enabled": false
+        },
+        "variations": {
+          "1": {
+            "enabled": true
+          }
+        },
+        "variationCount": 1,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "e14994d7f0ec7bd1c39185d2c37d31c098c5a360e7d9206c42b932af69249b96"
     },
     {
       "id": "2026-12-mega-lettuce",
