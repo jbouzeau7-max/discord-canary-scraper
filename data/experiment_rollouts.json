@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-10T23:07:25.535Z",
+  "fetchedAt": "2026-12-10T23:14:08.165Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -7,7 +7,7 @@
     },
     "fingerprintSampling": {
       "samples": 50,
-      "uniqueHashes": 4,
+      "uniqueHashes": 3,
       "matched": 1
     }
   },
@@ -354,31 +354,6 @@
       "fpEnrolled": 0,
       "fpTreatmentDist": {
         "0": 50
-      }
-    },
-    {
-      "hash": 704914099,
-      "id": null,
-      "type": "user",
-      "title": "hash_704914099",
-      "percentage": 0,
-      "status": "insufficient_data",
-      "ci95": [
-        0,
-        80
-      ],
-      "confidence": "low",
-      "samples": 1,
-      "enrolled": 0,
-      "treatmentDistribution": {
-        "0": 1
-      },
-      "source": "fingerprint_sampling",
-      "note": "No local experiment ID match for this hash",
-      "fpSamples": 1,
-      "fpEnrolled": 0,
-      "fpTreatmentDist": {
-        "0": 1
       }
     },
     {
@@ -2682,16 +2657,6 @@
       "note": "No rollout data found in the Discord API."
     },
     {
-      "id": "2026-09-soundboard-quick-action",
-      "hash": 2848664599,
-      "type": "user",
-      "title": "2026-09-soundboard-quick-action",
-      "percentage": null,
-      "status": "no_rollout_data",
-      "source": "client_bundle",
-      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
-    },
-    {
       "id": "2026-09-try-display-name-style",
       "hash": 3244363438,
       "type": "user",
@@ -4323,15 +4288,15 @@
     }
   ],
   "summary": {
-    "total": 402,
+    "total": 400,
     "guild": 41,
-    "user": 361,
-    "withPercentage": 8,
-    "withoutPercentage": 394,
+    "user": 359,
+    "withPercentage": 7,
+    "withoutPercentage": 393,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
-    "insufficientData": 1,
-    "fpSampled": 4
+    "insufficientData": 0,
+    "fpSampled": 3
   }
 }
