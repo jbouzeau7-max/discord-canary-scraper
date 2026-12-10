@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-10T17:51:09.780Z",
+  "fetchedAt": "2026-12-10T17:57:53.392Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        66.67
+        44.44
       ],
       "confidence": "low",
-      "samples": 2,
+      "samples": 5,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 2
+        "0": 5
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 2,
+      "fpSamples": 5,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 2
+        "0": 5
       }
     },
     {
@@ -3622,6 +3622,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-11-cti-new-presets",
+      "hash": 4081484447,
+      "type": "user",
+      "title": "2026-11-cti-new-presets",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-11-cuj-survey-card",
       "hash": 2910836378,
       "type": "user",
@@ -4182,6 +4192,16 @@
       "note": "No rollout data found in the Discord API."
     },
     {
+      "id": "2026-12-custom-typing-indicator-desktop",
+      "hash": 742991292,
+      "type": "user",
+      "title": "2026-12-custom-typing-indicator-desktop",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
       "hash": 975302770,
       "type": "user",
@@ -4283,11 +4303,11 @@
     }
   ],
   "summary": {
-    "total": 398,
+    "total": 400,
     "guild": 41,
-    "user": 357,
+    "user": 359,
     "withPercentage": 8,
-    "withoutPercentage": 390,
+    "withoutPercentage": 392,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
