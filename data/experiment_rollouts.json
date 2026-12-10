@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-10T18:18:29.179Z",
+  "fetchedAt": "2026-12-10T18:25:12.053Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        80
+        50
       ],
       "confidence": "low",
-      "samples": 1,
+      "samples": 4,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 1
+        "0": 4
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 1,
+      "fpSamples": 4,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 1
+        "0": 4
       }
     },
     {
@@ -4262,6 +4262,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-12-quest-join-server-banner",
+      "hash": 3739902256,
+      "type": "user",
+      "title": "2026-12-quest-join-server-banner",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-12-steam-streaming-audio-device-warning",
       "hash": 2613966132,
       "type": "user",
@@ -4303,11 +4313,11 @@
     }
   ],
   "summary": {
-    "total": 400,
+    "total": 401,
     "guild": 41,
-    "user": 359,
+    "user": 360,
     "withPercentage": 8,
-    "withoutPercentage": 392,
+    "withoutPercentage": 393,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
