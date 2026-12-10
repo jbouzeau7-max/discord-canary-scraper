@@ -811,6 +811,20 @@ function binaryLines(metrics, previous) {
     lines.push('**Imports Windows** sans objet (' + (binary.format === 'elf' ? 'binaire Linux' : 'binaire macOS') + ')');
   }
 
+  if (binary.strings != null) {
+    const textDelta = frDelta(prev && prev.strings, binary.strings);
+    const bits = ['**Chaînes** ' + frInt(binary.strings) + (textDelta && textDelta.text ? ' (`' + textDelta.text + '`)' : '')];
+    for (const [label, key] of [
+      ['Routes', 'routes'],
+      ['Expériences', 'experiments'],
+    ]) {
+      if (binary[key] == null) continue;
+      const delta = frDelta(prev && prev[key], binary[key]);
+      bits.push('**' + label + '** ' + frInt(binary[key]) + (delta && delta.text ? ' (`' + delta.text + '`)' : ''));
+    }
+    lines.push(bits.join(' · '));
+  }
+
   if (binary.exeSize) {
     const sizeBits = ['**Exécutable** ' + frSize(binary.exeSize)];
     if (prev && prev.exeSize) sizeBits.push('(`' + spanText(prev.exeSize, binary.exeSize) + '`)');

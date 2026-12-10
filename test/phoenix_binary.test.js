@@ -12,6 +12,7 @@ const {
   analyzeBinary,
   findBuildInfo,
   scanSourcePaths,
+  scanStrings,
   peImports,
   isoFromStamp,
   detectFormat,
@@ -111,6 +112,42 @@ test('detectFormat reconnaît PE, ELF et Mach-O', () => {
   assert.equal(detectFormat(macho), 'macho');
   assert.equal(detectFormat(Buffer.from('ABCD')), 'unknown');
   assert.equal(detectFormat(Buffer.alloc(0)), 'unknown');
+});
+
+test('scanStrings compte les textes, les routes et les expériences', () => {
+  const buf = buildPe({
+    strings: ['/api/v9/users/@me', '/channels/1/messages', 'hello world', '2025-08_experiment_x', 'court'],
+  });
+  const info = scanStrings(buf);
+  assert.equal(info.routes, 2);
+  assert.equal(info.experiments, 1);
+  // Les cinq textes (sauf « court », trop bref) plus la DLL importée.
+  assert.ok(info.strings >= 5, 'chaînes : ' + info.strings);
+});
+
+test('scanStrings ne compte chaque texte qu’une fois', () => {
+  const once = scanStrings(buildPe({ strings: ['bonjour le monde'] }));
+  const twice = scanStrings(buildPe({ strings: ['bonjour le monde', 'bonjour le monde'] }));
+  assert.equal(once.strings, twice.strings);
+});
+
+test('scanStrings ignore le bruit trop court et les binaires vides', () => {
+  assert.equal(scanStrings(Buffer.alloc(0)), null);
+  const info = scanStrings(Buffer.from('ab\0cd\0abcdef\0', 'latin1'));
+  assert.equal(info.strings, 1);
+});
+
+test('scanStrings lit aussi un binaire sans en-tête PE', () => {
+  const buf = Buffer.from('\0/api/v9/users\0', 'latin1');
+  const info = scanStrings(buf);
+  assert.equal(info.routes, 1);
+});
+
+test('analyzeBinary expose les textes du client', () => {
+  const info = analyzeBinary(buildPe({ strings: ['/api/v9/users', 'paramètres du compte'] }));
+  assert.equal(info.routes, 1);
+  assert.equal(info.experiments, 0);
+  assert.ok(info.strings > 0);
 });
 
 test('analyzeBinary combine métadonnées, sources et imports', () => {

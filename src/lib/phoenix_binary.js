@@ -149,6 +149,7 @@ function peHeaders(buf) {
     const at = table + i * 40;
     if (at + 40 > buf.length) break;
     sections.push({
+      name: buf.toString('latin1', at, at + 8).replace(/\0+$/, ''),
       virtualAddress: buf.readUInt32LE(at + 12),
       virtualSize: buf.readUInt32LE(at + 8),
       rawSize: buf.readUInt32LE(at + 16),
@@ -217,6 +218,54 @@ function peImports(buf) {
   return { dllCount: dlls.length, functionCount: functions, dlls };
 }
 
+// — Chaînes du client —
+
+const DATA_SECTIONS = new Set(['.rdata', '.data', '.rodata', '__DATA', '__cstring', '__const']);
+
+/**
+ * Compte les textes lisibles du client : chaînes brutes, routes littérales
+ * (`/api/…`, `/channels/…`) et mentions d'expérimentation.
+ *
+ * Seules les sections de données sont lues (pas le code), sinon le bruit
+ * d'instructions rendrait le comptage instable d'un build à l'autre.
+ * @returns {{strings:number,routes:number,experiments:number}|null}
+ */
+function scanStrings(buf) {
+  if (!Buffer.isBuffer(buf) || !buf.length) return null;
+  const headers = peHeaders(buf);
+  const ranges = [];
+  if (headers && headers.sections.length) {
+    for (const section of headers.sections) {
+      if (!DATA_SECTIONS.has(section.name) || !section.rawSize) continue;
+      ranges.push([section.rawPointer, Math.min(buf.length, section.rawPointer + section.rawSize)]);
+    }
+  }
+  // ELF / Mach-O : pas de table de sections ici, on lit le fichier entier.
+  if (!ranges.length) ranges.push([0, buf.length]);
+
+  const seen = new Set();
+  let routes = 0;
+  let experiments = 0;
+  // 6 caractères minimum : plus court, ce n'est que du bruit binaire.
+  const run = /[\x20-\x7e]{6,}/g;
+  for (const [start, end] of ranges) {
+    for (let at = start; at < end; at += CHUNK) {
+      const stop = Math.min(end, at + CHUNK + OVERLAP);
+      const text = buf.toString('latin1', at, stop);
+      run.lastIndex = 0;
+      let match;
+      while ((match = run.exec(text))) {
+        const value = match[0];
+        if (seen.has(value)) continue;
+        seen.add(value);
+        if (value[0] === '/' && value.indexOf('/', 1) > 0) routes++;
+        if (value.toLowerCase().includes('experiment')) experiments++;
+      }
+    }
+  }
+  return seen.size ? { strings: seen.size, routes, experiments } : null;
+}
+
 /**
  * Analyse complète d'un exécutable.
  * @param {Buffer} buf
@@ -225,12 +274,16 @@ function analyzeBinary(buf) {
   const build = findBuildInfo(buf);
   const sources = scanSourcePaths(buf);
   const pe = peImports(buf);
+  const texts = scanStrings(buf);
   return {
     ...build,
     format: pe ? 'pe' : detectFormat(buf),
     sourcePaths: sources.count,
     crates: sources.crates.length,
     crateNames: sources.crates,
+    strings: texts ? texts.strings : null,
+    routes: texts ? texts.routes : null,
+    experiments: texts ? texts.experiments : null,
     peImports: pe ? pe.functionCount : null,
     peDlls: pe ? pe.dllCount : null,
     // Les DLL les plus sollicitées : parlant pour un lecteur non technique.
@@ -261,6 +314,7 @@ module.exports = {
   analyzeBinary,
   findBuildInfo,
   scanSourcePaths,
+  scanStrings,
   peImports,
   isoFromStamp,
   detectFormat,
