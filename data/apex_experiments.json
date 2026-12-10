@@ -5911,6 +5911,30 @@
     "label": null
   },
   {
+    "kind": "guild",
+    "name": "2026-12-screen-share-dtx-av-sync",
+    "defaultConfig": null,
+    "variations": {
+      "0": {
+        "dtxEnabled": false,
+        "avSyncDisabled": false
+      },
+      "1": {
+        "dtxEnabled": true,
+        "avSyncDisabled": false
+      },
+      "2": {
+        "dtxEnabled": true,
+        "avSyncDisabled": true
+      },
+      "3": {
+        "dtxEnabled": false,
+        "avSyncDisabled": true
+      }
+    },
+    "label": null
+  },
+  {
     "kind": "user",
     "name": "2026-12-steam-streaming-audio-device-warning",
     "defaultConfig": {
