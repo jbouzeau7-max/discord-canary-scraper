@@ -4765,6 +4765,22 @@
   },
   {
     "kind": "user",
+    "name": "2026-11-cti-new-presets",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false
+      },
+      "1": {
+        "enabled": true
+      }
+    },
+    "label": null
+  },
+  {
+    "kind": "user",
     "name": "2026-11-cuj-survey-card",
     "defaultConfig": {
       "enabled": false
@@ -5742,6 +5758,22 @@
   {
     "kind": "guild",
     "name": "2026-12-community-account-link-onboarding",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false
+      },
+      "1": {
+        "enabled": true
+      }
+    },
+    "label": null
+  },
+  {
+    "kind": "user",
+    "name": "2026-12-custom-typing-indicator-desktop",
     "defaultConfig": {
       "enabled": false
     },

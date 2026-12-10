@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-10T17-48-13-940Z_692037_9lqdoj",
-  "buildNumber": "692037",
-  "updatedAt": "2026-12-10T17:48:13.940Z",
-  "count": 394,
+  "runId": "2026-12-10T17-53-07-856Z_692048_2vho8m",
+  "buildNumber": "692048",
+  "updatedAt": "2026-12-10T17:53:07.856Z",
+  "count": 396,
   "data": {
     "2021-02_staff_qc_debugging": {
       "id": "2021-02_staff_qc_debugging",
@@ -7245,6 +7245,28 @@
       "userPercentage": null,
       "fp": "32d0ffd3078409c67f085b74363deda4e4aefb40609d66f46d53ae4cce464fc3"
     },
+    "2026-11-cti-new-presets": {
+      "id": "2026-11-cti-new-presets",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 2,
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "defaultConfig": {
+        "enabled": false
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "256e736feeac548a58ebdc2de8c92d16c27748dfe2ee3cac7d83ea18ab846341"
+    },
     "2026-11-cuj-survey-card": {
       "id": "2026-11-cuj-survey-card",
       "type": "user",
@@ -8572,6 +8594,28 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "2ea3dc4530ec4bf3b6e677ec76964e8b36b2a1ed5bfb885d89140787361ca9b9"
+    },
+    "2026-12-custom-typing-indicator-desktop": {
+      "id": "2026-12-custom-typing-indicator-desktop",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 2,
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "defaultConfig": {
+        "enabled": false
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "925ef4d7543e9e375fecd4b70477c1185ad409b379bd0e0f09a850db9577288d"
     },
     "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal": {
       "id": "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
