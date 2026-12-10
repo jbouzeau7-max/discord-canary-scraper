@@ -1,10 +1,10 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-10T19:22:37.273Z",
+ "generatedAt": "2026-12-10T19:52:02.503Z",
  "semantics": "Couverture gist non vérifiée et observations API : deux métriques séparées, jamais une proportion réelle d’utilisateurs.",
  "sources": {
   "positions": {
-   "updatedAt": "2026-12-10T19:22:37.206Z",
+   "updatedAt": "2026-12-10T19:52:02.436Z",
    "scheduled": true
   },
   "gist": {
@@ -72,7 +72,7 @@
     ],
     "freshness": {
      "state": "recent",
-     "ageHours": 0.14563138888888888
+     "ageHours": 0.6359730555555556
     }
    },
    "measurement": {
@@ -80,7 +80,7 @@
     "observedAt": "2026-11-09T15:26:39.250Z",
     "freshness": {
      "state": "stale",
-     "ageHours": 747.9327841666667
+     "ageHours": 748.4231258333333
     },
     "n": 6429,
     "k": 6429,
@@ -131,10 +131,10 @@
     "inPositions": 10000,
     "outPositions": 0,
     "runs": 1,
-    "points": 186867,
+    "points": 187017,
     "conflicts": 0,
     "revision": 0,
-    "updatedAt": "2026-12-10T19:22:37.206Z",
+    "updatedAt": "2026-12-10T19:52:02.436Z",
     "assumption": "contiguous_ranges",
     "agreement": {
      "consistentPositions": 10000,
@@ -196,7 +196,7 @@
     ],
     "freshness": {
      "state": "recent",
-     "ageHours": 0.14563138888888888
+     "ageHours": 0.6359730555555556
     }
    },
    "measurement": {
@@ -204,7 +204,7 @@
     "observedAt": "2026-11-09T15:26:39.250Z",
     "freshness": {
      "state": "stale",
-     "ageHours": 747.9327841666667
+     "ageHours": 748.4231258333333
     },
     "n": 6429,
     "k": 272,
@@ -255,10 +255,10 @@
     "inPositions": 500,
     "outPositions": 9500,
     "runs": 2,
-    "points": 186717,
+    "points": 186867,
     "conflicts": 0,
     "revision": 3,
-    "updatedAt": "2026-12-10T19:22:37.206Z",
+    "updatedAt": "2026-12-10T19:52:02.436Z",
     "assumption": "contiguous_ranges",
     "agreement": {
      "consistentPositions": 500,
@@ -333,7 +333,7 @@
     ],
     "freshness": {
      "state": "recent",
-     "ageHours": 0.14563138888888888
+     "ageHours": 0.6359730555555556
     }
    },
    "measurement": {
@@ -341,7 +341,7 @@
     "observedAt": "2026-11-09T15:26:39.250Z",
     "freshness": {
      "state": "stale",
-     "ageHours": 747.9327841666667
+     "ageHours": 748.4231258333333
     },
     "n": 6429,
     "k": 351,
@@ -395,7 +395,7 @@
     "points": 63900,
     "conflicts": 0,
     "revision": 0,
-    "updatedAt": "2026-12-10T19:22:37.206Z",
+    "updatedAt": "2026-12-10T19:52:02.436Z",
     "assumption": "contiguous_ranges",
     "agreement": {
      "consistentPositions": 9987,
@@ -457,7 +457,7 @@
     ],
     "freshness": {
      "state": "recent",
-     "ageHours": 0.14563138888888888
+     "ageHours": 0.6359730555555556
     }
    },
    "measurement": {
@@ -465,7 +465,7 @@
     "observedAt": "2026-11-09T15:26:39.250Z",
     "freshness": {
      "state": "stale",
-     "ageHours": 747.9327841666667
+     "ageHours": 748.4231258333333
     },
     "n": 6279,
     "k": 6279,
@@ -516,10 +516,10 @@
     "inPositions": 10000,
     "outPositions": 0,
     "runs": 1,
-    "points": 186117,
+    "points": 186267,
     "conflicts": 0,
     "revision": 0,
-    "updatedAt": "2026-12-10T19:22:37.206Z",
+    "updatedAt": "2026-12-10T19:52:02.436Z",
     "assumption": "contiguous_ranges",
     "agreement": {
      "consistentPositions": 10000,
@@ -548,7 +548,7 @@
     "observedAt": "2026-11-09T15:26:39.250Z",
     "freshness": {
      "state": "stale",
-     "ageHours": 747.9327841666667
+     "ageHours": 748.4231258333333
     },
     "n": 6429,
     "k": null,
