@@ -876,17 +876,54 @@ function extractExperiments(content, map) {
       /variations\s*:/i.test(ctx) ||
       /treatments\s*:/i.test(ctx);
     if (!looksExp) continue;
-    // kind : uniquement dans l'objet courant (pas celui de la voisine)
-    let back = content.slice(start, m.index);
-    const lastClose = back.lastIndexOf('}');
-    if (lastClose >= 0) back = back.slice(lastClose + 1);
-    const own = back + expWindow(content, m.index, 280);
-    let type = null;
-    if (/kind\s*:\s*["']guild["']/i.test(own)) type = 'guild';
-    else if (/kind\s*:\s*["']user["']/i.test(own)) type = 'user';
-    else type = inferType(id);
+    // kind : uniquement dans l'objet de CETTE expérience (pas celui de la
+    // voisine, y compris quand son `kind` précède son `name`).
+    let type = kindOfOwnObject(content, m.index);
+    if (!type) {
+      let back = content.slice(start, m.index);
+      const lastClose = back.lastIndexOf('}');
+      if (lastClose >= 0) back = back.slice(lastClose + 1);
+      const own = back + expWindow(content, m.index, 280);
+      if (/kind\s*:\s*["']guild["']/i.test(own)) type = 'guild';
+      else if (/kind\s*:\s*["']user["']/i.test(own)) type = 'user';
+      else type = inferType(id);
+    }
     upsertExp(map, id, type, content, m.index);
   }
+}
+
+/**
+ * Type d'une expérience lu dans SON objet littéral, pas chez la voisine.
+ *
+ * La détection par fenêtre prenait le `kind` du texte qui suit l'identifiant :
+ * avec la forme minifiée `{kind:"guild",name:"2026-05-…"}`, l'expérience
+ * précédente héritait du `kind` de la suivante et passait de `user` à `guild`.
+ * On se limite donc à l'objet englobant, et on retient le `kind` le plus proche
+ * de l'identifiant quand plusieurs cohabitent (map d'expériences).
+ *
+ * @param {string} content
+ * @param {number} pos position de l'identifiant
+ * @returns {'user'|'guild'|null} null si l'objet n'est pas identifiable
+ */
+function kindOfOwnObject(content, pos) {
+  const open = content.lastIndexOf('{', pos);
+  if (open < 0) return null;
+  const close = findMatchingDelimiter(content, open, '{', '}');
+  if (close < 0 || close - open > 2000) return null;
+  const body = content.slice(open, close + 1);
+  const offset = pos - open;
+  const re = /kind\s*:\s*["'](user|guild)["']/gi;
+  let best = null;
+  let bestDistance = Infinity;
+  let m;
+  while ((m = re.exec(body)) !== null) {
+    const distance = Math.abs(m.index - offset);
+    if (distance < bestDistance) {
+      bestDistance = distance;
+      best = m[1].toLowerCase();
+    }
+  }
+  return best;
 }
 
 function extractDefaultConfigNear(content, from) {
