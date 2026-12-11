@@ -17,9 +17,20 @@
 const fs = require('fs-extra');
 const path = require('path');
 const crypto = require('crypto');
-const { writeJsonAtomic, writeFileAtomic } = require('./atomic');
+const { writeJsonAtomic } = require('./atomic');
+const {
+  DEFAULT_IO_CONCURRENCY,
+  mapPool,
+  linkOrCopy,
+  normalizeConcurrency,
+} = require('./fs_pool');
 
 const ENABLED = () => process.env.FLAT_CHUNKS !== '0';
+
+// ~7000 fichiers publiés par build : la concurrence bornée évite d'additionner
+// les latences disque sans saturer les descripteurs de fichiers.
+const IO_CONCURRENCY = () =>
+  normalizeConcurrency(process.env.FLAT_IO_CONCURRENCY, DEFAULT_IO_CONCURRENCY);
 
 /**
  * Extrait le chunkId d'un nom d'asset Discord.
@@ -143,80 +154,115 @@ async function publishFlatChunks({ assetsDir, repoRoot, build }) {
   let copied = 0;
   let skipped = 0;
 
-  for (const name of names) {
+  // Phase 1 (pool borné) : lecture, sha256 et garde anti-HTML. C'est le poste
+  // coûteux (~166 Mo relus à chaque build) : en série chaque lecture attendait
+  // la précédente, ici les latences disque se recouvrent.
+  const scan = await mapPool(names, IO_CONCURRENCY(), async (name) => {
     const src = path.join(assetsDir, name);
     let st;
     try {
       st = await fs.stat(src);
     } catch {
-      continue;
+      return { skip: 'stat' };
     }
-    if (!st.size) {
-      skipped++;
-      continue;
-    }
+    if (!st.size) return { skip: 'empty' };
 
-    const isCss = name.endsWith('.css');
-    const chunkId = chunkIdFromName(name);
-
-    // Lire le contenu pour le sha256 et détecter les collisions
     let buf;
     try {
       buf = await fs.readFile(src);
     } catch {
-      continue;
+      return { skip: 'read' };
     }
 
     // Vérifier que ce n'est pas du HTML (corruption)
     if (name.endsWith('.js')) {
       const head = buf.slice(0, 80).toString('utf8');
-      if (/^\s*<(!DOCTYPE|html|HTML)/.test(head)) {
-        skipped++;
-        continue;
-      }
+      if (/^\s*<(!DOCTYPE|html|HTML)/.test(head)) return { skip: 'html' };
     }
 
-    const hash = sha256(buf);
+    return {
+      name,
+      size: st.size,
+      isCss: name.endsWith('.css'),
+      chunkId: chunkIdFromName(name),
+      hash: sha256(buf),
+    };
+  });
+
+  const prepared = [];
+  for (const r of scan) {
+    if (!r.ok) continue; // fichier illisible : ignoré, comme avant
+    if (!r.value || r.value.skip) {
+      if (r.value && r.value.skip !== 'stat' && r.value.skip !== 'read') skipped++;
+      continue;
+    }
+    prepared.push(r.value);
+  }
+
+  // Phase 2 (séquentielle) : publication des fichiers. Les liens physiques
+  // rendent chaque écriture quasi gratuite, et l'ordre de `readdir` est
+  // conservé pour que la résolution des collisions — donc les noms publiés —
+  // reste strictement déterministe d'un run à l'autre.
+  for (const prep of prepared) {
+    const { name, size, isCss, chunkId, hash } = prep;
     const outName = isCss ? name : (chunkId + '.js');
     const outDir = isCss ? tmpCss : tmpChunks;
     const outPath = path.join(outDir, outName);
+    const src = path.join(assetsDir, name);
 
-    // Gestion de collision: si deux assets donnent le même nom de sortie
-    if (await fs.pathExists(outPath)) {
-      const existing = await fs.readFile(outPath);
-      if (existing.equals(buf)) {
-        // Même contenu — skip
-        skipped++;
-        continue;
-      }
-      // Collision: ajouter un suffixe
-      const ext = isCss ? '.css' : '.js';
-      const altName = chunkId + '_' + hash.slice(0, 8) + ext;
-      const altPath = path.join(outDir, altName);
-      await writeFileAtomic(altPath, buf);
+    const publish = (entryName) => {
       copied++;
-      manifest.totalBytes += st.size;
+      manifest.totalBytes += size;
       if (isCss) {
         manifest.cssCount++;
-        manifest.chunks.push({ name: altName, original: name, size: st.size, sha256: hash, kind: 'css' });
+        manifest.chunks.push({ name: entryName, original: name, size, sha256: hash, kind: 'css' });
       } else {
         manifest.chunkCount++;
-        manifest.chunks.push({ name: altName, original: name, size: st.size, sha256: hash, kind: 'chunk', chunkId });
+        manifest.chunks.push({ name: entryName, original: name, size, sha256: hash, kind: 'chunk', chunkId });
       }
+    };
+
+    // Gestion de collision: si deux assets donnent le même nom de sortie
+    try {
+      await linkOrCopy(src, outPath);
+      publish(outName);
+      continue;
+    } catch (e) {
+      if (!e || e.code !== 'EEXIST') throw e;
+    }
+
+    let same = false;
+    try {
+      same = (await fs.readFile(outPath)).equals(await fs.readFile(src));
+    } catch {
+      same = false;
+    }
+    if (same) {
+      // Même contenu — skip
+      skipped++;
       continue;
     }
 
-    await writeFileAtomic(outPath, buf);
-    copied++;
-    manifest.totalBytes += st.size;
-
-    if (isCss) {
-      manifest.cssCount++;
-      manifest.chunks.push({ name: outName, original: name, size: st.size, sha256: hash, kind: 'css' });
-    } else {
-      manifest.chunkCount++;
-      manifest.chunks.push({ name: outName, original: name, size: st.size, sha256: hash, kind: 'chunk', chunkId });
+    // Collision: ajouter un suffixe
+    const ext = isCss ? '.css' : '.js';
+    const altName = chunkId + '_' + hash.slice(0, 8) + ext;
+    const altPath = path.join(outDir, altName);
+    // Un troisième asset de même contenu retombait ici et créait une seconde
+    // entrée de manifeste pour un seul fichier publié : on déduplique aussi sur
+    // le nom alternatif, sinon les consommateurs comptent deux fois le chunk.
+    let altSame = false;
+    try {
+      altSame = (await fs.readFile(altPath)).equals(await fs.readFile(src));
+    } catch {
+      altSame = false;
     }
+    if (altSame) {
+      skipped++;
+      continue;
+    }
+    await fs.remove(altPath).catch(() => {});
+    await linkOrCopy(src, altPath);
+    publish(altName);
   }
 
   // Trier les chunks par nom
