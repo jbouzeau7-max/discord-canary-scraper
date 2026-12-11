@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-11T19-03-41-941Z_693537_4x0hv9",
-  "buildNumber": "693537",
-  "scrapedAt": "2026-12-11T19:03:41.941Z",
+  "runId": "2026-12-11T19-05-16-032Z_693539_tl57yq",
+  "buildNumber": "693539",
+  "scrapedAt": "2026-12-11T19:05:16.032Z",
   "totals": {
-    "all": 401,
+    "all": 400,
     "legacy": 24,
-    "apex": 377
+    "apex": 376
   },
   "experiments": [
     {
@@ -7720,24 +7720,6 @@
       "source": "discord"
     },
     {
-      "id": "2026-11-cti-desktop-viewer",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": null,
-      "variations": {
-        "0": {
-          "id": 0
-        },
-        "1": {
-          "id": 1
-        }
-      },
-      "variationCount": 2,
-      "source": "discord"
-    },
-    {
       "id": "2026-11-cti-new-presets",
       "type": "user",
       "kind": "user",
@@ -9300,17 +9282,24 @@
       "label": null,
       "system": "apex",
       "defaultConfig": {
-        "enabled": false
+        "canSet": false,
+        "canView": false
       },
       "variations": {
         "0": {
-          "enabled": false
+          "canSet": false,
+          "canView": false
         },
         "1": {
-          "enabled": true
+          "canSet": true,
+          "canView": true
+        },
+        "2": {
+          "canSet": false,
+          "canView": true
         }
       },
-      "variationCount": 2,
+      "variationCount": 3,
       "source": "discord"
     },
     {

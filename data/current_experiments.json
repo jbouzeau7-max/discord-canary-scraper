@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-11T19-03-41-941Z_693537_4x0hv9",
-  "buildNumber": "693537",
-  "updatedAt": "2026-12-11T19:03:41.941Z",
-  "count": 401,
+  "runId": "2026-12-11T19-05-16-032Z_693539_tl57yq",
+  "buildNumber": "693539",
+  "updatedAt": "2026-12-11T19:05:16.032Z",
+  "count": 400,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -17204,54 +17204,6 @@
       "fingerprint": "47765bb0c4ddc2a163b239d667bc4e0c5241b665eafc2de538002b59a8cd1496"
     },
     {
-      "id": "2026-11-cti-desktop-viewer",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "label": null,
-      "title": null,
-      "description": null,
-      "defaultConfig": null,
-      "variations": {
-        "0": {
-          "id": 0
-        },
-        "1": {
-          "id": 1
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 2,
-      "raw": {
-        "id": "2026-11-cti-desktop-viewer",
-        "type": "user",
-        "kind": "user",
-        "label": null,
-        "system": "apex",
-        "defaultConfig": null,
-        "variations": {
-          "0": {
-            "id": 0
-          },
-          "1": {
-            "id": 1
-          }
-        },
-        "variationCount": 2,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "fingerprint": "32d0ffd3078409c67f085b74363deda4e4aefb40609d66f46d53ae4cce464fc3"
-    },
-    {
       "id": "2026-11-cti-new-presets",
       "kind": "user",
       "type": "user",
@@ -20548,19 +20500,26 @@
       "title": null,
       "description": null,
       "defaultConfig": {
-        "enabled": false
+        "canSet": false,
+        "canView": false
       },
       "variations": {
         "0": {
-          "enabled": false
+          "canSet": false,
+          "canView": false
         },
         "1": {
-          "enabled": true
+          "canSet": true,
+          "canView": true
+        },
+        "2": {
+          "canSet": false,
+          "canView": true
         }
       },
       "treatments": null,
       "variationSource": "variations",
-      "variationCount": 2,
+      "variationCount": 3,
       "raw": {
         "id": "2026-12-custom-typing-indicator-desktop",
         "type": "user",
@@ -20568,17 +20527,24 @@
         "label": null,
         "system": "apex",
         "defaultConfig": {
-          "enabled": false
+          "canSet": false,
+          "canView": false
         },
         "variations": {
           "0": {
-            "enabled": false
+            "canSet": false,
+            "canView": false
           },
           "1": {
-            "enabled": true
+            "canSet": true,
+            "canView": true
+          },
+          "2": {
+            "canSet": false,
+            "canView": true
           }
         },
-        "variationCount": 2,
+        "variationCount": 3,
         "source": "discord"
       },
       "guildPercentage": {
@@ -20589,7 +20555,7 @@
         "status": "unknown",
         "value": null
       },
-      "fingerprint": "925ef4d7543e9e375fecd4b70477c1185ad409b379bd0e0f09a850db9577288d"
+      "fingerprint": "5f2aeca01765cdd371f6a71b56e042c7e030351ed1182c93562fbd5a3d3c0404"
     },
     {
       "id": "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
