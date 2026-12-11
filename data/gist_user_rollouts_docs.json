@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-11T17:07:46.875Z",
+ "generatedAt": "2026-12-11T19:39:40.915Z",
  "semantics": "couverture de l'espace de buckets (gist agnonotdev) — ni une proportion d'utilisateurs, ni une mesure d'accès réel ; multi-populations = couverture projetée non pondérée",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "updatedAt": "2026-12-11T17:07:25Z",
-  "revision": "58a162327036d077613ae80d4c3e2104b3b88381"
+  "updatedAt": "2026-12-11T19:39:30Z",
+  "revision": "0ffa23ddd7526da1d14d47cbf45021d6aed1b578"
  },
  "stats": {
-  "total": 1123,
-  "user": 390,
-  "userData": 217,
+  "total": 1124,
+  "user": 391,
+  "userData": 218,
   "guild": 40,
   "unclassified": 693,
-  "noData": 263
+  "noData": 264
  },
  "experiments": [
   {
@@ -1007,6 +1007,27 @@
     "1": {
      "pct": 100,
      "role": "treatment"
+    }
+   }
+  },
+  {
+   "id": "2026-11-generic-user-offers",
+   "title": "2026-11-generic-user-offers",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 0,
+   "projectedTreatmentPct": null,
+   "controlPct": 100,
+   "notEligiblePct": 0,
+   "unassignedPct": 0,
+   "byVariant": {
+    "0": {
+     "pct": 100,
+     "role": "control"
     }
    }
   },
@@ -2846,14 +2867,14 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 75,
+   "treatmentPct": 100,
    "projectedTreatmentPct": null,
    "controlPct": 0,
    "notEligiblePct": 0,
-   "unassignedPct": 25,
+   "unassignedPct": 0,
    "byVariant": {
     "1": {
-     "pct": 75,
+     "pct": 100,
      "role": "treatment"
     }
    }
@@ -3442,26 +3463,19 @@
    "id": "2026-09-request-to-stream-go-live-modal",
    "title": "2026-09-request-to-stream-go-live-modal",
    "type": "user",
-   "hasData": true,
-   "totalsAvailable": true,
+   "hasData": false,
+   "totalsAvailable": false,
    "ambiguous": false,
    "projected": false,
-   "flags": [],
-   "treatmentPct": 50,
+   "flags": [
+    "no_data"
+   ],
+   "treatmentPct": null,
    "projectedTreatmentPct": null,
-   "controlPct": 50,
-   "notEligiblePct": 0,
-   "unassignedPct": 0,
-   "byVariant": {
-    "0": {
-     "pct": 50,
-     "role": "control"
-    },
-    "1": {
-     "pct": 50,
-     "role": "treatment"
-    }
-   }
+   "controlPct": null,
+   "notEligiblePct": null,
+   "unassignedPct": null,
+   "byVariant": {}
   },
   {
    "id": "2026-09-registration-email-opt-in-copy",
@@ -4707,19 +4721,22 @@
    "id": "2026-08-forward-age-restricted-destinations",
    "title": "2026-08-forward-age-restricted-destinations",
    "type": "user",
-   "hasData": false,
-   "totalsAvailable": false,
+   "hasData": true,
+   "totalsAvailable": true,
    "ambiguous": false,
    "projected": false,
-   "flags": [
-    "no_data"
-   ],
-   "treatmentPct": null,
+   "flags": [],
+   "treatmentPct": 30,
    "projectedTreatmentPct": null,
-   "controlPct": null,
-   "notEligiblePct": null,
-   "unassignedPct": null,
-   "byVariant": {}
+   "controlPct": 0,
+   "notEligiblePct": 0,
+   "unassignedPct": 70,
+   "byVariant": {
+    "1": {
+     "pct": 30,
+     "role": "treatment"
+    }
+   }
   },
   {
    "id": "2026-08-find-coded-links-regex",

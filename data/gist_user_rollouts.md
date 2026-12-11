@@ -1,14 +1,14 @@
 # Rollouts user — couverture gist (v1)
 
-> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-11 19:19 UTC
+> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-11 19:39 UTC
 
 **Sémantique** : couvertures calculées exactement à partir des plages fournies par la source (0-10000), à 0,01 point près. Totaux par rôle = UNION des plages (un bucket appartient à un rôle s'il tombe dans l'union de ses plages). Quand la structure révèle plusieurs populations aplaties (drapeau `multi_population`) ou des rôles conflictuels/inconnus, l'agrégation est indéterminée (poids des populations absents du gist) : totaux principaux indisponibles, l'union est montrée en métrique secondaire étiquetée « projetée » (non pondérée). L'absence du drapeau ne prouve PAS une population unique — le gist n'en garde pas les frontières. Cohérent avec notre décodage wire apex (mêmes plages → mêmes nombres). Ce n'est ni une estimation statistique, ni la proportion de vrais utilisateurs éligibles, ni une mesure d'accès réel. Les expériences `guild` sont exclues (mesurées à part par le décodage wire apex).
 
-**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision 58a16232 · MAJ 2026-12-11T17:07:25Z · 1123 expériences au catalogue (390 user dont 217 avec données, 40 guild, 693 type inconnu, 263 sans données)
+**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision 0ffa23dd · MAJ 2026-12-11T19:39:30Z · 1124 expériences au catalogue (391 user dont 218 avec données, 40 guild, 693 type inconnu, 264 sans données)
 
-⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-steam-streaming-audio-device-warning, 2026-12-gift-nitro-expiration-winback, 2026-12-word-count-upsell-brand-refresh, 2026-12-super-lettuce, 2026-12-phoenix-app-access-desktop, 2026-12-mega-lettuce, 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal, 2026-12-desktop-channel-tabs, 2026-11-copy-refresh-v2, 2026-11-three-month-nitro-gifting-no-copy-change…
+⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-steam-streaming-audio-device-warning, 2026-12-gift-nitro-expiration-winback, 2026-12-word-count-upsell-brand-refresh, 2026-12-super-lettuce, 2026-12-phoenix-app-access-desktop, 2026-12-mega-lettuce, 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal, 2026-12-desktop-channel-tabs, 2026-11-generic-user-offers, 2026-11-copy-refresh-v2…
 
-## Expériences user avec données (217)
+## Expériences user avec données (218)
 
 | Expérience | Treatment | Control | Non éligible | Espace non décrit | Particularités |
 |---|---:|---:|---:|---:|---|
@@ -50,6 +50,7 @@
 | 2026-11-mobile-did-background-app-native | **1,00 %** | 1,00 % | 0,00 % | 98,00 % | — |
 | 2026-11-mana-global-banner | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
 | [STAFF] Test Guild Report | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
+| 2026-11-generic-user-offers | **0,00 %** | 100,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-game-stats-widget-skip-connect-modal | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-cti-new-presets | **20,00 %** | 20,00 % | 0,00 % | 60,00 % | — |
 | 2026-11-copy-refresh-v2 | **1,00 %** | 1,00 % | 0,00 % | 98,00 % | — |
@@ -115,7 +116,7 @@
 | 2026-10-badges-unread-state | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-badge-directory-updates | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-avx512-entropy-histogram | **15,00 %** | 15,00 % | 0,00 % | 70,00 % | — |
-| 2026-10-app-store-consent-reinstate-endpoint | **75,00 %** | 0,00 % | 0,00 % | 25,00 % | — |
+| 2026-10-app-store-consent-reinstate-endpoint | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-animated-shop-bundle-previews | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-android-stop-and-pause-video | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-android-seamless-pip | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -132,7 +133,6 @@
 | 2026-09-silp-direct-to-discoverable | **0,00 %** | 3,00 % | 0,00 % | 97,00 % | — |
 | download_discord_app | **75,00 %** | 25,00 % | 0,00 % | 0,00 % | — |
 | 2026-09-safety-warning-age-text | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
-| 2026-09-request-to-stream-go-live-modal | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-09-registration-email-opt-in-copy | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-09-quest-mobile-bar-secondary-cta | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-09-quest-home-bounties-feature-gate | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -173,6 +173,7 @@
 | 2026-08-profile-embed-rendering | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-08-no-fill-logging | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-08-mark-channel-unread | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
+| 2026-08-forward-age-restricted-destinations | **30,00 %** | 0,00 % | 0,00 % | 70,00 % | — |
 | 2026-08-find-coded-links-regex | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-08-dont-close-chat | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-08-dcf-new-user-cooldown | **75,00 %** | 25,00 % | 0,00 % | 0,00 % | — |
@@ -627,6 +628,9 @@
 ### [STAFF] Test Guild Report
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
+### 2026-11-generic-user-offers
+- Variant 0 (control) : 100,00 % · plages 0 – 10000
+
 ### 2026-11-game-stats-widget-skip-connect-modal
 - Variant 0 (control) : 50,00 % · plages 0 – 1000 , 2000 – 3500 , 5000 – 7500
 - Variant 1 (treatment) : 50,00 % · plages 1000 – 2000 , 3500 – 5000 , 7500 – 10000
@@ -871,7 +875,7 @@
 - Variant 1 (treatment) : 15,00 % · plages 500 – 1000 , 2000 – 3000
 
 ### 2026-10-app-store-consent-reinstate-endpoint
-- Variant 1 (treatment) : 75,00 % · plages 0 – 7500
+- Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-10-animated-shop-bundle-previews
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
@@ -927,10 +931,6 @@
 
 ### 2026-09-safety-warning-age-text
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
-
-### 2026-09-request-to-stream-go-live-modal
-- Variant 0 (control) : 50,00 % · plages 0 – 100 , 200 – 1100 , 2000 – 3500 , 5000 – 7500
-- Variant 1 (treatment) : 50,00 % · plages 100 – 200 , 1100 – 2000 , 3500 – 5000 , 7500 – 10000
 
 ### 2026-09-registration-email-opt-in-copy
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
@@ -1061,6 +1061,9 @@
 ### 2026-08-mark-channel-unread
 - Variant 0 (control) : 10,00 % · plages 0 – 100 , 200 – 1100
 - Variant 1 (treatment) : 10,00 % · plages 100 – 200 , 1100 – 2000
+
+### 2026-08-forward-age-restricted-destinations
+- Variant 1 (treatment) : 30,00 % · plages 0 – 3000
 
 ### 2026-08-find-coded-links-regex
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000

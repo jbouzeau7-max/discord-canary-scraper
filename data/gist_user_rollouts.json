@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261211T191940_gist",
- "scrapedAt": "2026-12-11T19:19:40.063Z",
+ "runId": "20261211T193940_gist",
+ "scrapedAt": "2026-12-11T19:39:40.907Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/3627671a2cb525406e31861a67acb325bb2856df/rollouts-tag.json",
-  "updatedAt": "2026-12-11T17:07:25Z",
-  "revision": "58a162327036d077613ae80d4c3e2104b3b88381",
-  "fetchedAt": "2026-12-11T19:19:40.063Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/35314f0951a399281adef0043168556a5a3f9644/rollouts-tag.json",
+  "updatedAt": "2026-12-11T19:39:30Z",
+  "revision": "0ffa23ddd7526da1d14d47cbf45021d6aed1b578",
+  "fetchedAt": "2026-12-11T19:39:40.907Z",
   "fallback": false,
   "rawFallback": false,
   "canonicalId": null
@@ -28,6 +28,7 @@
    "2026-12-mega-lettuce",
    "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
    "2026-12-desktop-channel-tabs",
+   "2026-11-generic-user-offers",
    "2026-11-copy-refresh-v2",
    "2026-11-three-month-nitro-gifting-no-copy-change",
    "2026-11-subscription-management-settings-brand-refresh",
@@ -68,8 +69,9 @@
    "2026-11-soundboard-upsells-brand-refresh",
    "2026-11-mobile-did-background-app-native",
    "2026-11-screen-share-dtx",
-   "2026-10-embedded-app-frame-policy",
    "2026-10-app-store-consent-reinstate-endpoint",
+   "2026-10-request-to-stream-non-games",
+   "2026-10-embedded-app-frame-policy",
    "2026-10-interest-picker",
    "2026-10-mobile-media-playback",
    "2026-10-server-tag-upsell-on-profile",
@@ -125,9 +127,9 @@
    "2026-10-user-profile-widget-suggestions",
    "2026-10-embedded-app-storage-access",
    "2026-10-badge-directory-updates",
-   "2026-10-request-to-stream-non-games",
    "2026-10-android-stop-and-pause-video",
    "2026-10-android-fastimage-apng",
+   "2026-09-request-to-stream-go-live-modal",
    "2026-09-mobile-nlp-search-user-flag",
    "2026-09-invite-accept-age-group-errors",
    "2026-09-improved-mobile-shop-loading",
@@ -159,6 +161,7 @@
    "2026-09-silp-desktop-app-upsell",
    "2026-09-game-profiles-v3-communities-tab",
    "2026-09-friends-sidebar",
+   "2026-08-forward-age-restricted-destinations",
    "2026-08-social-layer-storefront-mobile-embed",
    "2026-08-web-filter-tag-group-migration",
    "2026-08-shop-standalone-pdp-mobile",
@@ -187,12 +190,12 @@
   ]
  },
  "stats": {
-  "total": 1123,
-  "user": 390,
-  "userData": 217,
+  "total": 1124,
+  "user": 391,
+  "userData": 218,
   "guild": 40,
   "unclassified": 693,
-  "noData": 263
+  "noData": 264
  },
  "acknowledged": {
   "2026-11-soundboard-upsells-brand-refresh": {
@@ -1573,31 +1576,12 @@
    }
   },
   "2026-09-request-to-stream-go-live-modal": {
-   "key": "e8f737ca78fc1eb7",
-   "hasData": true,
-   "sig": "0:control|1:treatment",
-   "byVariant": {
-    "0": {
-     "pct": 50,
-     "role": "control"
-    },
-    "1": {
-     "pct": 50,
-     "role": "treatment"
-    }
-   },
+   "key": "no_data",
+   "hasData": false,
+   "sig": "",
    "treatment": {
-    "pct": 50
-   },
-   "control": {
-    "pct": 50
-   },
-   "notEligible": {
-    "pct": 0
-   },
-   "projectedCoverage": null,
-   "projected": false,
-   "variantsCount": 2
+    "pct": null
+   }
   },
   "2026-09-registration-email-opt-in-copy": {
    "key": "95f46bfc73a52751",
@@ -2447,12 +2431,27 @@
    }
   },
   "2026-08-forward-age-restricted-destinations": {
-   "key": "no_data",
-   "hasData": false,
-   "sig": "",
+   "key": "c52c1a195a61c67e",
+   "hasData": true,
+   "sig": "1:treatment",
+   "byVariant": {
+    "1": {
+     "pct": 30,
+     "role": "treatment"
+    }
+   },
    "treatment": {
-    "pct": null
-   }
+    "pct": 30
+   },
+   "control": {
+    "pct": 0
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 1
   },
   "2026-08-dont-close-chat": {
    "key": "95f46bfc73a52751",
@@ -22022,17 +22021,17 @@
    "variantsCount": 2
   },
   "2026-10-app-store-consent-reinstate-endpoint": {
-   "key": "a00b7c6a9964c102",
+   "key": "95f46bfc73a52751",
    "hasData": true,
    "sig": "1:treatment",
    "byVariant": {
     "1": {
-     "pct": 75,
+     "pct": 100,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 75
+    "pct": 100
    },
    "control": {
     "pct": 0
@@ -23243,22 +23242,39 @@
    "projectedCoverage": null,
    "projected": false,
    "variantsCount": 2
+  },
+  "2026-11-generic-user-offers": {
+   "key": "8b07cd6c52ecebae",
+   "hasData": true,
+   "sig": "0:control",
+   "byVariant": {
+    "0": {
+     "pct": 100,
+     "role": "control"
+    }
+   },
+   "treatment": {
+    "pct": 0
+   },
+   "control": {
+    "pct": 100
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 1
   }
  },
  "lastRun": {
-  "changes": 0,
-  "delivered": 0,
+  "changes": 4,
+  "delivered": 4,
   "firstRun": false,
   "semanticsMigrated": 0,
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-10T23:23:01.188Z",
-   "revision": "bd119c3beeb7ee452c8b9847d3d807cb5d49e502",
-   "changes": 0,
-   "delivered": 0
-  },
   {
    "at": "2026-12-10T23:52:11.222Z",
    "revision": "bd119c3beeb7ee452c8b9847d3d807cb5d49e502",
@@ -23552,6 +23568,12 @@
    "revision": "58a162327036d077613ae80d4c3e2104b3b88381",
    "changes": 0,
    "delivered": 0
+  },
+  {
+   "at": "2026-12-11T19:39:40.907Z",
+   "revision": "0ffa23ddd7526da1d14d47cbf45021d6aed1b578",
+   "changes": 4,
+   "delivered": 4
   }
  ]
 }
