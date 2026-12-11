@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261211T011939_gist",
- "scrapedAt": "2026-12-11T01:19:39.171Z",
+ "runId": "20261211T013255_gist",
+ "scrapedAt": "2026-12-11T01:32:55.377Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/6ff8d3d7d373bd46e4a82e3a6c9a926c9122cc1c/rollouts-tag.json",
-  "updatedAt": "2026-12-10T20:41:08Z",
-  "revision": "bd119c3beeb7ee452c8b9847d3d807cb5d49e502",
-  "fetchedAt": "2026-12-11T01:19:39.171Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/33726992da9c9717cf4cc014f578dffca2461e62/rollouts-tag.json",
+  "updatedAt": "2026-12-11T01:32:29Z",
+  "revision": "b11539ce6a6a30c8708424ab4bb71fe56c4c7af5",
+  "fetchedAt": "2026-12-11T01:32:55.377Z",
   "fallback": false,
   "rawFallback": false,
   "canonicalId": null
@@ -20,18 +20,20 @@
   "gistId": "192b2ce20539ce1021b5c8cb01b17ff0",
   "diverged": true,
   "divergingIds": [
-   "2026-12-phoenix-app-access-desktop",
    "2026-12-word-count-upsell-brand-refresh",
+   "2026-12-super-lettuce",
+   "2026-12-phoenix-app-access-desktop",
    "2026-12-mega-lettuce",
    "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
    "2026-12-desktop-channel-tabs",
+   "2026-11-three-month-nitro-gifting-no-copy-change",
+   "2026-11-subscription-management-settings-brand-refresh",
    "2026-11-phoenix-switch-entrypoint",
    "2026-11-waterwheels-discover",
    "2026-11-phoenix-app-access",
    "2026-11-badge-social-comparison-mobile",
    "2026-11-video-background-tile-brand-refresh",
    "2026-11-super-react-upsell-brand-refresh",
-   "2026-11-subscription-management-settings-brand-refresh",
    "2026-11-server-cap-upsell-brand-refresh",
    "2026-11-nitro-trials-brand-refresh",
    "2026-11-badge-social-comparison",
@@ -59,11 +61,11 @@
    "2026-11-shop-this-look-full-profile-button",
    "2026-11-norbs",
    "2026-11-cti-new-presets",
-   "2026-11-three-month-nitro-gifting-no-copy-change",
    "2026-11-premium-group-continuation-40",
    "2026-11-soundboard-upsells-brand-refresh",
    "2026-11-mobile-did-background-app-native",
    "2026-11-screen-share-dtx",
+   "2026-10-embedded-app-frame-policy",
    "2026-10-app-store-consent-reinstate-endpoint",
    "2026-10-interest-picker",
    "2026-10-mobile-media-playback",
@@ -167,6 +169,7 @@
    "2026-07-onyx",
    "2026-07-cobalt",
    "2026-07-quest-home-default-banner-removal",
+   "2026-06-otp-orders-phase-1",
    "2026-06-nitro-gdm-cap-increase",
    "2026-06-bounties-shop-carousel",
    "2026-05-dvp-for-attachments",
@@ -180,9 +183,9 @@
   ]
  },
  "stats": {
-  "total": 1118,
-  "user": 385,
-  "userData": 212,
+  "total": 1120,
+  "user": 387,
+  "userData": 214,
   "guild": 40,
   "unclassified": 693,
   "noData": 262
@@ -3079,12 +3082,31 @@
    }
   },
   "2026-06-otp-orders-phase-1": {
-   "key": "no_data",
-   "hasData": false,
-   "sig": "",
+   "key": "df2151c70745c08b",
+   "hasData": true,
+   "sig": "0:control|1:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 1,
+     "role": "control"
+    },
+    "1": {
+     "pct": 1,
+     "role": "treatment"
+    }
+   },
    "treatment": {
-    "pct": null
-   }
+    "pct": 1
+   },
+   "control": {
+    "pct": 1
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
   },
   "2026-06-orbs-holdout": {
    "key": "no_data",
@@ -3095,31 +3117,27 @@
    }
   },
   "2026-06-nitro-gdm-cap-increase": {
-   "key": "75774486f0437b2b",
+   "key": "07057f7b7bdeb3f1",
    "hasData": true,
-   "sig": "0:control|1:treatment",
+   "sig": "1:treatment",
    "byVariant": {
-    "0": {
-     "pct": 15,
-     "role": "control"
-    },
     "1": {
-     "pct": 15,
+     "pct": 50.5,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 15
+    "pct": 50.5
    },
    "control": {
-    "pct": 15
+    "pct": 0
    },
    "notEligible": {
     "pct": 0
    },
    "projectedCoverage": null,
    "projected": false,
-   "variantsCount": 2
+   "variantsCount": 1
   },
   "2026-06-hero-shelf-ad-tile": {
    "key": "no_data",
@@ -21869,31 +21887,27 @@
    "variantsCount": 2
   },
   "2026-11-three-month-nitro-gifting-no-copy-change": {
-   "key": "e174eadb12ccc2d1",
+   "key": "95f46bfc73a52751",
    "hasData": true,
-   "sig": "0:control|1:treatment",
+   "sig": "1:treatment",
    "byVariant": {
-    "0": {
-     "pct": 20,
-     "role": "control"
-    },
     "1": {
-     "pct": 20,
+     "pct": 100,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 20
+    "pct": 100
    },
    "control": {
-    "pct": 20
+    "pct": 0
    },
    "notEligible": {
     "pct": 0
    },
    "projectedCoverage": null,
    "projected": false,
-   "variantsCount": 2
+   "variantsCount": 1
   },
   "2026-11-game-stats-widget-skip-connect-modal": {
    "key": "55e7c1437ea3c30a",
@@ -22568,31 +22582,12 @@
    "variantsCount": 2
   },
   "2026-12-word-count-upsell-brand-refresh": {
-   "key": "1ed6463b0a1e9293",
-   "hasData": true,
-   "sig": "0:control|1:treatment",
-   "byVariant": {
-    "0": {
-     "pct": 50,
-     "role": "control"
-    },
-    "1": {
-     "pct": 50,
-     "role": "treatment"
-    }
-   },
+   "key": "no_data",
+   "hasData": false,
+   "sig": "",
    "treatment": {
-    "pct": 50
-   },
-   "control": {
-    "pct": 50
-   },
-   "notEligible": {
-    "pct": 0
-   },
-   "projectedCoverage": null,
-   "projected": false,
-   "variantsCount": 2
+    "pct": null
+   }
   },
   "2026-12-desktop-channel-tabs": {
    "key": "2e05d1f6871d281b",
@@ -22680,24 +22675,24 @@
    "variantsCount": 2
   },
   "2026-11-subscription-management-settings-brand-refresh": {
-   "key": "cabc75d7676210c2",
+   "key": "1ed6463b0a1e9293",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 25,
+     "pct": 50,
      "role": "control"
     },
     "1": {
-     "pct": 25,
+     "pct": 50,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 25
+    "pct": 50
    },
    "control": {
-    "pct": 25
+    "pct": 50
    },
    "notEligible": {
     "pct": 0
@@ -23117,22 +23112,62 @@
    "projectedCoverage": null,
    "projected": false,
    "variantsCount": 1
+  },
+  "2026-12-super-lettuce": {
+   "key": "8b07cd6c52ecebae",
+   "hasData": true,
+   "sig": "0:control",
+   "byVariant": {
+    "0": {
+     "pct": 100,
+     "role": "control"
+    }
+   },
+   "treatment": {
+    "pct": 0
+   },
+   "control": {
+    "pct": 100
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 1
+  },
+  "2026-10-embedded-app-frame-policy": {
+   "key": "95f46bfc73a52751",
+   "hasData": true,
+   "sig": "1:treatment",
+   "byVariant": {
+    "1": {
+     "pct": 100,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 100
+   },
+   "control": {
+    "pct": 0
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 1
   }
  },
  "lastRun": {
-  "changes": 0,
-  "delivered": 0,
+  "changes": 7,
+  "delivered": 7,
   "firstRun": false,
   "semanticsMigrated": 0,
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-10T10:02:22.762Z",
-   "revision": "784a86f7689ce28827916030dd99746028dfb6b6",
-   "changes": 0,
-   "delivered": 0
-  },
   {
    "at": "2026-12-10T10:31:32.412Z",
    "revision": "784a86f7689ce28827916030dd99746028dfb6b6",
@@ -23426,6 +23461,12 @@
    "revision": "bd119c3beeb7ee452c8b9847d3d807cb5d49e502",
    "changes": 0,
    "delivered": 0
+  },
+  {
+   "at": "2026-12-11T01:32:55.377Z",
+   "revision": "b11539ce6a6a30c8708424ab4bb71fe56c4c7af5",
+   "changes": 7,
+   "delivered": 7
   }
  ]
 }

@@ -1,18 +1,18 @@
 # Rollouts user — couverture gist (v1)
 
-> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-11 01:19 UTC
+> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-11 01:32 UTC
 
 **Sémantique** : couvertures calculées exactement à partir des plages fournies par la source (0-10000), à 0,01 point près. Totaux par rôle = UNION des plages (un bucket appartient à un rôle s'il tombe dans l'union de ses plages). Quand la structure révèle plusieurs populations aplaties (drapeau `multi_population`) ou des rôles conflictuels/inconnus, l'agrégation est indéterminée (poids des populations absents du gist) : totaux principaux indisponibles, l'union est montrée en métrique secondaire étiquetée « projetée » (non pondérée). L'absence du drapeau ne prouve PAS une population unique — le gist n'en garde pas les frontières. Cohérent avec notre décodage wire apex (mêmes plages → mêmes nombres). Ce n'est ni une estimation statistique, ni la proportion de vrais utilisateurs éligibles, ni une mesure d'accès réel. Les expériences `guild` sont exclues (mesurées à part par le décodage wire apex).
 
-**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision bd119c3b · MAJ 2026-12-10T20:41:08Z · 1118 expériences au catalogue (385 user dont 212 avec données, 40 guild, 693 type inconnu, 262 sans données)
+**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision b11539ce · MAJ 2026-12-11T01:32:29Z · 1120 expériences au catalogue (387 user dont 214 avec données, 40 guild, 693 type inconnu, 262 sans données)
 
-⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-phoenix-app-access-desktop, 2026-12-word-count-upsell-brand-refresh, 2026-12-mega-lettuce, 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal, 2026-12-desktop-channel-tabs, 2026-11-phoenix-switch-entrypoint, 2026-11-waterwheels-discover, 2026-11-phoenix-app-access, 2026-11-badge-social-comparison-mobile, 2026-11-video-background-tile-brand-refresh…
+⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-word-count-upsell-brand-refresh, 2026-12-super-lettuce, 2026-12-phoenix-app-access-desktop, 2026-12-mega-lettuce, 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal, 2026-12-desktop-channel-tabs, 2026-11-three-month-nitro-gifting-no-copy-change, 2026-11-subscription-management-settings-brand-refresh, 2026-11-phoenix-switch-entrypoint, 2026-11-waterwheels-discover…
 
-## Expériences user avec données (212)
+## Expériences user avec données (214)
 
 | Expérience | Treatment | Control | Non éligible | Espace non décrit | Particularités |
 |---|---:|---:|---:|---:|---|
-| 2026-12-word-count-upsell-brand-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
+| 2026-12-super-lettuce | **0,00 %** | 100,00 % | 0,00 % | 0,00 % | — |
 | 2026-12-desktop-channel-tabs | **20,00 %** | 10,00 % | 0,00 % | 70,00 % | — |
 | 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal | **15,00 %** | 15,00 % | 0,00 % | 70,00 % | — |
 | 2026-11-wishlist-countdown | **66,66 %** | 33,33 % | 0,00 % | 0,01 % | — |
@@ -20,9 +20,9 @@
 | 2026-11-voicemod-non-sub-marketing | **94,75 %** | 5,25 % | 0,00 % | 0,00 % | — |
 | 2026-11-voicemod-3p | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-video-background-tile-brand-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
-| 2026-11-three-month-nitro-gifting-no-copy-change | **20,00 %** | 20,00 % | 0,00 % | 60,00 % | — |
+| 2026-11-three-month-nitro-gifting-no-copy-change | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-super-react-upsell-brand-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
-| 2026-11-subscription-management-settings-brand-refresh | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
+| 2026-11-subscription-management-settings-brand-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-soundboard-upsells-brand-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-shop-this-look-full-profile-button | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-shop-promotion-expiry-refetch | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -96,6 +96,7 @@
 | 2026-10-fix-soundboard-muting-iconography | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-embedded-app-storage-access | **15,00 %** | 15,00 % | 0,00 % | 70,00 % | — |
 | 2026-10-embedded-app-shim-v2 | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
+| 2026-10-embedded-app-frame-policy | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-desktop-tti-perf | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-desktop-general-perf | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-desktop-game-perf | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
@@ -190,7 +191,8 @@
 | 2026-07-autoclipping-default-override | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-06-web-translate-dom-guard | **0,00 %** | 1,00 % | 0,00 % | 99,00 % | — |
 | 2026-06-upscale-small-captured-frames | **0,50 %** | 0,50 % | 0,00 % | 99,00 % | — |
-| 2026-06-nitro-gdm-cap-increase | **15,00 %** | 15,00 % | 0,00 % | 70,00 % | — |
+| 2026-06-otp-orders-phase-1 | **1,00 %** | 1,00 % | 0,00 % | 98,00 % | — |
+| 2026-06-nitro-gdm-cap-increase | **50,50 %** | 0,00 % | 0,00 % | 49,50 % | — |
 | 2026-06-mobile-media-viewer-share | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
 | 2026-06-gift-acom-order | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
 | 2026-06-bounties-shop-carousel | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -468,9 +470,8 @@
 
 ## Détail par variante (user)
 
-### 2026-12-word-count-upsell-brand-refresh
-- Variant 0 (control) : 50,00 % · plages 0 – 250 , 500 – 1250 , 2000 – 3500 , 5000 – 7500
-- Variant 1 (treatment) : 50,00 % · plages 250 – 500 , 1250 – 2000 , 3500 – 5000 , 7500 – 10000
+### 2026-12-super-lettuce
+- Variant 0 (control) : 100,00 % · plages 0 – 10000
 
 ### 2026-12-desktop-channel-tabs
 - Variant 0 (control) : 10,00 % · plages 0 – 300 , 900 – 1600
@@ -502,16 +503,15 @@
 - Variant 1 (treatment) : 50,00 % · plages 250 – 500 , 1250 – 2000 , 3500 – 5000 , 7500 – 10000
 
 ### 2026-11-three-month-nitro-gifting-no-copy-change
-- Variant 0 (control) : 20,00 % · plages 0 – 500 , 1000 – 2500
-- Variant 1 (treatment) : 20,00 % · plages 500 – 1000 , 2500 – 4000
+- Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-11-super-react-upsell-brand-refresh
 - Variant 0 (control) : 50,00 % · plages 0 – 250 , 500 – 1250 , 2000 – 3500 , 5000 – 7500
 - Variant 1 (treatment) : 50,00 % · plages 250 – 500 , 1250 – 2000 , 3500 – 5000 , 7500 – 10000
 
 ### 2026-11-subscription-management-settings-brand-refresh
-- Variant 0 (control) : 25,00 % · plages 0 – 250 , 500 – 1250 , 2000 – 3500
-- Variant 1 (treatment) : 25,00 % · plages 250 – 500 , 1250 – 2000 , 3500 – 5000
+- Variant 0 (control) : 50,00 % · plages 0 – 250 , 500 – 1250 , 2000 – 3500 , 5000 – 7500
+- Variant 1 (treatment) : 50,00 % · plages 250 – 500 , 1250 – 2000 , 3500 – 5000 , 7500 – 10000
 
 ### 2026-11-soundboard-upsells-brand-refresh
 - Variant 0 (control) : 50,00 % · plages 0 – 500 , 1000 – 1500 , 2000 – 3500 , 5000 – 7500
@@ -798,6 +798,9 @@
 - Variant 1 (treatment) : 15,00 % · plages 1500 – 3000
 
 ### 2026-10-embedded-app-shim-v2
+- Variant 1 (treatment) : 100,00 % · plages 0 – 10000
+
+### 2026-10-embedded-app-frame-policy
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-10-desktop-tti-perf
@@ -1119,9 +1122,12 @@
 - Variant 0 (control) : 0,50 % · plages 0 – 50
 - Variant 1 (treatment) : 0,50 % · plages 100 – 150
 
+### 2026-06-otp-orders-phase-1
+- Variant 0 (control) : 1,00 % · plages 100 – 200
+- Variant 1 (treatment) : 1,00 % · plages 0 – 100
+
 ### 2026-06-nitro-gdm-cap-increase
-- Variant 0 (control) : 15,00 % · plages 0 – 50 , 100 – 550 , 1000 – 2000
-- Variant 1 (treatment) : 15,00 % · plages 50 – 100 , 550 – 1000 , 2000 – 3000
+- Variant 1 (treatment) : 50,50 % · plages 0 – 100 , 550 – 1000 , 2000 – 6500
 
 ### 2026-06-mobile-media-viewer-share
 - Variant 0 (control) : 10,00 % · plages 0 – 500 , 1000 – 1500

@@ -1,16 +1,16 @@
 {
- "generatedAt": "2026-12-10T22:53:41.522Z",
+ "generatedAt": "2026-12-11T01:32:55.386Z",
  "semantics": "couverture de l'espace de buckets (gist agnonotdev) — ni une proportion d'utilisateurs, ni une mesure d'accès réel ; multi-populations = couverture projetée non pondérée",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "updatedAt": "2026-12-10T20:41:08Z",
-  "revision": "bd119c3beeb7ee452c8b9847d3d807cb5d49e502"
+  "updatedAt": "2026-12-11T01:32:29Z",
+  "revision": "b11539ce6a6a30c8708424ab4bb71fe56c4c7af5"
  },
  "stats": {
-  "total": 1118,
-  "user": 385,
-  "userData": 212,
+  "total": 1120,
+  "user": 387,
+  "userData": 214,
   "guild": 40,
   "unclassified": 693,
   "noData": 262
@@ -20,24 +20,38 @@
    "id": "2026-12-word-count-upsell-brand-refresh",
    "title": "2026-12-word-count-upsell-brand-refresh",
    "type": "user",
+   "hasData": false,
+   "totalsAvailable": false,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [
+    "no_data"
+   ],
+   "treatmentPct": null,
+   "projectedTreatmentPct": null,
+   "controlPct": null,
+   "notEligiblePct": null,
+   "unassignedPct": null,
+   "byVariant": {}
+  },
+  {
+   "id": "2026-12-super-lettuce",
+   "title": "2026-12-super-lettuce",
+   "type": "user",
    "hasData": true,
    "totalsAvailable": true,
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 50,
+   "treatmentPct": 0,
    "projectedTreatmentPct": null,
-   "controlPct": 50,
+   "controlPct": 100,
    "notEligiblePct": 0,
    "unassignedPct": 0,
    "byVariant": {
     "0": {
-     "pct": 50,
+     "pct": 100,
      "role": "control"
-    },
-    "1": {
-     "pct": 50,
-     "role": "treatment"
     }
    }
   },
@@ -247,18 +261,14 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 20,
+   "treatmentPct": 100,
    "projectedTreatmentPct": null,
-   "controlPct": 20,
+   "controlPct": 0,
    "notEligiblePct": 0,
-   "unassignedPct": 60,
+   "unassignedPct": 0,
    "byVariant": {
-    "0": {
-     "pct": 20,
-     "role": "control"
-    },
     "1": {
-     "pct": 20,
+     "pct": 100,
      "role": "treatment"
     }
    }
@@ -297,18 +307,18 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 25,
+   "treatmentPct": 50,
    "projectedTreatmentPct": null,
-   "controlPct": 25,
+   "controlPct": 50,
    "notEligiblePct": 0,
-   "unassignedPct": 50,
+   "unassignedPct": 0,
    "byVariant": {
     "0": {
-     "pct": 25,
+     "pct": 50,
      "role": "control"
     },
     "1": {
-     "pct": 25,
+     "pct": 50,
      "role": "treatment"
     }
    }
@@ -2262,6 +2272,27 @@
   {
    "id": "2026-10-embedded-app-shim-v2",
    "title": "2026-10-embedded-app-shim-v2",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 100,
+   "projectedTreatmentPct": null,
+   "controlPct": 0,
+   "notEligiblePct": 0,
+   "unassignedPct": 0,
+   "byVariant": {
+    "1": {
+     "pct": 100,
+     "role": "treatment"
+    }
+   }
+  },
+  {
+   "id": "2026-10-embedded-app-frame-policy",
+   "title": "2026-10-embedded-app-frame-policy",
    "type": "user",
    "hasData": true,
    "totalsAvailable": true,
@@ -5594,19 +5625,26 @@
    "id": "2026-06-otp-orders-phase-1",
    "title": "2026-06-otp-orders-phase-1",
    "type": "user",
-   "hasData": false,
-   "totalsAvailable": false,
+   "hasData": true,
+   "totalsAvailable": true,
    "ambiguous": false,
    "projected": false,
-   "flags": [
-    "no_data"
-   ],
-   "treatmentPct": null,
+   "flags": [],
+   "treatmentPct": 1,
    "projectedTreatmentPct": null,
-   "controlPct": null,
-   "notEligiblePct": null,
-   "unassignedPct": null,
-   "byVariant": {}
+   "controlPct": 1,
+   "notEligiblePct": 0,
+   "unassignedPct": 98,
+   "byVariant": {
+    "0": {
+     "pct": 1,
+     "role": "control"
+    },
+    "1": {
+     "pct": 1,
+     "role": "treatment"
+    }
+   }
   },
   {
    "id": "2026-06-orbs-holdout",
@@ -5635,18 +5673,14 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 15,
+   "treatmentPct": 50.5,
    "projectedTreatmentPct": null,
-   "controlPct": 15,
+   "controlPct": 0,
    "notEligiblePct": 0,
-   "unassignedPct": 70,
+   "unassignedPct": 49.5,
    "byVariant": {
-    "0": {
-     "pct": 15,
-     "role": "control"
-    },
     "1": {
-     "pct": 15,
+     "pct": 50.5,
      "role": "treatment"
     }
    }
