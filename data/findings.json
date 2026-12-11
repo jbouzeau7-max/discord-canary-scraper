@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-11T00-44-45-036Z_692655_nva3xi",
-  "buildNumber": "692655",
-  "scrapedAt": "2026-12-11T00:44:45.036Z",
+  "runId": "2026-12-11T16-00-35-511Z_693293_872tyy",
+  "buildNumber": "693293",
+  "scrapedAt": "2026-12-11T16:00:35.511Z",
   "totals": {
-    "all": 398
+    "all": 400
   },
   "experiments": [
     {
@@ -3007,10 +3007,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 15,
+        "value": 50.5,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "95a16ee424d03ad841cc43de445d3c64998c1584890eb1a43479d8e7a28461ae"
+      "fingerprint": "16951b9ce005c0994c870ebbe20bfba0531e3f95bce888d3c90a63e863d03288"
     },
     {
       "id": "2026-06-orbs-holdout",
@@ -3047,7 +3047,17 @@
         }
       },
       "variationCount": 1,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 1,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "6e5068f99ef50ad97db64e819fc0adc16f91c335ec71599f94f23225d4097ed5"
     },
     {
       "id": "2026-06-post-call-survey-assets",
@@ -6317,7 +6327,17 @@
         }
       },
       "variationCount": 1,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 100,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "a5e2f78f70c5ecc7a91eccec49eda8b1d072574857e85c2a98a9779ed03fe963"
     },
     {
       "id": "2026-10-embedded-app-shim-v2",
@@ -7631,6 +7651,53 @@
       "source": "discord"
     },
     {
+      "id": "2026-11-copy-refresh-v2",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false,
+        "highlightChanges": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false,
+          "highlightChanges": false
+        },
+        "1": {
+          "enabled": true,
+          "highlightChanges": false
+        },
+        "2": {
+          "enabled": true,
+          "highlightChanges": true
+        },
+        "3": {
+          "enabled": true,
+          "highlightChanges": false,
+          "useV3Copy": true
+        },
+        "4": {
+          "enabled": true,
+          "highlightChanges": true,
+          "useV3Copy": true
+        }
+      },
+      "variationCount": 5,
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 1,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "a0540edee077c3c342d779f9b14de8af07cbbf643e57b6ae9c76473343e866bb"
+    },
+    {
       "id": "2026-11-cross-platform-game-bar",
       "type": "user",
       "kind": "user",
@@ -8834,10 +8901,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 25,
+        "value": 50,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "50e24a267fc0d732af6c5d401025897a2b7e024a0ed5735046147f5caec3b01b"
+      "fingerprint": "627427404d51c962f22cb983f93d9362d8c0431a471422da569fb3aa87c40b97"
     },
     {
       "id": "2026-11-super-react-upsell-brand-refresh",
@@ -8890,10 +8957,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 20,
+        "value": 100,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "d815980dc40376c8544efc62dd01d456edf40f8e62a148e44b597207ff7cd7b0"
+      "fingerprint": "e1bdd27817bae9cf8d2050554abebc95f322cdaf72bc6cca556b3d36c5158bfa"
     },
     {
       "id": "2026-11-video-background-tile-brand-refresh",
@@ -9165,6 +9232,26 @@
       "source": "discord"
     },
     {
+      "id": "2026-12-call-live-reporting-v1",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "variationCount": 2,
+      "source": "discord"
+    },
+    {
       "id": "2026-12-community-account-link-onboarding",
       "type": "guild",
       "kind": "guild",
@@ -9303,7 +9390,17 @@
         }
       },
       "variationCount": 2,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 1,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "33c49d2aab4276e173346378f94cada10671d27caaec2ab77ba17689accc0894"
     },
     {
       "id": "2026-12-holiday-gift-card-marketing",
@@ -9462,7 +9559,17 @@
         }
       },
       "variationCount": 2,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 0,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "f01894033f845b4ca89a64d694d4af1192dd14169fc3280c3fce60a7ed252a75"
     },
     {
       "id": "2026-12-syntax-highlighting-2",
@@ -9500,17 +9607,7 @@
         }
       },
       "variationCount": 2,
-      "source": "discord",
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 50,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "d98d1a0bcb108789eb34106b5c5ea50945b7b8e7f6365ff25968f914c3b426c6"
+      "source": "discord"
     }
   ]
 }

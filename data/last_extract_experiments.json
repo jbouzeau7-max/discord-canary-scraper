@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-11T00-44-45-036Z_692655_nva3xi",
-  "buildNumber": "692655",
-  "updatedAt": "2026-12-11T00:44:45.036Z",
-  "count": 398,
+  "runId": "2026-12-11T16-00-35-511Z_693293_872tyy",
+  "buildNumber": "693293",
+  "updatedAt": "2026-12-11T16:00:35.511Z",
+  "count": 400,
   "data": {
     "2021-02_staff_qc_debugging": {
       "id": "2021-02_staff_qc_debugging",
@@ -7178,6 +7178,45 @@
       "userPercentage": null,
       "fp": "021329d10d698b95cf46aa6ab23b19c78eac00418b5dda7454af7df6b3bd0a27"
     },
+    "2026-11-copy-refresh-v2": {
+      "id": "2026-11-copy-refresh-v2",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 5,
+      "variations": {
+        "0": {
+          "enabled": false,
+          "highlightChanges": false
+        },
+        "1": {
+          "enabled": true,
+          "highlightChanges": false
+        },
+        "2": {
+          "enabled": true,
+          "highlightChanges": true
+        },
+        "3": {
+          "enabled": true,
+          "highlightChanges": false,
+          "useV3Copy": true
+        },
+        "4": {
+          "enabled": true,
+          "highlightChanges": true,
+          "useV3Copy": true
+        }
+      },
+      "defaultConfig": {
+        "enabled": false,
+        "highlightChanges": false
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "10650126b7735967cb65ccf07136eba3fa23c4d5a3b10b1e7a72c2104ed95afb"
+    },
     "2026-11-cross-platform-game-bar": {
       "id": "2026-11-cross-platform-game-bar",
       "type": "user",
@@ -8547,6 +8586,28 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "2867be6f6271b23f2af9b23544744d7cea8303c5d7a3548641a99eb5d9ad4e64"
+    },
+    "2026-12-call-live-reporting-v1": {
+      "id": "2026-12-call-live-reporting-v1",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 2,
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "defaultConfig": {
+        "enabled": false
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "01e3fb2f92264147011fd00d6c14572428375f91f3e52b61a710b25e26e12a0e"
     },
     "2026-12-community-account-link-onboarding": {
       "id": "2026-12-community-account-link-onboarding",

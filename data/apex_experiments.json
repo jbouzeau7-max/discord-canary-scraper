@@ -4716,6 +4716,39 @@
   },
   {
     "kind": "user",
+    "name": "2026-11-copy-refresh-v2",
+    "defaultConfig": {
+      "enabled": false,
+      "highlightChanges": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "highlightChanges": false
+      },
+      "1": {
+        "enabled": true,
+        "highlightChanges": false
+      },
+      "2": {
+        "enabled": true,
+        "highlightChanges": true
+      },
+      "3": {
+        "enabled": true,
+        "highlightChanges": false,
+        "useV3Copy": true
+      },
+      "4": {
+        "enabled": true,
+        "highlightChanges": true,
+        "useV3Copy": true
+      }
+    },
+    "label": null
+  },
+  {
+    "kind": "user",
     "name": "2026-11-cross-platform-game-bar",
     "defaultConfig": {
       "enabled": false
@@ -5723,6 +5756,22 @@
   {
     "kind": "user",
     "name": "2026-12-bear-claw",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false
+      },
+      "1": {
+        "enabled": true
+      }
+    },
+    "label": null
+  },
+  {
+    "kind": "user",
+    "name": "2026-12-call-live-reporting-v1",
     "defaultConfig": {
       "enabled": false
     },
