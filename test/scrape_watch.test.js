@@ -1,10 +1,16 @@
 const { test, describe } = require('node:test');
 const assert = require('node:assert/strict');
-const { shouldScrape, probeVersionHash, probeHtml, main, scrapeOnce } = require('../src/scrape_watch');
+const { shouldScrape, isRetryableScrapeCode, probeVersionHash, probeHtml, main, scrapeOnce } = require('../src/scrape_watch');
 
 const res = (body, ok = true) => ({ ok, json: async () => JSON.parse(body), text: async () => body });
 
 describe('scrape_watch', () => {
+  test('code 2 est rejouable, les erreurs d’exécution ne le sont pas', () => {
+    assert.equal(isRetryableScrapeCode(2), true);
+    assert.equal(isRetryableScrapeCode(1), false);
+    assert.equal(isRetryableScrapeCode(0), false);
+  });
+
   test('shouldScrape: hash changé → oui', () => {
     assert.equal(shouldScrape({ versionHash: 'aaa1111', buildNumber: '100' }, { versionHash: 'bbb2222' }), true);
   });
@@ -78,5 +84,19 @@ describe('scrape_watch', () => {
     assert.equal(result.ok, false);
     assert.equal(result.reason, 'startup-scrape-failed');
     assert.equal(probes, 0);
+  });
+
+  test('main : échec de notification au démarrage rejoué sans arrêter le watcher', async () => {
+    let probes = 0;
+    let scrapes = 0;
+    const result = await main({
+      fetchImpl: async () => { probes++; return res('{"hash":"abcdef1"}'); },
+      scrape: async () => { scrapes++; return scrapes === 1 ? 2 : 0; },
+      watchMs: 500,
+      tickMs: 250,
+    });
+    assert.equal(result.ok, true);
+    assert.ok(probes > 0);
+    assert.ok(scrapes >= 2);
   });
 });

@@ -34,6 +34,7 @@ const TICK_MS = envNumber('SCRAPE_WATCH_TICK_MS', 2000, { min: 250 });
 const HTML_EVERY = envNumber('SCRAPE_WATCH_HTML_EVERY', 5, { min: 1, int: true });
 const SCRAPE_TIMEOUT_MS = envNumber('SCRAPE_WATCH_RUN_TIMEOUT_MS', 10 * 60 * 1000, { min: 10000 });
 const PROBE_TIMEOUT_MS = envNumber('SCRAPE_WATCH_PROBE_TIMEOUT_MS', 4000, { min: 500 });
+const RETRYABLE_SCRAPE_CODES = new Set([2]);
 
 const HEADERS = { 'User-Agent': DEFAULT_UA, 'Cache-Control': 'no-cache', Pragma: 'no-cache' };
 
@@ -86,6 +87,10 @@ function shouldScrape(local, remote) {
   if (remote.versionHash && local.versionHash && remote.versionHash !== local.versionHash) return true;
   if (!local.versionHash && !local.buildNumber) return true;
   return false;
+}
+
+function isRetryableScrapeCode(code) {
+  return RETRYABLE_SCRAPE_CODES.has(Number(code));
 }
 
 function runChild(cmd, args, timeoutMs) {
@@ -160,9 +165,12 @@ async function main({ fetchImpl = fetch, scrape = scrapeOnce, watchMs = WATCH_MS
   console.log(`[watch] start tick=${tickMs}ms html/${HTML_EVERY} ticks watch=${Math.round(watchMs / 1000)}s`);
   // passe initiale : couvre le trou entre deux jobs (FAST SKIP si rien de neuf)
   const startupCode = await scrape('startup');
-  if (startupCode !== 0) {
+  if (startupCode !== 0 && !isRetryableScrapeCode(startupCode)) {
     await commitChain;
     return { ok: false, reason: 'startup-scrape-failed', code: startupCode };
+  }
+  if (startupCode !== 0) {
+    console.warn('[watch] startup notification failed; keeping the build pending for retry');
   }
   let tick = 0;
   let local = null;
@@ -205,6 +213,10 @@ async function main({ fetchImpl = fetch, scrape = scrapeOnce, watchMs = WATCH_MS
         const code = await scrape(`remote ${remote.buildNumber || '?'} ${String(remote.versionHash || '').slice(0, 8)} vs local ${local.buildNumber} ${String(local.versionHash || '').slice(0, 8)}`);
         local = null; // relire après chaque scrape, même si le hash est identique
         if (code !== 0) {
+          if (isRetryableScrapeCode(code)) {
+            console.warn('[watch] notification failed; keeping the build pending for retry');
+            continue;
+          }
           await commitChain;
           return { ok: false, reason: 'remote-scrape-failed', code };
         }
@@ -233,4 +245,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { main, scrapeOnce, shouldScrape, probeVersionHash, probeHtml, VERSION_URL };
+module.exports = { main, scrapeOnce, shouldScrape, isRetryableScrapeCode, probeVersionHash, probeHtml, VERSION_URL };
