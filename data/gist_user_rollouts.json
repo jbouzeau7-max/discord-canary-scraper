@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261211T135820_gist",
- "scrapedAt": "2026-12-11T13:58:20.859Z",
+ "runId": "20261211T141605_gist",
+ "scrapedAt": "2026-12-11T14:16:05.912Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/33726992da9c9717cf4cc014f578dffca2461e62/rollouts-tag.json",
-  "updatedAt": "2026-12-11T01:32:29Z",
-  "revision": "b11539ce6a6a30c8708424ab4bb71fe56c4c7af5",
-  "fetchedAt": "2026-12-11T13:58:20.859Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/1e33c203c34608ee7312291f19de8c8eff9f85b2/rollouts-tag.json",
+  "updatedAt": "2026-12-11T14:15:58Z",
+  "revision": "11121191ffe2a88f506ef5d9748746151a8b2e61",
+  "fetchedAt": "2026-12-11T14:16:05.912Z",
   "fallback": false,
   "rawFallback": false,
   "canonicalId": null
@@ -20,6 +20,7 @@
   "gistId": "192b2ce20539ce1021b5c8cb01b17ff0",
   "diverged": true,
   "divergingIds": [
+   "2026-12-gift-nitro-expiration-winback",
    "2026-12-word-count-upsell-brand-refresh",
    "2026-12-super-lettuce",
    "2026-12-phoenix-app-access-desktop",
@@ -183,9 +184,9 @@
   ]
  },
  "stats": {
-  "total": 1120,
-  "user": 387,
-  "userData": 214,
+  "total": 1121,
+  "user": 388,
+  "userData": 215,
   "guild": 40,
   "unclassified": 693,
   "noData": 262
@@ -23158,22 +23159,43 @@
    "projectedCoverage": null,
    "projected": false,
    "variantsCount": 1
+  },
+  "2026-12-gift-nitro-expiration-winback": {
+   "key": "19a2e309986d6b83",
+   "hasData": true,
+   "sig": "0:control|1:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 1,
+     "role": "control"
+    },
+    "1": {
+     "pct": 1,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 1
+   },
+   "control": {
+    "pct": 1
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
   }
  },
  "lastRun": {
-  "changes": 0,
-  "delivered": 0,
+  "changes": 1,
+  "delivered": 1,
   "firstRun": false,
   "semanticsMigrated": 0,
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-10T19:21:29.709Z",
-   "revision": "27efa7a83364e47a5fcc5737f9707b2bf0d94c65",
-   "changes": 0,
-   "delivered": 0
-  },
   {
    "at": "2026-12-10T19:50:38.723Z",
    "revision": "27efa7a83364e47a5fcc5737f9707b2bf0d94c65",
@@ -23467,6 +23489,12 @@
    "revision": "b11539ce6a6a30c8708424ab4bb71fe56c4c7af5",
    "changes": 0,
    "delivered": 0
+  },
+  {
+   "at": "2026-12-11T14:16:05.912Z",
+   "revision": "11121191ffe2a88f506ef5d9748746151a8b2e61",
+   "changes": 1,
+   "delivered": 1
   }
  ]
 }

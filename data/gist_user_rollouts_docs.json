@@ -1,16 +1,16 @@
 {
- "generatedAt": "2026-12-11T01:32:55.386Z",
+ "generatedAt": "2026-12-11T14:16:05.925Z",
  "semantics": "couverture de l'espace de buckets (gist agnonotdev) — ni une proportion d'utilisateurs, ni une mesure d'accès réel ; multi-populations = couverture projetée non pondérée",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "updatedAt": "2026-12-11T01:32:29Z",
-  "revision": "b11539ce6a6a30c8708424ab4bb71fe56c4c7af5"
+  "updatedAt": "2026-12-11T14:15:58Z",
+  "revision": "11121191ffe2a88f506ef5d9748746151a8b2e61"
  },
  "stats": {
-  "total": 1120,
-  "user": 387,
-  "userData": 214,
+  "total": 1121,
+  "user": 388,
+  "userData": 215,
   "guild": 40,
   "unclassified": 693,
   "noData": 262
@@ -72,6 +72,31 @@
    "notEligiblePct": null,
    "unassignedPct": null,
    "byVariant": {}
+  },
+  {
+   "id": "2026-12-gift-nitro-expiration-winback",
+   "title": "2026-12-gift-nitro-expiration-winback",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 1,
+   "projectedTreatmentPct": null,
+   "controlPct": 1,
+   "notEligiblePct": 0,
+   "unassignedPct": 98,
+   "byVariant": {
+    "0": {
+     "pct": 1,
+     "role": "control"
+    },
+    "1": {
+     "pct": 1,
+     "role": "treatment"
+    }
+   }
   },
   {
    "id": "2026-12-desktop-channel-tabs",
