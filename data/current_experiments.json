@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-11T21-51-03-213Z_693849_byk4yi",
-  "buildNumber": "693849",
-  "updatedAt": "2026-12-11T21:51:03.213Z",
-  "count": 401,
+  "runId": "2026-12-11T21-56-27-717Z_693857_qtj0cw",
+  "buildNumber": "693857",
+  "updatedAt": "2026-12-11T21:56:27.717Z",
+  "count": 403,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -20966,6 +20966,52 @@
       "fingerprint": "9cfd7a1a4e60ebd97888f54c002b9e37f70ef2c1b6652df0378781b9311e590e"
     },
     {
+      "id": "2026-12-otp-server-order-summary",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 1,
+      "raw": {
+        "id": "2026-12-otp-server-order-summary",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "enabled": false
+        },
+        "variations": {
+          "1": {
+            "enabled": true
+          }
+        },
+        "variationCount": 1,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "b3d438bb3bf82e92a995553719dc4a896f11ea7f5a51d2f41aa64ad1ea734a71"
+    },
+    {
       "id": "2026-12-phoenix-rollout-desktop",
       "kind": "user",
       "type": "user",
@@ -20998,6 +21044,40 @@
         "value": null
       },
       "fingerprint": "7ab16a50541ee2d8db9a1501b54158b9eb8ffa9f1baafeb9787f71bb529d3e95"
+    },
+    {
+      "id": "2026-12-profile-widget-read-state",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": null,
+      "variations": null,
+      "treatments": null,
+      "variationSource": null,
+      "variationCount": 0,
+      "raw": {
+        "id": "2026-12-profile-widget-read-state",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": null,
+        "variations": null,
+        "variationCount": 0,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "1756c9569e081fd335ad5cb9a15fe5f0c8794e09d8d365194f401658a2875c01"
     },
     {
       "id": "2026-12-quest-join-server-banner",

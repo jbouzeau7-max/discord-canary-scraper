@@ -5960,7 +5960,27 @@
   },
   {
     "kind": "user",
+    "name": "2026-12-otp-server-order-summary",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "1": {
+        "enabled": true
+      }
+    },
+    "label": null
+  },
+  {
+    "kind": "user",
     "name": "2026-12-phoenix-rollout-desktop",
+    "defaultConfig": null,
+    "variations": null,
+    "label": null
+  },
+  {
+    "kind": "user",
+    "name": "2026-12-profile-widget-read-state",
     "defaultConfig": null,
     "variations": null,
     "label": null
