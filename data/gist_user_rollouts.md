@@ -1,12 +1,12 @@
 # Rollouts user — couverture gist (v1)
 
-> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-11 15:25 UTC
+> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-11 15:46 UTC
 
 **Sémantique** : couvertures calculées exactement à partir des plages fournies par la source (0-10000), à 0,01 point près. Totaux par rôle = UNION des plages (un bucket appartient à un rôle s'il tombe dans l'union de ses plages). Quand la structure révèle plusieurs populations aplaties (drapeau `multi_population`) ou des rôles conflictuels/inconnus, l'agrégation est indéterminée (poids des populations absents du gist) : totaux principaux indisponibles, l'union est montrée en métrique secondaire étiquetée « projetée » (non pondérée). L'absence du drapeau ne prouve PAS une population unique — le gist n'en garde pas les frontières. Cohérent avec notre décodage wire apex (mêmes plages → mêmes nombres). Ce n'est ni une estimation statistique, ni la proportion de vrais utilisateurs éligibles, ni une mesure d'accès réel. Les expériences `guild` sont exclues (mesurées à part par le décodage wire apex).
 
-**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision 11121191 · MAJ 2026-12-11T14:15:58Z · 1121 expériences au catalogue (388 user dont 215 avec données, 40 guild, 693 type inconnu, 262 sans données)
+**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision b9d64661 · MAJ 2026-12-11T15:45:05Z · 1122 expériences au catalogue (388 user dont 215 avec données, 40 guild, 694 type inconnu, 262 sans données)
 
-⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-gift-nitro-expiration-winback, 2026-12-word-count-upsell-brand-refresh, 2026-12-super-lettuce, 2026-12-phoenix-app-access-desktop, 2026-12-mega-lettuce, 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal, 2026-12-desktop-channel-tabs, 2026-11-three-month-nitro-gifting-no-copy-change, 2026-11-subscription-management-settings-brand-refresh, 2026-11-phoenix-switch-entrypoint…
+⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-gift-nitro-expiration-winback, 2026-12-word-count-upsell-brand-refresh, 2026-12-super-lettuce, 2026-12-phoenix-app-access-desktop, 2026-12-mega-lettuce, 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal, 2026-12-desktop-channel-tabs, 2026-11-copy-refresh-v2, 2026-11-three-month-nitro-gifting-no-copy-change, 2026-11-subscription-management-settings-brand-refresh…
 
 ## Expériences user avec données (215)
 
@@ -228,7 +228,7 @@
 | Safety Experience Unauthenticated Report Form | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | Inferno Spam Redaction | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 
-## Type inconnu — suivi séparé, non notifié (610)
+## Type inconnu — suivi séparé, non notifié (611)
 
 > Absents de nos métadonnées locales au moment du calcul : à reclassifier au prochain scrape.
 | Expérience | Treatment | Espace non décrit | Particularités |
@@ -237,6 +237,7 @@
 | hash:1443876045 | 100,00 % | 0,00 % | — |
 | 2026-12-phoenix-app-access-desktop | 1,00 % | 99,00 % | — |
 | 2026-11-phoenix-public-bug-reporter | 100,00 % | 0,00 % | — |
+| 2026-11-copy-refresh-v2 | 1,00 % | 98,00 % | — |
 | 2026-10-purchase-history | 100,00 % | 0,00 % | — |
 | 2026-10-game-profile-mobile-reviews | 100,00 % | 0,00 % | — |
 | 2026-10-android-photo-picker | 50,00 % | 0,00 % | — |
@@ -432,7 +433,6 @@
 | 2025-12-boosting-marketing-page-refresh | 100,00 % | 0,00 % | — |
 | 2025-12-active-timestamp-styling | 100,00 % | 0,00 % | — |
 | 2025-12-09-ptt-education | 100,00 % | 0,00 % | — |
-| 2025-12_winter_holiday | 100,00 % | 0,00 % | — |
 | 2025-01_guild_settings_foundation | 100,00 % (projeté) | — | ℹ projeté (multi-populations), overlapping_variants |
 | 2024-11_member_verification_rollout | 100,00 % (projeté) | — | ℹ projeté (multi-populations), overlapping_variants |
 | 2024-09_league_of_legends_leaderboard | 100,00 % (projeté) | — | ℹ projeté (multi-populations), repeated_variant, overlapping_variants |
