@@ -28,6 +28,8 @@ const WEB_CONTENT =
 let calls = [];
 let onCoreSnapshot = null;
 let failChunks = false;
+let dropLocaleOnce = false;
+let dropLocaleAlways = false;
 
 const downloadPath = require.resolve('../src/lib/download');
 const realDownload = require(downloadPath);
@@ -45,6 +47,12 @@ realDownload.downloadList = async (urls, dir, force) => {
       call.done = true;
       throw new Error('EXTRACTION_ERROR: simulated download failure');
     }
+    // Simule une coupure réseau isolée : première passe sans écrire le fichier,
+    // comme un « Premature close » toléré par le batch parallèle.
+    if ((dropLocaleAlways || dropLocaleOnce) && name.startsWith(LOCALE_HASH)) {
+      dropLocaleOnce = false;
+      continue;
+    }
     await fs.writeFile(path.join(dir, name), body);
   }
   call.done = true;
@@ -58,6 +66,8 @@ async function run(opts = {}) {
   calls = [];
   onCoreSnapshot = null;
   failChunks = false;
+  dropLocaleOnce = opts.dropLocaleOnce === true;
+  dropLocaleAlways = opts.dropLocaleAlways === true;
   const assetsDir = await fs.mkdtemp(path.join(os.tmpdir(), 'paraldl-'));
   const build = {
     assets: ['https://canary.discord.com/assets/' + WEB],
@@ -97,6 +107,24 @@ test('locale exclu du lot massif (une seule requête par fichier)', async () => 
   const localeCall = calls.find((c) => c.urls.some((u) => u.includes(LOCALE_HASH)));
   assert.ok(localeCall);
   assert.equal(localeCall.force, true, 'locale récupéré en force (plus frais)');
+});
+
+test('un chunk de locale manquant est récupéré par une seconde passe séquentielle', async () => {
+  const { res } = await run({ dropLocaleOnce: true });
+  // Le fichier locale a été récupéré : la passe de réparation a bien eu lieu.
+  const repairCalls = calls.filter(
+    (c) => c.urls.length === 1 && c.urls[0].includes(LOCALE_HASH),
+  );
+  // 1er appel = batch initial (locale seul ici), 2e = passe de réparation ciblée.
+  assert.equal(repairCalls.length, 2, 'une seconde passe ciblée sur le chunk manquant');
+  assert.equal(res.strings.hello1, 'Bonjour tout le monde');
+});
+
+test('un chunk de locale toujours absent après réparation fait échouer le scrape', async () => {
+  await assert.rejects(
+    () => run({ dropLocaleAlways: true }),
+    /Incomplete en-US locale/,
+  );
 });
 
 test('échec du téléchargement des chunks : analyzeAssets rejette (jamais avalé)', async () => {

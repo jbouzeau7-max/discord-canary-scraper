@@ -122,6 +122,37 @@ async function scanChunksParallel(dir, files) {
   return { routes, dismissible, experiments, coverage, workers: count };
 }
 
+/**
+ * Une coupure réseau isolée (« Premature close ») sur un chunk de locale
+ * laissait le fichier absent : le batch parallèle tolérait l'échec (ratio
+ * global bon) puis la lecture stricte tuait tout le scrape sur ENOENT.
+ * Seconde passe séquentielle, avec le budget de retry complet par fichier.
+ * Retourne les noms encore manquants après réparation.
+ */
+async function repairMissingLocales(localeUrls, assetsDir) {
+  const missing = [];
+  for (const url of localeUrls) {
+    const name = path.basename(String(url).split('?')[0]);
+    if (!(await fs.pathExists(path.join(assetsDir, name)))) missing.push(url);
+  }
+  if (!missing.length) return [];
+  console.warn('LOCALE repair pass pour', missing.length, 'chunk(s) manquant(s)');
+  for (const url of missing) {
+    const name = path.basename(String(url).split('?')[0]);
+    try {
+      await downloadList([url], assetsDir, false);
+    } catch (e) {
+      console.warn('LOCALE repair fail', name, e.message);
+    }
+  }
+  const stillMissing = [];
+  for (const url of missing) {
+    const name = path.basename(String(url).split('?')[0]);
+    if (!(await fs.pathExists(path.join(assetsDir, name)))) stillMissing.push(name);
+  }
+  return stillMissing;
+}
+
 async function analyzeAssets(build, { forceRefresh, assetsDir, cacheDir, onCore }) {
   await fs.ensureDir(assetsDir);
   if (cacheDir) await fs.ensureDir(cacheDir);
@@ -228,7 +259,18 @@ async function analyzeAssets(build, { forceRefresh, assetsDir, cacheDir, onCore 
 
   await Promise.all([chunksPromise, localePromise]);
   if (chunksError) throw chunksError;
-  if (localeError) throw localeError;
+
+  // Réparation ciblée avant le contrôle strict : un chunk de locale perdu sur
+  // une coupure réseau ne doit pas faire échouer tout le scrape.
+  const stillMissingLocales = localeUrls.length
+    ? await repairMissingLocales(localeUrls, assetsDir)
+    : [];
+  // Un échec de batch (ratio/small batch) reste fatal tant qu'il manque
+  // réellement un fichier ; s'il ne manque plus rien, la donnée est complète.
+  if (localeError && stillMissingLocales.length) throw localeError;
+  if (localeError) {
+    console.warn('locale download error ignorée : tous les chunks sont présents après réparation');
+  }
 
   if (localeUrls.length) {
     let fromLocale = 0;
