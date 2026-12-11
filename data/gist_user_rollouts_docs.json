@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-11T16:53:35.695Z",
+ "generatedAt": "2026-12-11T17:07:46.875Z",
  "semantics": "couverture de l'espace de buckets (gist agnonotdev) — ni une proportion d'utilisateurs, ni une mesure d'accès réel ; multi-populations = couverture projetée non pondérée",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "updatedAt": "2026-12-11T15:45:05Z",
-  "revision": "b9d646617a7b673e357313023c5daa3e8e034431"
+  "updatedAt": "2026-12-11T17:07:25Z",
+  "revision": "58a162327036d077613ae80d4c3e2104b3b88381"
  },
  "stats": {
-  "total": 1122,
-  "user": 389,
-  "userData": 216,
+  "total": 1123,
+  "user": 390,
+  "userData": 217,
   "guild": 40,
   "unclassified": 693,
-  "noData": 262
+  "noData": 263
  },
  "experiments": [
   {
@@ -52,6 +52,31 @@
     "0": {
      "pct": 100,
      "role": "control"
+    }
+   }
+  },
+  {
+   "id": "2026-12-steam-streaming-audio-device-warning",
+   "title": "2026-12-steam-streaming-audio-device-warning",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 5,
+   "projectedTreatmentPct": null,
+   "controlPct": 5,
+   "notEligiblePct": 0,
+   "unassignedPct": 90,
+   "byVariant": {
+    "0": {
+     "pct": 5,
+     "role": "control"
+    },
+    "1": {
+     "pct": 5,
+     "role": "treatment"
     }
    }
   },

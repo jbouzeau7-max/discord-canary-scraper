@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261211T165335_gist",
- "scrapedAt": "2026-12-11T16:53:35.683Z",
+ "runId": "20261211T170746_gist",
+ "scrapedAt": "2026-12-11T17:07:46.864Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/6e9b53675b0fadb18938bbcbf1b534f4c9af3573/rollouts-tag.json",
-  "updatedAt": "2026-12-11T15:45:05Z",
-  "revision": "b9d646617a7b673e357313023c5daa3e8e034431",
-  "fetchedAt": "2026-12-11T16:53:35.683Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/3627671a2cb525406e31861a67acb325bb2856df/rollouts-tag.json",
+  "updatedAt": "2026-12-11T17:07:25Z",
+  "revision": "58a162327036d077613ae80d4c3e2104b3b88381",
+  "fetchedAt": "2026-12-11T17:07:46.864Z",
   "fallback": false,
   "rawFallback": false,
   "canonicalId": null
@@ -20,6 +20,7 @@
   "gistId": "192b2ce20539ce1021b5c8cb01b17ff0",
   "diverged": true,
   "divergingIds": [
+   "2026-12-steam-streaming-audio-device-warning",
    "2026-12-gift-nitro-expiration-winback",
    "2026-12-word-count-upsell-brand-refresh",
    "2026-12-super-lettuce",
@@ -127,6 +128,7 @@
    "2026-10-request-to-stream-non-games",
    "2026-10-android-stop-and-pause-video",
    "2026-10-android-fastimage-apng",
+   "2026-09-mobile-nlp-search-user-flag",
    "2026-09-invite-accept-age-group-errors",
    "2026-09-improved-mobile-shop-loading",
    "2026-09-soundboard-echo",
@@ -185,12 +187,12 @@
   ]
  },
  "stats": {
-  "total": 1122,
-  "user": 389,
-  "userData": 216,
+  "total": 1123,
+  "user": 390,
+  "userData": 217,
   "guild": 40,
   "unclassified": 693,
-  "noData": 262
+  "noData": 263
  },
  "acknowledged": {
   "2026-11-soundboard-upsells-brand-refresh": {
@@ -23214,22 +23216,43 @@
    "projectedCoverage": null,
    "projected": false,
    "variantsCount": 2
+  },
+  "2026-12-steam-streaming-audio-device-warning": {
+   "key": "b3b9adcf2eca826f",
+   "hasData": true,
+   "sig": "0:control|1:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 5,
+     "role": "control"
+    },
+    "1": {
+     "pct": 5,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 5
+   },
+   "control": {
+    "pct": 5
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
   }
  },
  "lastRun": {
-  "changes": 0,
-  "delivered": 0,
+  "changes": 1,
+  "delivered": 1,
   "firstRun": false,
   "semanticsMigrated": 0,
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-10T20:41:46.406Z",
-   "revision": "bd119c3beeb7ee452c8b9847d3d807cb5d49e502",
-   "changes": 0,
-   "delivered": 0
-  },
   {
    "at": "2026-12-10T20:56:30.152Z",
    "revision": "bd119c3beeb7ee452c8b9847d3d807cb5d49e502",
@@ -23523,6 +23546,12 @@
    "revision": "b9d646617a7b673e357313023c5daa3e8e034431",
    "changes": 0,
    "delivered": 0
+  },
+  {
+   "at": "2026-12-11T17:07:46.864Z",
+   "revision": "58a162327036d077613ae80d4c3e2104b3b88381",
+   "changes": 1,
+   "delivered": 1
   }
  ]
 }
