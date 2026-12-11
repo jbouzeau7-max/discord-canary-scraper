@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-11T19-37-53-422Z_693598_4ctwtt",
-  "buildNumber": "693598",
-  "scrapedAt": "2026-12-11T19:37:53.422Z",
+  "runId": "2026-12-11T19-46-01-566Z_693608_29bwyq",
+  "buildNumber": "693608",
+  "scrapedAt": "2026-12-11T19:46:01.566Z",
   "totals": {
     "all": 400,
     "legacy": 24,
@@ -3995,7 +3995,17 @@
         }
       },
       "variationCount": 1,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 30,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "a6f15bd972b8bb9cabe57e55dd97effb1157adb4847869c790105d09bd8fef7c"
     },
     {
       "id": "2026-08-game-mode",
@@ -5181,17 +5191,7 @@
         }
       },
       "variationCount": 2,
-      "source": "discord",
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 50,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "a1397f5a507002cfad8e254ef47ef2d86d22efd401e18e1d9c72cf6fdf51bd94"
+      "source": "discord"
     },
     {
       "id": "2026-09-request-to-stream-new-entry-point",
@@ -7894,7 +7894,17 @@
         }
       },
       "variationCount": 2,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 0,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "8609d44e0f7668d38e8a06d98e9275bff171420fb02a1c5b17a24da058d6654e"
     },
     {
       "id": "2026-11-gifting-post-purchase-modal",
