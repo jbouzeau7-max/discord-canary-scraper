@@ -1,20 +1,21 @@
 # Rollouts user — couverture gist (v1)
 
-> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-11 22:44 UTC
+> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-11 23:00 UTC
 
 **Sémantique** : couvertures calculées exactement à partir des plages fournies par la source (0-10000), à 0,01 point près. Totaux par rôle = UNION des plages (un bucket appartient à un rôle s'il tombe dans l'union de ses plages). Quand la structure révèle plusieurs populations aplaties (drapeau `multi_population`) ou des rôles conflictuels/inconnus, l'agrégation est indéterminée (poids des populations absents du gist) : totaux principaux indisponibles, l'union est montrée en métrique secondaire étiquetée « projetée » (non pondérée). L'absence du drapeau ne prouve PAS une population unique — le gist n'en garde pas les frontières. Cohérent avec notre décodage wire apex (mêmes plages → mêmes nombres). Ce n'est ni une estimation statistique, ni la proportion de vrais utilisateurs éligibles, ni une mesure d'accès réel. Les expériences `guild` sont exclues (mesurées à part par le décodage wire apex).
 
-**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision dcffe757 · MAJ 2026-12-11T21:12:37Z · 1126 expériences au catalogue (394 user dont 219 avec données, 38 guild, 694 type inconnu, 264 sans données)
+**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision e1bc3b56 · MAJ 2026-12-11T23:00:06Z · 1126 expériences au catalogue (394 user dont 219 avec données, 38 guild, 694 type inconnu, 264 sans données)
 
-⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-krisp-bf16-sgemv, 2026-12-steam-streaming-audio-device-warning, 2026-12-gift-nitro-expiration-winback, 2026-12-word-count-upsell-brand-refresh, 2026-12-super-lettuce, 2026-12-phoenix-app-access-desktop, 2026-12-mega-lettuce, 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal, 2026-12-desktop-channel-tabs, 2026-11-mobile-quest-bar-closed-state…
+⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-word-count-upsell-brand-refresh, 2026-12-gift-nitro-expiration-winback, 2026-12-krisp-bf16-sgemv, 2026-12-steam-streaming-audio-device-warning, 2026-12-super-lettuce, 2026-12-phoenix-app-access-desktop, 2026-12-mega-lettuce, 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal, 2026-12-desktop-channel-tabs, 2026-11-badge-social-comparison-mobile…
 
 ## Expériences user avec données (219)
 
 | Expérience | Treatment | Control | Non éligible | Espace non décrit | Particularités |
 |---|---:|---:|---:|---:|---|
+| 2026-12-word-count-upsell-brand-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-12-super-lettuce | **0,00 %** | 100,00 % | 0,00 % | 0,00 % | — |
 | 2026-12-steam-streaming-audio-device-warning | **5,00 %** | 5,00 % | 0,00 % | 90,00 % | — |
-| 2026-12-gift-nitro-expiration-winback | **1,00 %** | 1,00 % | 0,00 % | 98,00 % | — |
+| 2026-12-gift-nitro-expiration-winback | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
 | 2026-12-desktop-channel-tabs | **20,00 %** | 10,00 % | 0,00 % | 70,00 % | — |
 | 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal | **15,00 %** | 15,00 % | 0,00 % | 70,00 % | — |
 | 2026-11-wishlist-countdown | **66,66 %** | 33,33 % | 0,00 % | 0,01 % | — |
@@ -55,8 +56,8 @@
 | 2026-11-game-stats-widget-skip-connect-modal | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-cti-new-presets | **20,00 %** | 20,00 % | 0,00 % | 60,00 % | — |
 | 2026-11-copy-refresh-v2 | **1,00 %** | 1,00 % | 0,00 % | 98,00 % | — |
-| 2026-11-badge-social-comparison-mobile | **5,00 %** | 5,00 % | 0,00 % | 90,00 % | — |
-| 2026-11-badge-social-comparison | **5,00 %** | 5,00 % | 0,00 % | 90,00 % | — |
+| 2026-11-badge-social-comparison-mobile | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
+| 2026-11-badge-social-comparison | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-android-nitro-gift-orders | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-windows-playout-buffer-duration | **0,50 %** | 0,50 % | 0,00 % | 99,00 % | — |
 | 2026-10-web-streaming-optimizations | **16,00 %** | 4,00 % | 0,00 % | 80,00 % | — |
@@ -174,7 +175,7 @@
 | 2026-08-profile-embed-rendering | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-08-no-fill-logging | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-08-mark-channel-unread | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
-| 2026-08-forward-age-restricted-destinations | **30,00 %** | 0,00 % | 0,00 % | 70,00 % | — |
+| 2026-08-forward-age-restricted-destinations | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-08-find-coded-links-regex | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-08-dont-close-chat | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-08-dcf-new-user-cooldown | **75,00 %** | 25,00 % | 0,00 % | 0,00 % | — |
@@ -191,12 +192,11 @@
 | 2026-07-mobile-emoji-suggestions | **30,00 %** | 10,00 % | 0,00 % | 60,00 % | — |
 | 2026-07-expressive-modal-v2 | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-07-custom-typing-indicator | **90,00 %** | 10,00 % | 0,00 % | 0,00 % | — |
-| 2026-07-custom-app-store-overlay | **20,00 %** | 20,00 % | 0,00 % | 60,00 % | — |
+| 2026-07-custom-app-store-overlay | **5,00 %** | 5,00 % | 0,00 % | 90,00 % | — |
 | 2026-07-cobalt | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-07-autoclipping-default-override | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-06-web-translate-dom-guard | **0,00 %** | 1,00 % | 0,00 % | 99,00 % | — |
 | 2026-06-upscale-small-captured-frames | **0,50 %** | 0,50 % | 0,00 % | 99,00 % | — |
-| 2026-06-otp-orders-phase-1 | **1,00 %** | 1,00 % | 0,00 % | 98,00 % | — |
 | 2026-06-nitro-gdm-cap-increase | **50,50 %** | 0,00 % | 0,00 % | 49,50 % | — |
 | 2026-06-mobile-media-viewer-share | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
 | 2026-06-gift-acom-order | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
@@ -475,6 +475,10 @@
 
 ## Détail par variante (user)
 
+### 2026-12-word-count-upsell-brand-refresh
+- Variant 0 (control) : 50,00 % · plages 0 – 250 , 500 – 1250 , 2000 – 3500 , 5000 – 7500
+- Variant 1 (treatment) : 50,00 % · plages 250 – 500 , 1250 – 2000 , 3500 – 5000 , 7500 – 10000
+
 ### 2026-12-super-lettuce
 - Variant 0 (control) : 100,00 % · plages 0 – 10000
 
@@ -483,8 +487,8 @@
 - Variant 1 (treatment) : 5,00 % · plages 500 – 1000
 
 ### 2026-12-gift-nitro-expiration-winback
-- Variant 0 (control) : 1,00 % · plages 0 – 100
-- Variant 1 (treatment) : 1,00 % · plages 100 – 200
+- Variant 0 (control) : 25,00 % · plages 0 – 100 , 200 – 600 , 1000 – 1500 , 2000 – 3500
+- Variant 1 (treatment) : 25,00 % · plages 100 – 200 , 600 – 1000 , 1500 – 2000 , 3500 – 5000
 
 ### 2026-12-desktop-channel-tabs
 - Variant 0 (control) : 10,00 % · plages 0 – 300 , 900 – 1600
@@ -649,12 +653,12 @@
 - Variant 3 (treatment) : 1,00 % · plages 100 – 200
 
 ### 2026-11-badge-social-comparison-mobile
-- Variant 0 (control) : 5,00 % · plages 0 – 100 , 200 – 600
-- Variant 1 (treatment) : 5,00 % · plages 100 – 200 , 600 – 1000
+- Variant 0 (control) : 50,00 % · plages 0 – 100 , 200 – 600 , 1000 – 5500
+- Variant 1 (treatment) : 50,00 % · plages 100 – 200 , 600 – 1000 , 5500 – 10000
 
 ### 2026-11-badge-social-comparison
-- Variant 0 (control) : 5,00 % · plages 0 – 100 , 200 – 600
-- Variant 1 (treatment) : 5,00 % · plages 100 – 200 , 600 – 1000
+- Variant 0 (control) : 50,00 % · plages 0 – 100 , 200 – 600 , 1000 – 5500
+- Variant 1 (treatment) : 50,00 % · plages 100 – 200 , 600 – 1000 , 5500 – 10000
 
 ### 2026-11-android-nitro-gift-orders
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
@@ -1068,7 +1072,7 @@
 - Variant 1 (treatment) : 10,00 % · plages 100 – 200 , 1100 – 2000
 
 ### 2026-08-forward-age-restricted-destinations
-- Variant 1 (treatment) : 30,00 % · plages 0 – 3000
+- Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-08-find-coded-links-regex
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
@@ -1129,8 +1133,8 @@
 - Variant 3 (treatment) : 30,00 % · plages 7000 – 10000
 
 ### 2026-07-custom-app-store-overlay
-- Variant 0 (control) : 20,00 % · plages 0 – 500 , 1000 – 1750 , 2500 – 3250
-- Variant 1 (treatment) : 20,00 % · plages 500 – 1000 , 1750 – 2500 , 3750 – 4500
+- Variant 0 (control) : 5,00 % · plages 0 – 500
+- Variant 1 (treatment) : 5,00 % · plages 500 – 1000
 
 ### 2026-07-cobalt
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
@@ -1144,10 +1148,6 @@
 ### 2026-06-upscale-small-captured-frames
 - Variant 0 (control) : 0,50 % · plages 0 – 50
 - Variant 1 (treatment) : 0,50 % · plages 100 – 150
-
-### 2026-06-otp-orders-phase-1
-- Variant 0 (control) : 1,00 % · plages 100 – 200
-- Variant 1 (treatment) : 1,00 % · plages 0 – 100
 
 ### 2026-06-nitro-gdm-cap-increase
 - Variant 1 (treatment) : 50,50 % · plages 0 – 100 , 550 – 1000 , 2000 – 6500
