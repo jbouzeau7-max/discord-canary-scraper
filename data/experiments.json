@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-11T17-13-42-628Z_693354_kgio5u",
-  "buildNumber": "693354",
-  "scrapedAt": "2026-12-11T17:13:42.628Z",
+  "runId": "2026-12-11T17-18-28-434Z_693363_zc7odh",
+  "buildNumber": "693363",
+  "scrapedAt": "2026-12-11T17:18:28.434Z",
   "totals": {
     "all": 400,
     "legacy": 24,
@@ -9543,7 +9543,17 @@
         }
       },
       "variationCount": 2,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 5,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "e7dfda7e3c7b5e2ef4d83ae17104cdbf8c24d8c154cd10d1dbd66f599c213590"
     },
     {
       "id": "2026-12-super-lettuce",

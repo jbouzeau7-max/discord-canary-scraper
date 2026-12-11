@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-11T17-13-42-628Z_693354_kgio5u",
-  "buildNumber": "693354",
-  "updatedAt": "2026-12-11T17:13:42.628Z",
+  "runId": "2026-12-11T17-18-28-434Z_693363_zc7odh",
+  "buildNumber": "693363",
+  "updatedAt": "2026-12-11T17:18:28.434Z",
   "count": 400,
   "experiments": [
     {
@@ -21101,10 +21101,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 5,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "e55d8b6d9777b0672878d5fb313d5d04049d55247eb42ee1d6550a2026c76a2e"
+      "fingerprint": "e7dfda7e3c7b5e2ef4d83ae17104cdbf8c24d8c154cd10d1dbd66f599c213590"
     },
     {
       "id": "2026-12-super-lettuce",
