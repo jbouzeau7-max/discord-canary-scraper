@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-11T20:27:55.247Z",
+  "fetchedAt": "2026-12-11T20:34:42.185Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -7,7 +7,7 @@
     },
     "fingerprintSampling": {
       "samples": 50,
-      "uniqueHashes": 3,
+      "uniqueHashes": 4,
       "matched": 1
     }
   },
@@ -354,6 +354,31 @@
       "fpEnrolled": 0,
       "fpTreatmentDist": {
         "0": 50
+      }
+    },
+    {
+      "hash": 704914099,
+      "id": null,
+      "type": "user",
+      "title": "hash_704914099",
+      "percentage": 0,
+      "status": "insufficient_data",
+      "ci95": [
+        0,
+        57.14
+      ],
+      "confidence": "low",
+      "samples": 3,
+      "enrolled": 0,
+      "treatmentDistribution": {
+        "0": 3
+      },
+      "source": "fingerprint_sampling",
+      "note": "No local experiment ID match for this hash",
+      "fpSamples": 3,
+      "fpEnrolled": 0,
+      "fpTreatmentDist": {
+        "0": 3
       }
     },
     {
@@ -3557,6 +3582,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-11-clips-live-ranking",
+      "hash": 2976341858,
+      "type": "user",
+      "title": "2026-11-clips-live-ranking",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-11-console-connection-coachmark",
       "hash": 2011052583,
       "type": "user",
@@ -4318,15 +4353,15 @@
     }
   ],
   "summary": {
-    "total": 403,
+    "total": 405,
     "guild": 42,
-    "user": 361,
-    "withPercentage": 7,
-    "withoutPercentage": 396,
+    "user": 363,
+    "withPercentage": 8,
+    "withoutPercentage": 397,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
-    "insufficientData": 0,
-    "fpSampled": 3
+    "insufficientData": 1,
+    "fpSampled": 4
   }
 }
