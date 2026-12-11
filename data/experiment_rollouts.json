@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-11T15:57:50.619Z",
+  "fetchedAt": "2026-12-11T16:04:36.861Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -7,7 +7,7 @@
     },
     "fingerprintSampling": {
       "samples": 50,
-      "uniqueHashes": 4,
+      "uniqueHashes": 3,
       "matched": 1
     }
   },
@@ -354,31 +354,6 @@
       "fpEnrolled": 0,
       "fpTreatmentDist": {
         "0": 50
-      }
-    },
-    {
-      "hash": 704914099,
-      "id": null,
-      "type": "user",
-      "title": "hash_704914099",
-      "percentage": 0,
-      "status": "insufficient_data",
-      "ci95": [
-        0,
-        80
-      ],
-      "confidence": "low",
-      "samples": 1,
-      "enrolled": 0,
-      "treatmentDistribution": {
-        "0": 1
-      },
-      "source": "fingerprint_sampling",
-      "note": "No local experiment ID match for this hash",
-      "fpSamples": 1,
-      "fpEnrolled": 0,
-      "fpTreatmentDist": {
-        "0": 1
       }
     },
     {
@@ -3592,6 +3567,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-11-copy-refresh-v2",
+      "hash": 605551155,
+      "type": "user",
+      "title": "2026-11-copy-refresh-v2",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-11-cross-platform-game-bar",
       "hash": 3430913257,
       "type": "user",
@@ -4172,6 +4157,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-12-call-live-reporting-v1",
+      "hash": 618136738,
+      "type": "user",
+      "title": "2026-12-call-live-reporting-v1",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-12-community-account-link-onboarding",
       "hash": 1125936983,
       "type": "guild",
@@ -4323,15 +4318,15 @@
     }
   ],
   "summary": {
-    "total": 402,
+    "total": 403,
     "guild": 42,
-    "user": 360,
-    "withPercentage": 8,
-    "withoutPercentage": 394,
+    "user": 361,
+    "withPercentage": 7,
+    "withoutPercentage": 396,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
-    "insufficientData": 1,
-    "fpSampled": 4
+    "insufficientData": 0,
+    "fpSampled": 3
   }
 }
