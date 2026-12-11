@@ -1,14 +1,14 @@
 # Rollouts user — couverture gist (v1)
 
-> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-11 20:47 UTC
+> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-11 21:12 UTC
 
 **Sémantique** : couvertures calculées exactement à partir des plages fournies par la source (0-10000), à 0,01 point près. Totaux par rôle = UNION des plages (un bucket appartient à un rôle s'il tombe dans l'union de ses plages). Quand la structure révèle plusieurs populations aplaties (drapeau `multi_population`) ou des rôles conflictuels/inconnus, l'agrégation est indéterminée (poids des populations absents du gist) : totaux principaux indisponibles, l'union est montrée en métrique secondaire étiquetée « projetée » (non pondérée). L'absence du drapeau ne prouve PAS une population unique — le gist n'en garde pas les frontières. Cohérent avec notre décodage wire apex (mêmes plages → mêmes nombres). Ce n'est ni une estimation statistique, ni la proportion de vrais utilisateurs éligibles, ni une mesure d'accès réel. Les expériences `guild` sont exclues (mesurées à part par le décodage wire apex).
 
-**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision ? · MAJ ? · 1124 expériences au catalogue (391 user dont 218 avec données, 40 guild, 693 type inconnu, 264 sans données)
+**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision dcffe757 · MAJ 2026-12-11T21:12:37Z · 1126 expériences au catalogue (392 user dont 219 avec données, 40 guild, 694 type inconnu, 264 sans données)
 
-⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-steam-streaming-audio-device-warning, 2026-12-gift-nitro-expiration-winback, 2026-12-word-count-upsell-brand-refresh, 2026-12-super-lettuce, 2026-12-phoenix-app-access-desktop, 2026-12-mega-lettuce, 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal, 2026-12-desktop-channel-tabs, 2026-11-generic-user-offers, 2026-11-copy-refresh-v2…
+⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-krisp-bf16-sgemv, 2026-12-steam-streaming-audio-device-warning, 2026-12-gift-nitro-expiration-winback, 2026-12-word-count-upsell-brand-refresh, 2026-12-super-lettuce, 2026-12-phoenix-app-access-desktop, 2026-12-mega-lettuce, 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal, 2026-12-desktop-channel-tabs, 2026-11-mobile-quest-bar-closed-state…
 
-## Expériences user avec données (218)
+## Expériences user avec données (219)
 
 | Expérience | Treatment | Control | Non éligible | Espace non décrit | Particularités |
 |---|---:|---:|---:|---:|---|
@@ -46,6 +46,7 @@
 | 2026-11-norbs | **69,90 %** | 0,10 % | 0,00 % | 30,00 % | — |
 | 2026-11-nitro-upload-badge | **15,00 %** | 15,00 % | 0,00 % | 70,00 % | — |
 | 2026-11-nitro-trials-brand-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
+| 2026-11-mobile-quest-bar-closed-state | **1,50 %** | 1,00 % | 0,00 % | 97,50 % | — |
 | 2026-11-mobile-orb-redemption-thru-orders | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-mobile-did-background-app-native | **1,00 %** | 1,00 % | 0,00 % | 98,00 % | — |
 | 2026-11-mana-global-banner | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
@@ -59,7 +60,7 @@
 | 2026-11-android-nitro-gift-orders | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-windows-playout-buffer-duration | **0,50 %** | 0,50 % | 0,00 % | 99,00 % | — |
 | 2026-10-web-streaming-optimizations | **16,00 %** | 4,00 % | 0,00 % | 80,00 % | — |
-| 2026-10-voice-quality-scoring | **2,50 %** | 2,50 % | 0,00 % | 95,00 % | — |
+| 2026-10-voice-quality-scoring | **15,00 %** | 15,00 % | 0,00 % | 70,00 % | — |
 | 2026-10-user-profile-widget-suggestions | **64,50 %** | 33,50 % | 0,00 % | 2,00 % | — |
 | 2026-10-user-profile-mobile-save-prompt | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-summary-reminder-notif-re-revival | **80,00 %** | 0,00 % | 0,00 % | 20,00 % | — |
@@ -231,7 +232,7 @@
 | Safety Experience Unauthenticated Report Form | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | Inferno Spam Redaction | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 
-## Type inconnu — suivi séparé, non notifié (610)
+## Type inconnu — suivi séparé, non notifié (611)
 
 > Absents de nos métadonnées locales au moment du calcul : à reclassifier au prochain scrape.
 | Expérience | Treatment | Espace non décrit | Particularités |
@@ -239,6 +240,7 @@
 | hash:1765194502 | 100,00 % | 0,00 % | — |
 | hash:1443876045 | 100,00 % | 0,00 % | — |
 | 2026-12-phoenix-app-access-desktop | 1,00 % | 99,00 % | — |
+| 2026-12-krisp-bf16-sgemv | 15,00 % | 70,00 % | — |
 | 2026-11-phoenix-public-bug-reporter | 100,00 % | 0,00 % | — |
 | 2026-10-purchase-history | 100,00 % | 0,00 % | — |
 | 2026-10-game-profile-mobile-reviews | 100,00 % | 0,00 % | — |
@@ -435,7 +437,6 @@
 | 2025-12-boosting-marketing-page-refresh | 100,00 % | 0,00 % | — |
 | 2025-12-active-timestamp-styling | 100,00 % | 0,00 % | — |
 | 2025-12-09-ptt-education | 100,00 % | 0,00 % | — |
-| 2025-12_winter_holiday | 100,00 % | 0,00 % | — |
 | 2025-01_guild_settings_foundation | 100,00 % (projeté) | — | ℹ projeté (multi-populations), overlapping_variants |
 | 2024-11_member_verification_rollout | 100,00 % (projeté) | — | ℹ projeté (multi-populations), overlapping_variants |
 | 2024-09_league_of_legends_leaderboard | 100,00 % (projeté) | — | ℹ projeté (multi-populations), repeated_variant, overlapping_variants |
@@ -614,6 +615,10 @@
 - Variant 0 (control) : 50,00 % · plages 0 – 250 , 500 – 1250 , 2000 – 3500 , 5000 – 7500
 - Variant 1 (treatment) : 50,00 % · plages 250 – 500 , 1250 – 2000 , 3500 – 5000 , 7500 – 10000
 
+### 2026-11-mobile-quest-bar-closed-state
+- Variant 0 (control) : 1,00 % · plages 0 – 100
+- Variant 1 (treatment) : 1,50 % · plages 100 – 250
+
 ### 2026-11-mobile-orb-redemption-thru-orders
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
@@ -666,8 +671,8 @@
 - Variant 4 (treatment) : 4,00 % · plages 1600 – 2000
 
 ### 2026-10-voice-quality-scoring
-- Variant 0 (control) : 2,50 % · plages 0 – 250
-- Variant 1 (treatment) : 2,50 % · plages 250 – 500
+- Variant 0 (control) : 15,00 % · plages 0 – 250 , 500 – 1750
+- Variant 1 (treatment) : 15,00 % · plages 250 – 500 , 1750 – 3000
 
 ### 2026-10-user-profile-widget-suggestions
 - Variant 0 (control) : 33,50 % · plages 0 – 100 , 300 – 700 , 1500 – 2000 , 3000 – 3600 , 4800 – 6550

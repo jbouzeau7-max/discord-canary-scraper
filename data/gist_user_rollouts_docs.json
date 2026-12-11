@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-11T20:47:37.703Z",
+ "generatedAt": "2026-12-11T21:12:49.197Z",
  "semantics": "couverture de l'espace de buckets (gist agnonotdev) — ni une proportion d'utilisateurs, ni une mesure d'accès réel ; multi-populations = couverture projetée non pondérée",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "updatedAt": null,
-  "revision": null
+  "updatedAt": "2026-12-11T21:12:37Z",
+  "revision": "dcffe7579ad07630ff8e15115dc7e7c967b14c77"
  },
  "stats": {
-  "total": 1124,
-  "user": 391,
-  "userData": 218,
+  "total": 1126,
+  "user": 392,
+  "userData": 219,
   "guild": 40,
-  "unclassified": 693,
+  "unclassified": 694,
   "noData": 264
  },
  "experiments": [
@@ -919,6 +919,31 @@
    }
   },
   {
+   "id": "2026-11-mobile-quest-bar-closed-state",
+   "title": "2026-11-mobile-quest-bar-closed-state",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 1.5,
+   "projectedTreatmentPct": null,
+   "controlPct": 1,
+   "notEligiblePct": 0,
+   "unassignedPct": 97.5,
+   "byVariant": {
+    "0": {
+     "pct": 1,
+     "role": "control"
+    },
+    "1": {
+     "pct": 1.5,
+     "role": "treatment"
+    }
+   }
+  },
+  {
    "id": "2026-11-mobile-orb-redemption-thru-orders",
    "title": "2026-11-mobile-orb-redemption-thru-orders",
    "type": "user",
@@ -1248,18 +1273,18 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 2.5,
+   "treatmentPct": 15,
    "projectedTreatmentPct": null,
-   "controlPct": 2.5,
+   "controlPct": 15,
    "notEligiblePct": 0,
-   "unassignedPct": 95,
+   "unassignedPct": 70,
    "byVariant": {
     "0": {
-     "pct": 2.5,
+     "pct": 15,
      "role": "control"
     },
     "1": {
-     "pct": 2.5,
+     "pct": 15,
      "role": "treatment"
     }
    }
