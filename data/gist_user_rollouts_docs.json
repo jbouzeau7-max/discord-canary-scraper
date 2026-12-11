@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T21:16:49.235Z",
+ "generatedAt": "2026-12-11T21:46:00.046Z",
  "semantics": "couverture de l'espace de buckets (gist agnonotdev) — ni une proportion d'utilisateurs, ni une mesure d'accès réel ; multi-populations = couverture projetée non pondérée",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
@@ -9,9 +9,9 @@
  },
  "stats": {
   "total": 1126,
-  "user": 392,
+  "user": 394,
   "userData": 219,
-  "guild": 40,
+  "guild": 38,
   "unclassified": 694,
   "noData": 264
  },
@@ -3818,6 +3818,24 @@
    "byVariant": {}
   },
   {
+   "id": "2026-09-mobile-nlp-search-user-flag",
+   "title": "2026-09-mobile-nlp-search-user-flag",
+   "type": "user",
+   "hasData": false,
+   "totalsAvailable": false,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [
+    "no_data"
+   ],
+   "treatmentPct": null,
+   "projectedTreatmentPct": null,
+   "controlPct": null,
+   "notEligiblePct": null,
+   "unassignedPct": null,
+   "byVariant": {}
+  },
+  {
    "id": "2026-09-mobile-nitro-upsell-in-shop-pdp",
    "title": "2026-09-mobile-nitro-upsell-in-shop-pdp",
    "type": "user",
@@ -7007,6 +7025,24 @@
   {
    "id": "2026-03-croissant",
    "title": "2026-03-croissant",
+   "type": "user",
+   "hasData": false,
+   "totalsAvailable": false,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [
+    "no_data"
+   ],
+   "treatmentPct": null,
+   "projectedTreatmentPct": null,
+   "controlPct": null,
+   "notEligiblePct": null,
+   "unassignedPct": null,
+   "byVariant": {}
+  },
+  {
+   "id": "2026-03-conversation-highlighting-utility",
+   "title": "2026-03-conversation-highlighting-utility",
    "type": "user",
    "hasData": false,
    "totalsAvailable": false,
