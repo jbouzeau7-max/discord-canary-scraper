@@ -5890,6 +5890,22 @@
   },
   {
     "kind": "user",
+    "name": "2026-12-family-center-subscription-parental-consent",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false
+      },
+      "1": {
+        "enabled": true
+      }
+    },
+    "label": null
+  },
+  {
+    "kind": "user",
     "name": "2026-12-gift-nitro-expiration-winback",
     "defaultConfig": {
       "enabled": false

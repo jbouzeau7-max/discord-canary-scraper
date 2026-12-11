@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-11T23-39-53-714Z_694023_le2kjp",
-  "buildNumber": "694023",
-  "updatedAt": "2026-12-11T23:39:53.714Z",
-  "count": 403,
+  "runId": "2026-12-11T23-42-30-519Z_694026_26odeq",
+  "buildNumber": "694026",
+  "updatedAt": "2026-12-11T23:42:30.519Z",
+  "count": 404,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -20762,6 +20762,58 @@
         "value": null
       },
       "fingerprint": "0faf50e056fe0201eaf4f73240fa53e2cc9e2bacc4873fe607c1798f926af106"
+    },
+    {
+      "id": "2026-12-family-center-subscription-parental-consent",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 2,
+      "raw": {
+        "id": "2026-12-family-center-subscription-parental-consent",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "enabled": false
+        },
+        "variations": {
+          "0": {
+            "enabled": false
+          },
+          "1": {
+            "enabled": true
+          }
+        },
+        "variationCount": 2,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "3ff7540831b4027c079a4ea59a37e9e4e45c1ce0d998d20d3b6ea57b941d0e5d"
     },
     {
       "id": "2026-12-gift-nitro-expiration-winback",
