@@ -1,29 +1,29 @@
 {
   "format": 2,
-  "scrapedAt": "2026-12-09T19:42:50.896Z",
+  "scrapedAt": "2026-12-11T02:15:18.503Z",
   "sourceRepo": "https://github.com/Wumpus-Central/discord-mobile-datamining.git",
-  "sourceCommit": "b5ca69a2",
-  "sourceCommitFull": "b5ca69a2d7e2a84b7fd08bea9da3d3c1fb240dfc",
-  "sourceMessage": "359.6 (359206) runtime",
-  "build": "359.6 (359206)",
-  "experimentCount": 338,
-  "stringCount": 9971,
+  "sourceCommit": "7cbbff84",
+  "sourceCommitFull": "7cbbff8459b6e3d481fee234cc4b09a026ba309f",
+  "sourceMessage": "359.8 (359208) runtime",
+  "build": "359.8 (359208)",
+  "experimentCount": 337,
+  "stringCount": 9981,
   "routeCount": 1098,
   "lastDiff": {
     "experiments": {
-      "added": 2,
-      "modified": 0,
-      "removed": 4,
+      "added": 0,
+      "modified": 2,
+      "removed": 1,
       "categoryChanged": 0
     },
     "strings": {
-      "added": 24,
-      "removed": 35
+      "added": 11,
+      "removed": 1
     },
     "routes": {
       "added": 1,
       "modified": 0,
-      "removed": 0
+      "removed": 1
     }
   },
   "notifyOk": true,
@@ -72,6 +72,7 @@
     "2026-10-maple-syrup-2",
     "2026-10-maple-syrup-3",
     "2026-10-user-profile-mobile-save-prompt",
+    "2026-11-mobile-orb-redemption-thru-orders",
     "2026-11-multiquest-client",
     "2026-11-phoenix-app-access",
     "2026-11-wishlist-countdown-mobile"
@@ -1477,7 +1478,7 @@
       "type": "user",
       "system": "apex",
       "defaultConfig": {
-        "keybindOverride": "guild"
+        "keybindOverride": "useCallback"
       },
       "variations": {
         "1": {},
@@ -3334,6 +3335,9 @@
           "enabled": false
         },
         "1": {
+          "enabled": true
+        },
+        "2": {
           "enabled": true
         }
       },
@@ -5378,25 +5382,6 @@
       "source": "mobile_files"
     },
     {
-      "id": "2026-11-mobile-orb-redemption-thru-orders",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "0": {
-          "enabled": false
-        },
-        "1": {
-          "enabled": true
-        }
-      },
-      "file": "discord_app/modules/virtual_currency/checkout/native/MobileOrbRedemptionOrdersExperiment.tsx",
-      "source": "mobile_files"
-    },
-    {
       "id": "2026-11-mobile-quest-bar-closed-state",
       "kind": "user",
       "type": "user",
@@ -5874,14 +5859,21 @@
       "type": "user",
       "system": "apex",
       "defaultConfig": {
-        "enabled": false
+        "enabled": false,
+        "remoteControls": false
       },
       "variations": {
         "0": {
-          "enabled": false
+          "enabled": false,
+          "remoteControls": false
         },
         "1": {
-          "enabled": true
+          "enabled": true,
+          "remoteControls": false
+        },
+        "2": {
+          "enabled": true,
+          "remoteControls": true
         }
       },
       "file": "discord_app/modules/call_transfer/CallTransferExperiment.tsx",
@@ -6929,6 +6921,7 @@
     "2TXHQd": "Display the Crunchyroll show you’re watching on Discord.",
     "2TbM/G": "Playing a game",
     "2Tf+c4": "Gaming",
+    "2US872": "Undeafen",
     "2VLV0d": "This application was approved! Welcome!",
     "2VN4N9": "You've been gifted {skuName}",
     "2VjPTw": "{itemName} has been sent to {giftRecipient}.",
@@ -7501,6 +7494,7 @@
     "67ZE+9": "$[](usernameHook1) and $[](usernameHook2) and 1 other person is here",
     "68G7fD": "Discord does not have access to your camera",
     "6AKLRt": "If you leave, they will still be ignored.",
+    "6C4lgA": "This account has been revoked. Would you like to [reconnect]({onReconnect}) it?",
     "6C6PJx": "Leave the Stage",
     "6CLLyH": "Customize Your Badges",
     "6D5WVg": "Oops! Something went wrong while trying to unlink this channel. Please try again later.",
@@ -7694,6 +7688,7 @@
     "7NzkfV": "You must $[enable Two-Factor Authentication](enableMFAHook) on your account and require it for your server to enable Monetization—for your safety!",
     "7O7Zg3": "Aww, bummer...This trial is not redeemable on mobile. [Learn more.]({helpdeskArticle})",
     "7OjmmH": "Details",
+    "7Q/ajl": "Defaulting to your main profile, {value}",
     "7R24mX": "No Requests",
     "7RFcXZ": "Requests",
     "7RYWCP": "Select a channel",
@@ -10677,6 +10672,7 @@
     "QZ7WSS": "Server Deafened",
     "QZRcfO": "Manage Server",
     "QaAypP": "Email",
+    "QamCXx": "Join the {serverName} server to win {rewardNameWithArticle}. Join status may take a few minutes to reflect.",
     "Qb44XH": "{fps}FPS",
     "QbcRCJ": "Don't show this again",
     "Qc+9ww": "{price} every {intervalCount} months",
@@ -12447,6 +12443,7 @@
     "bnDQ7E": "Are you sure you want to end the event?",
     "bnNxW1": "Your profile just got more flexible! Choose to share with friends only, everyone, or somewhere in between.",
     "bnnNER": "{elapsed} of {duration}",
+    "bnuYkB": "Join Server",
     "boL/YX": "Add Friend",
     "boMftC": "Waiting for you to stream {gameName} on desktop...",
     "boqtTA": "Buy Now",
@@ -12526,6 +12523,7 @@
     "cI9c1r": "Couldn't load that message",
     "cIRG0s": "This is disabled by Focus Mode",
     "cIoudn": "Copy Emoji Image Link",
+    "cJ6rdY": "Manage in App Store",
     "cJRv/g": "Allows members to read previous messages sent in these channels. If this permission is disabled, members only see messages sent when they are online.",
     "cJY8w9": "Highest",
     "cJZxWf": "You will also receive the {count, plural, =1 {$[{role1}](itemHook) role.} =2 {$[{role1}](itemHook) and $[{role2}](itemHook) roles.} other {$[{role1}](itemHook), $[{role2}](itemHook), and {extraCount, plural, one {# other role} other {# other roles}}.}}",
@@ -13214,7 +13212,6 @@
     "gmOWAo": "sent an image.",
     "gmVtgF": "Switch plans",
     "gmbD87": "Allows members to pin or unpin any message in these channels.",
-    "gn2c6X": "Account reported",
     "gnLLSK": "One Up",
     "gnkqzQ": "If you are still seeing this screen after updating, please reach out to support.",
     "gnsna/": "You haven't created any roles yet",
@@ -13692,6 +13689,7 @@
     "jlfuFW": "Join an existing server",
     "jm+ZQw": "Switch to Nitro Basic Yearly",
     "jmq9GC": "Stay focused on a conversation with a thread - a temporary text channel.",
+    "jmqTOL": "Multiple Nitro subscriptions",
     "jn0Xyx": "{guildName} has temporarily lost access to some Discord features because it broke Discord's rules for servers. Please see the [Help Center]({helpdeskArticle}) for more information.",
     "jnHyYU": "Heads up, this link goes to **a known abusive domain**. Websites like these might try to trick you into sharing personal information, steal your password, or install unwanted software on your device.",
     "jnXV/V": "In Case You Missed It",
@@ -14135,6 +14133,7 @@
     "mlbiZW": "Oops! Limit reached.",
     "mmFA51": "School Club",
     "mmeWUF": "Sort by: Oldest",
+    "mo1Huz": "Pending nameplate loading",
     "moABMy": "Dismiss",
     "moN9wh": "You’ve hit the {maxLength} character count limit. Speak your mind with 2x longer messages, send larger file uploads, and more with Discord Nitro!",
     "mobYpC": "Text Channels",
@@ -14959,6 +14958,7 @@
     "s9LFQh": "Redemption Code",
     "s9RZ1r": "New item: {label}",
     "s9h22P": "Restore App Store Subscriptions",
+    "s9kNKK": "Current nameplate loading",
     "s9r2a1": "Get Connected!",
     "sAApb0": "Check back later for more new content!",
     "sAX6rs": "$[{username}](usernameHook) removed a deleted application. See our [help center]({helpCenterLink}) for more info.",
@@ -15283,6 +15283,7 @@
     "u8CWLl": "{sectionTitle} – {numberOfItems}",
     "u8LZOt": "Show Option to Save and Copy Embedded Media",
     "u95Dt4": "Choose a Plan",
+    "u9HEXB": "Stop speaking",
     "u9XiCz": "{profileName}, choose a profile",
     "u9trAZ": "**{n, plural, one {Someone you've ignored is} other {People you've ignored are}} here.**",
     "u9zxnX": "The invite link is invalid or has expired.",
@@ -16085,6 +16086,7 @@
     "zKkNKL": "North Macedonia",
     "zKnzwm": "Learn more",
     "zLZPmk": "Unknown",
+    "zLZyT6": "You have more than one Nitro subscription, but you only need one to keep your perks. [Learn how to cancel extras.]({helpCenterLink})",
     "zLch/S": "Redeem Using Orbs",
     "zMEjJg": "Something went wrong, try again later",
     "zMIYVg": "Reset the start time",
@@ -16991,6 +16993,7 @@
     "QUESTS_ENROLL": "/quests/:param/enroll",
     "QUESTS_GET_DECISIONS": "/quests/get-decisions",
     "QUESTS_HEARTBEAT": "/quests/:param/heartbeat",
+    "QUESTS_IN_PLATFORM_CHECK": "/quests/:param/in-platform/check",
     "QUESTS_PREVIEW_COMPLETE": "/quests/:param/preview/complete",
     "QUESTS_PREVIEW_DISMISSIBILITY": "/quests/:param/preview/dismissibility",
     "QUESTS_PREVIEW_STATUS": "/quests/:param/preview/status",
@@ -17263,7 +17266,6 @@
     "VIDEO_FILTER_ASSETS": "/users/@me/video-filters/assets",
     "VIDEO_FILTER_ASSET_LAST_USED": "/users/@me/video-filters/assets/:param/last-used",
     "VIDEO_FILTER_ASSET_STORAGE": "/users/:param/video-filter-assets/:param/:param.:param",
-    "VIRTUAL_CURRENCY_SKU_REDEEM": "/virtual-currency/skus/:param/redeem",
     "VIRTUAL_CURRENCY_USER_BALANCE": "/users/@me/virtual-currency/balance",
     "VIRTUAL_CURRENCY_USER_TOTAL_REDEEMED": "/users/@me/virtual-currency/total-redeemed",
     "VOICE_CHANNEL_EFFECTS": "/channels/:param/voice-channel-effects",
