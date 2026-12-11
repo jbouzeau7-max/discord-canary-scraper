@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-11T18:59:54.562Z",
+  "fetchedAt": "2026-12-11T19:06:57.586Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -3612,16 +3612,6 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
-      "id": "2026-11-cti-desktop-viewer",
-      "hash": 1336306137,
-      "type": "user",
-      "title": "2026-11-cti-desktop-viewer",
-      "percentage": null,
-      "status": "no_rollout_data",
-      "source": "client_bundle",
-      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
-    },
-    {
       "id": "2026-11-cti-new-presets",
       "hash": 4081484447,
       "type": "user",
@@ -4353,11 +4343,11 @@
     }
   ],
   "summary": {
-    "total": 405,
+    "total": 404,
     "guild": 42,
-    "user": 363,
+    "user": 362,
     "withPercentage": 8,
-    "withoutPercentage": 397,
+    "withoutPercentage": 396,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
