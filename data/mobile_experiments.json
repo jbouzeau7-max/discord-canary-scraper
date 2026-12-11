@@ -1,29 +1,29 @@
 {
   "format": 2,
-  "scrapedAt": "2026-12-11T02:15:18.503Z",
+  "scrapedAt": "2026-12-11T18:19:45.561Z",
   "sourceRepo": "https://github.com/Wumpus-Central/discord-mobile-datamining.git",
-  "sourceCommit": "7cbbff84",
-  "sourceCommitFull": "7cbbff8459b6e3d481fee234cc4b09a026ba309f",
-  "sourceMessage": "359.8 (359208) runtime",
-  "build": "359.8 (359208)",
-  "experimentCount": 337,
-  "stringCount": 9981,
-  "routeCount": 1098,
+  "sourceCommit": "3b0b858d",
+  "sourceCommitFull": "3b0b858d55d9ac995d094119420d9f2384e9701a",
+  "sourceMessage": "359.9 (359209) runtime",
+  "build": "359.9 (359209)",
+  "experimentCount": 340,
+  "stringCount": 9986,
+  "routeCount": 1096,
   "lastDiff": {
     "experiments": {
-      "added": 0,
-      "modified": 2,
-      "removed": 1,
+      "added": 3,
+      "modified": 1,
+      "removed": 0,
       "categoryChanged": 0
     },
     "strings": {
-      "added": 11,
+      "added": 6,
       "removed": 1
     },
     "routes": {
-      "added": 1,
+      "added": 0,
       "modified": 0,
-      "removed": 1
+      "removed": 2
     }
   },
   "notifyOk": true,
@@ -701,8 +701,8 @@
       "type": "user",
       "system": "apex",
       "defaultConfig": {
-        "timeoutMs": "JSON",
-        "hidden": null
+        "timeoutMs": "IconComponent",
+        "hidden": "IconComponent"
       },
       "variations": {
         "1": {},
@@ -1478,7 +1478,7 @@
       "type": "user",
       "system": "apex",
       "defaultConfig": {
-        "keybindOverride": "useCallback"
+        "keybindOverride": "fileFinishedImporting"
       },
       "variations": {
         "1": {},
@@ -6061,7 +6061,7 @@
         "dismissOnNavigation": false
       },
       "variations": {
-        "2": {
+        "1": {
           "dismissOnNavigation": true
         }
       },
@@ -6141,6 +6141,25 @@
       "source": "mobile_files"
     },
     {
+      "id": "2026-12-mobile-landscape",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/device/experiments/MobileLandscapeExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
       "id": "2026-12-mobile-markdown-preview",
       "kind": "user",
       "type": "user",
@@ -6157,6 +6176,32 @@
         }
       },
       "file": "discord_app/modules/chat_input/experiments/MobileMarkdownPreviewExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
+      "id": "2026-12-screen-share-dtx-av-sync",
+      "kind": "guild",
+      "type": "guild",
+      "system": "apex",
+      "variations": {
+        "0": {
+          "dtxEnabled": false,
+          "avSyncDisabled": false
+        },
+        "1": {
+          "dtxEnabled": true,
+          "avSyncDisabled": false
+        },
+        "2": {
+          "dtxEnabled": true,
+          "avSyncDisabled": true
+        },
+        "3": {
+          "dtxEnabled": false,
+          "avSyncDisabled": true
+        }
+      },
+      "file": "discord_app/modules/media_engine/ScreenShareDtxAvSyncExperiment.tsx",
       "source": "mobile_files"
     },
     {
@@ -6200,6 +6245,25 @@
         "tc": null
       },
       "file": "discord_app/modules/network/TrafficContextExperiments.tsx",
+      "source": "mobile_files"
+    },
+    {
+      "id": "2026-12-syntax-highlighting-2",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/syntax_highlighting/LinearSyntaxHighlightingExperiment.tsx",
       "source": "mobile_files"
     }
   ],
@@ -6248,6 +6312,7 @@
     "+Cvc+D": "For **{newValue, plural, one {a day} other {# days}}** of inactivity",
     "+DFxLc": "Maximum {maxLength} characters.",
     "+DLsD8": "{count, plural, one {# person is} other {# people are}} interested",
+    "+Du7ua": "Current profile effect loading",
     "+ED/nf": "Lost to time",
     "+EIBSA": "Widget options",
     "+Epq9l": "nfl",
@@ -6768,6 +6833,7 @@
     "1K8jaQ": "Default Avatar {index}, {description}",
     "1KEdvB": "Cannot create thread",
     "1LyF1h": "h",
+    "1M4m8w": "Pending profile effect loading",
     "1MPz27": "Verify by Email",
     "1N0dxa": "Feature Unavailable",
     "1OSGGk": "{username} sent {count} attachments",
@@ -7905,6 +7971,7 @@
     "8psEFX": "Once connected, you'll be brought back here to complete authorization. Your {platformName} password is never shared with {applicationName} or Discord.",
     "8pxAPp": "Create a new role",
     "8qCI36": "$[**{user}**](userHook) updated an event recurrence for $[**{target}**](targetHook) at **{subtarget}**",
+    "8qFYH7": "$[{username}](usernameHook) changed the thread name: **{channelName}**",
     "8qGQsM": "Ignore instead and get space from them without letting them know",
     "8qKd+J": "Add a webhook to:",
     "8qYr4l": ">30 days ago",
@@ -10970,6 +11037,7 @@
     "SNqN1e": "How long they should be timed out for",
     "SODVIs": "Enabled Onboarding",
     "SOFNhP": "Allow members to join this Stage channel as the audience. Disabling this and the View Channel permissions for @everyone will make this channel private.",
+    "SOQ4hJ": "$[{username}](usernameHook) changed the post title: **{channelName}**",
     "SOio+D": "Get updates, connect with artists, and chat with other music fans.",
     "SP9BBx": "Unknown",
     "SPQyjm": "Tag removed",
@@ -11474,6 +11542,7 @@
     "Ve9Ge6": "Gift Nitro",
     "VeC8vc": "Primary Language",
     "Vej1Nw": "[{username}]({usernameOnClick}) added [{otherUsername}]({otherUsernameOnClick}) to the thread.",
+    "Vfbar/": "Profile Effect & Frame",
     "Vgdusv": "Profile Banner",
     "VgqIPj": "You will no longer be able to access features of the \"{provider}\" connection on your Discord account. You will also be removed from servers that require it.",
     "Vgv9ip": "Your email address will not be shared with the community staff.",
@@ -14521,7 +14590,6 @@
     "pIn7Af": "{size, number}MB",
     "pIuQI6": "Post",
     "pJ+P+h": "Roblox",
-    "pJObYI": "Send a wave",
     "pJQVnr": "Username",
     "pJT2DK": "Check out these servers we think you may like. Find game tips, teammates, and more.",
     "pJbYq1": "Never miss a call",
@@ -15951,6 +16019,7 @@
     "yQqVss": "Linked to an application",
     "yQvgBO": "{platformName} connected!",
     "yR6HwZ": "Post Guidelines",
+    "yREUp4": "[{username}]({usernameOnClick}) changed the thread name: **{channelName}**",
     "yRjK4p": "Join a server",
     "yS4ddj": "RTS",
     "yTaZQZ": "Tuvalu",
@@ -16459,8 +16528,6 @@
     "CONJURE_PROJECT_ACK": "/conjuring/projects/:param/ack/:param",
     "CONJURE_PROJECT_LIMIT": "/conjure/project-limit",
     "CONJURE_PROJECT_PREVIEW_DM": "/conjure/projects/:param/preview-dm",
-    "CONJURE_PROJECT_PUBLISH": "/conjure/projects/:param/publish",
-    "CONJURE_PROJECT_PUBLISH_PREVIEW": "/conjure/projects/:param/publish-preview",
     "CONJURE_PROJECT_REMIX_TICKET": "/conjure/projects/:param/remix-ticket",
     "CONJURE_PROJECT_UNPUBLISH": "/conjure/projects/:param/unpublish",
     "CONJURE_PROJECT_WS_TICKET": "/conjure/projects/:param/ws-ticket",
