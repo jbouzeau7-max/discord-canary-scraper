@@ -122,6 +122,37 @@ async function scanChunksParallel(dir, files) {
   return { routes, dismissible, experiments, coverage, workers: count };
 }
 
+/**
+ * Une coupure réseau isolée (« Premature close ») sur un chunk de locale
+ * laissait le fichier absent : le batch parallèle tolérait l'échec (ratio
+ * global bon) puis la lecture stricte tuait tout le scrape sur ENOENT.
+ * Seconde passe séquentielle, avec le budget de retry complet par fichier.
+ * Retourne les noms encore manquants après réparation.
+ */
+async function repairMissingLocales(localeUrls, assetsDir) {
+  const missing = [];
+  for (const url of localeUrls) {
+    const name = path.basename(String(url).split('?')[0]);
+    if (!(await fs.pathExists(path.join(assetsDir, name)))) missing.push(url);
+  }
+  if (!missing.length) return [];
+  console.warn('LOCALE repair pass pour', missing.length, 'chunk(s) manquant(s)');
+  for (const url of missing) {
+    const name = path.basename(String(url).split('?')[0]);
+    try {
+      await downloadList([url], assetsDir, false);
+    } catch (e) {
+      console.warn('LOCALE repair fail', name, e.message);
+    }
+  }
+  const stillMissing = [];
+  for (const url of missing) {
+    const name = path.basename(String(url).split('?')[0]);
+    if (!(await fs.pathExists(path.join(assetsDir, name)))) stillMissing.push(name);
+  }
+  return stillMissing;
+}
+
 async function analyzeAssets(build, { forceRefresh, assetsDir, cacheDir, onCore }) {
   await fs.ensureDir(assetsDir);
   if (cacheDir) await fs.ensureDir(cacheDir);
@@ -228,7 +259,18 @@ async function analyzeAssets(build, { forceRefresh, assetsDir, cacheDir, onCore 
 
   await Promise.all([chunksPromise, localePromise]);
   if (chunksError) throw chunksError;
-  if (localeError) throw localeError;
+
+  // Réparation ciblée avant le contrôle strict : un chunk de locale perdu sur
+  // une coupure réseau ne doit pas faire échouer tout le scrape.
+  const stillMissingLocales = localeUrls.length
+    ? await repairMissingLocales(localeUrls, assetsDir)
+    : [];
+  // Un échec de batch (ratio/small batch) reste fatal tant qu'il manque
+  // réellement un fichier ; s'il ne manque plus rien, la donnée est complète.
+  if (localeError && stillMissingLocales.length) throw localeError;
+  if (localeError) {
+    console.warn('locale download error ignorée : tous les chunks sont présents après réparation');
+  }
 
   if (localeUrls.length) {
     let fromLocale = 0;
@@ -834,17 +876,54 @@ function extractExperiments(content, map) {
       /variations\s*:/i.test(ctx) ||
       /treatments\s*:/i.test(ctx);
     if (!looksExp) continue;
-    // kind : uniquement dans l'objet courant (pas celui de la voisine)
-    let back = content.slice(start, m.index);
-    const lastClose = back.lastIndexOf('}');
-    if (lastClose >= 0) back = back.slice(lastClose + 1);
-    const own = back + expWindow(content, m.index, 280);
-    let type = null;
-    if (/kind\s*:\s*["']guild["']/i.test(own)) type = 'guild';
-    else if (/kind\s*:\s*["']user["']/i.test(own)) type = 'user';
-    else type = inferType(id);
+    // kind : uniquement dans l'objet de CETTE expérience (pas celui de la
+    // voisine, y compris quand son `kind` précède son `name`).
+    let type = kindOfOwnObject(content, m.index);
+    if (!type) {
+      let back = content.slice(start, m.index);
+      const lastClose = back.lastIndexOf('}');
+      if (lastClose >= 0) back = back.slice(lastClose + 1);
+      const own = back + expWindow(content, m.index, 280);
+      if (/kind\s*:\s*["']guild["']/i.test(own)) type = 'guild';
+      else if (/kind\s*:\s*["']user["']/i.test(own)) type = 'user';
+      else type = inferType(id);
+    }
     upsertExp(map, id, type, content, m.index);
   }
+}
+
+/**
+ * Type d'une expérience lu dans SON objet littéral, pas chez la voisine.
+ *
+ * La détection par fenêtre prenait le `kind` du texte qui suit l'identifiant :
+ * avec la forme minifiée `{kind:"guild",name:"2026-05-…"}`, l'expérience
+ * précédente héritait du `kind` de la suivante et passait de `user` à `guild`.
+ * On se limite donc à l'objet englobant, et on retient le `kind` le plus proche
+ * de l'identifiant quand plusieurs cohabitent (map d'expériences).
+ *
+ * @param {string} content
+ * @param {number} pos position de l'identifiant
+ * @returns {'user'|'guild'|null} null si l'objet n'est pas identifiable
+ */
+function kindOfOwnObject(content, pos) {
+  const open = content.lastIndexOf('{', pos);
+  if (open < 0) return null;
+  const close = findMatchingDelimiter(content, open, '{', '}');
+  if (close < 0 || close - open > 2000) return null;
+  const body = content.slice(open, close + 1);
+  const offset = pos - open;
+  const re = /kind\s*:\s*["'](user|guild)["']/gi;
+  let best = null;
+  let bestDistance = Infinity;
+  let m;
+  while ((m = re.exec(body)) !== null) {
+    const distance = Math.abs(m.index - offset);
+    if (distance < bestDistance) {
+      bestDistance = distance;
+      best = m[1].toLowerCase();
+    }
+  }
+  return best;
 }
 
 function extractDefaultConfigNear(content, from) {

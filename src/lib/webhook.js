@@ -26,7 +26,12 @@ const DEFAULTS = {
   minGapMs: envNumber('WEBHOOK_MIN_GAP_MS', 0, { min: 0 }),
   // 429 : attente maximale et budget de tentatives dédié (un rate-limit n'est
   // pas un échec du message).
-  max429WaitMs: envNumber('WEBHOOK_MAX_429_WAIT_MS', 120000, { min: 1000 }),
+  // Discord répond retry_after ≈ 120 s quand un gros lot dépasse la limite
+  // par webhook (30 messages/min) : avec un plafond pile à 120 s, un
+  // retry_after de 120,09 s faisait échouer TOUS les messages restants
+  // (« rate limit deferred ») au lieu d'attendre la fenêtre. 300 s laisse la
+  // marge nécessaire pour absorber une ou deux fenêtres de rate-limit.
+  max429WaitMs: envNumber('WEBHOOK_MAX_429_WAIT_MS', 300000, { min: 1000 }),
   max429Retries: envNumber('WEBHOOK_MAX_429_RETRIES', 6, { min: 0, max: 50, int: true }),
 };
 
@@ -423,5 +428,6 @@ module.exports = {
   isWebhookUrl,
   MAX_EMBEDS_PER_MESSAGE,
   MAX_EMBED_CHARS_PER_MESSAGE,
+  DEFAULTS,
   _resetBucket,
 };

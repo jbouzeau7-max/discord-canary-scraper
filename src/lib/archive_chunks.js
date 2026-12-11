@@ -12,11 +12,20 @@
 const fs = require('fs-extra');
 const { envNumber } = require('./utils');
 const { writeJsonAtomic } = require('./atomic');
+const {
+  DEFAULT_IO_CONCURRENCY,
+  mapPool,
+  linkOrCopy,
+  normalizeConcurrency,
+} = require('./fs_pool');
 const path = require('path');
 
 const ENABLED = process.env.ARCHIVE_CHUNKS !== '0';
 const KEEP = envNumber('ARCHIVE_KEEP_BUILDS', 8, { min: 2, int: true });
 const COPY_ALL = process.env.ARCHIVE_COPY_ALL !== '0';
+// Archivage de ~7000 fichiers : en série c'était ~6-7 s par run.
+const IO_CONCURRENCY = () =>
+  normalizeConcurrency(process.env.ARCHIVE_IO_CONCURRENCY, DEFAULT_IO_CONCURRENCY);
 
 async function archiveBuildChunks({ build, assetsDir, buildsDir }) {
   if (!ENABLED) {
@@ -50,19 +59,25 @@ async function archiveBuildChunks({ build, assetsDir, buildsDir }) {
     (f) => f.endsWith('.js') || f.endsWith('.css'),
   );
 
-  const files = [];
-  let totalBytes = 0;
-  let copied = 0;
+  // Les copies sont indépendantes : un pool borné recouvre les latences disque
+  // au lieu de les additionner. Un fichier en échec n'interrompt pas les
+  // autres (on garde un manifeste complet, avec `archived` absent si besoin).
+  let copyFailures = 0;
+  const noteCopyFailure = (label, name, e) => {
+    if (copyFailures >= 5) return;
+    copyFailures++;
+    console.warn(label, name, e.message);
+  };
 
-  for (const name of names) {
+  const results = await mapPool(names, IO_CONCURRENCY(), async (name) => {
     const src = path.join(assetsDir, name);
     let st;
     try {
       st = await fs.stat(src);
     } catch {
-      continue;
+      return null;
     }
-    if (!st.size) continue;
+    if (!st.size) return null;
 
     const entry = {
       name,
@@ -77,40 +92,41 @@ async function archiveBuildChunks({ build, assetsDir, buildsDir }) {
 
     // Always keep web.* next to manifest (for git)
     if (entry.kind === 'web') {
-      const dest = path.join(outDir, name);
       try {
-        await fs.copy(src, dest, { overwrite: true });
+        await linkOrCopy(src, path.join(outDir, name), { overwrite: true });
         entry.archived = true;
-        copied++;
       } catch (e) {
-        console.warn('copy web fail', name, e.message);
+        noteCopyFailure('copy web fail', name, e);
       }
     } else if (COPY_ALL) {
       const dest = path.join(filesDir, name);
       try {
         // skip if already same size
-        if (await fs.pathExists(dest)) {
-          const dst = await fs.stat(dest);
-          if (dst.size === st.size) {
-            entry.archived = true;
-            copied++;
-          } else {
-            await fs.copy(src, dest, { overwrite: true });
-            entry.archived = true;
-            copied++;
-          }
-        } else {
-          await fs.copy(src, dest, { overwrite: true });
-          entry.archived = true;
-          copied++;
+        let sameSize = false;
+        try {
+          sameSize = (await fs.stat(dest)).size === st.size;
+        } catch {
+          sameSize = false;
         }
+        if (!sameSize) await linkOrCopy(src, dest, { overwrite: true });
+        entry.archived = true;
       } catch (e) {
-        if (copied < 5) console.warn('copy fail', name, e.message);
+        noteCopyFailure('copy fail', name, e);
       }
     }
 
-    files.push(entry);
-    totalBytes += st.size;
+    return entry;
+  });
+
+  const files = [];
+  let totalBytes = 0;
+  let copied = 0;
+  for (const r of results) {
+    if (!r.ok) continue; // stat impossible : fichier disparu, on l'ignore
+    if (!r.value) continue; // taille nulle
+    files.push(r.value);
+    totalBytes += r.value.size;
+    if (r.value.archived) copied++;
   }
 
   files.sort((a, b) => a.name.localeCompare(b.name));
