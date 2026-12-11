@@ -156,6 +156,12 @@ test('sendWebhook: 429 respecte retry_after puis réussit', async () => {
   assert.equal(calls, 2);
 });
 
+test('le budget 429 par défaut couvre la fenêtre de rate-limit Discord (~120 s)', () => {
+  // Un plafond à 120 s faisait échouer tout le lot sur un retry_after de
+  // 120,09 s : la valeur par défaut doit garder de la marge.
+  assert.ok(wh.DEFAULTS.max429WaitMs >= 300000, 'budget 429 par défaut trop bas');
+});
+
 test('sendWebhook: 429 au-delà du budget abandonne immédiatement', async () => {
   let calls = 0;
   const r = await wh.sendWebhook(URL_OK, { content: 'x' }, {
