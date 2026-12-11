@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-11T16:04:31.283Z",
+  "scrapedAt": "2026-12-11T16:11:24.193Z",
   "channels": [
     {
       "platform": "ios",
@@ -45,7 +45,9 @@
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
       "checkedAt": "2026-12-11T16:04:31.283Z",
-      "artwork": null
+      "artwork": null,
+      "stale": true,
+      "staleReason": "Version régressée ignorée (357.13)"
     },
     {
       "platform": "android",
@@ -58,7 +60,7 @@
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
       "note": "Track-labeled on apkmirror",
-      "checkedAt": "2026-12-11T16:04:31.283Z",
+      "checkedAt": "2026-12-11T16:11:24.193Z",
       "artwork": null
     },
     {
@@ -72,7 +74,7 @@
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
       "note": "Track-labeled on datamining_commits",
-      "checkedAt": "2026-12-11T16:04:31.283Z",
+      "checkedAt": "2026-12-11T16:11:24.193Z",
       "artwork": null
     }
   ],
@@ -548,7 +550,7 @@
       "build": "35301100485321"
     }
   ],
-  "previousScrapedAt": "2026-12-11T15:57:44.750Z",
+  "previousScrapedAt": "2026-12-11T16:04:31.283Z",
   "notifiedFingerprints": [
     "android|stable|353.11|35301100485321",
     "android|alpha|355.5",
