@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-11T20:54:49.338Z",
+  "fetchedAt": "2026-12-11T21:01:37.434Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -7,7 +7,7 @@
     },
     "fingerprintSampling": {
       "samples": 50,
-      "uniqueHashes": 4,
+      "uniqueHashes": 3,
       "matched": 1
     }
   },
@@ -354,31 +354,6 @@
       "fpEnrolled": 0,
       "fpTreatmentDist": {
         "0": 50
-      }
-    },
-    {
-      "hash": 704914099,
-      "id": null,
-      "type": "user",
-      "title": "hash_704914099",
-      "percentage": 0,
-      "status": "insufficient_data",
-      "ci95": [
-        0,
-        66.67
-      ],
-      "confidence": "low",
-      "samples": 2,
-      "enrolled": 0,
-      "treatmentDistribution": {
-        "0": 2
-      },
-      "source": "fingerprint_sampling",
-      "note": "No local experiment ID match for this hash",
-      "fpSamples": 2,
-      "fpEnrolled": 0,
-      "fpTreatmentDist": {
-        "0": 2
       }
     },
     {
@@ -1064,12 +1039,12 @@
     {
       "id": "2026-03-conversation-highlighting-utility",
       "hash": 485610171,
-      "type": "guild",
+      "type": "user",
       "title": "2026-03-conversation-highlighting-utility",
       "percentage": null,
       "status": "no_rollout_data",
       "source": "client_bundle",
-      "note": "No rollout data found in the Discord API."
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
       "id": "2026-03-croissant",
@@ -2464,12 +2439,12 @@
     {
       "id": "2026-09-mobile-nlp-search-user-flag",
       "hash": 3581122435,
-      "type": "guild",
+      "type": "user",
       "title": "2026-09-mobile-nlp-search-user-flag",
       "percentage": null,
       "status": "no_rollout_data",
       "source": "client_bundle",
-      "note": "No rollout data found in the Discord API."
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
       "id": "2026-09-mobile-quest-home-sort-priority",
@@ -4353,15 +4328,15 @@
     }
   ],
   "summary": {
-    "total": 405,
-    "guild": 42,
-    "user": 363,
-    "withPercentage": 8,
+    "total": 404,
+    "guild": 40,
+    "user": 364,
+    "withPercentage": 7,
     "withoutPercentage": 397,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
-    "insufficientData": 1,
-    "fpSampled": 4
+    "insufficientData": 0,
+    "fpSampled": 3
   }
 }
