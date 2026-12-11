@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-11T17-52-36-197Z_693412_bxn741",
-  "buildNumber": "693412",
-  "updatedAt": "2026-12-11T17:52:36.197Z",
-  "count": 400,
+  "runId": "2026-12-11T17-54-40-849Z_693414_7lv0d9",
+  "buildNumber": "693414",
+  "updatedAt": "2026-12-11T17:54:40.849Z",
+  "count": 401,
   "data": {
     "2021-02_staff_qc_debugging": {
       "id": "2021-02_staff_qc_debugging",
@@ -7409,6 +7409,28 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "d6eb375d405a7ca3ebe23898a3e55f30182dcf41a1a2a20b600594ba74cb8d7a"
+    },
+    "2026-11-generic-user-offers": {
+      "id": "2026-11-generic-user-offers",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 2,
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "defaultConfig": {
+        "enabled": true
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "de7cf37e635873e2bb880b77a6c62f00940945f2089580dc8496249012a7623d"
     },
     "2026-11-gifting-post-purchase-modal": {
       "id": "2026-11-gifting-post-purchase-modal",

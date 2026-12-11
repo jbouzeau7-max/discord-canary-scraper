@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-11T17-52-36-197Z_693412_bxn741",
-  "buildNumber": "693412",
-  "updatedAt": "2026-12-11T17:52:36.197Z",
-  "count": 400,
+  "runId": "2026-12-11T17-54-40-849Z_693414_7lv0d9",
+  "buildNumber": "693414",
+  "updatedAt": "2026-12-11T17:54:40.849Z",
+  "count": 401,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -17610,6 +17610,58 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "af27d52cde00d4de0d43242e8da85595e49419948c0796c22bed360e68f61dda"
+    },
+    {
+      "id": "2026-11-generic-user-offers",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "enabled": true
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 2,
+      "raw": {
+        "id": "2026-11-generic-user-offers",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "enabled": true
+        },
+        "variations": {
+          "0": {
+            "enabled": false
+          },
+          "1": {
+            "enabled": true
+          }
+        },
+        "variationCount": 2,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "de7cf37e635873e2bb880b77a6c62f00940945f2089580dc8496249012a7623d"
     },
     {
       "id": "2026-11-gifting-post-purchase-modal",

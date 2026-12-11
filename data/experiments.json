@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-11T17-52-36-197Z_693412_bxn741",
-  "buildNumber": "693412",
-  "scrapedAt": "2026-12-11T17:52:36.197Z",
+  "runId": "2026-12-11T17-54-40-849Z_693414_7lv0d9",
+  "buildNumber": "693414",
+  "scrapedAt": "2026-12-11T17:54:40.849Z",
   "totals": {
-    "all": 400,
+    "all": 401,
     "legacy": 24,
-    "apex": 376
+    "apex": 377
   },
   "experiments": [
     {
@@ -7893,6 +7893,26 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "af27d52cde00d4de0d43242e8da85595e49419948c0796c22bed360e68f61dda"
+    },
+    {
+      "id": "2026-11-generic-user-offers",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": true
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "variationCount": 2,
+      "source": "discord"
     },
     {
       "id": "2026-11-gifting-post-purchase-modal",
