@@ -1,0 +1,47 @@
+# Version proposée de .github/workflows/news-avatars.yml (voir PR improve/avatars-messages-ci).
+# Copier ce fichier vers .github/workflows/news-avatars.yml pour l'activer.
+# Changements : utilise scripts/gen_avatars.py (nouvelle série d'avatars),
+# commite dans assets/webhook-avatars/ (source des URL raw utilisées par
+# src/lib/webhook_identity.js) et se déclenche aussi sur push pour que les
+# PNG soient committés sur la branche avant la fusion.
+
+name: Webhook Avatars
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * 0'
+  push:
+    branches: ['**']
+    paths:
+      - 'scripts/gen_avatars.py'
+      - '.github/workflows/news-avatars.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news-avatars
+  cancel-in-progress: false
+
+jobs:
+  avatars:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Generate avatars
+        run: |
+          python3 -m pip install --quiet --disable-pip-version-check cairosvg pillow
+          python3 scripts/gen_avatars.py
+
+      - name: Commit avatars
+        run: |
+          bash scripts/commit-state.sh "avatars: régénération des photos de profil des webhooks" assets/webhook-avatars
