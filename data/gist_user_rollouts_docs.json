@@ -1,11 +1,11 @@
 {
- "generatedAt": "2026-12-11T23:00:30.005Z",
+ "generatedAt": "2026-12-12T00:21:46.517Z",
  "semantics": "couverture de l'espace de buckets (gist agnonotdev) — ni une proportion d'utilisateurs, ni une mesure d'accès réel ; multi-populations = couverture projetée non pondérée",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "updatedAt": "2026-12-11T23:00:06Z",
-  "revision": "e1bc3b561d984355ed39bc711ca5d7c8625e2290"
+  "updatedAt": "2026-12-12T00:21:09Z",
+  "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274"
  },
  "stats": {
   "total": 1126,
@@ -114,18 +114,18 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 25,
+   "treatmentPct": 50,
    "projectedTreatmentPct": null,
-   "controlPct": 25,
+   "controlPct": 50,
    "notEligiblePct": 0,
-   "unassignedPct": 50,
+   "unassignedPct": 0,
    "byVariant": {
     "0": {
-     "pct": 25,
+     "pct": 50,
      "role": "control"
     },
     "1": {
-     "pct": 25,
+     "pct": 50,
      "role": "treatment"
     }
    }
