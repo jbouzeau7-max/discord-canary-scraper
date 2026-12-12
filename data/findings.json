@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-12T02-01-14-838Z_694148_rxn9rj",
-  "buildNumber": "694148",
-  "scrapedAt": "2026-12-12T02:01:14.838Z",
+  "runId": "2026-12-12T02-02-38-531Z_694149_zxjvip",
+  "buildNumber": "694149",
+  "scrapedAt": "2026-12-12T02:02:38.531Z",
   "totals": {
-    "all": 405
+    "all": 406
   },
   "experiments": [
     {
@@ -9265,6 +9265,24 @@
         },
         "1": {
           "enabled": true
+        }
+      },
+      "variationCount": 2,
+      "source": "discord"
+    },
+    {
+      "id": "2026-12-clear-fetching-offer-cache",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": null,
+      "variations": {
+        "0": {
+          "id": 0
+        },
+        "1": {
+          "id": 1
         }
       },
       "variationCount": 2,
