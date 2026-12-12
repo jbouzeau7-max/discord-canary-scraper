@@ -5818,6 +5818,29 @@
   },
   {
     "kind": "user",
+    "name": "2026-12-contextual-mention-badge-colors",
+    "defaultConfig": {
+      "enabled": false,
+      "colorUnreadBar": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "colorUnreadBar": false
+      },
+      "1": {
+        "enabled": true,
+        "colorUnreadBar": true
+      },
+      "2": {
+        "enabled": true,
+        "colorUnreadBar": true
+      }
+    },
+    "label": null
+  },
+  {
+    "kind": "user",
     "name": "2026-12-custom-typing-indicator-desktop",
     "defaultConfig": {
       "canSet": false,

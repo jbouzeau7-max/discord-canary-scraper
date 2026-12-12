@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-12T00-34-48-662Z_694084_ijkrcf",
-  "buildNumber": "694084",
-  "scrapedAt": "2026-12-12T00:34:48.662Z",
+  "runId": "2026-12-12T00-43-12-807Z_694090_ewsuby",
+  "buildNumber": "694090",
+  "scrapedAt": "2026-12-12T00:43:12.807Z",
   "totals": {
-    "all": 404
+    "all": 405
   },
   "experiments": [
     {
@@ -9288,6 +9288,33 @@
         }
       },
       "variationCount": 2,
+      "source": "discord"
+    },
+    {
+      "id": "2026-12-contextual-mention-badge-colors",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false,
+        "colorUnreadBar": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false,
+          "colorUnreadBar": false
+        },
+        "1": {
+          "enabled": true,
+          "colorUnreadBar": true
+        },
+        "2": {
+          "enabled": true,
+          "colorUnreadBar": true
+        }
+      },
+      "variationCount": 3,
       "source": "discord"
     },
     {

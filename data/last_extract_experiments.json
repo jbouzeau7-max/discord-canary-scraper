@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-12T00-34-48-662Z_694084_ijkrcf",
-  "buildNumber": "694084",
-  "updatedAt": "2026-12-12T00:34:48.662Z",
-  "count": 404,
+  "runId": "2026-12-12T00-43-12-807Z_694090_ewsuby",
+  "buildNumber": "694090",
+  "updatedAt": "2026-12-12T00:43:12.807Z",
+  "count": 405,
   "data": {
     "2021-02_staff_qc_debugging": {
       "id": "2021-02_staff_qc_debugging",
@@ -8651,6 +8651,35 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "2ea3dc4530ec4bf3b6e677ec76964e8b36b2a1ed5bfb885d89140787361ca9b9"
+    },
+    "2026-12-contextual-mention-badge-colors": {
+      "id": "2026-12-contextual-mention-badge-colors",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 3,
+      "variations": {
+        "0": {
+          "enabled": false,
+          "colorUnreadBar": false
+        },
+        "1": {
+          "enabled": true,
+          "colorUnreadBar": true
+        },
+        "2": {
+          "enabled": true,
+          "colorUnreadBar": true
+        }
+      },
+      "defaultConfig": {
+        "enabled": false,
+        "colorUnreadBar": false
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "a57da166e2f9d9aa8c385e4e626a562fef5f235500876564e45da3140a3e00fd"
     },
     "2026-12-custom-typing-indicator-desktop": {
       "id": "2026-12-custom-typing-indicator-desktop",
