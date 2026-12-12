@@ -1,29 +1,29 @@
 {
   "format": 2,
-  "scrapedAt": "2026-12-11T18:19:45.561Z",
+  "scrapedAt": "2026-12-12T09:38:43.389Z",
   "sourceRepo": "https://github.com/Wumpus-Central/discord-mobile-datamining.git",
-  "sourceCommit": "3b0b858d",
-  "sourceCommitFull": "3b0b858d55d9ac995d094119420d9f2384e9701a",
-  "sourceMessage": "359.9 (359209) runtime",
-  "build": "359.9 (359209)",
-  "experimentCount": 340,
-  "stringCount": 9986,
+  "sourceCommit": "267dd3e1",
+  "sourceCommitFull": "267dd3e1f88c1edaa196ae4c322afd6c8c0d3d12",
+  "sourceMessage": "359.11 (359211) runtime",
+  "build": "359.11 (359211)",
+  "experimentCount": 345,
+  "stringCount": 9999,
   "routeCount": 1096,
   "lastDiff": {
     "experiments": {
-      "added": 3,
-      "modified": 1,
-      "removed": 0,
+      "added": 6,
+      "modified": 0,
+      "removed": 1,
       "categoryChanged": 0
     },
     "strings": {
-      "added": 6,
-      "removed": 1
+      "added": 16,
+      "removed": 3
     },
     "routes": {
       "added": 0,
       "modified": 0,
-      "removed": 2
+      "removed": 0
     }
   },
   "notifyOk": true,
@@ -52,6 +52,7 @@
     "2026-07-nitro-acom-discounts",
     "2026-07-personal-widget",
     "2026-07-premium-group-announcement-modal",
+    "2026-07-tr-offer-1-campaign",
     "2026-08-badge-management",
     "2026-08-find-coded-links-regex",
     "2026-08-ios-objc-composed-image-cache",
@@ -701,8 +702,8 @@
       "type": "user",
       "system": "apex",
       "defaultConfig": {
-        "timeoutMs": "IconComponent",
-        "hidden": "IconComponent"
+        "timeoutMs": "JSON",
+        "hidden": "JSON"
       },
       "variations": {
         "1": {},
@@ -1478,7 +1479,7 @@
       "type": "user",
       "system": "apex",
       "defaultConfig": {
-        "keybindOverride": "fileFinishedImporting"
+        "keybindOverride": "fill"
       },
       "variations": {
         "1": {},
@@ -2802,13 +2803,6 @@
       },
       "file": "discord_app/modules/collectibles/experiments/ShopThisLookMobileExperiment.tsx",
       "source": "mobile_files"
-    },
-    {
-      "id": "2026-07-tr-offer-1-campaign",
-      "kind": "user",
-      "type": "user",
-      "system": "unknown",
-      "source": "mobile_files_ref"
     },
     {
       "id": "2026-07-vibegrations-guild",
@@ -5436,6 +5430,25 @@
       "source": "mobile_files"
     },
     {
+      "id": "2026-11-mobile-voice-message-playback-speed",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/voice_messages/experiments/MobileVoiceMessagePlaybackSpeedExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
       "id": "2026-11-nitro-mobile-refresh",
       "kind": "user",
       "type": "user",
@@ -6088,6 +6101,44 @@
       "source": "mobile_files"
     },
     {
+      "id": "2026-12-clear-fetching-offer-cache",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "variations": {
+        "0": {},
+        "1": {}
+      },
+      "file": "discord_app/modules/premium/experiments/ClearFetchingOfferCacheExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
+      "id": "2026-12-contextual-mention-badge-colors",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false,
+        "colorUnreadBar": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false,
+          "colorUnreadBar": false
+        },
+        "1": {
+          "enabled": true,
+          "colorUnreadBar": true
+        },
+        "2": {
+          "enabled": true,
+          "colorUnreadBar": true
+        }
+      },
+      "file": "discord_app/modules/mention_badge_colors/MentionBadgeColorsExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
       "id": "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
       "kind": "user",
       "type": "user",
@@ -6127,6 +6178,25 @@
         }
       },
       "file": "discord_app/modules/tabs/TabsExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
+      "id": "2026-12-family-center-subscription-parental-consent",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/parent_tools/SubscriptionParentalConsentExperiment.tsx",
       "source": "mobile_files"
     },
     {
@@ -6176,6 +6246,36 @@
         }
       },
       "file": "discord_app/modules/chat_input/experiments/MobileMarkdownPreviewExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
+      "id": "2026-12-profile-widget-read-state",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "file": "discord_app/modules/user_profile/experiments/ProfileWidgetReadStateExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
+      "id": "2026-12-quest-join-server-banner",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "showBanner": false
+      },
+      "variations": {
+        "0": {
+          "showBanner": false
+        },
+        "1": {
+          "showBanner": true
+        }
+      },
+      "file": "discord_app/modules/quests/experiments/QuestJoinServerBannerExperiment.tsx",
       "source": "mobile_files"
     },
     {
@@ -6806,7 +6906,6 @@
     "16r9jm": "Account Standing",
     "170XOL": "Archive Tier",
     "18TOiQ": "Choose a response",
-    "18ToNc": "{count, plural, one {Claim Reward to Play} other {Claim Rewards to Play}}",
     "18TrKr": "Couldn't open the conversation",
     "18Ya7L": "Allows members to create polls in these channels.",
     "18d9qr": "{newValue, plural, =0 {Removed auto hide duration} one {Changed auto hide duration to **# minute**} other {Changed auto hide duration to **# minutes**}}",
@@ -6822,6 +6921,7 @@
     "1CWknJ": "Disable Sounds",
     "1CzWUK": "Hide Stream Previews",
     "1DXFFd": "Add to server:",
+    "1DuiGd": "{count, plural, one {$[#](countHook) Member} other {$[#](countHook) Members}}",
     "1EOZqw": "Your files are too powerful!",
     "1EPySE": "You can always upload a profile picture later within Settings.",
     "1ESycm": "No one's around to play with Wumpus.",
@@ -7348,6 +7448,7 @@
     "4pEwXL": "Give your favorite communities a boost and unlock awesome perks.",
     "4pO/TY": "Allows members to edit and cancel events in this channel.",
     "4piC24": "Micronesia",
+    "4q108g": "$[{count, number}](countHook) Online",
     "4q1Elf": "Mark as not sensitive",
     "4qMI6A": "Enter the 6 digit code we sent to your phone.",
     "4qhAjx": "Double tap to react to messages",
@@ -7719,7 +7820,6 @@
     "792QKT": "Moderate {nick}",
     "79o/iq": "Let us know which game this is supposed to be",
     "79qal8": "Automatically convert emoticons in your messages to emoji",
-    "7AVpta": "Add Clips Showcase Widget",
     "7AWk50": "Video Call",
     "7BFCRR": "Custom color, {color}",
     "7CHjmc": "Allows members to speak in voice channels by simply talking. If this permission is disabled, members are required to use Push-to-talk. Good for controlling background noise or noisy members.",
@@ -8304,6 +8404,7 @@
     "B1qgZn": "There are no gifts.",
     "B1ubHx": "Copy Sticker Image Link",
     "B25MUf": "The badge has been added to your profile.",
+    "B2FrZ9": "Reward Claimed",
     "B2T1HD": "Verify with a backup code",
     "B2Uvme": "Add another answer",
     "B2panI": "Threads",
@@ -8511,6 +8612,7 @@
     "CL5mWi": "Emoji is not available. Head to Settings to set another default.",
     "CLMt8J": "No User Reviews",
     "CLWKNs": "Couches",
+    "CLq3uY": "Join the server",
     "CLuzw5": "{emojiName}{reactions, plural, one {, # reaction} other {, # reactions}}, press to remove your reaction",
     "CM8n1w": "$[**{user}**](userHook) updated a Soundboard sound",
     "CMKzQx": "Mention someone",
@@ -9155,6 +9257,7 @@
     "GOXqks": "All Commands",
     "GOaaFb": "Fitness",
     "GOmEb8": "Time",
+    "GP4/M7": "We automatically check for server joins, but no one's perfect. Status can take a few minutes to reflect.",
     "GP7JLE": "Careful — you have unsaved changes!",
     "GPfy3L": "Username is required.",
     "GPg6JM": "Resolved: Other",
@@ -9422,6 +9525,7 @@
     "I0tmru": "Accent color, selected: {colorHex}",
     "I0v0Qv": "Start",
     "I1E8p6": "{years, number}y",
+    "I1oAQ8": "Server joined?",
     "I22zuX": "This feature is not supported on this device.",
     "I27WXW": "Your access to Quests has been temporarily suspended due to activity that violates our policies.",
     "I288Zx": "Search Actions",
@@ -9533,6 +9637,7 @@
     "IlF6IY": "**{installedApplicationName}** has been authorized and added to **{guildName}**.",
     "IlJ/HV": "Your subscription is **on hold**. Please update your payment info or your subscription will end on {endDate, date, medium}.",
     "IlLT7e": "Animate on interaction",
+    "IlqtL9": "You're a member",
     "ImAOh5": "name@school.edu",
     "ImCQko": "Changed channel settings",
     "ImMhq+": "Connect your {serviceName} Account",
@@ -9949,6 +10054,7 @@
     "LfEwvz": "Enabled",
     "Lfs4r+": "Changed the name from **{oldValue}** to **{newValue}**",
     "LgALpp": "Great for larger community audio events.",
+    "LgCPMt": "Change playback speed. Current speed is {playbackRate}x",
     "LgHbnL": "Enjoy An Upgraded Discord",
     "LgwhuN": "Failed to follow the channel, please try again.",
     "Lh5vTW": "When you are ready to authenticate, press the button below.",
@@ -10204,6 +10310,7 @@
     "NN79E9": "Hide This",
     "NNHVlv": "Type your answer",
     "NNqncc": "What do subscribers get?",
+    "NO0i5i": "Check Status",
     "NOOm1Z": "All Members",
     "NP1yHG": "Edit Post",
     "NP5dCZ": "{count, plural, one {**{value}** Follower} other {**{value}** Followers}}",
@@ -10543,6 +10650,7 @@
     "PMozzN": "Styles",
     "PMsfcH": "Direct Messages and Friend Requests",
     "PMsq/b": "Send Friend Request",
+    "PNVeh1": "We couldn’t check your status. Please try again.",
     "PNbhxs": "Canada",
     "PNqxNe": "Platforms",
     "POFwen": "Bermuda",
@@ -13646,6 +13754,7 @@
     "j+KPkX": "Verify your account before claiming this gift.",
     "j+d6RN": "Your Activity",
     "j+wlhy": "This is what you have",
+    "j0PnmZ": "{name} Icon",
     "j0TXTX": "Badges are pretty neat!",
     "j0dyAG": "Be who you want and use a different avatar, banner, bio in each of your servers, upgrade your profile, and more with Discord Nitro!",
     "j29zCr": "You cannot launch Activities in this channel.",
@@ -13730,6 +13839,7 @@
     "jYnGPG": "Invite",
     "jZcIid": "Use text-to-speech to read the message to all members currently viewing the channel.",
     "jZeaoW": "$[**{user}**](userHook) moved {count, plural, =1 {**a role**} other {**# roles**}}",
+    "jZljlZ": "Checking status…",
     "ja3kGS": "$[**{user}**](userHook) updated an invite $[**{target}**](targetHook)",
     "jaNpQH": "Do Not Disturb",
     "jb6ad9": "Unable to share.",
@@ -14588,6 +14698,7 @@
     "pIQ3h4": "Uh oh! Something went wrong while updating this spam message. Please wait a moment and try again.",
     "pIam91": "Spend your Orbs",
     "pIn7Af": "{size, number}MB",
+    "pIsD81": "You’ve checked too many times. Please try again later.",
     "pIuQI6": "Post",
     "pJ+P+h": "Roblox",
     "pJQVnr": "Username",
@@ -14639,6 +14750,7 @@
     "pfChQr": "Loading",
     "pfEgBm": "Allows members to mark or unmark messages as official.",
     "pfLnza": "This application does not have a bot in this server.",
+    "pfadrC": "Couldn't check status",
     "pfjsB5": "Allow someone to add you if they have your phone number saved in their phone contacts. (Email coming soon!)",
     "pflV7z": "Message could not be sent",
     "pgCZRP": "Want to start a new group?",
@@ -15543,6 +15655,7 @@
     "vKUFek": "What a nice addition to your server. Lookin' real dapper in here.",
     "vKYZzc": "Select a time",
     "vKZT5t": "Toggle full screen",
+    "vKzde0": "Join the {serverName} Server",
     "vLz3Zs": "Pick Your Plan",
     "vMJhvG": "[{username}]({usernameOnClick}) ended **{topic}**",
     "vMiCaQ": "Search members",
@@ -15566,6 +15679,7 @@
     "vY91C9": "What do you want to do in this community?",
     "vY9GgG": "Why?",
     "vYocDz": "What're you looking for?",
+    "vYpV58": "Close join server quest details",
     "vYyEnv": "Try another search",
     "vZaMem": "{hours}h Marathon",
     "vZaScH": "This sticker is from a server that is either invite-only or unavailable.",
@@ -16195,7 +16309,6 @@
     "zWzaCv": "Roguelike",
     "zY4v1B": "Sent a sticker: {stickerName}",
     "zY5PPb": "Up your emoji game",
-    "zY8Ghg": "Clips Showcase",
     "zYOk0f": "Yes, remove this key",
     "zYb2da": "$[**{user}**](userHook) reset an event recurrence for $[**{target}**](targetHook) at **{subtarget}**",
     "zYx3Y6": "You have custom emoji, bigger uploads, and more",
