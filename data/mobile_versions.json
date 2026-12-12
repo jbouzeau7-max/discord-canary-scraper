@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-12T09:31:43.128Z",
+  "scrapedAt": "2026-12-12T09:38:25.127Z",
   "channels": [
     {
       "platform": "ios",
@@ -44,10 +44,8 @@
       "source": "store",
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
-      "checkedAt": "2026-12-12T09:24:50.573Z",
-      "artwork": null,
-      "stale": true,
-      "staleReason": "Version régressée ignorée (357.13)"
+      "checkedAt": "2026-12-12T09:38:25.127Z",
+      "artwork": null
     },
     {
       "platform": "android",
@@ -60,13 +58,13 @@
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
       "note": "Track-labeled on apkmirror",
-      "checkedAt": "2026-12-12T09:31:43.128Z",
+      "checkedAt": "2026-12-12T09:38:25.127Z",
       "artwork": null
     },
     {
       "platform": "android",
       "channel": "alpha",
-      "version": "359.9",
+      "version": "359.11",
       "build": null,
       "commit": null,
       "releaseName": null,
@@ -74,7 +72,7 @@
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
       "note": "Track-labeled on datamining_commits",
-      "checkedAt": "2026-12-12T09:31:43.128Z",
+      "checkedAt": "2026-12-12T09:38:25.127Z",
       "artwork": null
     }
   ],
@@ -235,6 +233,7 @@
     "androidTrackVersions": {
       "beta": [],
       "alpha": [
+        "359.11",
         "359.9",
         "359.8",
         "359.6",
@@ -283,13 +282,19 @@
         "352.7",
         "352.6",
         "352.5",
-        "352.4",
-        "352.3"
+        "352.4"
       ]
     },
     "discordMinVersion": "388"
   },
   "history": [
+    {
+      "at": "2026-12-12T09:38:25.127Z",
+      "key": "android/alpha",
+      "from": "359.9",
+      "to": "359.11",
+      "build": null
+    },
     {
       "at": "2026-12-11T18:19:27.171Z",
       "key": "android/alpha",
@@ -557,7 +562,7 @@
       "build": "35301100485321"
     }
   ],
-  "previousScrapedAt": "2026-12-12T09:24:50.573Z",
+  "previousScrapedAt": "2026-12-12T09:31:43.128Z",
   "notifiedFingerprints": [
     "android|stable|353.11|35301100485321",
     "android|alpha|355.5",
@@ -595,13 +600,22 @@
     "android|alpha|359.6",
     "android|stable|357.13",
     "android|alpha|359.8",
+    "android|alpha|359.9",
     "ios|stable|356.0",
     "ios|beta|355.0",
     "android|stable|357.17",
     "android|beta|355.6",
-    "android|alpha|359.9"
+    "android|alpha|359.11"
   ],
-  "changes": [],
+  "changes": [
+    {
+      "type": "updated",
+      "key": "android/alpha",
+      "from": "359.9",
+      "to": "359.11",
+      "build": null
+    }
+  ],
   "paused": false,
   "notifyOk": true
 }
