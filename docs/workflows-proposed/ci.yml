@@ -1,0 +1,98 @@
+# Version proposée de .github/workflows/ci.yml (voir PR improve/avatars-messages-ci).
+# Copier ce fichier vers .github/workflows/ci.yml pour l'activer.
+# Changement : le job de tests génère les avatars webhooks avant npm test
+# (les tests vérifient les PNG locaux quand ils existent).
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'test/**'
+      - 'docs/**/*.js'
+      - 'scripts/**'
+      - 'cogs/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'eslint.config.js'
+      - '.github/workflows/**'
+      - '.github/actions/**'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['20', '22']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Generate webhook avatars (fixtures des tests)
+        run: |
+          python3 -m pip install --quiet --disable-pip-version-check cairosvg pillow
+          python3 scripts/gen_avatars.py
+
+      - name: Syntax check
+        run: npm run check
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+  workflows:
+    name: Lint workflows
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+      - name: actionlint
+        run: |
+          bash <(curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.7/scripts/download-actionlint.bash) 1.7.7
+          ./actionlint -color
+
+  python:
+    name: Python scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Compile
+        run: |
+          python -m py_compile scripts/*.py
+          if ls cogs/*.py >/dev/null 2>&1; then
+            python -m py_compile cogs/*.py
+          fi
+      - name: Python regression tests
+        run: python -m unittest discover -s test -p 'test_*.py'
