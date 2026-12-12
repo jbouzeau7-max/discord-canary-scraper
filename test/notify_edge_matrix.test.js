@@ -152,7 +152,7 @@ addCase(cases, 'timestamp explicite est reproduit tel quel', () => {
   assert.equal(sectionEmbeds(['x'], 1020)[0].timestamp, TS);
 });
 addCase(cases, 'footer contient build et timestamp Discord', () => {
-  assert.equal(sectionEmbeds(['x'], 1020)[0].footer.text, 'Canary 42 · <t:1767323045:f>');
+  assert.equal(sectionEmbeds(['x'], 1020)[0].footer.text, 'Canary 42 · <t:1767323045:f> · <t:1767323045:R>');
 });
 addCase(cases, 'timestamp invalide est omis du texte de footer', () => {
   const { sectionEmbeds: render } = fresh();
@@ -204,10 +204,10 @@ addCase(cases, 'seuil 1900 impose un field par embed', () => {
   const e = sectionEmbeds(Array.from({ length: 6 }, (_, i) => String(i) + 'r'.repeat(950)), 1900);
   assert.ok(e.every((x) => x.fields.length === 1));
 });
-addCase(cases, 'suite possède un numéro de partie incrémenté', () => {
+addCase(cases, 'suite possède un numéro de partie incrémenté et le total', () => {
   const e = sectionEmbeds(Array.from({ length: 7 }, (_, i) => 'r'.repeat(189) + i), 200);
   assert.ok(e.length >= 2);
-  assert.equal(e[1].title, 'Routes · Build 42 · suite 2');
+  assert.equal(e[1].title, 'Routes · Build 42 · suite 2/2');
 });
 addCase(cases, 'footer est absent de la première partie non finale', () => {
   const e = sectionEmbeds(Array.from({ length: 7 }, (_, i) => 'r'.repeat(189) + i), 200);
@@ -215,7 +215,7 @@ addCase(cases, 'footer est absent de la première partie non finale', () => {
 });
 addCase(cases, 'footer est présent sur la dernière partie', () => {
   const e = sectionEmbeds(Array.from({ length: 7 }, (_, i) => 'r'.repeat(189) + i), 200);
-  assert.equal(e[e.length - 1].footer.text, 'Canary 42 · <t:1767323045:f>');
+  assert.equal(e[e.length - 1].footer.text, 'Canary 42 · <t:1767323045:f> · <t:1767323045:R>');
 });
 addCase(cases, 'parties ultérieures gardent la couleur de la section', () => {
   const e = sectionEmbeds(Array.from({ length: 7 }, (_, i) => 'r'.repeat(189) + i), 200, { color: 123 });

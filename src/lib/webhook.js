@@ -383,14 +383,31 @@ function collectText(comp, out) {
   return out;
 }
 
-/** Découpe en messages « content » (≤ 2000) sans casser les blocs de code. */
+/** Découpe en messages « content » (≤ 2000) sans casser les blocs de code.
+ * La langue du bloc resté ouvert (```js, ```diff…) est conservée à la
+ * réouverture — avant : toujours réouvert en ```diff, ce qui recoloriait
+ * faussement la suite d'un bloc de code non-diff. */
 function plainChunks(text, max = 1900) {
   const out = [];
-  let open = false; // bloc ``` resté ouvert à la fin du morceau précédent
+  let inside = false; // un bloc ``` est-il ouvert à la fin du morceau précédent ?
+  let openTag = ''; // langue du bloc actuellement ouvert
   for (let part of chunkText(text, max - 16)) {
-    if (open) part = '```diff\n' + part;
-    open = (part.match(/```/g) || []).length % 2 === 1;
-    if (open) part = part.replace(/\s+$/, '') + '\n```';
+    // Bascule fence par fence sur le morceau brut : ouverture (avec langue)
+    // ou fermeture ; une balise de fermeture ne porte jamais de langue utile.
+    const entryInside = inside;
+    const entryTag = openTag;
+    for (const m of String(part).matchAll(/```(\S*)/g)) {
+      if (!inside) {
+        inside = true;
+        openTag = m[1] || '';
+      } else {
+        inside = false;
+      }
+    }
+    // Le morceau commence dans un bloc porté du morceau précédent :
+    // le rouvrir avec SA langue, puis le refermer si le bloc déborde encore.
+    if (entryInside) part = '```' + entryTag + '\n' + part;
+    if (inside) part = part.replace(/\s+$/, '') + '\n```';
     if (part.trim()) out.push(part);
   }
   return out;

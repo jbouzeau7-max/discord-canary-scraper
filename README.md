@@ -11,10 +11,10 @@ npm ci
 node src/index.js
 ```
 
-Variables d’environnement utiles :
+Variables d'environnement utiles :
 
 - `WEBHOOK_URL` / `DISCORD_WEBHOOK_URL` — notifications Discord
-- Aucune authentification par compte Discord n’est utilisée ; seules les sources publiques et les webhooks configurés sont employés.
+- Aucune authentification par compte Discord n'est utilisée ; seules les sources publiques et les webhooks configurés sont employés.
 - `NEWS_WEBHOOK_URL`, `SHOP_WEBHOOK_URL`, `QUEST_WEBHOOK_URL`, etc.
 
 ## Scripts npm
@@ -40,6 +40,7 @@ Variables d’environnement utiles :
 - `src/lib/download.js` — téléchargement robuste
 - `src/lib/extract.js` — expériences / routes / strings
 - `src/lib/notify.js` + `webhook*.js` — notifications Discord
+- `assets/webhook-avatars/` — photos de profil des webhooks (une image par système, servies via raw.githubusercontent ; régénérées par `scripts/gen_avatars.py` et le workflow « Webhook Avatars »)
 - `src/lib/state.js` / `atomic.js` — persistance
 - `scripts/` — triggers Python, commit-state, utilitaires
 - `src/discord_status.js` — incidents Discord en quasi temps réel (discordstatus.com)
@@ -81,7 +82,7 @@ Deux façons de récupérer les betas aujourd'hui :
 ## Données
 
 - `data/` — état (build, experiments, strings, routes…)
-- `assets/` — JS/CSS téléchargés (non versionnés)
+- `assets/` — JS/CSS téléchargés (non versionnés) et photos de profil des webhooks (`assets/webhook-avatars/`, versionnées)
 - `builds/` — archives par build
 - `chunks/` / `css/` — publication plate
 

@@ -400,13 +400,16 @@ function codeBlock(lines) {
 
 function discordTime(ts) {
   const t = Date.parse(ts);
-  return Number.isFinite(t) ? `<t:${Math.floor(t / 1000)}:f>` : '';
+  return Number.isFinite(t) ? Math.floor(t / 1000) : NaN;
 }
 
 function footerText(bn, ts, footerLabel = 'Canary') {
-  const when = discordTime(ts);
+  const s = discordTime(ts);
   const lbl = footerLabel || 'Canary';
-  return when ? `${lbl} ${bn} · ${when}` : `${lbl} ${bn}`;
+  if (!Number.isFinite(s)) return `${lbl} ${bn}`;
+  // Double timestamp Discord : <t:f> = date locale du lecteur, <t:R> = relatif
+  // (« il y a 2 minutes ») — même présentation que le module mobile.
+  return `${lbl} ${bn} · <t:${s}:f> · <t:${s}:R>`;
 }
 
 /** Construit les embeds d'une section (pur : ni envoi, ni dedupe). */
@@ -442,18 +445,20 @@ function sectionEmbeds(sec, { title, bn, ts, maxFieldChars, footerLabel }) {
   // Grande section : la liste complète en blocs « diff » colorés.
   const chunks = chunkLines(safe, fieldMax - FENCE_LEN).map((c) => codeBlock([c]));
   const firstCount = perEmbed;
+  // Pagination visible dès le titre : « suite 2/5 » au lieu d’un simple
+  // « suite 2 » (on sait combien de messages restent à lire).
+  const totalParts = 1 + Math.max(0, Math.ceil((chunks.length - firstCount) / perEmbed));
   // Champs de suite sans nom : pas de ligne « … (2) » inutile entre les blocs
   const firstFields = chunks.slice(0, firstCount).map((c, i) => ({
     name: i === 0 ? sec.label : '',
     value: c,
     inline: false,
   }));
-  const lastIdx = Math.ceil((chunks.length - firstCount) / perEmbed);
   embeds.push({
     title: head,
     fields: firstFields,
     color: sec.color,
-    ...(lastIdx > 0 ? {} : { footer }),
+    ...(totalParts <= 1 ? { footer } : {}),
     timestamp: ts,
   });
   let offset = firstCount;
@@ -462,7 +467,7 @@ function sectionEmbeds(sec, { title, bn, ts, maxFieldChars, footerLabel }) {
     const slice = chunks.slice(offset, offset + perEmbed);
     const isLast = offset + perEmbed >= chunks.length;
     embeds.push({
-      title: `${title} · Build ${bn} · suite ${part}`,
+      title: `${title} · Build ${bn} · suite ${part}/${totalParts}`,
       fields: slice.map((c) => ({ name: '', value: c, inline: false })),
       color: sec.color,
       ...(isLast ? { footer } : {}),
