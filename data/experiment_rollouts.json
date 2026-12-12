@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T00:43:15.595Z",
+  "fetchedAt": "2026-12-12T00:50:08.631Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -4212,6 +4212,16 @@
       "note": "No rollout data found in the Discord API."
     },
     {
+      "id": "2026-12-contextual-mention-badge-colors",
+      "hash": 4061630322,
+      "type": "user",
+      "title": "2026-12-contextual-mention-badge-colors",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-12-custom-typing-indicator-desktop",
       "hash": 742991292,
       "type": "user",
@@ -4383,11 +4393,11 @@
     }
   ],
   "summary": {
-    "total": 408,
+    "total": 409,
     "guild": 40,
-    "user": 368,
+    "user": 369,
     "withPercentage": 8,
-    "withoutPercentage": 400,
+    "withoutPercentage": 401,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
