@@ -49,12 +49,10 @@ test('chaque identité a un badge public distinct et adapté à son domaine', ()
     assert.equal(identity.avatar_url, avatar);
     assert.match(
       avatar,
-      /^(?:https:\/\/files\.manuscdn\.com\/user_upload_by_module\/session_file\/.+\.png|https:\/\/raw\.githubusercontent\.com\/jbouzeau7-max\/discord-canary-scraper\/main\/media\/news-[a-z]+\.png)$/,
+      /^https:\/\/raw\.githubusercontent\.com\/jbouzeau7-max\/discord-canary-scraper\/main\/assets\/webhook-avatars\/[A-Za-z0-9]+\.png$/,
       key,
     );
-    const imagePath = /^https:\/\/raw\.githubusercontent\.com\//.test(avatar)
-      ? path.join(__dirname, '..', 'media', path.basename(new URL(avatar).pathname))
-      : path.join(__dirname, '..', 'assets', 'webhook-avatars', `${key}.png`);
+    const imagePath = path.join(__dirname, '..', 'assets', 'webhook-avatars', `${key}.png`);
     const image = fs.readFileSync(imagePath);
     assert.deepEqual([...image.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
     assert.ok(identity.username.length <= 80);
