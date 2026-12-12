@@ -34,8 +34,13 @@ const DEFAULT_UA =
 
 /** Default bot name shown on Discord webhook messages. */
 const DEFAULT_BOT_NAME = process.env.ORBIT_BOT_NAME || 'Datamining';
-const DEFAULT_WEBHOOK_ICON_URL =
-  'https://files.manuscdn.com/user_upload_by_module/session_file/310519664084355346/PUTusJUIuYaqrqNA.png';
+// Avatars hébergés dans le dépôt (assets/webhook-avatars/, servis par
+// raw.githubusercontent) : plus de dépendance à files.manuscdn.com dont les
+// fichiers de session peuvent expirer → avatars de webhook cassés.
+const AVATAR_BASE =
+  'https://raw.githubusercontent.com/jbouzeau7-max/discord-canary-scraper/main/assets/webhook-avatars';
+/** Default webhook icon URL (icône « experiments »). */
+const DEFAULT_WEBHOOK_ICON_URL = `${AVATAR_BASE}/experiments.png`;
 /** Default avatar URL for webhook messages. */
 const DEFAULT_AVATAR_URL =
   process.env.ORBIT_AVATAR_URL ||
@@ -43,7 +48,7 @@ const DEFAULT_AVATAR_URL =
 /** Default avatar for mobile/blog/quest scripts. */
 const DEFAULT_MOBILE_AVATAR =
   process.env.ORBIT_BOT_AVATAR ||
-  'https://files.manuscdn.com/user_upload_by_module/session_file/310519664084355346/XfXzRBihOPeGILmf.png';
+  `${AVATAR_BASE}/mobile.png`;
 
 /**
  * Promise-based sleep.
