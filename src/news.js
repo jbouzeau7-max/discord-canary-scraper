@@ -62,28 +62,28 @@ const SIMILAR_THRESHOLD = 0.6;
 const FUTURE_SLACK_MS = 2 * 3600 * 1000;
 
 const CATEGORY = {
-  monde: { label: 'Monde', color: 0x5865f2, identity: 'newsMonde' },
-  europe: { label: 'Europe', color: 0x3b82f6, identity: 'newsEurope' },
-  ameriques: { label: 'Amériques', color: 0xf59e0b, identity: 'newsAmeriques' },
-  asie: { label: 'Asie & Océanie', color: 0x14b8a6, identity: 'newsAsie' },
-  afrique: { label: 'Afrique', color: 0xf97316, identity: 'newsAfrique' },
-  moyenorient: { label: 'Moyen-Orient', color: 0xeab308, identity: 'newsMoyenorient' },
-  social: { label: 'Réseaux sociaux', color: 0xeb459e, identity: 'newsSocial' },
-  foot: { label: 'Football', color: 0x57f287, identity: 'newsFoot' },
-  tech: { label: 'iPhone & Android', color: 0x3498db, identity: 'newsTech' },
-  spotify: { label: 'Spotify', color: 0x1db954, identity: 'newsSpotify' },
-  gaming: { label: 'Jeux vidéo', color: 0xa855f7, identity: 'newsGaming' },
-  cinema: { label: 'Cinéma & séries', color: 0xef4444, identity: 'newsCinema' },
-  f1: { label: 'Formule 1', color: 0xff3c14, identity: 'newsF1' },
-  basket: { label: 'Basket & NBA', color: 0xfb923c, identity: 'newsBasket' },
-  science: { label: 'Science & espace', color: 0x22d3ee, identity: 'newsScience' },
-  crypto: { label: 'Crypto', color: 0xfacc15, identity: 'newsCrypto' },
-  rap: { label: 'Rap & musique', color: 0xec4899, identity: 'newsRap' },
-  ia: { label: 'Intelligence artificielle', color: 0x6366f1, identity: 'newsIa' },
-  anime: { label: 'Anime & manga', color: 0xf472b6, identity: 'newsAnime' },
-  tennis: { label: 'Tennis', color: 0xbef264, identity: 'newsTennis' },
-  mma: { label: 'MMA & boxe', color: 0xdc2626, identity: 'newsMma' },
-  auto: { label: 'Auto', color: 0x94a3b8, identity: 'newsAuto' },
+  monde: { label: 'Monde', emoji: '🌐', color: 0x5865f2, identity: 'newsMonde' },
+  europe: { label: 'Europe', emoji: '🇪🇺', color: 0x3b82f6, identity: 'newsEurope' },
+  ameriques: { label: 'Amériques', emoji: '🌎', color: 0xf59e0b, identity: 'newsAmeriques' },
+  asie: { label: 'Asie & Océanie', emoji: '🌏', color: 0x14b8a6, identity: 'newsAsie' },
+  afrique: { label: 'Afrique', emoji: '🌍', color: 0xf97316, identity: 'newsAfrique' },
+  moyenorient: { label: 'Moyen-Orient', emoji: '🕌', color: 0xeab308, identity: 'newsMoyenorient' },
+  social: { label: 'Réseaux sociaux', emoji: '💬', color: 0xeb459e, identity: 'newsSocial' },
+  foot: { label: 'Football', emoji: '⚽', color: 0x57f287, identity: 'newsFoot' },
+  tech: { label: 'iPhone & Android', emoji: '📱', color: 0x3498db, identity: 'newsTech' },
+  spotify: { label: 'Spotify', emoji: '🎧', color: 0x1db954, identity: 'newsSpotify' },
+  gaming: { label: 'Jeux vidéo', emoji: '🎮', color: 0xa855f7, identity: 'newsGaming' },
+  cinema: { label: 'Cinéma & séries', emoji: '🎬', color: 0xef4444, identity: 'newsCinema' },
+  f1: { label: 'Formule 1', emoji: '🏎️', color: 0xff3c14, identity: 'newsF1' },
+  basket: { label: 'Basket & NBA', emoji: '🏀', color: 0xfb923c, identity: 'newsBasket' },
+  science: { label: 'Science & espace', emoji: '🚀', color: 0x22d3ee, identity: 'newsScience' },
+  crypto: { label: 'Crypto', emoji: '🪙', color: 0xfacc15, identity: 'newsCrypto' },
+  rap: { label: 'Rap & musique', emoji: '🎤', color: 0xec4899, identity: 'newsRap' },
+  ia: { label: 'Intelligence artificielle', emoji: '🤖', color: 0x6366f1, identity: 'newsIa' },
+  anime: { label: 'Anime & manga', emoji: '🌸', color: 0xf472b6, identity: 'newsAnime' },
+  tennis: { label: 'Tennis', emoji: '🎾', color: 0xbef264, identity: 'newsTennis' },
+  mma: { label: 'MMA & boxe', emoji: '🥊', color: 0xdc2626, identity: 'newsMma' },
+  auto: { label: 'Auto', emoji: '🚗', color: 0x94a3b8, identity: 'newsAuto' },
 };
 
 // Filtre optionnel : NEWS_CATEGORIES=foot,tech,gaming (vide = toutes)
@@ -387,12 +387,8 @@ function cleanDesc(desc, title, sourceTag) {
       if (!d || d.toLowerCase() === String(sourceTag || '').toLowerCase()) return '';
     }
   } else if (nd && nt && (nd === nt || nt.startsWith(nd + ' '))) return '';
-  if (d.length > 280) {
-    const cut = d.slice(0, 280);
-    const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
-    d = end > 120 ? cut.slice(0, end + 1) : cut.replace(/\s+\S*$/, '') + '…';
-  }
-  return d;
+  // Même règle que le rendu : phrases complètes, jamais coupées au milieu.
+  return summarize(d, 280);
 }
 
 function buildItem(raw, src, now) {
@@ -571,7 +567,7 @@ const MAX_ALT = 1000;
 const MAX_BUTTON_URL = 512;
 const MAX_MEDIA_URL = 2048;
 
-const FALLBACK_CATEGORY = { label: 'Actu', color: 0x5865f2, identity: 'newsMonde' };
+const FALLBACK_CATEGORY = { label: 'Actu', emoji: '📰', color: 0x5865f2, identity: 'newsMonde' };
 
 function categoryOf(cat) {
   return Object.prototype.hasOwnProperty.call(CATEGORY, cat) ? CATEGORY[cat] : FALLBACK_CATEGORY;
@@ -597,14 +593,52 @@ function clampText(text, max, ellipsis = '…') {
   return cut + ellipsis;
 }
 
-/** Résumé : coupe à la fin de phrase si possible, sinon au mot, avec « … ». */
+// Abréviations suivies d'un point qui ne terminent PAS une phrase
+// (ancrées au début d'un mot : « system. » ou « forum. » restent des fins).
+const ABBREV_RE = /(?:^|[^\p{L}\p{Nd}])(?:etc|vs|art|fig|vol|éd|inc|ltd|corp|co|dr|mr|mrs|ms|st|ste|pr|mm|mme|mlle|no|janv|févr|avr|juil|sept|oct|nov|déc|jan|feb|mar|apr|may|jun|jul|aug|sep|dec)$/iu;
+
+/** Vrai si le caractère en position i termine réellement une phrase. */
+function isSentenceEnd(s, i) {
+  const ch = s[i];
+  if (ch !== '.' && ch !== '!' && ch !== '?' && ch !== '…' && ch !== '»') return false;
+  const next = s[i + 1];
+  if (next && !/[\s«"“'(\[]/.test(next)) return false; // « 3.5 », « exemple.org »
+  if (ch === '.') {
+    const before = s.slice(Math.max(0, i - 16), i);
+    // Initiale seule « J. Dupont » — mais pas un acronyme « UEFA. »
+    if (/(?:^|[^\p{L}\p{Nd}])\p{Lu}$/u.test(before)) return false;
+    if (ABBREV_RE.test(before)) return false; // « M. », « Dr. », « etc. »
+  }
+  return true;
+}
+
+/** Découpe en phrases complètes ; le dernier fragment sans ponctuation est gardé. */
+function splitSentences(s) {
+  const out = [];
+  let start = 0;
+  for (let i = 0; i < s.length; i++) {
+    if (!isSentenceEnd(s, i)) continue;
+    out.push(s.slice(start, i + 1));
+    start = i + 1;
+  }
+  if (start < s.length) out.push(s.slice(start));
+  return out.map((t) => t.trim()).filter(Boolean);
+}
+
+/**
+ * Résumé : n'assemble QUE des phrases complètes (jamais coupées au milieu).
+ * Si même la première phrase dépasse la limite, repli au mot avec « … ».
+ */
 function summarize(text, max = MAX_SUMMARY) {
   const s = collapseSpace(text);
   if (s.length <= max) return s;
-  const window = s.slice(0, max + 1);
-  const at = Math.max(window.lastIndexOf('. '), window.lastIndexOf('! '), window.lastIndexOf('? '));
-  if (at >= Math.floor(max / 3)) return window.slice(0, at + 1);
-  return clampText(s, max);
+  let out = '';
+  for (const sentence of splitSentences(s)) {
+    const candidate = out ? out + ' ' + sentence : sentence;
+    if (candidate.length > max) break;
+    out = candidate;
+  }
+  return out || clampText(s, max);
 }
 
 /** Échappe le Markdown : caractères inline + marqueurs en début de ligne. */
@@ -655,6 +689,14 @@ function quoteBlock(text) {
     .join('\n');
 }
 
+/** Recherche Google News sur le titre : voir la couverture des autres médias. */
+function otherSourcesUrl(title) {
+  const t = collapseSpace(title);
+  if (!t || t === 'Actualité') return null;
+  const url = 'https://news.google.com/search?q=' + encodeURIComponent(t) + '&hl=fr&gl=FR&ceid=FR:fr';
+  return url.length <= MAX_BUTTON_URL ? url : null;
+}
+
 function formatAlsoBy(alsoBy) {
   if (!Array.isArray(alsoBy)) return [];
   const out = [];
@@ -684,8 +726,8 @@ function buildComponents(it, options = {}) {
 
   const inner = [];
 
-  const eyebrow = [cat.label.toUpperCase()];
-  if (item.breaking) eyebrow.unshift('URGENT');
+  const eyebrow = [cat.emoji + ' ' + cat.label.toUpperCase()];
+  if (item.breaking) eyebrow.unshift('🚨 URGENT');
   if (publisher) eyebrow.push(escapeMd(clampText(publisher, 80)));
   inner.push(textDisplay('-# ' + eyebrow.join(' · ')));
 
@@ -704,15 +746,18 @@ function buildComponents(it, options = {}) {
   }
 
   const meta = [];
-  if (Number.isFinite(item.date)) meta.push('<t:' + Math.floor(item.date / 1000) + ':R>');
-  if (sourceName && sourceName !== publisher) meta.push('via ' + escapeMd(clampText(sourceName, 60)));
+  if (Number.isFinite(item.date)) meta.push('🕒 <t:' + Math.floor(item.date / 1000) + ':R>');
+  if (sourceName && sourceName !== publisher) meta.push('📡 via ' + escapeMd(clampText(sourceName, 60)));
   const also = formatAlsoBy(item.alsoBy);
-  if (also.length) meta.push('aussi : ' + also.map((n) => escapeMd(n)).join(', '));
+  if (also.length) meta.push('📰 aussi : ' + also.map((n) => escapeMd(n)).join(', '));
   if (meta.length) inner.push(textDisplay('-# ' + meta.join(' · ')));
 
   const cards = [container(inner, item.breaking ? 0xed4245 : cat.color)];
   if (url && url.length <= MAX_BUTTON_URL) {
-    cards.push({ type: 1, components: [linkButton("Lire l'article", url)] });
+    const row = [linkButton('📰 Lire l\'article', url)];
+    const others = otherSourcesUrl(title);
+    if (others) row.push(linkButton('🌐 Autres sources', others));
+    cards.push({ type: 1, components: row });
   }
   return cards;
 }
@@ -847,6 +892,8 @@ module.exports = {
   buildItem,
   buildComponents,
   cleanDesc,
+  summarize,
+  splitSentences,
   dedupeSimilar,
   similarity,
   fetchAll,
