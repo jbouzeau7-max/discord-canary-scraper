@@ -32,7 +32,10 @@ test('lien long : le titre reste cliquable sans bouton à destination tronquée'
   const item = buildItem({ ...raw, link: 'https://example.org/' + 'a'.repeat(600) }, src, now);
   const components = buildComponents(item);
   assert.ok(components[0].components.some(c => c.content?.includes(item.url)));
-  assert.ok(!components.flatMap(c => c.components).some(c => c.style === 5 && c.url !== item.url));
+  // Aucun bouton « article » à destination tronquée ; la seule autre
+  // destination autorisée est la recherche « Autres sources ».
+  const others = /^https:\/\/news\.google\.com\/search\?q=/;
+  assert.ok(!components.flatMap(c => c.components).some(c => c.style === 5 && c.url !== item.url && !others.test(c.url)));
   for (const length of [512, 513]) {
     const url = 'https://example.org/'.padEnd(length, 'a');
     assert.equal(buildComponents({ ...item, url }).length, length === 512 ? 2 : 1);
