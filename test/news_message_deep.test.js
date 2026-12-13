@@ -92,14 +92,14 @@ test('bandeau : catégorie + éditeur, sans doublon quand éditeur = source', ()
 });
 
 test('titre : lien cliquable, markdown échappé, parenthèses encodées', () => {
-  const it = item({ title: 'iOS 27 *beta* [2] _test_ `code`', url: 'https://x/a_(b)' });
+  const it = item({ title: 'iOS 27 *beta* [2] _test_ `code`', url: 'https://x.example/a_(b)' });
   const heading = texts(it)[1];
   assert.match(heading, /^## \[/);
   assert.ok(heading.includes('\\*beta\\*'));
   assert.ok(heading.includes('\\[2\\]'));
   assert.ok(heading.includes('\\_test\\_'));
   assert.ok(heading.includes('\\`code\\`'));
-  assert.ok(heading.includes('https://x/a_%28b%29'));
+  assert.ok(heading.includes('https://x.example/a_%28b%29'));
   assert.ok(!heading.includes('a_('));
 });
 
