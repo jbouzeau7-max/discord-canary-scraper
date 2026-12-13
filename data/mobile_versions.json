@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-13T15:15:45.578Z",
+  "scrapedAt": "2026-12-13T15:22:41.342Z",
   "channels": [
     {
       "platform": "ios",
@@ -60,7 +60,7 @@
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
       "note": "Track-labeled on apkmirror",
-      "checkedAt": "2026-12-13T15:15:45.578Z",
+      "checkedAt": "2026-12-13T15:22:41.342Z",
       "artwork": null
     },
     {
@@ -74,7 +74,7 @@
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
       "note": "Track-labeled on datamining_commits",
-      "checkedAt": "2026-12-13T15:15:45.578Z",
+      "checkedAt": "2026-12-13T15:22:41.342Z",
       "artwork": null
     }
   ],
@@ -230,7 +230,7 @@
   },
   "sources": {
     "externalFallback": true,
-    "externalFallbackDate": "2026-12-12T09:38:25.127Z",
+    "externalFallbackDate": "2026-12-13T15:15:45.578Z",
     "dataminingCommits": true,
     "androidTrackVersions": {
       "beta": [],
@@ -571,7 +571,7 @@
       "build": "35301100485321"
     }
   ],
-  "previousScrapedAt": "2026-12-13T15:09:09.822Z",
+  "previousScrapedAt": "2026-12-13T15:15:45.578Z",
   "notifiedFingerprints": [
     "android|stable|353.11|35301100485321",
     "android|alpha|355.5",
@@ -617,15 +617,7 @@
     "android|beta|355.6",
     "android|alpha|359.12"
   ],
-  "changes": [
-    {
-      "type": "updated",
-      "key": "android/alpha",
-      "from": "359.11",
-      "to": "359.12",
-      "build": null
-    }
-  ],
+  "changes": [],
   "paused": false,
   "notifyOk": true
 }
