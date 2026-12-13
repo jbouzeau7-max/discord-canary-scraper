@@ -107,8 +107,8 @@ test('dedupeSimilar : même info de deux sources fusionnée', () => {
 
 test('buildComponents : container + titre lien + image + bouton, markdown échappé', () => {
   const comps = buildComponents({
-    cat: 'tech', sourceName: '9to5Mac', title: 'iOS 27 *beta* [2]', url: 'https://x/a_(b)',
-    desc: 'Résumé', image: 'https://x/i.jpg', date: Date.parse('2026-11-08T12:00:00Z'), breaking: true, alsoBy: ['Frandroid'],
+    cat: 'tech', sourceName: '9to5Mac', title: 'iOS 27 *beta* [2]', url: 'https://x.example/a_(b)',
+    desc: 'Résumé', image: 'https://x.example/i.jpg', date: Date.parse('2026-11-08T12:00:00Z'), breaking: true, alsoBy: ['Frandroid'],
   });
   assert.equal(comps[0].type, 17);
   assert.equal(comps[0].accent_color, 0xed4245);
