@@ -245,20 +245,58 @@ function isPolitical(title, desc, cat) {
   return false;
 }
 
+// — Entités HTML —
+// Beaucoup de flux ré-encodent le texte d'origine : « &nbsp; » devient
+// « &amp;nbsp; » dans le XML. Un seul décodage laisse alors « &nbsp; » en
+// clair dans le message Discord, où ça s'affiche littéralement. On décode
+// donc les niveaux successifs (les cas réels en comptent un ou deux), avec
+// une borne dure pour que le décodage se termine toujours.
+const NAMED_ENTITIES = Object.freeze({
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ',
+  ensp: ' ', emsp: ' ', thinsp: ' ', shy: '', zwj: '', zwnj: '',
+  hellip: '…', mdash: '—', ndash: '–', minus: '−',
+  lsquo: '‘', rsquo: '’', sbquo: '‚', ldquo: '“', rdquo: '”', bdquo: '„',
+  laquo: '«', raquo: '»', lsaquo: '‹', rsaquo: '›',
+  copy: '©', reg: '®', trade: '™', deg: '°', plusmn: '±',
+  times: '×', divide: '÷', middot: '·', bull: '•',
+  euro: '€', pound: '£', yen: '¥', cent: '¢',
+  sect: '§', para: '¶', micro: 'µ', iexcl: '¡', iquest: '¿',
+  frac12: '½', frac14: '¼', frac34: '¾', sup2: '²', sup3: '³',
+  agrave: 'à', aacute: 'á', acirc: 'â', atilde: 'ã', auml: 'ä', aring: 'å',
+  aelig: 'æ', ccedil: 'ç', egrave: 'è', eacute: 'é', ecirc: 'ê', euml: 'ë',
+  igrave: 'ì', iacute: 'í', icirc: 'î', iuml: 'ï', ntilde: 'ñ',
+  ograve: 'ò', oacute: 'ó', ocirc: 'ô', otilde: 'õ', ouml: 'ö', oslash: 'ø',
+  oelig: 'œ', ugrave: 'ù', uacute: 'ú', ucirc: 'û', uuml: 'ü',
+  yacute: 'ý', yuml: 'ÿ', szlig: 'ß', ordf: 'ª', ordm: 'º',
+});
+
+const ENTITY_RE = /&(?:#(\d+)|#[xX]([0-9a-fA-F]+)|([a-zA-Z][a-zA-Z0-9]{1,31}));/g;
+const ENTITY_TEST_RE = /&(?:#\d+|#[xX][0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]{1,31});/;
+
+/** Décode un niveau d'entités ; ce qui est inconnu reste intact. */
+function decodeEntitiesOnce(s) {
+  return String(s).replace(ENTITY_RE, (whole, dec, hex, name) => {
+    if (dec != null || hex != null) {
+      const n = dec != null ? Number(dec) : parseInt(hex, 16);
+      if (n === 160 || n === 0x2009 || n === 0x200a || n === 0x202f) return ' ';
+      if (n === 0x200b || n === 0xfeff) return '';
+      if (!(n > 0 && n <= 0x10ffff) || (n >= 0xd800 && n <= 0xdfff)) return '\uFFFD';
+      return String.fromCodePoint(n);
+    }
+    const v = NAMED_ENTITIES[name] ?? NAMED_ENTITIES[name.toLowerCase()];
+    return v == null ? whole : v;
+  });
+}
+
 // — Parsing RSS / Atom (items uniquement) —
 function decodeXml(s) {
-  return String(s || '')
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/&#(?:(\d+)|[xX]([0-9a-fA-F]+));/g, (_, dec, hex) => {
-      const n = dec == null ? parseInt(hex, 16) : Number(dec);
-      return n > 0 && n <= 0x10ffff && !(n >= 0xd800 && n <= 0xdfff) ? String.fromCodePoint(n) : '�';
-    })
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&');
+  let out = String(s || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
+  for (let pass = 0; pass < 32 && ENTITY_TEST_RE.test(out); pass++) {
+    const next = decodeEntitiesOnce(out);
+    if (next === out) break;
+    out = next;
+  }
+  return out;
 }
 
 function stripHtml(s) {
@@ -370,6 +408,36 @@ function key(s) {
 // Préfixes « 🔴 En direct : », « BREAKING: », « Urgent - »...
 const BREAKING_RE = /^\s*(?:🔴\s*)?(?:en direct|direct|live|breaking(?: news)?|urgent|alerte|flash)\s*[:\-–|]\s*/i;
 
+// Mots qui, juste avant le nom du média, prouvent qu'il fait partie du titre
+// (« … selon Le Figaro ») : on ne le retire pas.
+const KEEP_BEFORE_SOURCE = new Set([
+  'selon', 'pour', 'avec', 'chez', 'de', 'du', 'des', 'le', 'la', 'les', 'un', 'une',
+  'par', 'sur', 'dans', 'et', 'ou', 'à', 'a', 'au', 'aux', 'en', 'the', 'of', 'and', 'to',
+]);
+
+/**
+ * Google News colle le média à la fin du titre (« Titre - Site »). Quand le
+ * séparateur est un tiret, un pipe ou une suite d'espaces insécables issue
+ * d'un flux mal encodé, on garde le titre seul : le média est déjà affiché
+ * dans le bandeau de la carte. Un simple mot du titre identique au média est
+ * conservé grâce à la garde KEEP_BEFORE_SOURCE.
+ */
+function stripSourceSuffix(title, sourceTag) {
+  const t = String(title == null ? '' : title).trim();
+  const src = String(sourceTag == null ? '' : sourceTag).trim();
+  if (!t || !src) return t;
+  if (t.length < src.length + 12) return t;
+  if (t.slice(-src.length).toLowerCase() !== src.toLowerCase()) return t;
+  const head = t.slice(0, t.length - src.length);
+  const sep = head.match(/[\s\u00a0]*[-–—|·:•]+[\s\u00a0]*$/u);
+  if (!sep && !/[\s\u00a0]$/u.test(head)) return t; // « PokémonSeriously »
+  const rest = (sep ? head.slice(0, head.length - sep[0].length) : head).trim();
+  if (!rest || rest.length < 12) return t;
+  const lastWord = (rest.match(/([^\s\u00a0]+)$/u) || [])[1] || '';
+  if (KEEP_BEFORE_SOURCE.has(lastWord.toLowerCase().replace(/[^\p{L}]+$/gu, ''))) return t;
+  return rest.replace(/[\s\u00a0,;:.!?–—…|·-]+$/u, '').trim() || t;
+}
+
 /**
  * Description utile ou vide : Google News répète le titre + le site, beaucoup
  * de flux finissent par « Lire la suite », « The post ... appeared first ».
@@ -399,13 +467,9 @@ function cleanDesc(desc, title, sourceTag) {
 
 function buildItem(raw, src, now) {
   const title = String((raw && raw.title) == null ? '' : raw.title).trim();
-  let finalTitle = title;
-  // Google News : « Titre - Site » → on garde le titre
+  // Google News : « Titre - Site », « Titre&nbsp;&nbsp;Site »… → on garde le titre
   const sourceTag = String((raw && raw.sourceTag) || '');
-  if (sourceTag && title.toLowerCase().endsWith(' - ' + sourceTag.toLowerCase())) {
-    const cut = title.slice(0, title.length - sourceTag.length - 3).trim();
-    if (cut) finalTitle = cut;
-  }
+  let finalTitle = stripSourceSuffix(title, sourceTag);
   const url = normalizeUrl(raw && raw.link);
   const t = Date.parse((raw && raw.dateRaw) || '');
   if (!finalTitle || !url || !Number.isFinite(t)) return null;
