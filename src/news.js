@@ -752,12 +752,34 @@ function escapeMd(t) {
     .replace(/^([ \t]*)(\d+)([.)])(\s)/gm, '$1$2\\$3$4');
 }
 
-/** URL d'article acceptée par Discord (parenthèses encodées), sinon null. */
+/**
+ * Hôte réellement résolvable : au moins deux labels (un TLD), pas de localhost.
+ * Certains flux publient des liens tronqués du type « http://france/... » :
+ * syntaxiquement valides, mais Discord refuse le bouton (400) et le lecteur
+ * tombe sur une impasse.
+ */
+function plausibleHost(hostname) {
+  const h = String(hostname || '').trim().toLowerCase().replace(/\.$/, '');
+  if (!h || h.length > 253) return false;
+  if (h.startsWith('[')) return true;
+  if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(h)) return true;
+  if (h === 'localhost' || h.endsWith('.localhost')) return false;
+  return /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/.test(h);
+}
+
+/** URL d'article acceptée par Discord (parenthèses encodées, hôte plausible), sinon null. */
 function safeArticleUrl(url) {
   if (typeof url !== 'string') return null;
   const s = url.trim();
   if (!s || s.length > 2048) return null;
   if (/[\s<>"']/.test(s) || !/^https?:\/\//i.test(s)) return null;
+  try {
+    const parsed = new URL(s);
+    if (parsed.username || parsed.password) return null;
+    if (!plausibleHost(parsed.hostname)) return null;
+  } catch {
+    return null;
+  }
   return s.replace(/\(/g, '%28').replace(/\)/g, '%29');
 }
 
@@ -769,7 +791,8 @@ function safeMediaUrl(url) {
   if (/[\s<>"']/.test(s) || !/^https?:\/\//i.test(s)) return null;
   try {
     const parsed = new URL(s);
-    if (!parsed.hostname) return null;
+    if (parsed.username || parsed.password) return null;
+    if (!plausibleHost(parsed.hostname)) return null;
     return parsed.toString();
   } catch {
     return null;
