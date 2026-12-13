@@ -37,15 +37,18 @@ const gallery = (it, opts) => inner(it, opts).find((c) => c.type === 12);
 const quote = (it, opts) => texts(it, opts).find((t) => t.startsWith('> '));
 const buttonRow = (it, opts) => buildComponents(it, opts).find((c) => c.type === 1);
 
-test('structure : une carte + un bouton, accent et couleur de catégorie', () => {
+test('structure : une carte + deux boutons, accent et couleur de catégorie', () => {
   const cards = buildComponents(item());
   assert.equal(cards.length, 2);
   assert.equal(cards[0].type, 17);
   assert.equal(cards[0].accent_color, CATEGORY.monde.color);
   assert.equal(cards[1].type, 1);
-  assert.equal(cards[1].components.length, 1);
+  assert.equal(cards[1].components.length, 2);
   assert.equal(cards[1].components[0].style, 5);
   assert.equal(cards[1].components[0].url, 'https://example.org/article');
+  assert.match(cards[1].components[0].label, /📰/);
+  assert.match(cards[1].components[1].url, /^https:\/\/news\.google\.com\/search\?q=/);
+  assert.match(cards[1].components[1].label, /🌐/);
 });
 
 test('chaque catégorie garde sa couleur et son libellé', () => {
@@ -63,12 +66,20 @@ test('catégorie inconnue : repli neutre sans exception', () => {
   assert.equal(buildComponents(item({ cat: undefined }))[0].accent_color, 0x5865f2);
 });
 
-test('breaking : URGENT en tête et accent rouge prioritaire', () => {
+test('breaking : 🚨 URGENT en tête et accent rouge prioritaire', () => {
   const it = item({ cat: 'foot', breaking: true });
   assert.equal(buildComponents(it)[0].accent_color, 0xed4245);
   const first = texts(it)[0];
-  assert.match(first, /^-# URGENT · /);
+  assert.match(first, /^-# 🚨 URGENT · ⚽ FOOTBALL/);
   assert.doesNotMatch(joined(item({ breaking: false })), /URGENT/);
+});
+
+test('bandeau : chaque catégorie a son emoji dans l’œil de titre', () => {
+  for (const [cat, meta] of Object.entries(CATEGORY)) {
+    const first = texts(item({ cat }))[0];
+    assert.ok(first.startsWith('-# ' + meta.emoji + ' '), cat);
+  }
+  assert.match(texts(item({ cat: 'inconnue' }))[0], /-# 📰 ACTU/);
 });
 
 test('bandeau : catégorie + éditeur, sans doublon quand éditeur = source', () => {
@@ -201,6 +212,38 @@ test('résumé long : priorité à la fin de phrase', () => {
   const desc = quote(item({ desc: sentence.repeat(20) }));
   assert.ok(desc.endsWith('.'));
   assert.ok(desc.length <= 303);
+});
+
+test('résumé : jamais de phrase inachevée — phrases complètes uniquement', () => {
+  // Les deux premières phrases tiennent dans la limite, la troisième non :
+  // le résumé s'arrête à la 2ᵉ, ponctuation finale comprise, sans « … ».
+  const desc = item({
+    desc:
+      'Première info importante ici. ' +
+      'Deuxième phrase complète qui suit. ' +
+      'Troisième phrase interminable '.repeat(40),
+  });
+  const q = quote(desc);
+  assert.ok(q.endsWith('.'), q);
+  assert.ok(!q.includes('…'), q);
+  assert.ok(q.includes('Deuxième phrase'));
+  assert.ok(!q.includes('Troisième'), q);
+});
+
+test('résumé : abréviations et initiales ne cassent pas la phrase', () => {
+  const { summarize } = require('../src/news');
+  const s = summarize('Bonjour M. Dupont. Le Dr Martin a parlé. Voici 3.5 points retenus. Fin de la première phrase.', 120);
+  assert.ok(s.endsWith('.'));
+  assert.ok(s.includes('M. Dupont'));
+  assert.ok(s.includes('Dr Martin'));
+  assert.ok(s.includes('3.5'));
+});
+
+test('résumé : acronymes et sites web ne bloquent pas la coupure', () => {
+  const { summarize } = require('../src/news');
+  const s = summarize('L\'UEFA annonce le calendrier. Visitez example.org pour plus d\'infos. Une autre phrase utile suit ici.', 60);
+  assert.ok(s.endsWith('.'));
+  assert.ok(s.includes('UEFA'));
 });
 
 test('résumé absent : pas de citation ni de séparateur', () => {
@@ -418,6 +461,13 @@ test('postWebhook : la carte minimale reste cliquable', async () => {
     return stage === 'minimal' ? { ok: true, status: 204 } : { ok: false, status: 400 };
   });
   const row = last.find((c) => c.type === 1);
+  assert.equal(row.components[0].url, 'https://example.org/article');
+});
+
+test('bouton « Autres sources » : titre trop long → un seul bouton', () => {
+  // Emojis encodés : la recherche dépasserait 512 caractères → pas de 2ᵉ bouton.
+  const row = buttonRow(item({ title: '😀'.repeat(80) }));
+  assert.equal(row.components.length, 1);
   assert.equal(row.components[0].url, 'https://example.org/article');
 });
 
