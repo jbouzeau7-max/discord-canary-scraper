@@ -1,27 +1,27 @@
 {
   "format": 2,
-  "scrapedAt": "2026-12-12T09:38:43.389Z",
+  "scrapedAt": "2026-12-13T15:16:08.731Z",
   "sourceRepo": "https://github.com/Wumpus-Central/discord-mobile-datamining.git",
-  "sourceCommit": "267dd3e1",
-  "sourceCommitFull": "267dd3e1f88c1edaa196ae4c322afd6c8c0d3d12",
-  "sourceMessage": "359.11 (359211) runtime",
-  "build": "359.11 (359211)",
-  "experimentCount": 345,
+  "sourceCommit": "4a119894",
+  "sourceCommitFull": "4a1198940d6630c5d92fa7ea9ef08b4ffbda55af",
+  "sourceMessage": "359.12 (359212) runtime",
+  "build": "359.12 (359212)",
+  "experimentCount": 346,
   "stringCount": 9999,
-  "routeCount": 1096,
+  "routeCount": 1098,
   "lastDiff": {
     "experiments": {
-      "added": 6,
+      "added": 1,
       "modified": 0,
-      "removed": 1,
+      "removed": 0,
       "categoryChanged": 0
     },
     "strings": {
-      "added": 16,
-      "removed": 3
+      "added": 0,
+      "removed": 0
     },
     "routes": {
-      "added": 0,
+      "added": 2,
       "modified": 0,
       "removed": 0
     }
@@ -703,7 +703,7 @@
       "system": "apex",
       "defaultConfig": {
         "timeoutMs": "JSON",
-        "hidden": "JSON"
+        "hidden": null
       },
       "variations": {
         "1": {},
@@ -1479,7 +1479,7 @@
       "type": "user",
       "system": "apex",
       "defaultConfig": {
-        "keybindOverride": "fill"
+        "keybindOverride": "isArray"
       },
       "variations": {
         "1": {},
@@ -5284,6 +5284,25 @@
         }
       },
       "file": "discord_app/modules/custom_typing_indicator/CustomTypingIndicatorNewPresetsExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
+      "id": "2026-11-cuj-survey-card",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/qualtrics/CUJSurveyCardExperiment.tsx",
       "source": "mobile_files"
     },
     {
@@ -16635,7 +16654,9 @@
     "CONFERENCE_MODE_VOICE_CHANNELS": "/conference-mode/:param/channels",
     "CONFERENCE_MODE_VOICE_CHANNEL_USERS": "/conference-mode/channels/:param/users",
     "CONJURE": "/conjure",
+    "CONJURE_APP": "/conjure/app/:param",
     "CONJURE_APPLICATION_CHANNELS": "/conjure/applications/:param/channels",
+    "CONJURE_MODEL_SETTINGS": "/conjure/model-settings",
     "CONJURE_PROJECT": "/conjure/projects/:param",
     "CONJURE_PROJECTS": "/conjure/projects",
     "CONJURE_PROJECT_ACK": "/conjuring/projects/:param/ack/:param",
