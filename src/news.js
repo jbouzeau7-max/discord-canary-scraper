@@ -262,7 +262,13 @@ function decodeXml(s) {
 }
 
 function stripHtml(s) {
-  return String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  // Ne retire que de vraies balises : « &lt; 5 % » ne doit pas manger le texte
+  // jusqu'au « &gt; » suivant.
+  return String(s || '')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<\/?[a-zA-Z][^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 function pickTag(block, tag) {
@@ -392,15 +398,16 @@ function cleanDesc(desc, title, sourceTag) {
 }
 
 function buildItem(raw, src, now) {
-  const title = raw.title.trim();
+  const title = String((raw && raw.title) == null ? '' : raw.title).trim();
   let finalTitle = title;
   // Google News : « Titre - Site » → on garde le titre
-  if (raw.sourceTag && title.toLowerCase().endsWith(' - ' + raw.sourceTag.toLowerCase())) {
-    const cut = title.slice(0, title.length - raw.sourceTag.length - 3).trim();
+  const sourceTag = String((raw && raw.sourceTag) || '');
+  if (sourceTag && title.toLowerCase().endsWith(' - ' + sourceTag.toLowerCase())) {
+    const cut = title.slice(0, title.length - sourceTag.length - 3).trim();
     if (cut) finalTitle = cut;
   }
-  const url = normalizeUrl(raw.link);
-  const t = Date.parse(raw.dateRaw || '');
+  const url = normalizeUrl(raw && raw.link);
+  const t = Date.parse((raw && raw.dateRaw) || '');
   if (!finalTitle || !url || !Number.isFinite(t)) return null;
   // Garde une marge pour le titre, le résumé et les métadonnées de la carte.
   if (url.replace(/[()]/g, '%28').length > 2048) return null;
@@ -418,11 +425,11 @@ function buildItem(raw, src, now) {
     cat: src.cat,
     sourceId: src.id,
     sourceName: src.name,
-    publisher: src.name === 'Google News' ? String(raw.sourceTag || '').slice(0, 80) : '',
+    publisher: src.name === 'Google News' ? sourceTag.slice(0, 80) : '',
     title: finalTitle,
     url,
-    desc: cleanDesc(raw.desc, finalTitle, raw.sourceTag),
-    image: raw.image || null,
+    desc: cleanDesc(raw && raw.desc, finalTitle, sourceTag),
+    image: (raw && raw.image) || null,
     breaking,
     date,
     keys: [key('u:' + url), key('t:' + normalizeTitle(finalTitle))],
@@ -580,16 +587,48 @@ function collapseSpace(t) {
     .trim();
 }
 
-/** Tronque proprement : pas de mot coupé, pas de paire de substituts cassée. */
+/** Mots outils : finir un texte coupé sur « du », « de » ou « the » ne veut rien dire. */
+const DANGLING_WORDS = new Set([
+  'le', 'la', 'les', 'un', 'une', 'des', 'du', 'de', 'd', 'l', 'et', 'ou', 'ni',
+  'à', 'a', 'au', 'aux', 'en', 'dans', 'sur', 'sous', 'par', 'pour', 'avec', 'sans',
+  'chez', 'vers', 'entre', 'depuis', 'que', 'qui', 'quoi', 'dont', 'où', 'ce', 'cet',
+  'cette', 'ces', 'son', 'sa', 'ses', 'leur', 'leurs', 'notre', 'nos', 'votre', 'vos',
+  'the', 'an', 'of', 'to', 'in', 'on', 'for', 'and', 'as', 'at', 'by', 'from', 'with',
+  'its', 'it', 'his', 'her', 'their', 'this', 'that',
+]);
+
+/** Retire les mots outils en fin de texte, sans descendre sous 12 caractères. */
+function trimDangling(text) {
+  let out = String(text == null ? '' : text);
+  for (let i = 0; i < 8; i++) {
+    const m = out.match(/(\S+)$/u);
+    if (!m) break;
+    const word = m[1].toLowerCase().replace(/[^\p{L}]+$/gu, '');
+    if (!DANGLING_WORDS.has(word)) break;
+    const rest = out.slice(0, out.length - m[1].length).replace(/[\s,;:–—-]+$/u, '');
+    if (rest.length < 12) break;
+    out = rest;
+  }
+  return out;
+}
+
+/** Tronque proprement : pas de mot coupé, pas de mot outil orphelin, pas de paire de substituts cassée. */
 function clampText(text, max, ellipsis = '…') {
   let s = typeof text === 'string' ? text : String(text == null ? '' : text);
   s = typeof s.toWellFormed === 'function' ? s.toWellFormed() : s;
   if (s.length <= max) return s;
   if (max <= 0) return '';
-  let cut = s.slice(0, Math.max(1, max - ellipsis.length));
+  const room = Math.max(1, max - ellipsis.length);
+  let cut = s.slice(0, room);
   if (/[\uD800-\uDBFF]$/u.test(cut)) cut = cut.slice(0, -1);
-  cut = cut.replace(/[\s,;:.!?–—]+$/u, '');
-  if (!cut) cut = s.slice(0, Math.max(1, max - ellipsis.length));
+  // Jamais au milieu d'un mot : on recule jusqu'à l'espace précédent.
+  if (cut && !/\s$/u.test(cut)) {
+    const sp = cut.lastIndexOf(' ');
+    if (sp > 0) cut = cut.slice(0, sp);
+  }
+  cut = trimDangling(cut.replace(/[\s,;:.!?–—…]+$/u, ''));
+  if (!cut) cut = s.slice(0, room).replace(/[\s,;:.!?–—]+$/u, '');
+  if (!cut) return ellipsis;
   return cut + ellipsis;
 }
 
