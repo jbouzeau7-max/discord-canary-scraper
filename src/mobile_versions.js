@@ -1340,6 +1340,26 @@ function trimText(text, max) {
   return cut.trimEnd() + '…';
 }
 
+/**
+ * URL d'image réellement affichable : http(s), hôte public, sans espace.
+ * Une illustration invalide faisait rejeter toute la carte par Discord (400),
+ * donc la release n'était jamais annoncée. Mieux vaut une carte sans vignette.
+ */
+function safeArtworkUrl(url) {
+  const s = String(url == null ? '' : url).trim();
+  if (!s || s.length > 2048) return null;
+  if (/[\s<>"']/.test(s) || !/^https?:\/\//i.test(s)) return null;
+  try {
+    const parsed = new URL(s);
+    const host = parsed.hostname.toLowerCase().replace(/\.$/, '');
+    if (!host || host === 'localhost' || host.endsWith('.localhost')) return null;
+    if (!host.startsWith('[') && !/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host) && !host.includes('.')) return null;
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
 const SOURCE_LABELS = {
   itunes_lookup: 'App Store',
   discord_ota_manifest: 'Discord OTA',
@@ -1395,11 +1415,12 @@ function buildReleaseComponents(ch) {
   ].join('\n');
 
   const comps = [];
-  if (c.artwork && /^https?:\/\//i.test(c.artwork)) {
+  const artwork = safeArtworkUrl(c.artwork);
+  if (artwork) {
     comps.push({
       type: 9, // Section
       components: [textDisplay(header)],
-      accessory: { type: 11, media: { url: String(c.artwork).slice(0, 2048) } }, // Thumbnail
+      accessory: { type: 11, media: { url: artwork } }, // Thumbnail
     });
   } else {
     comps.push(textDisplay(header));
@@ -1604,6 +1625,9 @@ async function main() {
 
   const history = previous?.history || [];
   const willNotify = hadPriorState && changes.length > 0 && !!WEBHOOK_URL;
+  // Versions détectées mais non envoyables faute de webhook : elles ne doivent
+  // pas être acquittées, sinon elles seraient perdues définitivement.
+  const skippedNoWebhook = hadPriorState && changes.length > 0 && !WEBHOOK_URL;
 
   console.log(
     'Candidates:', changes.length,
@@ -1617,6 +1641,15 @@ async function main() {
       const fp = versionFingerprint(c);
       if (fp) { notified.delete(fp); notified.add(fp); }
     }
+  } else if (skippedNoWebhook) {
+    // Aucun webhook configuré : on restaure l'ancienne version des canaux
+    // concernés pour les redétecter au run suivant, quand l'envoi sera possible.
+    holdBackFailedChannels(snapshot, changes);
+    console.warn(
+      'NOTIFY_SKIP: webhook manquant -',
+      changes.length,
+      'release(s) non acquittée(s), renvoyée(s) dès qu\'un webhook est configuré',
+    );
   } else if (willNotify) {
     const record = (list) => {
       for (const ch of list) {
@@ -1668,7 +1701,7 @@ async function main() {
   snapshot.notifiedFingerprints = trimRecent(notified, 2000);
   snapshot.changes = willNotify ? changes.map(changeSummary) : [];
   snapshot.paused = false;
-  snapshot.notifyOk = true;
+  snapshot.notifyOk = !skippedNoWebhook;
 
   await writeJsonAtomic(STATE_FILE, snapshot, 2);
   console.log('=== Mobile versions done ===');
@@ -1682,6 +1715,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  main,
   parseVersion,
   fetchText,
   fetchJson,
