@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-14T23:23:57.422Z",
+  "fetchedAt": "2026-12-14T23:30:40.418Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -3352,6 +3352,16 @@
       "note": "No rollout data found in the Discord API."
     },
     {
+      "id": "2026-10-restore-first-unread-recovery",
+      "hash": 2556645801,
+      "type": "user",
+      "title": "2026-10-restore-first-unread-recovery",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-10-rust-bf-deal",
       "hash": 102685613,
       "type": "user",
@@ -4423,11 +4433,11 @@
     }
   ],
   "summary": {
-    "total": 412,
+    "total": 413,
     "guild": 40,
-    "user": 372,
+    "user": 373,
     "withPercentage": 8,
-    "withoutPercentage": 404,
+    "withoutPercentage": 405,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
