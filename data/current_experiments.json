@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-14T21-36-24-326Z_694992_1g0k47",
-  "buildNumber": "694992",
-  "updatedAt": "2026-12-14T21:36:24.326Z",
+  "runId": "2026-12-14T21-53-47-665Z_695017_yp8l93",
+  "buildNumber": "695017",
+  "updatedAt": "2026-12-14T21:53:47.665Z",
   "count": 407,
   "experiments": [
     {
@@ -7030,10 +7030,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 50.5,
+        "value": 100,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "16951b9ce005c0994c870ebbe20bfba0531e3f95bce888d3c90a63e863d03288"
+      "fingerprint": "f8ab789c63815e07f3891bd1c2a08b4ac385e0ccd3a9827324a74d064315731d"
     },
     {
       "id": "2026-06-orbs-holdout",
@@ -12841,11 +12841,10 @@
         "value": null
       },
       "userPercentage": {
-        "status": "provided",
-        "value": 50,
-        "source": "gist_user_rollouts"
+        "status": "unknown",
+        "value": null
       },
-      "fingerprint": "36236f016be0cbdd4348feb23cf88cc8bbaec40b99ceac7a9b634f2d4de7f9e1"
+      "fingerprint": "02b10975b0397ac7ed5509b5c712e4ba448bb2bb46716413bc57056f150c3780"
     },
     {
       "id": "2026-10-bloons-bf-deal",
@@ -17188,10 +17187,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 1,
+        "value": 10,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "a0540edee077c3c342d779f9b14de8af07cbbf643e57b6ae9c76473343e866bb"
+      "fingerprint": "9e41eb770466aaa2d9c0c91edfa3c22a6fe1ea1ab19b02d49a9f6b7ff697546b"
     },
     {
       "id": "2026-11-cross-platform-game-bar",
@@ -21217,10 +21216,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 30,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "b3d438bb3bf82e92a995553719dc4a896f11ea7f5a51d2f41aa64ad1ea734a71"
+      "fingerprint": "dbfd88d7b509a65a13b96c21246106449276da134eea77a859123f6b44b0dd0f"
     },
     {
       "id": "2026-12-phoenix-rollout-desktop",
