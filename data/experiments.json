@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-14T12-30-02-065Z_694497_fg0p93",
-  "buildNumber": "694497",
-  "scrapedAt": "2026-12-14T12:30:02.065Z",
+  "runId": "2026-12-14T16-07-04-142Z_694531_zeye4m",
+  "buildNumber": "694531",
+  "scrapedAt": "2026-12-14T16:07:04.142Z",
   "totals": {
     "all": 406,
     "legacy": 24,
@@ -7634,7 +7634,17 @@
         }
       },
       "variationCount": 1,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 9,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "7e6b52d47e0efe5a28364101ea88882e926e79938da42f9be4e49e9716b518b2"
     },
     {
       "id": "2026-11-console-connection-coachmark",
@@ -7948,7 +7958,17 @@
         }
       },
       "variationCount": 2,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 100,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "1365ebede5b4df72b0e8bfbd19553facaa3bdb26ba9ac5c15d1855ba531e9724"
     },
     {
       "id": "2026-11-iar-guild-reporting-desktop",

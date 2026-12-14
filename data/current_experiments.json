@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-14T12-30-02-065Z_694497_fg0p93",
-  "buildNumber": "694497",
-  "updatedAt": "2026-12-14T12:30:02.065Z",
+  "runId": "2026-12-14T16-07-04-142Z_694531_zeye4m",
+  "buildNumber": "694531",
+  "updatedAt": "2026-12-14T16:07:04.142Z",
   "count": 406,
   "experiments": [
     {
@@ -17046,10 +17046,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 9,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "4336659f112f97287f65df66468497ac35c95e7c63a8c3d8002e8bb69c3656d8"
+      "fingerprint": "7e6b52d47e0efe5a28364101ea88882e926e79938da42f9be4e49e9716b518b2"
     },
     {
       "id": "2026-11-console-connection-coachmark",
@@ -17754,10 +17755,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 100,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "4234b55b08deda289273782e69c62ce8fd4ed8753470ea9b0430856f05351f78"
+      "fingerprint": "1365ebede5b4df72b0e8bfbd19553facaa3bdb26ba9ac5c15d1855ba531e9724"
     },
     {
       "id": "2026-11-iar-guild-reporting-desktop",
