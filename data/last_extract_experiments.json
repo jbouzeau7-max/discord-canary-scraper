@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-14T23-25-06-526Z_695238_k6wbmw",
-  "buildNumber": "695238",
-  "updatedAt": "2026-12-14T23:25:06.526Z",
-  "count": 408,
+  "runId": "2026-12-14T23-28-32-999Z_695239_evwjqb",
+  "buildNumber": "695239",
+  "updatedAt": "2026-12-14T23:28:32.999Z",
+  "count": 409,
   "data": {
     "2021-02_staff_qc_debugging": {
       "id": "2021-02_staff_qc_debugging",
@@ -6589,6 +6589,28 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "e179dc2e057cd1adc12ea4c6cb59c17046cf898d5868ac274ac51fa71de279bb"
+    },
+    "2026-10-restore-first-unread-recovery": {
+      "id": "2026-10-restore-first-unread-recovery",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 2,
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "defaultConfig": {
+        "enabled": false
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "963415aab555158327e74b287cf3ae0b1f85592e7c078245541075110601e056"
     },
     "2026-10-rust-bf-deal": {
       "id": "2026-10-rust-bf-deal",
