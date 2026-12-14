@@ -1,16 +1,16 @@
 {
- "generatedAt": "2026-12-14T14:08:06.206Z",
+ "generatedAt": "2026-12-14T15:07:36.824Z",
  "semantics": "couverture de l'espace de buckets (gist agnonotdev) — ni une proportion d'utilisateurs, ni une mesure d'accès réel ; multi-populations = couverture projetée non pondérée",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "updatedAt": "2026-12-12T00:21:09Z",
-  "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274"
+  "updatedAt": "2026-12-14T15:07:03Z",
+  "revision": "0c01f0dd83a1f460497536b5506ef46490c79a5a"
  },
  "stats": {
-  "total": 1126,
-  "user": 394,
-  "userData": 219,
+  "total": 1128,
+  "user": 396,
+  "userData": 221,
   "guild": 38,
   "unclassified": 694,
   "noData": 264
@@ -1043,6 +1043,27 @@
    }
   },
   {
+   "id": "2026-11-holiday-ringtone",
+   "title": "2026-11-holiday-ringtone",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 100,
+   "projectedTreatmentPct": null,
+   "controlPct": 0,
+   "notEligiblePct": 0,
+   "unassignedPct": 0,
+   "byVariant": {
+    "1": {
+     "pct": 100,
+     "role": "treatment"
+    }
+   }
+  },
+  {
    "id": "2026-11-generic-user-offers",
    "title": "2026-11-generic-user-offers",
    "type": "user",
@@ -1134,6 +1155,31 @@
     },
     "3": {
      "pct": 1,
+     "role": "treatment"
+    }
+   }
+  },
+  {
+   "id": "2026-11-clips-live-ranking",
+   "title": "2026-11-clips-live-ranking",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 9,
+   "projectedTreatmentPct": null,
+   "controlPct": 1,
+   "notEligiblePct": 0,
+   "unassignedPct": 90,
+   "byVariant": {
+    "0": {
+     "pct": 1,
+     "role": "control"
+    },
+    "1": {
+     "pct": 9,
      "role": "treatment"
     }
    }
@@ -1949,18 +1995,14 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 25,
+   "treatmentPct": 100,
    "projectedTreatmentPct": null,
-   "controlPct": 25,
+   "controlPct": 0,
    "notEligiblePct": 0,
-   "unassignedPct": 50,
+   "unassignedPct": 0,
    "byVariant": {
-    "0": {
-     "pct": 25,
-     "role": "control"
-    },
     "1": {
-     "pct": 25,
+     "pct": 100,
      "role": "treatment"
     }
    }

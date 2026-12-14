@@ -1,14 +1,14 @@
 # Rollouts user — couverture gist (v1)
 
-> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-14 15:06 UTC
+> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-14 15:07 UTC
 
 **Sémantique** : couvertures calculées exactement à partir des plages fournies par la source (0-10000), à 0,01 point près. Totaux par rôle = UNION des plages (un bucket appartient à un rôle s'il tombe dans l'union de ses plages). Quand la structure révèle plusieurs populations aplaties (drapeau `multi_population`) ou des rôles conflictuels/inconnus, l'agrégation est indéterminée (poids des populations absents du gist) : totaux principaux indisponibles, l'union est montrée en métrique secondaire étiquetée « projetée » (non pondérée). L'absence du drapeau ne prouve PAS une population unique — le gist n'en garde pas les frontières. Cohérent avec notre décodage wire apex (mêmes plages → mêmes nombres). Ce n'est ni une estimation statistique, ni la proportion de vrais utilisateurs éligibles, ni une mesure d'accès réel. Les expériences `guild` sont exclues (mesurées à part par le décodage wire apex).
 
-**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision becf422b · MAJ 2026-12-12T00:21:09Z · 1126 expériences au catalogue (394 user dont 219 avec données, 38 guild, 694 type inconnu, 264 sans données)
+**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision 0c01f0dd · MAJ 2026-12-14T15:07:03Z · 1128 expériences au catalogue (396 user dont 221 avec données, 38 guild, 694 type inconnu, 264 sans données)
 
-⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-gift-nitro-expiration-winback, 2026-12-word-count-upsell-brand-refresh, 2026-12-krisp-bf16-sgemv, 2026-12-steam-streaming-audio-device-warning, 2026-12-super-lettuce, 2026-12-phoenix-app-access-desktop, 2026-12-mega-lettuce, 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal, 2026-12-desktop-channel-tabs, 2026-11-badge-social-comparison-mobile…
+⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-gift-nitro-expiration-winback, 2026-12-word-count-upsell-brand-refresh, 2026-12-krisp-bf16-sgemv, 2026-12-steam-streaming-audio-device-warning, 2026-12-super-lettuce, 2026-12-phoenix-app-access-desktop, 2026-12-mega-lettuce, 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal, 2026-12-desktop-channel-tabs, 2026-11-clips-live-ranking…
 
-## Expériences user avec données (219)
+## Expériences user avec données (221)
 
 | Expérience | Treatment | Control | Non éligible | Espace non décrit | Particularités |
 |---|---:|---:|---:|---:|---|
@@ -52,10 +52,12 @@
 | 2026-11-mobile-did-background-app-native | **1,00 %** | 1,00 % | 0,00 % | 98,00 % | — |
 | 2026-11-mana-global-banner | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
 | [STAFF] Test Guild Report | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
+| 2026-11-holiday-ringtone | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-generic-user-offers | **0,00 %** | 100,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-game-stats-widget-skip-connect-modal | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-cti-new-presets | **20,00 %** | 20,00 % | 0,00 % | 60,00 % | — |
 | 2026-11-copy-refresh-v2 | **1,00 %** | 1,00 % | 0,00 % | 98,00 % | — |
+| 2026-11-clips-live-ranking | **9,00 %** | 1,00 % | 0,00 % | 90,00 % | — |
 | 2026-11-badge-social-comparison-mobile | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-badge-social-comparison | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-android-nitro-gift-orders | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -86,7 +88,7 @@
 | 2026-10-mobile-timestamp-updating | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
 | 2026-10-mobile-rtc-v2 | **30,00 %** | 15,00 % | 0,00 % | 55,00 % | — |
 | 2026-10-media-viewer-video-perf-android | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
-| 2026-10-media-viewer-improvements | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
+| 2026-10-media-viewer-improvements | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-media-viewer-entrance-jank | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
 | 2026-10-maple-syrup-3 | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-macaron-non-sub-marketing | **90,50 %** | 9,50 % | 0,00 % | 0,00 % | — |
@@ -637,6 +639,9 @@
 ### [STAFF] Test Guild Report
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
+### 2026-11-holiday-ringtone
+- Variant 1 (treatment) : 100,00 % · plages 0 – 10000
+
 ### 2026-11-generic-user-offers
 - Variant 0 (control) : 100,00 % · plages 0 – 10000
 
@@ -651,6 +656,10 @@
 ### 2026-11-copy-refresh-v2
 - Variant 0 (control) : 1,00 % · plages 0 – 100
 - Variant 3 (treatment) : 1,00 % · plages 100 – 200
+
+### 2026-11-clips-live-ranking
+- Variant 0 (control) : 1,00 % · plages 0 – 100
+- Variant 1 (treatment) : 9,00 % · plages 100 – 1000
 
 ### 2026-11-badge-social-comparison-mobile
 - Variant 0 (control) : 50,00 % · plages 0 – 100 , 200 – 600 , 1000 – 5500
@@ -768,8 +777,7 @@
 - Variant 1 (treatment) : 10,00 % · plages 100 – 200 , 600 – 1000 , 1500 – 2000
 
 ### 2026-10-media-viewer-improvements
-- Variant 0 (control) : 25,00 % · plages 0 – 2500
-- Variant 1 (treatment) : 25,00 % · plages 2500 – 5000
+- Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-10-media-viewer-entrance-jank
 - Variant 0 (control) : 10,00 % · plages 0 – 100 , 200 – 600 , 1000 – 1500
