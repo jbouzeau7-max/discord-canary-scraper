@@ -290,7 +290,7 @@ async function fetchWithRetry(url, options = {}) {
 }
 
 /**
- * Fetch + parse JSON avec retry, timeout et validation du content-type.
+ * Fetch + parse JSON avec retry, timeout et parse tolérant du content-type.
  * Évite le crash quand l'API renvoie du HTML (Cloudflare, page d'erreur).
  *
  * @param {string} url - URL à fetcher
@@ -305,17 +305,11 @@ async function fetchJsonWithRetry(url, options = {}) {
     return null;
   }
 
-  // Valide le content-type avant de parser
+  // Le content-type ne sert que d'indice : certaines API officielles (iTunes
+  // Lookup, par exemple) renvoient du JSON valide en `text/javascript`. On
+  // tente donc toujours le parse et on ne juge que le résultat. Rejeter sur
+  // le seul content-type cassait la source iOS stable à chaque run.
   const ct = res.headers.get('content-type') || '';
-  if (ct && !/[/+]json\b/i.test(ct) && !ct.includes('text/plain')) {
-    // Content-type inattendu (HTML, etc.) — probablement une erreur
-    const text = await readResponseBody(res, { maxBytes: options.maxBodyBytes }).catch(() => '');
-    const tag = options.label ? `[${options.label}] ` : '';
-    console.warn(
-      `${tag}content-type inattendu: "${ct}" — body: ${String(text).slice(0, 100)}`,
-    );
-    return null;
-  }
 
   // Lecture unique du body : après un res.json() raté, le flux est consommé
   // et res.text() renverrait toujours '' (diagnostic perdu).
@@ -327,7 +321,7 @@ async function fetchJsonWithRetry(url, options = {}) {
     // Le body n'est pas du JSON valide (HTML de Cloudflare, page d'erreur, etc.)
     const tag = options.label ? `[${options.label}] ` : '';
     console.warn(
-      `${tag}JSON invalide — body: ${String(text).slice(0, 100)}`,
+      `${tag}JSON invalide (content-type: "${ct}") — body: ${String(text).slice(0, 100)}`,
     );
     return null;
   }

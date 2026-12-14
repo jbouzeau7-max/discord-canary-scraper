@@ -565,11 +565,14 @@ test('collectAll : fichier externe réutilisé quand les miroirs bloquent', asyn
 });
 
 test('collectAll : un track sauvé n’est pas effacé par une réponse partielle', async () => {
+  // Les tracks sauvés sont volontairement au-dessus de la stable (356.0) :
+  // une bêta/alpha antérieure à la stable est désormais considérée comme une
+  // donnée de miroir périmée et n’est plus publiée.
   await fs.writeJson(path.join(DATA_DIR, 'external_versions.json'), {
     updatedAt: '2026-01-01T00:00:00.000Z',
     android: {
-      beta: { version: '355.9', source: 'aptoide', track: 'beta' },
-      alpha: { version: '355.8', source: 'apkmirror', track: 'alpha' },
+      beta: { version: '356.9', source: 'aptoide', track: 'beta' },
+      alpha: { version: '356.8', source: 'apkmirror', track: 'alpha' },
     },
   });
   const page = `356.0 - Stable ${'x'.repeat(8000)}`;
@@ -579,7 +582,7 @@ test('collectAll : un track sauvé n’est pas effacé par une réponse partiell
   ], () => response(404, 'nope')));
   const snap = await mobile.collectAll(null, { ota: { ...OTA, maxRequests: 20 } });
   const byKey = new Map(snap.channels.map((c) => [`${c.platform}/${c.channel}`, c]));
-  assert.equal(byKey.get('android/alpha').version, '355.8');
+  assert.equal(byKey.get('android/alpha').version, '356.8');
 });
 
 test('collectAll : écrit le fichier externe après une collecte réussie', async () => {
