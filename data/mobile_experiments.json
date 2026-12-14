@@ -1,27 +1,27 @@
 {
   "format": 2,
-  "scrapedAt": "2026-12-13T15:16:08.731Z",
+  "scrapedAt": "2026-12-14T23:37:35.414Z",
   "sourceRepo": "https://github.com/Wumpus-Central/discord-mobile-datamining.git",
-  "sourceCommit": "4a119894",
-  "sourceCommitFull": "4a1198940d6630c5d92fa7ea9ef08b4ffbda55af",
-  "sourceMessage": "359.12 (359212) runtime",
-  "build": "359.12 (359212)",
-  "experimentCount": 346,
-  "stringCount": 9999,
+  "sourceCommit": "e35a67b5",
+  "sourceCommitFull": "e35a67b5a4cff9a86c66900f3b74544a507638ae",
+  "sourceMessage": "360.0 (360200) runtime",
+  "build": "360.0 (360200)",
+  "experimentCount": 345,
+  "stringCount": 10004,
   "routeCount": 1098,
   "lastDiff": {
     "experiments": {
-      "added": 1,
+      "added": 0,
       "modified": 0,
-      "removed": 0,
+      "removed": 1,
       "categoryChanged": 0
     },
     "strings": {
-      "added": 0,
+      "added": 5,
       "removed": 0
     },
     "routes": {
-      "added": 2,
+      "added": 0,
       "modified": 0,
       "removed": 0
     }
@@ -72,6 +72,7 @@
     "2026-10-maple-syrup-1",
     "2026-10-maple-syrup-2",
     "2026-10-maple-syrup-3",
+    "2026-10-media-viewer-improvements",
     "2026-10-user-profile-mobile-save-prompt",
     "2026-11-mobile-orb-redemption-thru-orders",
     "2026-11-multiquest-client",
@@ -703,7 +704,7 @@
       "system": "apex",
       "defaultConfig": {
         "timeoutMs": "JSON",
-        "hidden": null
+        "hidden": "JSON"
       },
       "variations": {
         "1": {},
@@ -1479,7 +1480,7 @@
       "type": "user",
       "system": "apex",
       "defaultConfig": {
-        "keybindOverride": "isArray"
+        "keybindOverride": "fileFinishedImporting"
       },
       "variations": {
         "1": {},
@@ -4441,22 +4442,6 @@
         }
       },
       "file": "discord_app/modules/media_viewer/native/MediaViewerEntranceJankExperiment.tsx",
-      "source": "mobile_files"
-    },
-    {
-      "id": "2026-10-media-viewer-improvements",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "file": "discord_app/modules/media_viewer/native/MediaViewerImprovementsExperiment.tsx",
       "source": "mobile_files"
     },
     {
@@ -8533,6 +8518,7 @@
     "BlAMme": "You shared this report with {count, plural, =1 {{parent1}} =2 {{parent1} and {parent2}} other {{parent1}, {parent2}, and {parent3}}}",
     "BlSW1e": "Buy Profile Frame",
     "Bm0A/p": "Incoming call from {callLocation}",
+    "Bm7DFg": "An internal server error has occurred, please try again.",
     "Bn1J+a": "Redeem your gift",
     "BnSq1I": "Not Connected",
     "BnUXZi": "Only the freshest content",
@@ -11630,6 +11616,7 @@
     "VPu695": "Locked",
     "VPxzCd": "Ukraine",
     "VQKK5O": "System storage snapshot",
+    "VQeOps": "A network error has occurred.",
     "VQq92a": "your game",
     "VRczbQ": "{count, plural, =0 {No mention suggestions} one {# mention suggestion available} other {# mention suggestions available}}",
     "VRh/QL": "Monaco",
@@ -13064,6 +13051,7 @@
     "edQ5va": "Only Discord employees would be able to join this server.",
     "eeJvfA": "This DM is empty 🦗",
     "eevFb6": "{daysAgo, plural, =0 {Today} one {Yesterday} other {# days ago}}",
+    "eeyL+q": "Couldn't check for updates",
     "ef7e1y": "Family",
     "egIBDH": "Nature",
     "ehBaMc": "Video hidden by spoiler",
@@ -13950,6 +13938,7 @@
     "kEfv89": "External Browser",
     "kEk9pr": "{size, number}KB",
     "kEqgr7": "Manage Threads",
+    "kEzA9E": "Operation took too long to complete, please try again.",
     "kFwAsa": "Remove Attachment",
     "kH3JR5": "Privacy Policy",
     "kHGYj3": "The Clips widget isn’t available on this platform yet. Try the web or desktop app to reorder that widget.",
@@ -15431,6 +15420,7 @@
     "tu6tOR": "This server is eligible for Server Discovery again and has been automatically relisted!",
     "tuHPRX": "List",
     "tuL9TW": "No members were found.",
+    "tumMRx": "A network SSL error has occurred.  Please ensure your system clock is synced.",
     "tuwPcC": "It wasn’t relevant to me",
     "tw/SSq": "Make some noise with [{nitroTierName}]({onClick})",
     "twB3fz": "Remove Avatar",
