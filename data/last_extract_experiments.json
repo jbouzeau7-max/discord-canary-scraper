@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-14T22-14-34-312Z_695069_wrchs0",
-  "buildNumber": "695069",
-  "updatedAt": "2026-12-14T22:14:34.312Z",
-  "count": 407,
+  "runId": "2026-12-14T22-20-33-657Z_695082_60vhba",
+  "buildNumber": "695082",
+  "updatedAt": "2026-12-14T22:20:33.657Z",
+  "count": 408,
   "data": {
     "2021-02_staff_qc_debugging": {
       "id": "2021-02_staff_qc_debugging",
@@ -5711,6 +5711,28 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "93ec881e9db9333069df4b107fa841c0ebe580997bae3a0f28697f00e4818e91"
+    },
+    "2026-10-composer-character-limit-overflow": {
+      "id": "2026-10-composer-character-limit-overflow",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 2,
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "defaultConfig": {
+        "enabled": false
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "24ca8055eb73b7bb7412f86d5bf53ea2b18903bea54a9c9ce38639b1e9d4c0bc"
     },
     "2026-10-conjure-clips-library": {
       "id": "2026-10-conjure-clips-library",

@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-14T22-14-34-312Z_695069_wrchs0",
-  "buildNumber": "695069",
-  "scrapedAt": "2026-12-14T22:14:34.312Z",
+  "runId": "2026-12-14T22-20-33-657Z_695082_60vhba",
+  "buildNumber": "695082",
+  "scrapedAt": "2026-12-14T22:20:33.657Z",
   "totals": {
-    "all": 407
+    "all": 408
   },
   "experiments": [
     {
@@ -6013,6 +6013,26 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "fd3e1ed33b379eaf675792c6f86bb4710b5dc8a73c22e86c242c07c457dee501"
+    },
+    {
+      "id": "2026-10-composer-character-limit-overflow",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "variationCount": 2,
+      "source": "discord"
     },
     {
       "id": "2026-10-conjure-clips-library",

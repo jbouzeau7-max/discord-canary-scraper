@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-14T22-14-34-312Z_695069_wrchs0",
-  "buildNumber": "695069",
-  "updatedAt": "2026-12-14T22:14:34.312Z",
-  "count": 407,
+  "runId": "2026-12-14T22-20-33-657Z_695082_60vhba",
+  "buildNumber": "695082",
+  "updatedAt": "2026-12-14T22:20:33.657Z",
+  "count": 408,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -13581,6 +13581,58 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "fd3e1ed33b379eaf675792c6f86bb4710b5dc8a73c22e86c242c07c457dee501"
+    },
+    {
+      "id": "2026-10-composer-character-limit-overflow",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 2,
+      "raw": {
+        "id": "2026-10-composer-character-limit-overflow",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "enabled": false
+        },
+        "variations": {
+          "0": {
+            "enabled": false
+          },
+          "1": {
+            "enabled": true
+          }
+        },
+        "variationCount": 2,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "24ca8055eb73b7bb7412f86d5bf53ea2b18903bea54a9c9ce38639b1e9d4c0bc"
     },
     {
       "id": "2026-10-conjure-clips-library",
