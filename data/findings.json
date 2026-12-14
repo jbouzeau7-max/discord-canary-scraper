@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-14T20-42-19-021Z_694895_y3h77p",
-  "buildNumber": "694895",
-  "scrapedAt": "2026-12-14T20:42:19.022Z",
+  "runId": "2026-12-14T20-44-25-671Z_694898_hgbr5w",
+  "buildNumber": "694898",
+  "scrapedAt": "2026-12-14T20:44:25.671Z",
   "totals": {
     "all": 407
   },
@@ -8794,7 +8794,17 @@
         }
       },
       "variationCount": 2,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 5,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "86be8de90faee4f602a41678f43ae298d6ed874cff37bf99f2c706cd89646bbc"
     },
     {
       "id": "2026-11-shop-promotion-expiry-refetch",
@@ -9674,10 +9684,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 5,
+        "value": 50,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "e7dfda7e3c7b5e2ef4d83ae17104cdbf8c24d8c154cd10d1dbd66f599c213590"
+      "fingerprint": "98f6ae3a539981457377362d73a6cb41b8d242e83376f5c4de689ec2024396df"
     },
     {
       "id": "2026-12-super-lettuce",
