@@ -225,7 +225,7 @@ function otaCenterMajors({ storeVersion = null, previous = null, env = process.e
  * @param {number|number[]} centerMajors majeure(s) autour desquelles chercher
  * @param {object} [opts]
  * @param {number} [opts.maxDurationMs=180000] budget temps de la sonde
- * @param {number} [opts.maxRequests=600] budget de requêtes
+ * @param {number} [opts.maxRequests=2000] budget de requêtes
  * @param {number} [opts.batchSize=8] requêtes simultanées
  * @param {string} [opts.urlTemplate] modèle d'URL (tests)
  */
@@ -233,7 +233,11 @@ async function probeOta(platform, centerMajors, opts = {}) {
   const centers = normalizeOtaCenters(centerMajors);
   if (!centers.length) centers.push(OTA_FALLBACK_MAJOR);
   const maxDurationMs = Number.isFinite(opts.maxDurationMs) ? Math.max(0, opts.maxDurationMs) : 180000;
-  const maxRequests = Number.isFinite(opts.maxRequests) ? Math.max(1, Math.floor(opts.maxRequests)) : 600;
+  // Budget volontairement large : un manifeste absent coûte un 404 de quelques
+  // octets (~5 ms), et 600 requêtes ne couvraient pas quatre centres Android
+  // (31 mineures × ~20 majeures), d'où des « résultats partiels ». Le vrai
+  // garde-fou reste le budget temps (180 s par défaut).
+  const maxRequests = Number.isFinite(opts.maxRequests) ? Math.max(1, Math.floor(opts.maxRequests)) : 2000;
   const batchSize = Number.isFinite(opts.batchSize) ? Math.max(1, Math.floor(opts.batchSize)) : 8;
   const urlTemplate = opts.urlTemplate || `https://discord.com/${platform}/{version}/manifest.json`;
   const deadline = Date.now() + maxDurationMs;
@@ -251,6 +255,12 @@ async function probeOta(platform, centerMajors, opts = {}) {
 
   const found = [];
   const seen = new Set();
+  // Une même majeure apparaît dans plusieurs plages (store, état précédent,
+  // index OTA). Sans ce filtre, chaque centre re-sondait les mêmes
+  // (majeure, mineure) : avec quatre centres, le budget de 600 requêtes
+  // s'épuisait après ~30 % de la couverture et la sonde rendait des
+  // « résultats partiels ». On ne sonde chaque majeure qu'une fois.
+  const scannedMajors = new Set();
   let requests = 0;
   let budgetWarned = false;
 
@@ -272,6 +282,8 @@ async function probeOta(platform, centerMajors, opts = {}) {
     let emptyMajors = 0;
 
     for (const major of group.majors) {
+      if (scannedMajors.has(major)) continue;
+      scannedMajors.add(major);
       let hits = 0;
 
       for (let i = 0; i < minors.length; i += batchSize) {
@@ -334,8 +346,41 @@ async function probeOta(platform, centerMajors, opts = {}) {
 
 // ── Android stable (stores) ───────────────────────────
 
+/**
+ * Plus haute version capturée par une regex (groupe 1), toutes occurrences
+ * confondues. Utile quand la page liste un historique dans un ordre arbitraire.
+ */
+function highestMatch(text, regex) {
+  const flags = regex.flags.includes('g') ? regex.flags : `${regex.flags}g`;
+  const re = new RegExp(regex.source, flags);
+  const found = [];
+  let match;
+  while ((match = re.exec(text)) !== null) {
+    if (match[1] && /^\d{2,3}\./.test(match[1])) found.push(match[1]);
+    if (match.index === re.lastIndex) re.lastIndex += 1;
+  }
+  return found.sort((a, b) => cmpVersion(b, a))[0] || null;
+}
+
 async function androidFromStores() {
   const sources = [
+    {
+      // Google Play est la source officielle : sa page publie la version
+      // courante sous la forme « 357.17 - Stable ». Les miroirs APKCombo /
+      // APKPure répondent 403 (Cloudflare) depuis les runners GitHub, donc
+      // ils passaient leur tour à chaque run ; Play reste interrogé en premier.
+      name: 'play_html',
+      url: 'https://play.google.com/store/apps/details?id=com.discord&hl=en&gl=US',
+      patterns: [
+        /\[\[\["(\d+\.\d+\.\d+)"/,
+        /Current Version[^\d]{0,80}(\d+\.\d+(?:\.\d+)?)/i,
+        // La page Play liste tout l'historique des publications sous la forme
+        // « 274.15 - Stable », « 357.17 - Stable »… dans un ordre non garanti :
+        // le premier match n'est pas forcément la version courante. On prend
+        // donc la plus haute trouvée.
+        { regex: /(\d{2,3}\.\d{1,2})\s*[-–]\s*Stable\b/gi, pickMax: true },
+      ],
+    },
     {
       name: 'apkcombo',
       url: 'https://apkcombo.com/discord/com.discord/',
@@ -353,26 +398,25 @@ async function androidFromStores() {
         /version["'\s:>]+(\d{2,3}\.\d+(?:\.\d+)?)/i,
       ],
     },
-    {
-      name: 'play_html',
-      url: 'https://play.google.com/store/apps/details?id=com.discord&hl=en&gl=US',
-      patterns: [
-        /\[\[\["(\d+\.\d+\.\d+)"/,
-        /Current Version[^\d]{0,80}(\d+\.\d+(?:\.\d+)?)/i,
-      ],
-    },
   ];
 
   for (const src of sources) {
     try {
       const html = await fetchText(src.url);
-      for (const re of src.patterns) {
-        const m = html.match(re);
-        if (m && /^\d{2,3}\./.test(m[1])) {
+      for (const entry of src.patterns) {
+        const pickMax = typeof entry === 'object' && entry !== null && entry.pickMax;
+        const re = pickMax ? entry.regex : entry;
+        const version = pickMax
+          ? highestMatch(html, re)
+          : (() => {
+            const m = html.match(re);
+            return m && /^\d{2,3}\./.test(m[1] || '') ? m[1] : null;
+          })();
+        if (version) {
           return {
             platform: 'android',
             channel: 'stable',
-            version: m[1],
+            version,
             build: null,
             source: src.name,
             storeUrl: PLAY_STORE_URL,
@@ -770,6 +814,25 @@ function classifyAndroidChannels(storeVersion, otaVersions, externalBeta, extern
     stableSource = 'discord_ota_manifest';
   }
 
+  // Une OTA plus récente que le store et de track 0 EST une stable plus
+  // fraîche : Google Play déploie par vagues et peut afficher 357.12 quand
+  // Discord publie déjà 357.13. Sans cette règle, cette OTA stable passait
+  // pour une version « en avance » et était annoncée comme bêta/alpha.
+  if (stableVersion) {
+    const newerStableOta = ota
+      .filter((v) => v.version
+        && (decodeAndroidBuild(v.build) || {}).track === 0
+        && cmpVersion(v.version, stableVersion) > 0)
+      .sort((a, b) => cmpVersion(b.version, a.version))[0];
+    if (newerStableOta) {
+      stableVersion = newerStableOta.version;
+      stableBuild = newerStableOta.build || null;
+      stableCommit = newerStableOta.commit || null;
+      stableReleaseName = newerStableOta.releaseName || null;
+      stableSource = 'discord_ota_manifest';
+    }
+  }
+
   if (stableVersion) {
     channels.push({
       platform: 'android',
@@ -819,10 +882,19 @@ function classifyAndroidChannels(storeVersion, otaVersions, externalBeta, extern
     note,
   });
 
+  // Un miroir peut renvoyer une version plus ancienne que la stable (données
+  // figées depuis des semaines). Ce n'est pas une bêta : la bêta et l'alpha
+  // Discord sont toujours au moins au niveau de la stable. On l'ignore plutôt
+  // que d'afficher « bêta 355.6 » quand la stable est déjà 357.17.
+  const behindStable = (entry) =>
+    !!entry?.version && !!stableVersion && cmpVersion(entry.version, stableVersion) < 0;
+  const betaBehindStable = behindStable(externalBeta);
+  const alphaBehindStable = behindStable(externalAlpha);
+
   // Android bêta — track décodé (OTA) > label miroir (Aptoide/APKMirror) > inférence
   if (otaBeta) {
     channels.push(otaEntry(otaBeta, 'Track bêta décodé du build number', 'beta'));
-  } else if (externalBeta && externalBeta.version) {
+  } else if (externalBeta && externalBeta.version && !betaBehindStable) {
     const otaMatch = ota.find((v) => v.version === externalBeta.version);
     channels.push({
       platform: 'android',
@@ -845,9 +917,11 @@ function classifyAndroidChannels(storeVersion, otaVersions, externalBeta, extern
       channel: 'beta',
       version: null,
       available: false,
-      note: ahead.length
-        ? 'Une seule version OTA en avance — track indéterminé'
-        : 'No OTA version ahead of stable',
+      note: betaBehindStable
+        ? `Version bêta enregistrée (${externalBeta.version}) antérieure à la stable — ignorée`
+        : ahead.length
+          ? 'Une seule version OTA en avance — track indéterminé'
+          : 'No OTA version ahead of stable',
       storeUrl: PLAY_STORE_URL,
     });
   }
@@ -855,7 +929,7 @@ function classifyAndroidChannels(storeVersion, otaVersions, externalBeta, extern
   // Android alpha — track décodé (OTA) > label miroir > plus haute OTA en avance
   if (otaAlpha) {
     channels.push(otaEntry(otaAlpha, 'Track alpha décodé du build number', 'alpha'));
-  } else if (externalAlpha && externalAlpha.version) {
+  } else if (externalAlpha && externalAlpha.version && !alphaBehindStable) {
     const otaMatch = ota.find((v) => v.version === externalAlpha.version);
     channels.push({
       platform: 'android',
@@ -881,7 +955,9 @@ function classifyAndroidChannels(storeVersion, otaVersions, externalBeta, extern
         channel: 'alpha',
         version: null,
         available: false,
-        note: 'No alpha version found (OTA + mirrors)',
+        note: alphaBehindStable
+          ? `Version alpha enregistrée (${externalAlpha.version}) antérieure à la stable — ignorée`
+          : 'No alpha version found (OTA + mirrors)',
         storeUrl: PLAY_STORE_URL,
       });
     }
@@ -959,6 +1035,9 @@ async function collectAll(previous = null, opts = {}) {
     const androidStore = await take(androidStoreTask);
     if (androidStore) {
       androidStoreVersion = androidStore.version;
+      // Conserve la vraie origine (play_html, apkcombo…) au lieu d'un label
+      // « store » générique : le tracker affiche ainsi la source réelle.
+      if (androidStore.source) androidStoreSource = androidStore.source;
       console.log('Android store', androidStoreVersion, androidStore.source);
     }
   } catch (e) {
