@@ -25,6 +25,8 @@ from pathlib import Path
 import discord
 from discord.ext import commands, tasks
 
+from .mobile_trigger_policy import mobile_dispatch_due
+
 # ═══════════════════════════════════════════════════════
 # CONFIG
 # ═══════════════════════════════════════════════════════
@@ -42,7 +44,6 @@ USER_ROLLOUT_INTERVAL_SECONDS = 120
 # Autres workflows (events séparés) — PAS de user-rollouts ici (géré à part)
 EXTRA_EVENTS = [
     "trigger-quests",  # quests.yml
-    "trigger-mobile",  # mobile-versions.yml
     "trigger-x-watch",  # x-watch.yml
     "trigger-rollouts",  # rollouts.yml (apex / fast)
     "trigger-shop",  # shop.yml
@@ -60,6 +61,8 @@ EXTRA_EVENTS = [
 POLL_SECONDS = max(2, int(os.environ.get("CANARY_POLL_SECONDS", "2")))
 FORCE_INTERVAL_SECONDS = 65
 SCRAPE_FORCE_INTERVAL_SECONDS = max(60, int(os.environ.get("SCRAPE_FORCE_INTERVAL_SECONDS", "900")))
+MOBILE_INTERVAL_SECONDS = max(60, int(os.environ.get("MOBILE_TRIGGER_INTERVAL_SECONDS", "300")))
+MOBILE_RETRY_SECONDS = max(30, int(os.environ.get("MOBILE_TRIGGER_RETRY_SECONDS", "45")))
 INTERVAL_SECONDS = POLL_SECONDS  # compat
 FORCE_ALWAYS = True
 # Extras : toutes les N ticks force (~6 * 65s ≈ 6–7 min)
@@ -85,6 +88,8 @@ _tick_count = 0
 _last_user_rollout = 0.0
 _last_force = 0.0
 _last_scrape_force = 0.0
+_last_mobile_dispatch = 0.0
+_last_mobile_attempt = 0.0
 _last_seen_token: str | None = None
 
 
@@ -203,6 +208,25 @@ def _maybe_user_rollout() -> str | None:
     return ("✅ " if ok else "❌ ") + f"user-rollouts | {msg}"
 
 
+def _maybe_mobile() -> str | None:
+    """Dispatch mobile independently, without waiting for the extras batch."""
+    global _last_mobile_dispatch, _last_mobile_attempt
+    now = time.monotonic()
+    if not mobile_dispatch_due(
+        now,
+        _last_mobile_dispatch,
+        _last_mobile_attempt,
+        MOBILE_INTERVAL_SECONDS,
+        MOBILE_RETRY_SECONDS,
+    ):
+        return None
+    _last_mobile_attempt = now
+    ok, msg = _dispatch("trigger-mobile")
+    if ok:
+        _last_mobile_dispatch = time.monotonic()
+    return ("✅ " if ok else "❌ ") + f"mobile | {msg}"
+
+
 def _tick_fast() -> str | None:
     """Poll rapide : dispatch immédiat si nouveau build, sinon force périodique.
 
@@ -222,6 +246,9 @@ def _tick_fast() -> str | None:
                 _write_last(token)
                 return f"[NEW-FAST] build={token} prev={prev} | {msg}"
             return f"[NEW-FAST] build={token} dispatch fail | {msg}"
+    mobile = _maybe_mobile()
+    if mobile:
+        return mobile
     if time.monotonic() - _last_force >= FORCE_INTERVAL_SECONDS:
         return _tick_force(build, vhash)
     return None
@@ -258,7 +285,7 @@ def _tick_force(build: str | None = None, vhash: str | None = None) -> str:
     if ur:
         lines.append(ur)
 
-    # 3) Extras (quests, mobile, shop, news…) — pas à chaque tick
+    # 3) Extras (quests, shop, news…) — pas à chaque tick
     if FORCE_ALWAYS and EXTRA_EVENTS and (_tick_count % EXTRA_EVERY_N_TICKS == 0):
         for ev in EXTRA_EVENTS:
             time.sleep(0.5)
@@ -301,6 +328,7 @@ class CanaryTrigger(commands.Cog):
             f"[canary-cog] poll canary every {POLL_SECONDS}s (dispatch on change) · "
             f"force every {FORCE_INTERVAL_SECONDS}s · "
             f"user-rollouts every {USER_ROLLOUT_INTERVAL_SECONDS}s · "
+            f"mobile every {MOBILE_INTERVAL_SECONDS}s · "
             f"extras every {EXTRA_EVERY_N_TICKS} ticks → {GITHUB_REPO}",
             flush=True,
         )
@@ -339,7 +367,7 @@ class CanaryTrigger(commands.Cog):
 
         def _all():
             lines = []
-            for ev in [DISPATCH_EVENT, USER_ROLLOUT_EVENT, *EXTRA_EVENTS]:
+            for ev in [DISPATCH_EVENT, USER_ROLLOUT_EVENT, "trigger-mobile", *EXTRA_EVENTS]:
                 ok, msg = _dispatch(ev)
                 lines.append(("✅ " if ok else "❌ ") + msg)
                 time.sleep(0.5)
