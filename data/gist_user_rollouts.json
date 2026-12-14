@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261214T170319_gist",
- "scrapedAt": "2026-12-14T17:03:19.544Z",
+ "runId": "20261214T170918_gist",
+ "scrapedAt": "2026-12-14T17:09:18.281Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/03b2f059c3e2374eb57038d0d40d17a7e59aeea8/rollouts-tag.json",
-  "updatedAt": "2026-12-14T15:07:03Z",
-  "revision": "0c01f0dd83a1f460497536b5506ef46490c79a5a",
-  "fetchedAt": "2026-12-14T17:03:19.544Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/a3aca87586848cb3fa5d00e21cc6640e1b6f6148/rollouts-tag.json",
+  "updatedAt": "2026-12-14T17:08:23Z",
+  "revision": "1578af179814a0e47f79e9537f24c4d9deb3d247",
+  "fetchedAt": "2026-12-14T17:09:18.281Z",
   "fallback": false,
   "rawFallback": false,
   "canonicalId": null
@@ -20,6 +20,7 @@
   "gistId": "192b2ce20539ce1021b5c8cb01b17ff0",
   "diverged": true,
   "divergingIds": [
+   "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
    "2026-12-gift-nitro-expiration-winback",
    "2026-12-word-count-upsell-brand-refresh",
    "2026-12-krisp-bf16-sgemv",
@@ -27,8 +28,8 @@
    "2026-12-super-lettuce",
    "2026-12-phoenix-app-access-desktop",
    "2026-12-mega-lettuce",
-   "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
    "2026-12-desktop-channel-tabs",
+   "2026-11-norbs-2",
    "2026-11-clips-live-ranking",
    "2026-11-holiday-ringtone",
    "2026-11-badge-social-comparison-mobile",
@@ -73,6 +74,7 @@
    "2026-11-soundboard-upsells-brand-refresh",
    "2026-11-mobile-did-background-app-native",
    "2026-11-screen-share-dtx",
+   "2026-10-shop-twelve-days-promo",
    "2026-10-media-viewer-improvements",
    "2026-10-voice-quality-scoring",
    "2026-10-app-store-consent-reinstate-endpoint",
@@ -96,7 +98,6 @@
    "2026-10-maple-syrup-3",
    "2026-10-maple-syrup-1",
    "2026-10-maple-syrup-2",
-   "2026-10-shop-twelve-days-promo",
    "2026-10-mobile-timestamp-updating",
    "2026-10-user-profile-mobile-save-prompt",
    "2026-10-fractional-nitro-pricing",
@@ -193,12 +194,12 @@
   ]
  },
  "stats": {
-  "total": 1128,
-  "user": 396,
+  "total": 1129,
+  "user": 397,
   "userData": 221,
   "guild": 38,
   "unclassified": 694,
-  "noData": 264
+  "noData": 265
  },
  "acknowledged": {
   "2026-11-soundboard-upsells-brand-refresh": {
@@ -21616,27 +21617,12 @@
    "variantsCount": 2
   },
   "2026-10-shop-twelve-days-promo": {
-   "key": "95f46bfc73a52751",
-   "hasData": true,
-   "sig": "1:treatment",
-   "byVariant": {
-    "1": {
-     "pct": 100,
-     "role": "treatment"
-    }
-   },
+   "key": "no_data",
+   "hasData": false,
+   "sig": "",
    "treatment": {
-    "pct": 100
-   },
-   "control": {
-    "pct": 0
-   },
-   "notEligible": {
-    "pct": 0
-   },
-   "projectedCoverage": null,
-   "projected": false,
-   "variantsCount": 1
+    "pct": null
+   }
   },
   "2026-11-mobile-did-background-app-native": {
    "key": "19a2e309986d6b83",
@@ -22912,24 +22898,24 @@
    "variantsCount": 1
   },
   "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal": {
-   "key": "eb8dce761bc0b516",
+   "key": "15b6a0377bfaeed7",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 15,
+     "pct": 50,
      "role": "control"
     },
     "1": {
-     "pct": 15,
+     "pct": 50,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 15
+    "pct": 50
    },
    "control": {
-    "pct": 15
+    "pct": 50
    },
    "notEligible": {
     "pct": 0
@@ -23368,6 +23354,29 @@
    "projectedCoverage": null,
    "projected": false,
    "variantsCount": 2
+  },
+  "2026-11-norbs-2": {
+   "key": "1e70f3a43ffcb582",
+   "hasData": true,
+   "sig": "1:treatment",
+   "byVariant": {
+    "1": {
+     "pct": 1,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 1
+   },
+   "control": {
+    "pct": 0
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 1
   }
  },
  "lastRun": {
@@ -23378,24 +23387,6 @@
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-13T17:41:46.971Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-13T18:10:55.900Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-13T18:40:04.202Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
-   "changes": 0,
-   "delivered": 0
-  },
   {
    "at": "2026-12-13T19:09:38.493Z",
    "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
@@ -23675,6 +23666,24 @@
   {
    "at": "2026-12-14T17:03:19.544Z",
    "revision": "0c01f0dd83a1f460497536b5506ef46490c79a5a",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-14T17:09:09.612Z",
+   "revision": "1578af179814a0e47f79e9537f24c4d9deb3d247",
+   "changes": 3,
+   "delivered": 3
+  },
+  {
+   "at": "2026-12-14T17:09:13.210Z",
+   "revision": "1578af179814a0e47f79e9537f24c4d9deb3d247",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-14T17:09:18.281Z",
+   "revision": "1578af179814a0e47f79e9537f24c4d9deb3d247",
    "changes": 0,
    "delivered": 0
   }
