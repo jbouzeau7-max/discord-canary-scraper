@@ -841,7 +841,9 @@ function formatAlsoBy(alsoBy) {
  * options.stage : 'full' (défaut) · 'no-image' · 'minimal'.
  */
 function buildComponents(it, options = {}) {
-  const stage = options.stage === 'no-image' || options.stage === 'minimal' ? options.stage : 'full';
+  const stage = ['no-image', 'minimal', 'text-only'].includes(options.stage)
+    ? options.stage
+    : 'full';
   const item = it && typeof it === 'object' ? it : {};
   const cat = categoryOf(item.cat);
 
@@ -865,7 +867,7 @@ function buildComponents(it, options = {}) {
   const gallery = stage === 'full' ? imageGallery(item, title) : null;
   if (gallery) inner.push(gallery);
 
-  const summary = stage === 'minimal' ? '' : summarize(item.desc);
+  const summary = stage === 'minimal' || stage === 'text-only' ? '' : summarize(item.desc);
   if (summary) {
     inner.push(separator(true, 1));
     inner.push(textDisplay(quoteBlock(escapeMd(summary))));
@@ -879,7 +881,10 @@ function buildComponents(it, options = {}) {
   if (meta.length) inner.push(textDisplay('-# ' + meta.join(' · ')));
 
   const cards = [container(inner, item.breaking ? 0xed4245 : cat.color)];
-  if (url && url.length <= MAX_BUTTON_URL) {
+  // Dernier palier : sans action row. Une URL de bouton que Discord refuse
+  // (400 {"components":["1"]}) ne doit jamais faire perdre l'actualité — le
+  // titre reste cliquable, seul le bouton disparaît.
+  if (stage !== 'text-only' && url && url.length <= MAX_BUTTON_URL) {
     const row = [linkButton('📰 Lire l\'article', url)];
     const others = otherSourcesUrl(title);
     if (others) row.push(linkButton('🌐 Autres sources', others));
@@ -907,6 +912,9 @@ async function postWebhook(it, send) {
   const stages = ['full'];
   if (imageGallery(it, it && it.title)) stages.push('no-image');
   stages.push('minimal');
+  // Repli ultime : le palier minimal garde le bouton. Si c'est lui que Discord
+  // refuse (400 {"components":["1"]}), l'actu n'était jamais livrée.
+  stages.push('text-only');
 
   let last = null;
   for (const stage of stages) {
