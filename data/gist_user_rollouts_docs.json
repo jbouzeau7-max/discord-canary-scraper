@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-14T17:32:34.290Z",
+ "generatedAt": "2026-12-14T18:52:59.518Z",
  "semantics": "couverture de l'espace de buckets (gist agnonotdev) — ni une proportion d'utilisateurs, ni une mesure d'accès réel ; multi-populations = couverture projetée non pondérée",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "updatedAt": "2026-12-14T17:08:23Z",
-  "revision": "1578af179814a0e47f79e9537f24c4d9deb3d247"
+  "updatedAt": "2026-12-14T18:52:16Z",
+  "revision": "b0ff521dd91064a206b88f7b1599eabbcdeaa5b1"
  },
  "stats": {
   "total": 1129,
   "user": 397,
-  "userData": 221,
+  "userData": 218,
   "guild": 38,
   "unclassified": 694,
-  "noData": 265
+  "noData": 268
  },
  "experiments": [
   {
@@ -859,14 +859,14 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 1,
+   "treatmentPct": 3,
    "projectedTreatmentPct": null,
    "controlPct": 0,
    "notEligiblePct": 0,
-   "unassignedPct": 99,
+   "unassignedPct": 97,
    "byVariant": {
     "1": {
-     "pct": 1,
+     "pct": 3,
      "role": "treatment"
     }
    }
@@ -1891,18 +1891,14 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 50,
+   "treatmentPct": 100,
    "projectedTreatmentPct": null,
-   "controlPct": 50,
+   "controlPct": 0,
    "notEligiblePct": 0,
    "unassignedPct": 0,
    "byVariant": {
-    "0": {
-     "pct": 50,
-     "role": "control"
-    },
     "1": {
-     "pct": 50,
+     "pct": 100,
      "role": "treatment"
     }
    }
@@ -4873,22 +4869,19 @@
    "id": "2026-08-dont-close-chat",
    "title": "2026-08-dont-close-chat",
    "type": "user",
-   "hasData": true,
-   "totalsAvailable": true,
+   "hasData": false,
+   "totalsAvailable": false,
    "ambiguous": false,
    "projected": false,
-   "flags": [],
-   "treatmentPct": 100,
+   "flags": [
+    "no_data"
+   ],
+   "treatmentPct": null,
    "projectedTreatmentPct": null,
-   "controlPct": 0,
-   "notEligiblePct": 0,
-   "unassignedPct": 0,
-   "byVariant": {
-    "1": {
-     "pct": 100,
-     "role": "treatment"
-    }
-   }
+   "controlPct": null,
+   "notEligiblePct": null,
+   "unassignedPct": null,
+   "byVariant": {}
   },
   {
    "id": "2026-08-dcf-new-user-cooldown",
@@ -5297,22 +5290,19 @@
    "id": "2026-07-onyx",
    "title": "2026-07-onyx",
    "type": "user",
-   "hasData": true,
-   "totalsAvailable": true,
+   "hasData": false,
+   "totalsAvailable": false,
    "ambiguous": false,
    "projected": false,
-   "flags": [],
-   "treatmentPct": 100,
+   "flags": [
+    "no_data"
+   ],
+   "treatmentPct": null,
    "projectedTreatmentPct": null,
-   "controlPct": 0,
-   "notEligiblePct": 0,
-   "unassignedPct": 0,
-   "byVariant": {
-    "1": {
-     "pct": 100,
-     "role": "treatment"
-    }
-   }
+   "controlPct": null,
+   "notEligiblePct": null,
+   "unassignedPct": null,
+   "byVariant": {}
   },
   {
    "id": "2026-07-nvenc-reconstructed-frames",
@@ -5505,22 +5495,19 @@
    "id": "2026-07-cobalt",
    "title": "2026-07-cobalt",
    "type": "user",
-   "hasData": true,
-   "totalsAvailable": true,
+   "hasData": false,
+   "totalsAvailable": false,
    "ambiguous": false,
    "projected": false,
-   "flags": [],
-   "treatmentPct": 100,
+   "flags": [
+    "no_data"
+   ],
+   "treatmentPct": null,
    "projectedTreatmentPct": null,
-   "controlPct": 0,
-   "notEligiblePct": 0,
-   "unassignedPct": 0,
-   "byVariant": {
-    "1": {
-     "pct": 100,
-     "role": "treatment"
-    }
-   }
+   "controlPct": null,
+   "notEligiblePct": null,
+   "unassignedPct": null,
+   "byVariant": {}
   },
   {
    "id": "2026-07-clips-on-profile-viewer",

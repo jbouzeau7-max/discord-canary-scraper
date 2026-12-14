@@ -1,14 +1,14 @@
 # Rollouts user — couverture gist (v1)
 
-> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-14 18:30 UTC
+> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-14 18:52 UTC
 
 **Sémantique** : couvertures calculées exactement à partir des plages fournies par la source (0-10000), à 0,01 point près. Totaux par rôle = UNION des plages (un bucket appartient à un rôle s'il tombe dans l'union de ses plages). Quand la structure révèle plusieurs populations aplaties (drapeau `multi_population`) ou des rôles conflictuels/inconnus, l'agrégation est indéterminée (poids des populations absents du gist) : totaux principaux indisponibles, l'union est montrée en métrique secondaire étiquetée « projetée » (non pondérée). L'absence du drapeau ne prouve PAS une population unique — le gist n'en garde pas les frontières. Cohérent avec notre décodage wire apex (mêmes plages → mêmes nombres). Ce n'est ni une estimation statistique, ni la proportion de vrais utilisateurs éligibles, ni une mesure d'accès réel. Les expériences `guild` sont exclues (mesurées à part par le décodage wire apex).
 
-**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision 1578af17 · MAJ 2026-12-14T17:08:23Z · 1129 expériences au catalogue (397 user dont 221 avec données, 38 guild, 694 type inconnu, 265 sans données)
+**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision b0ff521d · MAJ 2026-12-14T18:52:16Z · 1129 expériences au catalogue (397 user dont 218 avec données, 38 guild, 694 type inconnu, 268 sans données)
 
 ⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal, 2026-12-gift-nitro-expiration-winback, 2026-12-word-count-upsell-brand-refresh, 2026-12-krisp-bf16-sgemv, 2026-12-steam-streaming-audio-device-warning, 2026-12-super-lettuce, 2026-12-phoenix-app-access-desktop, 2026-12-mega-lettuce, 2026-12-desktop-channel-tabs, 2026-11-norbs-2…
 
-## Expériences user avec données (221)
+## Expériences user avec données (218)
 
 | Expérience | Treatment | Control | Non éligible | Espace non décrit | Particularités |
 |---|---:|---:|---:|---:|---|
@@ -44,7 +44,7 @@
 | 2026-11-phoenix-app-access | **2,00 %** | 0,00 % | 0,00 % | 98,00 % | — |
 | 2026-11-payment-element-accordion-layout | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
 | 2026-11-notify-friends-on-custom-status-update | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
-| 2026-11-norbs-2 | **1,00 %** | 0,00 % | 0,00 % | 99,00 % | — |
+| 2026-11-norbs-2 | **3,00 %** | 0,00 % | 0,00 % | 97,00 % | — |
 | 2026-11-norbs | **69,90 %** | 0,10 % | 0,00 % | 30,00 % | — |
 | 2026-11-nitro-upload-badge | **15,00 %** | 15,00 % | 0,00 % | 70,00 % | — |
 | 2026-11-nitro-trials-brand-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
@@ -84,7 +84,7 @@
 | 2026-10-orbchievements-mobile | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-nitro-tab-remove-account-age-restriction | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-nitro-settings-marketing-page-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
-| 2026-10-nitro-home-badge-directory | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
+| 2026-10-nitro-home-badge-directory | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-mobile-timestamp-updating | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
 | 2026-10-mobile-rtc-v2 | **30,00 %** | 15,00 % | 0,00 % | 55,00 % | — |
 | 2026-10-media-viewer-video-perf-android | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
@@ -179,7 +179,6 @@
 | 2026-08-mark-channel-unread | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
 | 2026-08-forward-age-restricted-destinations | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-08-find-coded-links-regex | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
-| 2026-08-dont-close-chat | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-08-dcf-new-user-cooldown | **75,00 %** | 25,00 % | 0,00 % | 0,00 % | — |
 | 2026-08-badge-management | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-08-ad-topic-opt-out-client | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -189,13 +188,11 @@
 | 2026-07-shop-this-look-mobile | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-07-quest-home-default-banner-removal | **0,00 %** | 30,00 % | 0,00 % | 70,00 % | — |
 | 2026-07-orbchievements | **30,00 %** | 30,00 % | 0,00 % | 40,00 % | — |
-| 2026-07-onyx | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-07-nvenc-reconstructed-frames | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-07-mobile-emoji-suggestions | **30,00 %** | 10,00 % | 0,00 % | 60,00 % | — |
 | 2026-07-expressive-modal-v2 | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-07-custom-typing-indicator | **90,00 %** | 10,00 % | 0,00 % | 0,00 % | — |
 | 2026-07-custom-app-store-overlay | **5,00 %** | 5,00 % | 0,00 % | 90,00 % | — |
-| 2026-07-cobalt | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-07-autoclipping-default-override | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-06-web-translate-dom-guard | **0,00 %** | 1,00 % | 0,00 % | 99,00 % | — |
 | 2026-06-upscale-small-captured-frames | **0,50 %** | 0,50 % | 0,00 % | 99,00 % | — |
@@ -610,7 +607,7 @@
 - Variant 1 (treatment) : 50,00 % · plages 100 – 200 , 1100 – 2000 , 3500 – 5000 , 7500 – 10000
 
 ### 2026-11-norbs-2
-- Variant 1 (treatment) : 1,00 % · plages 0 – 100
+- Variant 1 (treatment) : 3,00 % · plages 0 – 300
 
 ### 2026-11-norbs
 - Variant 0 (control) : 0,10 % · plages 500 – 510
@@ -760,8 +757,7 @@
 - Variant 1 (treatment) : 50,00 % · plages 250 – 500 , 1250 – 2000 , 3500 – 5000 , 6250 – 7500 , 8750 – 10000
 
 ### 2026-10-nitro-home-badge-directory
-- Variant 0 (control) : 50,00 % · plages 0 – 1500 , 3000 – 4000 , 5000 – 7500
-- Variant 1 (treatment) : 50,00 % · plages 1500 – 3000 , 4000 – 5000 , 7500 – 10000
+- Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-10-mobile-timestamp-updating
 - Variant 0 (control) : 10,00 % · plages 0 – 1000
@@ -1085,9 +1081,6 @@
 ### 2026-08-find-coded-links-regex
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
-### 2026-08-dont-close-chat
-- Variant 1 (treatment) : 100,00 % · plages 0 – 10000
-
 ### 2026-08-dcf-new-user-cooldown
 - Variant 0 (control) : 25,00 % · plages 0 – 500 , 2000 – 3000 , 6000 – 7000
 - Variant 1 (treatment) : 25,00 % · plages 500 – 1000 , 3000 – 4000 , 7000 – 8000
@@ -1119,9 +1112,6 @@
 - Variant 0 (control) : 30,00 % · plages 0 – 100 , 200 – 300 , 400 – 500 , 600 – 700 , 800 – 900 , 1000 – 1100 , 1200 – 1300 , 1400 – 1500 , 1600 – 1700 , 1800 – 1900 , 2000 – 2500 , 3000 – 3500 , 4000 – 4500 , 5000 – 5500
 - Variant 1 (treatment) : 30,00 % · plages 100 – 200 , 300 – 400 , 500 – 600 , 700 – 800 , 900 – 1000 , 1100 – 1200 , 1300 – 1400 , 1500 – 1600 , 1700 – 1800 , 1900 – 2000 , 2500 – 3000 , 3500 – 4000 , 4500 – 5000 , 5500 – 6000
 
-### 2026-07-onyx
-- Variant 1 (treatment) : 100,00 % · plages 0 – 10000
-
 ### 2026-07-nvenc-reconstructed-frames
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
@@ -1143,9 +1133,6 @@
 ### 2026-07-custom-app-store-overlay
 - Variant 0 (control) : 5,00 % · plages 0 – 500
 - Variant 1 (treatment) : 5,00 % · plages 500 – 1000
-
-### 2026-07-cobalt
-- Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-07-autoclipping-default-override
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
