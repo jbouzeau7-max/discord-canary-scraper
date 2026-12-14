@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-14T22:17:12.198Z",
+  "fetchedAt": "2026-12-14T22:23:49.763Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        80
+        57.14
       ],
       "confidence": "low",
-      "samples": 1,
+      "samples": 3,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 1
+        "0": 3
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 1,
+      "fpSamples": 3,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 1
+        "0": 3
       }
     },
     {
@@ -2942,6 +2942,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-10-composer-character-limit-overflow",
+      "hash": 3665805162,
+      "type": "user",
+      "title": "2026-10-composer-character-limit-overflow",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-10-conjure-clips-library",
       "hash": 1608280398,
       "type": "user",
@@ -4413,11 +4423,11 @@
     }
   ],
   "summary": {
-    "total": 411,
+    "total": 412,
     "guild": 40,
-    "user": 371,
+    "user": 372,
     "withPercentage": 8,
-    "withoutPercentage": 403,
+    "withoutPercentage": 404,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
