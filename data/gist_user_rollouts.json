@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261214T202741_gist",
- "scrapedAt": "2026-12-14T20:27:41.804Z",
+ "runId": "20261214T204002_gist",
+ "scrapedAt": "2026-12-14T20:40:02.837Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/fcc36c51efe44d21bc0a15159a8503531ae9549f/rollouts-tag.json",
-  "updatedAt": "2026-12-14T18:52:16Z",
-  "revision": "b0ff521dd91064a206b88f7b1599eabbcdeaa5b1",
-  "fetchedAt": "2026-12-14T20:27:41.804Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/aec092aa88ddc844a06a77f52e50945bf4041668/rollouts-tag.json",
+  "updatedAt": "2026-12-14T20:39:10Z",
+  "revision": "6d0cb88cfc0aa6edaf4904f4734196af42a7b4d2",
+  "fetchedAt": "2026-12-14T20:40:02.837Z",
   "fallback": false,
   "rawFallback": false,
   "canonicalId": null
@@ -20,15 +20,16 @@
   "gistId": "192b2ce20539ce1021b5c8cb01b17ff0",
   "diverged": true,
   "divergingIds": [
+   "2026-12-steam-streaming-audio-device-warning",
    "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
    "2026-12-gift-nitro-expiration-winback",
    "2026-12-word-count-upsell-brand-refresh",
    "2026-12-krisp-bf16-sgemv",
-   "2026-12-steam-streaming-audio-device-warning",
    "2026-12-super-lettuce",
    "2026-12-phoenix-app-access-desktop",
    "2026-12-mega-lettuce",
    "2026-12-desktop-channel-tabs",
+   "2026-11-shop-pdp-similar-items",
    "2026-11-norbs-2",
    "2026-11-clips-live-ranking",
    "2026-11-holiday-ringtone",
@@ -167,11 +168,11 @@
    "2026-09-silp-desktop-app-upsell",
    "2026-09-game-profiles-v3-communities-tab",
    "2026-09-friends-sidebar",
+   "2026-08-shop-standalone-pdp-mobile",
    "2026-08-dont-close-chat",
    "2026-08-forward-age-restricted-destinations",
    "2026-08-social-layer-storefront-mobile-embed",
    "2026-08-web-filter-tag-group-migration",
-   "2026-08-shop-standalone-pdp-mobile",
    "2026-08-rive-web-perf",
    "2026-08-custom-typing-indicator-holdout",
    "2026-08-badge-management",
@@ -194,9 +195,9 @@
   ]
  },
  "stats": {
-  "total": 1129,
-  "user": 397,
-  "userData": 218,
+  "total": 1130,
+  "user": 398,
+  "userData": 219,
   "guild": 38,
   "unclassified": 694,
   "noData": 268
@@ -22475,24 +22476,24 @@
    "variantsCount": 2
   },
   "2026-08-shop-standalone-pdp-mobile": {
-   "key": "eb8dce761bc0b516",
+   "key": "9d173428ddbdfd41",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 15,
+     "pct": 25,
      "role": "control"
     },
     "1": {
-     "pct": 15,
+     "pct": 25,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 15
+    "pct": 25
    },
    "control": {
-    "pct": 15
+    "pct": 25
    },
    "notEligible": {
     "pct": 0
@@ -23153,24 +23154,24 @@
    "variantsCount": 2
   },
   "2026-12-steam-streaming-audio-device-warning": {
-   "key": "b3b9adcf2eca826f",
+   "key": "9a6b93ae3ba53144",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 5,
+     "pct": 50,
      "role": "control"
     },
     "1": {
-     "pct": 5,
+     "pct": 50,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 5
+    "pct": 50
    },
    "control": {
-    "pct": 5
+    "pct": 50
    },
    "notEligible": {
     "pct": 0
@@ -23328,22 +23329,43 @@
    "projectedCoverage": null,
    "projected": false,
    "variantsCount": 1
+  },
+  "2026-11-shop-pdp-similar-items": {
+   "key": "b3b9adcf2eca826f",
+   "hasData": true,
+   "sig": "0:control|1:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 5,
+     "role": "control"
+    },
+    "1": {
+     "pct": 5,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 5
+   },
+   "control": {
+    "pct": 5
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
   }
  },
  "lastRun": {
-  "changes": 0,
-  "delivered": 0,
+  "changes": 3,
+  "delivered": 3,
   "firstRun": false,
   "semanticsMigrated": 0,
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-14T00:01:34.324Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
-   "changes": 0,
-   "delivered": 0
-  },
   {
    "at": "2026-12-14T00:30:46.654Z",
    "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
@@ -23637,6 +23659,12 @@
    "revision": "b0ff521dd91064a206b88f7b1599eabbcdeaa5b1",
    "changes": 0,
    "delivered": 0
+  },
+  {
+   "at": "2026-12-14T20:40:02.837Z",
+   "revision": "6d0cb88cfc0aa6edaf4904f4734196af42a7b4d2",
+   "changes": 3,
+   "delivered": 3
   }
  ]
 }

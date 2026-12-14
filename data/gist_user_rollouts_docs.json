@@ -1,16 +1,16 @@
 {
- "generatedAt": "2026-12-14T20:27:41.819Z",
+ "generatedAt": "2026-12-14T20:40:02.846Z",
  "semantics": "couverture de l'espace de buckets (gist agnonotdev) — ni une proportion d'utilisateurs, ni une mesure d'accès réel ; multi-populations = couverture projetée non pondérée",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "updatedAt": "2026-12-14T18:52:16Z",
-  "revision": "b0ff521dd91064a206b88f7b1599eabbcdeaa5b1"
+  "updatedAt": "2026-12-14T20:39:10Z",
+  "revision": "6d0cb88cfc0aa6edaf4904f4734196af42a7b4d2"
  },
  "stats": {
-  "total": 1129,
-  "user": 397,
-  "userData": 218,
+  "total": 1130,
+  "user": 398,
+  "userData": 219,
   "guild": 38,
   "unclassified": 694,
   "noData": 268
@@ -71,18 +71,18 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 5,
+   "treatmentPct": 50,
    "projectedTreatmentPct": null,
-   "controlPct": 5,
+   "controlPct": 50,
    "notEligiblePct": 0,
-   "unassignedPct": 90,
+   "unassignedPct": 0,
    "byVariant": {
     "0": {
-     "pct": 5,
+     "pct": 50,
      "role": "control"
     },
     "1": {
-     "pct": 5,
+     "pct": 50,
      "role": "treatment"
     }
    }
@@ -447,6 +447,31 @@
    "byVariant": {
     "1": {
      "pct": 100,
+     "role": "treatment"
+    }
+   }
+  },
+  {
+   "id": "2026-11-shop-pdp-similar-items",
+   "title": "2026-11-shop-pdp-similar-items",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 5,
+   "projectedTreatmentPct": null,
+   "controlPct": 5,
+   "notEligiblePct": 0,
+   "unassignedPct": 90,
+   "byVariant": {
+    "0": {
+     "pct": 5,
+     "role": "control"
+    },
+    "1": {
+     "pct": 5,
      "role": "treatment"
     }
    }
@@ -4644,18 +4669,18 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 15,
+   "treatmentPct": 25,
    "projectedTreatmentPct": null,
-   "controlPct": 15,
+   "controlPct": 25,
    "notEligiblePct": 0,
-   "unassignedPct": 70,
+   "unassignedPct": 50,
    "byVariant": {
     "0": {
-     "pct": 15,
+     "pct": 25,
      "role": "control"
     },
     "1": {
-     "pct": 15,
+     "pct": 25,
      "role": "treatment"
     }
    }
