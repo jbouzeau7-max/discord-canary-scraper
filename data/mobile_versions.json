@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-14T23:30:36.061Z",
+  "scrapedAt": "2026-12-14T23:37:14.042Z",
   "channels": [
     {
       "platform": "ios",
@@ -14,7 +14,7 @@
       "source": "itunes_lookup",
       "storeUrl": "https://apps.apple.com/app/id985746746",
       "available": true,
-      "checkedAt": "2026-12-14T23:30:36.061Z"
+      "checkedAt": "2026-12-14T23:37:14.042Z"
     },
     {
       "platform": "ios",
@@ -42,7 +42,7 @@
       "source": "play_html",
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
-      "checkedAt": "2026-12-14T23:30:36.061Z",
+      "checkedAt": "2026-12-14T23:37:14.042Z",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e9/8d/f9/e98df9c6-cd48-9dd4-5bdb-b50cbe708671/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
     },
     {
@@ -64,7 +64,7 @@
     {
       "platform": "android",
       "channel": "alpha",
-      "version": "359.12",
+      "version": "360.0",
       "build": null,
       "commit": null,
       "releaseName": null,
@@ -72,7 +72,7 @@
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
       "note": "Track-labeled on datamining_commits",
-      "checkedAt": "2026-12-14T23:30:36.061Z",
+      "checkedAt": "2026-12-14T23:37:14.042Z",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e9/8d/f9/e98df9c6-cd48-9dd4-5bdb-b50cbe708671/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
     }
   ],
@@ -287,6 +287,7 @@
     "androidTrackVersions": {
       "beta": [],
       "alpha": [
+        "360.0",
         "359.12",
         "359.11",
         "359.9",
@@ -335,13 +336,19 @@
         "352.9",
         "352.8",
         "352.7",
-        "352.6",
-        "352.5"
+        "352.6"
       ]
     },
     "discordMinVersion": "388"
   },
   "history": [
+    {
+      "at": "2026-12-14T23:37:14.042Z",
+      "key": "android/alpha",
+      "from": "359.12",
+      "to": "360.0",
+      "build": null
+    },
     {
       "at": "2026-12-14T19:42:48.903Z",
       "key": "ios/stable",
@@ -630,7 +637,7 @@
       "build": "35301100485321"
     }
   ],
-  "previousScrapedAt": "2026-12-14T23:23:51.930Z",
+  "previousScrapedAt": "2026-12-14T23:30:36.061Z",
   "notifiedFingerprints": [
     "android|stable|353.11|35301100485321",
     "android|alpha|355.5",
@@ -671,13 +678,22 @@
     "android|alpha|359.9",
     "android|alpha|359.11",
     "ios|stable|356.0",
+    "android|alpha|359.12",
     "ios|stable|357.1",
     "ios|beta|355.0",
     "android|stable|357.17",
     "android|beta|355.6",
-    "android|alpha|359.12"
+    "android|alpha|360.0"
   ],
-  "changes": [],
+  "changes": [
+    {
+      "type": "updated",
+      "key": "android/alpha",
+      "from": "359.12",
+      "to": "360.0",
+      "build": null
+    }
+  ],
   "paused": false,
   "notifyOk": true
 }
