@@ -92,14 +92,14 @@ test('bandeau : catégorie + éditeur, sans doublon quand éditeur = source', ()
 });
 
 test('titre : lien cliquable, markdown échappé, parenthèses encodées', () => {
-  const it = item({ title: 'iOS 27 *beta* [2] _test_ `code`', url: 'https://x/a_(b)' });
+  const it = item({ title: 'iOS 27 *beta* [2] _test_ `code`', url: 'https://x.example/a_(b)' });
   const heading = texts(it)[1];
   assert.match(heading, /^## \[/);
   assert.ok(heading.includes('\\*beta\\*'));
   assert.ok(heading.includes('\\[2\\]'));
   assert.ok(heading.includes('\\_test\\_'));
   assert.ok(heading.includes('\\`code\\`'));
-  assert.ok(heading.includes('https://x/a_%28b%29'));
+  assert.ok(heading.includes('https://x.example/a_%28b%29'));
   assert.ok(!heading.includes('a_('));
 });
 
@@ -439,14 +439,32 @@ test('postWebhook : exception réseau → échec propre, pas de relance', async 
   assert.deepEqual(stages, ['full']);
 });
 
-test('postWebhook : trois 400 → échec, l’actu sera retentée au run suivant', async () => {
+test('postWebhook : quatre 400 → échec, l’actu sera retentée au run suivant', async () => {
   const stages = [];
   const sent = await postWebhook(item(), async (components, stage) => {
     stages.push(stage);
     return { ok: false, status: 400 };
   });
   assert.equal(sent, false);
-  assert.deepEqual(stages, ['full', 'no-image', 'minimal']);
+  assert.deepEqual(stages, ['full', 'no-image', 'minimal', 'text-only']);
+});
+
+test('postWebhook : action row refusée → dernier repli sans bouton', async () => {
+  // Cas réel : Discord répond 400 {"components": ["1"]} sur l'action row.
+  // Les trois premiers paliers gardent le bouton et échouaient tous ; la carte
+  // doit partir sans bouton plutôt que de perdre l'actualité.
+  const payloads = [];
+  const sent = await postWebhook(item(), async (components, stage) => {
+    payloads.push({ stage, components });
+    return stage === 'text-only' ? { ok: true, status: 204 } : { ok: false, status: 400 };
+  });
+  assert.equal(sent, true);
+  assert.deepEqual(payloads.map((p) => p.stage), ['full', 'no-image', 'minimal', 'text-only']);
+  const last = payloads[3].components;
+  assert.equal(last.length, 1, 'plus aucune action row');
+  assert.equal(last[0].type, 17);
+  assert.ok(last[0].components.some((c) => c.content?.startsWith('## [')));
+  assert.ok(!last[0].components.some((c) => c.type === 12 || c.type === 14));
 });
 
 test('postWebhook : réponse vide (undefined) → échec sans exception', async () => {

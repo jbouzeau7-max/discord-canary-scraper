@@ -752,12 +752,34 @@ function escapeMd(t) {
     .replace(/^([ \t]*)(\d+)([.)])(\s)/gm, '$1$2\\$3$4');
 }
 
-/** URL d'article acceptée par Discord (parenthèses encodées), sinon null. */
+/**
+ * Hôte réellement résolvable : au moins deux labels (un TLD), pas de localhost.
+ * Certains flux publient des liens tronqués du type « http://france/... » :
+ * syntaxiquement valides, mais Discord refuse le bouton (400) et le lecteur
+ * tombe sur une impasse.
+ */
+function plausibleHost(hostname) {
+  const h = String(hostname || '').trim().toLowerCase().replace(/\.$/, '');
+  if (!h || h.length > 253) return false;
+  if (h.startsWith('[')) return true;
+  if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(h)) return true;
+  if (h === 'localhost' || h.endsWith('.localhost')) return false;
+  return /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/.test(h);
+}
+
+/** URL d'article acceptée par Discord (parenthèses encodées, hôte plausible), sinon null. */
 function safeArticleUrl(url) {
   if (typeof url !== 'string') return null;
   const s = url.trim();
   if (!s || s.length > 2048) return null;
   if (/[\s<>"']/.test(s) || !/^https?:\/\//i.test(s)) return null;
+  try {
+    const parsed = new URL(s);
+    if (parsed.username || parsed.password) return null;
+    if (!plausibleHost(parsed.hostname)) return null;
+  } catch {
+    return null;
+  }
   return s.replace(/\(/g, '%28').replace(/\)/g, '%29');
 }
 
@@ -769,7 +791,8 @@ function safeMediaUrl(url) {
   if (/[\s<>"']/.test(s) || !/^https?:\/\//i.test(s)) return null;
   try {
     const parsed = new URL(s);
-    if (!parsed.hostname) return null;
+    if (parsed.username || parsed.password) return null;
+    if (!plausibleHost(parsed.hostname)) return null;
     return parsed.toString();
   } catch {
     return null;
@@ -818,7 +841,9 @@ function formatAlsoBy(alsoBy) {
  * options.stage : 'full' (défaut) · 'no-image' · 'minimal'.
  */
 function buildComponents(it, options = {}) {
-  const stage = options.stage === 'no-image' || options.stage === 'minimal' ? options.stage : 'full';
+  const stage = ['no-image', 'minimal', 'text-only'].includes(options.stage)
+    ? options.stage
+    : 'full';
   const item = it && typeof it === 'object' ? it : {};
   const cat = categoryOf(item.cat);
 
@@ -842,7 +867,7 @@ function buildComponents(it, options = {}) {
   const gallery = stage === 'full' ? imageGallery(item, title) : null;
   if (gallery) inner.push(gallery);
 
-  const summary = stage === 'minimal' ? '' : summarize(item.desc);
+  const summary = stage === 'minimal' || stage === 'text-only' ? '' : summarize(item.desc);
   if (summary) {
     inner.push(separator(true, 1));
     inner.push(textDisplay(quoteBlock(escapeMd(summary))));
@@ -856,7 +881,10 @@ function buildComponents(it, options = {}) {
   if (meta.length) inner.push(textDisplay('-# ' + meta.join(' · ')));
 
   const cards = [container(inner, item.breaking ? 0xed4245 : cat.color)];
-  if (url && url.length <= MAX_BUTTON_URL) {
+  // Dernier palier : sans action row. Une URL de bouton que Discord refuse
+  // (400 {"components":["1"]}) ne doit jamais faire perdre l'actualité — le
+  // titre reste cliquable, seul le bouton disparaît.
+  if (stage !== 'text-only' && url && url.length <= MAX_BUTTON_URL) {
     const row = [linkButton('📰 Lire l\'article', url)];
     const others = otherSourcesUrl(title);
     if (others) row.push(linkButton('🌐 Autres sources', others));
@@ -884,6 +912,9 @@ async function postWebhook(it, send) {
   const stages = ['full'];
   if (imageGallery(it, it && it.title)) stages.push('no-image');
   stages.push('minimal');
+  // Repli ultime : le palier minimal garde le bouton. Si c'est lui que Discord
+  // refuse (400 {"components":["1"]}), l'actu n'était jamais livrée.
+  stages.push('text-only');
 
   let last = null;
   for (const stage of stages) {
