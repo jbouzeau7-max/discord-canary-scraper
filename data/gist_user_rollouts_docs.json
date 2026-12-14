@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-14T21:26:05.717Z",
+ "generatedAt": "2026-12-14T21:35:00.327Z",
  "semantics": "couverture de l'espace de buckets (gist agnonotdev) — ni une proportion d'utilisateurs, ni une mesure d'accès réel ; multi-populations = couverture projetée non pondérée",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
@@ -8,12 +8,12 @@
   "revision": null
  },
  "stats": {
-  "total": 1130,
-  "user": 398,
+  "total": 1131,
+  "user": 399,
   "userData": 219,
   "guild": 38,
   "unclassified": 694,
-  "noData": 268
+  "noData": 269
  },
  "experiments": [
   {
@@ -83,6 +83,27 @@
     },
     "1": {
      "pct": 50,
+     "role": "treatment"
+    }
+   }
+  },
+  {
+   "id": "2026-12-otp-server-order-summary",
+   "title": "2026-12-otp-server-order-summary",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 30,
+   "projectedTreatmentPct": null,
+   "controlPct": 0,
+   "notEligiblePct": 0,
+   "unassignedPct": 70,
+   "byVariant": {
+    "1": {
+     "pct": 30,
      "role": "treatment"
     }
    }
@@ -1189,18 +1210,18 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 1,
+   "treatmentPct": 10,
    "projectedTreatmentPct": null,
-   "controlPct": 1,
+   "controlPct": 10,
    "notEligiblePct": 0,
-   "unassignedPct": 98,
+   "unassignedPct": 80,
    "byVariant": {
     "0": {
-     "pct": 1,
+     "pct": 10,
      "role": "control"
     },
     "3": {
-     "pct": 1,
+     "pct": 10,
      "role": "treatment"
     }
    }
@@ -2904,26 +2925,19 @@
    "id": "2026-10-badges-unread-state",
    "title": "2026-10-badges-unread-state",
    "type": "user",
-   "hasData": true,
-   "totalsAvailable": true,
+   "hasData": false,
+   "totalsAvailable": false,
    "ambiguous": false,
    "projected": false,
-   "flags": [],
-   "treatmentPct": 50,
+   "flags": [
+    "no_data"
+   ],
+   "treatmentPct": null,
    "projectedTreatmentPct": null,
-   "controlPct": 50,
-   "notEligiblePct": 0,
-   "unassignedPct": 0,
-   "byVariant": {
-    "0": {
-     "pct": 50,
-     "role": "control"
-    },
-    "1": {
-     "pct": 50,
-     "role": "treatment"
-    }
-   }
+   "controlPct": null,
+   "notEligiblePct": null,
+   "unassignedPct": null,
+   "byVariant": {}
   },
   {
    "id": "2026-10-badge-directory-updates",
@@ -5880,14 +5894,14 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 50.5,
+   "treatmentPct": 100,
    "projectedTreatmentPct": null,
    "controlPct": 0,
    "notEligiblePct": 0,
-   "unassignedPct": 49.5,
+   "unassignedPct": 0,
    "byVariant": {
     "1": {
-     "pct": 50.5,
+     "pct": 100,
      "role": "treatment"
     }
    }
@@ -5901,18 +5915,14 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 10,
+   "treatmentPct": 30,
    "projectedTreatmentPct": null,
-   "controlPct": 10,
+   "controlPct": 0,
    "notEligiblePct": 0,
-   "unassignedPct": 80,
+   "unassignedPct": 70,
    "byVariant": {
-    "0": {
-     "pct": 10,
-     "role": "control"
-    },
     "1": {
-     "pct": 10,
+     "pct": 30,
      "role": "treatment"
     }
    }

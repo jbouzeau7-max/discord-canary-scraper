@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261214T212605_gist",
- "scrapedAt": "2026-12-14T21:26:05.703Z",
+ "runId": "20261214T213500_gist",
+ "scrapedAt": "2026-12-14T21:35:00.316Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
   "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw",
   "updatedAt": null,
   "revision": null,
-  "fetchedAt": "2026-12-14T21:26:05.703Z",
+  "fetchedAt": "2026-12-14T21:35:00.316Z",
   "fallback": false,
   "rawFallback": true,
   "canonicalId": null
@@ -20,6 +20,7 @@
   "gistId": "192b2ce20539ce1021b5c8cb01b17ff0",
   "diverged": true,
   "divergingIds": [
+   "2026-12-otp-server-order-summary",
    "2026-12-steam-streaming-audio-device-warning",
    "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
    "2026-12-gift-nitro-expiration-winback",
@@ -29,6 +30,7 @@
    "2026-12-phoenix-app-access-desktop",
    "2026-12-mega-lettuce",
    "2026-12-desktop-channel-tabs",
+   "2026-11-copy-refresh-v2",
    "2026-11-shop-pdp-similar-items",
    "2026-11-norbs-2",
    "2026-11-clips-live-ranking",
@@ -37,7 +39,6 @@
    "2026-11-badge-social-comparison",
    "2026-11-mobile-quest-bar-closed-state",
    "2026-11-generic-user-offers",
-   "2026-11-copy-refresh-v2",
    "2026-11-three-month-nitro-gifting-no-copy-change",
    "2026-11-subscription-management-settings-brand-refresh",
    "2026-11-phoenix-switch-entrypoint",
@@ -75,6 +76,7 @@
    "2026-11-soundboard-upsells-brand-refresh",
    "2026-11-mobile-did-background-app-native",
    "2026-11-screen-share-dtx",
+   "2026-10-badges-unread-state",
    "2026-10-nitro-home-badge-directory",
    "2026-10-shop-twelve-days-promo",
    "2026-10-media-viewer-improvements",
@@ -94,7 +96,6 @@
    "2026-10-android-call-wifi-lock",
    "2026-10-summary-reminder-notif-re-revival",
    "2026-10-android-mobile-onboarding-friction-negative-test",
-   "2026-10-badges-unread-state",
    "2026-10-collectibles-upgraded-search",
    "2026-10-collectibles-interactive-jumble-bar",
    "2026-10-maple-syrup-3",
@@ -182,6 +183,7 @@
    "2026-07-custom-app-store-overlay",
    "2026-07-autoclipping-default-override",
    "2026-07-quest-home-default-banner-removal",
+   "2026-06-mobile-media-viewer-share",
    "2026-06-nitro-gdm-cap-increase",
    "2026-06-bounties-shop-carousel",
    "2026-05-dvp-for-attachments",
@@ -195,12 +197,12 @@
   ]
  },
  "stats": {
-  "total": 1130,
-  "user": 398,
+  "total": 1131,
+  "user": 399,
   "userData": 219,
   "guild": 38,
   "unclassified": 694,
-  "noData": 268
+  "noData": 269
  },
  "acknowledged": {
   "2026-11-soundboard-upsells-brand-refresh": {
@@ -3057,17 +3059,17 @@
    }
   },
   "2026-06-nitro-gdm-cap-increase": {
-   "key": "07057f7b7bdeb3f1",
+   "key": "95f46bfc73a52751",
    "hasData": true,
    "sig": "1:treatment",
    "byVariant": {
     "1": {
-     "pct": 50.5,
+     "pct": 100,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 50.5
+    "pct": 100
    },
    "control": {
     "pct": 0
@@ -5089,31 +5091,27 @@
    "variantsCount": 4
   },
   "2026-06-mobile-media-viewer-share": {
-   "key": "0b398f2ef8e2a004",
+   "key": "6cc99203e40efc9e",
    "hasData": true,
-   "sig": "0:control|1:treatment",
+   "sig": "1:treatment",
    "byVariant": {
-    "0": {
-     "pct": 10,
-     "role": "control"
-    },
     "1": {
-     "pct": 10,
+     "pct": 30,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 10
+    "pct": 30
    },
    "control": {
-    "pct": 10
+    "pct": 0
    },
    "notEligible": {
     "pct": 0
    },
    "projectedCoverage": null,
    "projected": false,
-   "variantsCount": 2
+   "variantsCount": 1
   },
   "2026-06-gift-acom-order": {
    "key": "3e512a40b2210ef9",
@@ -22248,31 +22246,12 @@
    "variantsCount": 2
   },
   "2026-10-badges-unread-state": {
-   "key": "9a6b93ae3ba53144",
-   "hasData": true,
-   "sig": "0:control|1:treatment",
-   "byVariant": {
-    "0": {
-     "pct": 50,
-     "role": "control"
-    },
-    "1": {
-     "pct": 50,
-     "role": "treatment"
-    }
-   },
+   "key": "no_data",
+   "hasData": false,
+   "sig": "",
    "treatment": {
-    "pct": 50
-   },
-   "control": {
-    "pct": 50
-   },
-   "notEligible": {
-    "pct": 0
-   },
-   "projectedCoverage": null,
-   "projected": false,
-   "variantsCount": 2
+    "pct": null
+   }
   },
   "2026-11-wishlist-countdown": {
    "key": "232e90594f3959c5",
@@ -23127,24 +23106,24 @@
    "variantsCount": 2
   },
   "2026-11-copy-refresh-v2": {
-   "key": "17d315d3a3b0d951",
+   "key": "261aa3a9ebb03434",
    "hasData": true,
    "sig": "0:control|3:treatment",
    "byVariant": {
     "0": {
-     "pct": 1,
+     "pct": 10,
      "role": "control"
     },
     "3": {
-     "pct": 1,
+     "pct": 10,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 1
+    "pct": 10
    },
    "control": {
-    "pct": 1
+    "pct": 10
    },
    "notEligible": {
     "pct": 0
@@ -23356,6 +23335,29 @@
    "projectedCoverage": null,
    "projected": false,
    "variantsCount": 2
+  },
+  "2026-12-otp-server-order-summary": {
+   "key": "c52c1a195a61c67e",
+   "hasData": true,
+   "sig": "1:treatment",
+   "byVariant": {
+    "1": {
+     "pct": 30,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 30
+   },
+   "control": {
+    "pct": 0
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 1
   }
  },
  "lastRun": {
@@ -23366,36 +23368,6 @@
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-14T01:29:09.753Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T01:58:19.698Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T02:27:27.145Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T02:56:36.045Z",
-   "revision": null,
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T03:25:51.321Z",
-   "revision": null,
-   "changes": 0,
-   "delivered": 0
-  },
   {
    "at": "2026-12-14T03:55:04.032Z",
    "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
@@ -23662,6 +23634,36 @@
   },
   {
    "at": "2026-12-14T21:26:05.703Z",
+   "revision": null,
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-14T21:34:40.394Z",
+   "revision": null,
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-14T21:34:45.379Z",
+   "revision": null,
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-14T21:34:51.785Z",
+   "revision": "d25448215c53e641b9cec9cfac94cadc6687390d",
+   "changes": 5,
+   "delivered": 5
+  },
+  {
+   "at": "2026-12-14T21:34:55.309Z",
+   "revision": "d25448215c53e641b9cec9cfac94cadc6687390d",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-14T21:35:00.316Z",
    "revision": null,
    "changes": 0,
    "delivered": 0
