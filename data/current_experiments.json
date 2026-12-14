@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-14T17-17-11-561Z_694572_cft2be",
-  "buildNumber": "694572",
-  "updatedAt": "2026-12-14T17:17:11.561Z",
+  "runId": "2026-12-14T17-24-42-721Z_694585_d9orhf",
+  "buildNumber": "694585",
+  "updatedAt": "2026-12-14T17:24:42.721Z",
   "count": 406,
   "experiments": [
     {
@@ -16019,11 +16019,10 @@
         "value": null
       },
       "userPercentage": {
-        "status": "provided",
-        "value": 100,
-        "source": "gist_user_rollouts"
+        "status": "unknown",
+        "value": null
       },
-      "fingerprint": "a0766b4698abdc54f82a4bb2f77ad916c6beefd88257fc89d3d1131188a46799"
+      "fingerprint": "4dd14b571a44f563689092c7f9b64fba992cedfb442169ffe39cd1dc688c9447"
     },
     {
       "id": "2026-10-slayer-storefront-single-sku-wide-header",
@@ -18163,10 +18162,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 1,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "57823e3d42c7ce07db0629f6e9b6888494e786711b96385bc3a9f27ec18391fe"
+      "fingerprint": "ce5e3e834796ad8b73d6a3bb81b566765e9a66edc074906aba488fdbbf2abc17"
     },
     {
       "id": "2026-11-notify-friends-on-custom-status-update",
@@ -20761,10 +20761,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 15,
+        "value": 50,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "128971787a849261a1237dfe0bd707da84eebfd41b97ce473cdf935aabb4d256"
+      "fingerprint": "788a379dc946945052f2a37e9248b5a4d4a39614bf552b43babe3c43ec33178a"
     },
     {
       "id": "2026-12-desktop-channel-tabs",
