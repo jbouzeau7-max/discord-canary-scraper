@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-14T18:01:38.798Z",
+  "fetchedAt": "2026-12-14T18:08:16.656Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        66.67
+        80
       ],
       "confidence": "low",
-      "samples": 2,
+      "samples": 1,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 2
+        "0": 1
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 2,
+      "fpSamples": 1,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 2
+        "0": 1
       }
     },
     {
@@ -3812,6 +3812,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-11-one-button-one-checkout",
+      "hash": 3206861461,
+      "type": "user",
+      "title": "2026-11-one-button-one-checkout",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-11-pass-the-controller",
       "hash": 1752606703,
       "type": "guild",
@@ -4403,11 +4413,11 @@
     }
   ],
   "summary": {
-    "total": 410,
+    "total": 411,
     "guild": 40,
-    "user": 370,
+    "user": 371,
     "withPercentage": 8,
-    "withoutPercentage": 402,
+    "withoutPercentage": 403,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
