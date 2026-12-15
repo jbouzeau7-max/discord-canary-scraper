@@ -38,6 +38,12 @@ const {
   chunkIntoMessages,
 } = require('./lib/components_v2');
 const { writeJsonAtomic } = require('./lib/atomic');
+const {
+  isCloudflareBlocked,
+  parseVersionTrackPairs,
+  latestByTrack,
+  parseTestFlightJoinPage,
+} = require('./lib/mirror_parse');
 const { DEFAULT_BOT_NAME: BOT_NAME, DEFAULT_MOBILE_AVATAR: BOT_AVATAR, DEFAULT_UA, trimRecent } = require('./lib/utils');
 
 const DATA_DIR = process.env.MOBILE_VERSIONS_DATA_DIR
@@ -66,6 +72,10 @@ const TESTFLIGHT_URL = 'https://testflight.apple.com/join/gdE4pRzI';
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.discord';
 const APTOIDE_VERSIONS_URL = 'https://discord.bd.aptoide.com/versions';
 const APKMIRROR_UPLOADS_URL = 'https://www.apkmirror.com/uploads/?appcategory=discord-chat-for-gamers';
+// Sources HTTP sans navigateur pour les canaux bêta/alpha (voir plus bas).
+const APTOIDE_API_URL =
+  'https://ws75.aptoide.com/api/7/listAppVersions?package_name=com.discord&limit=50';
+const APKMIRROR_FEED_URL = 'https://www.apkmirror.com/apk/discord-inc/discord-chat-for-gamers/feed/';
 // Commits publics du datamining Android : leur titre inclut le build MMMTNN,
 // qui permet de distinguer les tracks stable, beta et alpha.
 const DATAMINE_COMMITS_URL =
@@ -612,6 +622,129 @@ async function androidFromApkMirror() {
   }
 }
 
+// ── Sources bêta/alpha sans navigateur ────────────────
+//
+// Mesuré en production (déc. 2026) : le dépôt de datamining ne publie QUE des
+// builds alpha (track 2), les manifestes OTA de Discord ne contiennent que des
+// stables, les pages HTML Aptoide/APKMirror renvoient 403 (Cloudflare) et
+// l'étape navigateur était désactivée. Résultat : Android bêta figée à 355.6
+// et iOS bêta à 355.0 depuis novembre, donc jamais annoncées. On interroge ici
+// trois sources supplémentaires, en parallèle, chacune facultative.
+
+const SIDE_SOURCE_HTTP = { timeoutMs: 12000, maxAttempts: 2 };
+
+/** Regroupe des paires version/track en {beta, alpha, stable, versions}. */
+function tracksFromPairs(pairs, source, dateOf = () => null) {
+  if (!pairs.length) return null;
+  const latest = latestByTrack(pairs);
+  const entry = (track) => latest[track]
+    ? { version: latest[track].version, source, date: dateOf(latest[track]) }
+    : null;
+  const versions = {};
+  for (const track of ['stable', 'beta', 'alpha']) {
+    versions[track] = [...new Set(pairs.filter((p) => p.track === track).map((p) => p.version))]
+      .sort((a, b) => cmpVersion(b, a));
+  }
+  return { stable: entry('stable'), beta: entry('beta'), alpha: entry('alpha'), versions, source };
+}
+
+/** « 2026-12-14 21:03:11 » (UTC chez Aptoide) → ISO, sinon null. */
+function aptoideDate(raw) {
+  if (!raw) return null;
+  const text = String(raw).trim().replace(' ', 'T');
+  const t = Date.parse(/[zZ]$|[+-]\d\d:?\d\d$/.test(text) ? text : text + 'Z');
+  return Number.isFinite(t) ? new Date(t).toISOString() : null;
+}
+
+/**
+ * API JSON publique d'Aptoide (pas la page HTML protégée par Cloudflare).
+ * Le versionName des APK Discord porte le track : « 359.8 - Beta ».
+ */
+function parseAptoideApiVersions(data) {
+  const list = data?.datalist?.list || data?.list || [];
+  if (!Array.isArray(list)) return null;
+  const pairs = [];
+  const dates = new Map();
+  for (const item of list) {
+    const vername = String(item?.file?.vername || item?.vername || '');
+    for (const pair of parseVersionTrackPairs(vername)) {
+      pairs.push(pair);
+      const iso = aptoideDate(item?.updated || item?.modified || item?.added);
+      if (iso && !dates.has(pair.version + pair.track)) dates.set(pair.version + pair.track, iso);
+    }
+  }
+  return tracksFromPairs(pairs, 'aptoide_api', (p) => dates.get(p.version + p.track) || null);
+}
+
+async function androidFromAptoideApi() {
+  try {
+    const data = await fetchJson(APTOIDE_API_URL, { ...SIDE_SOURCE_HTTP, label: 'aptoide api' });
+    const result = parseAptoideApiVersions(data);
+    if (!result) console.warn('Aptoide API: aucune version étiquetée');
+    return result;
+  } catch (e) {
+    console.warn('Aptoide API:', e.message);
+    return null;
+  }
+}
+
+/** Flux RSS APKMirror : titres « Discord 359.8 - Beta by Discord Inc. ». */
+function parseApkMirrorFeed(xml) {
+  const text = String(xml || '');
+  if (!text || isCloudflareBlocked(text)) return null;
+  const pairs = [];
+  const dates = new Map();
+  const items = text.split(/<item\b/i).slice(1);
+  for (const item of items) {
+    const title = (item.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/i) || [])[1] || '';
+    const pub = (item.match(/<pubDate>([\s\S]*?)<\/pubDate>/i) || [])[1] || '';
+    for (const pair of parseVersionTrackPairs(title)) {
+      pairs.push(pair);
+      const t = Date.parse(pub.trim());
+      if (Number.isFinite(t) && !dates.has(pair.version + pair.track)) {
+        dates.set(pair.version + pair.track, new Date(t).toISOString());
+      }
+    }
+  }
+  return tracksFromPairs(pairs, 'apkmirror_feed', (p) => dates.get(p.version + p.track) || null);
+}
+
+async function androidFromApkMirrorFeed() {
+  try {
+    const xml = await fetchText(APKMIRROR_FEED_URL, {
+      ...SIDE_SOURCE_HTTP,
+      label: 'apkmirror feed',
+      headers: { Accept: 'application/rss+xml, application/xml, text/xml' },
+    });
+    const result = parseApkMirrorFeed(xml);
+    if (!result) console.warn('APKMirror feed: aucune version étiquetée (ou Cloudflare)');
+    return result;
+  } catch (e) {
+    console.warn('APKMirror feed:', e.message);
+    return null;
+  }
+}
+
+/** Page publique TestFlight : version visible tant que la bêta n'est pas pleine. */
+async function iosBetaFromTestFlight() {
+  try {
+    const html = await fetchText(TESTFLIGHT_URL, {
+      ...SIDE_SOURCE_HTTP,
+      label: 'testflight',
+      headers: { Accept: 'text/html', 'Accept-Language': 'en-US,en;q=0.9' },
+    });
+    const tf = parseTestFlightJoinPage(html);
+    console.log('TestFlight', tf.status, tf.version || '(pas de version publiée)');
+    // Garde : « Requires iOS 16.0 » ne doit jamais passer pour une version Discord.
+    return tf.available && tf.version && parseVersion(tf.version)[0] >= 100
+      ? { version: tf.version, source: 'testflight_page', build: null }
+      : null;
+  } catch (e) {
+    console.warn('TestFlight:', e.message);
+    return null;
+  }
+}
+
 // ── Android beta/alpha from Discord min version API ──
 
 /**
@@ -1005,6 +1138,9 @@ async function collectAll(previous = null, opts = {}) {
   const aptoideTask = settle(androidFromAptoide());
   const datamineTask = settle(androidFromDataminingRepo());
   const minVersionTask = settle(discordMinVersion());
+  const aptoideApiTask = settle(androidFromAptoideApi());
+  const apkMirrorFeedTask = settle(androidFromApkMirrorFeed());
+  const testFlightTask = settle(iosBetaFromTestFlight());
 
   // 2. iOS OTA probe
   let iosOta = [];
@@ -1135,6 +1271,46 @@ async function collectAll(previous = null, opts = {}) {
     await saveExternalVersions(savedExternalData);
   }
 
+  // 5ter. API Aptoide + flux RSS APKMirror : seules sources HTTP qui
+  // étiquettent encore la BÊTA Android (le datamining ne publie que l'alpha).
+  const sideTracks = [
+    await take(aptoideApiTask).catch(() => null),
+    await take(apkMirrorFeedTask).catch(() => null),
+  ].filter(Boolean);
+  if (sideTracks.length) {
+    const before = { beta: externalBeta?.version, alpha: externalAlpha?.version };
+    for (const data of sideTracks) {
+      sources[data.source] = true;
+      externalBeta = preferNewerTrackVersion(externalBeta, data.beta);
+      externalAlpha = preferNewerTrackVersion(externalAlpha, data.alpha);
+      // Versions intermédiaires (jamais oublier une bêta sortie entre deux runs).
+      const tv = sources.androidTrackVersions || { beta: [], alpha: [] };
+      for (const track of ['beta', 'alpha']) {
+        tv[track] = [...new Set([...(tv[track] || []), ...(data.versions?.[track] || [])])]
+          .sort((a, b) => cmpVersion(b, a));
+      }
+      sources.androidTrackVersions = tv;
+      console.log(
+        `Android ${data.source}: beta ${data.beta?.version || 'n/a'}, alpha ${data.alpha?.version || 'n/a'}, stable ${data.stable?.version || 'n/a'}`,
+      );
+      if (!androidStoreVersion && data.stable?.version) {
+        androidStoreVersion = data.stable.version;
+        androidStoreSource = data.source;
+      }
+    }
+    if (before.beta !== externalBeta?.version || before.alpha !== externalAlpha?.version) {
+      savedExternalData = mergeExternalVersionData(savedExternalData, {
+        updatedAt: checkedAt,
+        sources: Object.fromEntries(sideTracks.map((d) => [d.source, { lastAccessible: true, checkedAt }])),
+        android: {
+          beta: externalBeta ? { ...externalBeta, track: 'beta' } : null,
+          alpha: externalAlpha ? { ...externalAlpha, track: 'alpha' } : null,
+        },
+      });
+      await saveExternalVersions(savedExternalData);
+    }
+  }
+
   // 6. Android beta/alpha from APKMirror (fallback)
   if (!externalBeta || !externalAlpha) {
     const apkMirrorData = await androidFromApkMirror();
@@ -1161,10 +1337,12 @@ async function collectAll(previous = null, opts = {}) {
   // Repli TestFlight : le fichier était lu auparavant mais sa valeur n'était
   // jamais passée au classificateur. Ne le montrer que s'il reste en avance
   // sur l'App Store et qu'aucune OTA actuelle n'est plus récente.
+  const testFlightBeta = await take(testFlightTask).catch(() => null);
+  if (testFlightBeta) sources.testflight = testFlightBeta.version;
   const iosBetaFallback = selectIosBetaFallback(
     iosStoreVersion,
     iosOta,
-    savedExternalData?.ios?.beta,
+    preferNewerTrackVersion(savedExternalData?.ios?.beta, testFlightBeta),
   );
   if (iosBetaFallback) {
     sources.iosBetaFallback = iosBetaFallback;
@@ -1811,6 +1989,11 @@ module.exports = {
   decodeAndroidBuild,
   parseAndroidDataminingCommits,
   androidFromDataminingRepo,
+  parseAptoideApiVersions,
+  androidFromAptoideApi,
+  parseApkMirrorFeed,
+  androidFromApkMirrorFeed,
+  iosBetaFromTestFlight,
   preferNewerTrackVersion,
   mergeExternalVersionData,
   classifyAndroidChannels,
