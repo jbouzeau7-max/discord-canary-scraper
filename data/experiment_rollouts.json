@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-15T22:10:06.146Z",
+  "fetchedAt": "2026-12-15T22:23:20.742Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        80
+        50
       ],
       "confidence": "low",
-      "samples": 1,
+      "samples": 4,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 1
+        "0": 4
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 1,
+      "fpSamples": 4,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 1
+        "0": 4
       }
     },
     {
@@ -836,16 +836,6 @@
       "hash": 281704564,
       "type": "user",
       "title": "2026-02-desktop-new-user-onboarding",
-      "percentage": null,
-      "status": "no_rollout_data",
-      "source": "client_bundle",
-      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
-    },
-    {
-      "id": "2026-02-expiring-powerup-coachmark",
-      "hash": 1282176639,
-      "type": "user",
-      "title": "2026-02-expiring-powerup-coachmark",
       "percentage": null,
       "status": "no_rollout_data",
       "source": "client_bundle",
@@ -4423,11 +4413,11 @@
     }
   ],
   "summary": {
-    "total": 412,
+    "total": 411,
     "guild": 40,
-    "user": 372,
+    "user": 371,
     "withPercentage": 8,
-    "withoutPercentage": 404,
+    "withoutPercentage": 403,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
