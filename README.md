@@ -73,11 +73,8 @@ Deux façons de récupérer les betas aujourd'hui :
    `xvfb-run -a node scripts/mobile_mirrors.js` sans écran) et fusionne
    beta/alpha dans `data/external_versions.json`. Le script lit aussi la page
    TestFlight (iOS beta quand la bêta est ouverte) et n'écrit jamais une version
-   plus ancienne que celle déjà connue. Le workflow mobile exécute ce step à
-   chaque run (non bloquant) ; le désactiver avec la variable de dépôt
-   `MOBILE_MIRROR_BROWSER=0`. `src/mobile_versions.js` interroge en plus, sans
-   navigateur, l'API JSON d'Aptoide, le flux RSS d'APKMirror et la page
-   TestFlight.
+   plus ancienne que celle déjà connue. Le workflow mobile peut exécuter ce step
+   avec la variable de dépôt `MOBILE_MIRROR_BROWSER=1` (non bloquant).
 2. Édition manuelle de `data/external_versions.json` (`android.beta`,
    `android.alpha`, `ios.beta`) : c'est le fichier de repli lu par
    `src/mobile_versions.js`, qui ne régresse jamais une version connue.
