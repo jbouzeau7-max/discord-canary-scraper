@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261215T162614_gist",
- "scrapedAt": "2026-12-15T16:26:14.604Z",
+ "runId": "20261215T164754_gist",
+ "scrapedAt": "2026-12-15T16:47:54.244Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/a9793c6da55e17ec1f505fb3819241f3d9487fe4/rollouts-tag.json",
-  "updatedAt": "2026-12-15T14:54:09Z",
-  "revision": "7f0d35d4abc58a8999c5229a872bf01af1db8471",
-  "fetchedAt": "2026-12-15T16:26:14.604Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/dffd3f979c0cf93ad988345532cca3fe026bdfaa/rollouts-tag.json",
+  "updatedAt": "2026-12-15T16:46:54Z",
+  "revision": "7905d54b0f4772ddcab33cd97c58c4624578b50c",
+  "fetchedAt": "2026-12-15T16:47:54.244Z",
   "fallback": false,
   "rawFallback": false,
   "canonicalId": null
@@ -3029,24 +3029,24 @@
    }
   },
   "2026-06-otp-orders-phase-1": {
-   "key": "b51c16677597e897",
+   "key": "9830c612ff68c893",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 1,
+     "pct": 2.5,
      "role": "control"
     },
     "1": {
-     "pct": 0.5,
+     "pct": 2.5,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 0.5
+    "pct": 2.5
    },
    "control": {
-    "pct": 1
+    "pct": 2.5
    },
    "notEligible": {
     "pct": 0
@@ -23432,36 +23432,6 @@
  },
  "history": [
   {
-   "at": "2026-12-14T21:34:45.379Z",
-   "revision": null,
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T21:34:51.785Z",
-   "revision": "d25448215c53e641b9cec9cfac94cadc6687390d",
-   "changes": 5,
-   "delivered": 5
-  },
-  {
-   "at": "2026-12-14T21:34:55.309Z",
-   "revision": "d25448215c53e641b9cec9cfac94cadc6687390d",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T21:35:00.316Z",
-   "revision": null,
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T21:55:14.954Z",
-   "revision": "d25448215c53e641b9cec9cfac94cadc6687390d",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
    "at": "2026-12-14T22:24:24.132Z",
    "revision": "d25448215c53e641b9cec9cfac94cadc6687390d",
    "changes": 0,
@@ -23728,6 +23698,36 @@
   {
    "at": "2026-12-15T16:26:14.604Z",
    "revision": "7f0d35d4abc58a8999c5229a872bf01af1db8471",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T16:47:04.825Z",
+   "revision": "7905d54b0f4772ddcab33cd97c58c4624578b50c",
+   "changes": 1,
+   "delivered": 1
+  },
+  {
+   "at": "2026-12-15T16:47:19.225Z",
+   "revision": "7905d54b0f4772ddcab33cd97c58c4624578b50c",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T16:47:39.284Z",
+   "revision": "7905d54b0f4772ddcab33cd97c58c4624578b50c",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T16:47:44.425Z",
+   "revision": "7905d54b0f4772ddcab33cd97c58c4624578b50c",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T16:47:54.244Z",
+   "revision": "7905d54b0f4772ddcab33cd97c58c4624578b50c",
    "changes": 0,
    "delivered": 0
   }
