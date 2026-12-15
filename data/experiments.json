@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-15T20-20-58-678Z_696117_x2eszk",
-  "buildNumber": "696117",
-  "scrapedAt": "2026-12-15T20:20:58.678Z",
+  "runId": "2026-12-15T20-22-51-722Z_696118_j2rnq4",
+  "buildNumber": "696118",
+  "scrapedAt": "2026-12-15T20:22:51.722Z",
   "totals": {
     "all": 409,
     "legacy": 24,
@@ -3343,7 +3343,17 @@
         }
       },
       "variationCount": 2,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 1,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "9dbb3c38bbfb90525389a943161bc546d264bf888e82e3b5141bc80cc24c0f65"
     },
     {
       "id": "2026-07-clips-on-profile-viewer",
@@ -3363,7 +3373,17 @@
         }
       },
       "variationCount": 2,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 100,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "7b347dc60ee4134088397f543b76410ba60685f5c5e91e8f1eb68dc07899e62a"
     },
     {
       "id": "2026-07-cobalt",
@@ -9250,10 +9270,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 10,
+        "value": 50,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "893e4a3c6b4e82959653c64f829ffbd2edf25165e6c8a1d979227d8f893b8a6c"
+      "fingerprint": "f7e20ce07d75d71e97f260f2bbc2deef74369959997b2d756738d0cbb51c6dad"
     },
     {
       "id": "2026-12-account-popout-hide-badges-menu-item",
@@ -9649,7 +9669,17 @@
         }
       },
       "variationCount": 1,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 4.75,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "242aa9115dfc0fa9f0eec4112c9130ff48a48f3b09b0f67f4a2dfa43d16d9c33"
     },
     {
       "id": "2026-12-phoenix-rollout-desktop",

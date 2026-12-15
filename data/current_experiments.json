@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-15T20-20-58-678Z_696117_x2eszk",
-  "buildNumber": "696117",
-  "updatedAt": "2026-12-15T20:20:58.678Z",
+  "runId": "2026-12-15T20-22-51-722Z_696118_j2rnq4",
+  "buildNumber": "696118",
+  "updatedAt": "2026-12-15T20:22:51.722Z",
   "count": 409,
   "experiments": [
     {
@@ -7796,10 +7796,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 1,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "f2f531cc31195b38324f261c97e0e962700255dcb52623b74254770f8239d21e"
+      "fingerprint": "9dbb3c38bbfb90525389a943161bc546d264bf888e82e3b5141bc80cc24c0f65"
     },
     {
       "id": "2026-07-clips-on-profile-viewer",
@@ -7848,10 +7849,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 100,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "1a622fc68a5a949fe5fec43cfe02cf7c6eb132ba47960cad321ff3bd0ff16889"
+      "fingerprint": "7b347dc60ee4134088397f543b76410ba60685f5c5e91e8f1eb68dc07899e62a"
     },
     {
       "id": "2026-07-cobalt",
@@ -20384,10 +20386,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 10,
+        "value": 50,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "893e4a3c6b4e82959653c64f829ffbd2edf25165e6c8a1d979227d8f893b8a6c"
+      "fingerprint": "f7e20ce07d75d71e97f260f2bbc2deef74369959997b2d756738d0cbb51c6dad"
     },
     {
       "id": "2026-12-account-popout-hide-badges-menu-item",
@@ -21323,10 +21325,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 4.75,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "fc71a3f3a78728bee7db775b36d1ac1a299dcd8957f158aa2901392bea48330d"
+      "fingerprint": "242aa9115dfc0fa9f0eec4112c9130ff48a48f3b09b0f67f4a2dfa43d16d9c33"
     },
     {
       "id": "2026-12-phoenix-rollout-desktop",
