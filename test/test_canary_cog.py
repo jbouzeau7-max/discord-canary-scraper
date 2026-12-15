@@ -53,7 +53,7 @@ def _install_fake_discord():
 
 
 _install_fake_discord()
-from cogs import canary_trigger as cog  # noqa: E402
+from cogs import canary_trigger as cog
 
 
 class CanaryCogTickTests(unittest.TestCase):
@@ -109,6 +109,30 @@ class CanaryCogTickTests(unittest.TestCase):
         ):
             out = cog._tick_force()
         self.assertIn("build=?", out)
+
+
+class EnvIntTests(unittest.TestCase):
+    def test_invalid_or_empty_values_fall_back_to_default(self):
+        for raw in ("", "  ", "abc", "nan", "inf", "-inf", "1e999"):
+            with patch.dict("os.environ", {"X_TEST_INT": raw}):
+                self.assertEqual(cog._env_int("X_TEST_INT", 900, 60), 900, raw)
+
+    def test_decimal_and_minimum(self):
+        with patch.dict("os.environ", {"X_TEST_INT": "2.9"}):
+            self.assertEqual(cog._env_int("X_TEST_INT", 5, 2), 2)
+        with patch.dict("os.environ", {"X_TEST_INT": "0"}):
+            self.assertEqual(cog._env_int("X_TEST_INT", 5, 2), 2)
+        with patch.dict("os.environ", {"X_TEST_INT": " 120 "}):
+            self.assertEqual(cog._env_int("X_TEST_INT", 5, 2), 120)
+
+    def test_standalone_helper_matches(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import _canary_common as common
+
+        with patch.dict("os.environ", {"INTERVAL": "0"}):
+            self.assertEqual(common.env_int("INTERVAL", 5, 1), 1, "jamais de boucle sans pause")
+        with patch.dict("os.environ", {"INTERVAL": "oops"}):
+            self.assertEqual(common.env_int("INTERVAL", 5, 1), 5)
 
 
 if __name__ == "__main__":

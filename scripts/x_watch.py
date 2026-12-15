@@ -28,7 +28,10 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 SEEN_FILE = DATA / "seen_x_posts.json"
 MAX_SEEN = 500
-MAX_SEND_PER_RUN = int(os.environ.get("X_WATCH_MAX_PER_RUN", "5"))
+try:
+    MAX_SEND_PER_RUN = max(0, int(float((os.environ.get("X_WATCH_MAX_PER_RUN") or "5").strip() or "5")))
+except (ValueError, OverflowError):
+    MAX_SEND_PER_RUN = 5
 
 SCREEN_NAME = (os.environ.get("X_WATCH_SCREEN_NAME") or "discordnew8r").lstrip("@").strip()
 WEBHOOK = (
