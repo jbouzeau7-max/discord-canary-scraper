@@ -377,3 +377,35 @@ test('dans GitHub Actions (GITHUB_ACTIONS=true) : push autorisé sans variable l
   sh(b, 'git pull -q');
   assert.equal(fs.readFileSync(path.join(b, 'data/s.json'), 'utf8').trim(), '{"v":"ci"}');
 });
+
+test('autostash en conflit (fichier hors périmètre modifié localement ET sur origin) : aucun marqueur, contenu local conservé', () => {
+  const { a, b } = setup();
+  sh(a, `echo '{"o":0}' > data/other.json && git add data/other.json && git commit -qm other && git push -q origin HEAD:main`);
+  sh(b, 'git pull -q');
+  sh(b, `echo '{"o":"remote"}' > data/other.json && git commit -qam remote && git push -q`);
+  sh(a, `echo '{"v":1}' > data/s.json && echo '{"o":"local"}' > data/other.json`);
+  const stashBefore = sh(a, 'git stash list');
+  const out = sh(a, `${SCRIPT} "state" data/s.json`);
+  assert.match(out, /push OK/);
+  const other = fs.readFileSync(path.join(a, 'data/other.json'), 'utf8');
+  assert.doesNotMatch(other, /<<<<<<<|>>>>>>>|=======/, 'pas de marqueur de conflit dans un JSON');
+  assert.equal(other.trim(), '{"o":"local"}');
+  assert.doesNotThrow(() => JSON.parse(other));
+  assert.equal(sh(a, 'git stash list'), stashBefore, 'aucun stash orphelin');
+  sh(b, 'git pull -q');
+  assert.equal(fs.readFileSync(path.join(b, 'data/s.json'), 'utf8').trim(), '{"v":1}');
+  assert.equal(fs.readFileSync(path.join(b, 'data/other.json'), 'utf8').trim(), '{"o":"remote"}', 'origin non écrasé');
+});
+
+test('autostash sans conflit : modifications locales hors périmètre réappliquées, stash utilisateur intact', () => {
+  const { a, b } = setup();
+  sh(a, `echo keep > user.txt && git add user.txt && git commit -qm u && git push -q origin HEAD:main && echo stashed > user.txt && git stash -q`);
+  sh(b, `git pull -q && echo remote > other.txt && git commit -qam remote && git push -q`);
+  sh(a, `echo '{"v":2}' > data/s.json && echo '1-local' > builds/1/f`);
+  const out = sh(a, `${SCRIPT} "state" data/s.json`);
+  assert.match(out, /push OK/);
+  assert.doesNotMatch(out, /contenu local restauré/);
+  assert.equal(fs.readFileSync(path.join(a, 'builds/1/f'), 'utf8').trim(), '1-local');
+  assert.equal(fs.readFileSync(path.join(a, 'other.txt'), 'utf8').trim(), 'remote');
+  assert.equal(sh(a, 'git stash list').trim().split('\n').length, 1, 'le stash de l\'utilisateur reste');
+});

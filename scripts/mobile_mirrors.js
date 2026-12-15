@@ -62,9 +62,11 @@ async function readUploadsText(url = URL_UPLOADS) {
       if (title && !/just a moment/i.test(title)) break;
       await page.waitForTimeout(1000);
     }
-    const text = await page.evaluate(() =>
-      document.body ? document.body.innerText : '',
-    );
+    // Exécuté dans la page (contexte navigateur) : document via globalThis.
+    const text = await page.evaluate(() => {
+      const doc = globalThis.document;
+      return doc && doc.body ? doc.body.innerText : '';
+    });
     if (isCloudflareBlocked(text)) throw new Error('Cloudflare challenge not solved');
     if (!text.trim()) throw new Error('empty page');
     return text;

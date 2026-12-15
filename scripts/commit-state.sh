@@ -262,6 +262,27 @@ fi
 git commit -q -m "$MSG"
 LOCAL_COMMIT="$(git rev-parse HEAD)"
 
+# `git rebase --autostash` réapplique les modifications locales hors périmètre
+# (fichiers d'état d'AUTRES trackers en cours d'écriture). Si origin a modifié
+# ces mêmes fichiers, la réapplication échoue en conflit : git laisse des
+# marqueurs <<<<<<< dans les JSON du répertoire de travail (lus ensuite par
+# les trackers → état corrompu) et garde le stash. On restaure alors le
+# contenu local exact de chaque fichier stashé : il appartient au run en
+# cours, qui le committera lui-même.
+STASH_COUNT_BEFORE="$(git stash list 2>/dev/null | wc -l | tr -d ' ')"
+recover_autostash() {
+  local now files f
+  now="$(git stash list 2>/dev/null | wc -l | tr -d ' ')"
+  [ "$now" -gt "$STASH_COUNT_BEFORE" ] || return 0
+  files="$(git diff --name-only 'stash@{0}^1' 'stash@{0}' 2>/dev/null || true)"
+  while IFS= read -r f; do
+    [ -n "$f" ] || continue
+    git checkout 'stash@{0}' -- "$f" 2>/dev/null || true
+  done <<< "$files"
+  git stash drop -q 'stash@{0}' 2>/dev/null || true
+  echo "::warning::commit-state: modifications locales hors périmètre en conflit avec origin — contenu local restauré: $(printf '%s' "$files" | tr '\n' ' ')"
+}
+
 save_recovery_patch() {
   local commit="${1:-$LOCAL_COMMIT}"
   local tmp="${RECOVERY_PATCH}.tmp.$$"
@@ -333,6 +354,7 @@ for i in $(seq 1 "$MAX"); do
   fi
   REMOTE_HEAD="$(git rev-parse --verify FETCH_HEAD)"
   if rebase_output="$(git rebase --autostash "$REMOTE_HEAD" 2>&1)"; then
+    recover_autostash
     LOCAL_COMMIT="$(git rev-parse HEAD)"
     if git push -q origin "HEAD:$BRANCH"; then
       echo "commit-state: push OK (tentative $i) — $MSG"
@@ -343,6 +365,7 @@ for i in $(seq 1 "$MAX"); do
     if resolve_conflicts_keep_local "$conflict_paths"; then
       save_recovery_patch "$LOCAL_COMMIT" || true
       if GIT_EDITOR=true git -c core.editor=true rebase --continue; then
+        recover_autostash
         LOCAL_COMMIT="$(git rev-parse HEAD)"
         if git push -q origin "HEAD:$BRANCH"; then
           echo "::warning::commit-state: conflit d'état résolu en faveur du run courant — $MSG"
