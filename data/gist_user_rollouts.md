@@ -1,10 +1,10 @@
 # Rollouts user — couverture gist (v1)
 
-> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-15 14:28 UTC
+> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-15 14:55 UTC
 
 **Sémantique** : couvertures calculées exactement à partir des plages fournies par la source (0-10000), à 0,01 point près. Totaux par rôle = UNION des plages (un bucket appartient à un rôle s'il tombe dans l'union de ses plages). Quand la structure révèle plusieurs populations aplaties (drapeau `multi_population`) ou des rôles conflictuels/inconnus, l'agrégation est indéterminée (poids des populations absents du gist) : totaux principaux indisponibles, l'union est montrée en métrique secondaire étiquetée « projetée » (non pondérée). L'absence du drapeau ne prouve PAS une population unique — le gist n'en garde pas les frontières. Cohérent avec notre décodage wire apex (mêmes plages → mêmes nombres). Ce n'est ni une estimation statistique, ni la proportion de vrais utilisateurs éligibles, ni une mesure d'accès réel. Les expériences `guild` sont exclues (mesurées à part par le décodage wire apex).
 
-**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision 539d28cc · MAJ 2026-12-15T01:00:32Z · 1135 expériences au catalogue (402 user dont 221 avec données, 39 guild, 694 type inconnu, 270 sans données)
+**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision 7f0d35d4 · MAJ 2026-12-15T14:54:09Z · 1135 expériences au catalogue (402 user dont 221 avec données, 39 guild, 694 type inconnu, 270 sans données)
 
 ⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-otp-server-order-summary, 2026-12-account-popout-cleanup, 2026-12-screen-share-dtx-av-sync, 2026-12-steam-streaming-audio-device-warning, 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal, 2026-12-gift-nitro-expiration-winback, 2026-12-word-count-upsell-brand-refresh, 2026-12-krisp-bf16-sgemv, 2026-12-super-lettuce, 2026-12-phoenix-app-access-desktop…
 
@@ -117,7 +117,7 @@
 | 2026-10-code-blurple-marketing-holdout | **95,00 %** | 5,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-code-blurple | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-cod-relink | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
-| 2026-10-clips-drag-and-drop | **30,00 %** | 0,00 % | 0,00 % | 70,00 % | — |
+| 2026-10-clips-drag-and-drop | **50,00 %** | 0,00 % | 0,00 % | 50,00 % | — |
 | 2026-10-clips-default-on-geo | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-bulk-nitro-gifting-discounts | **20,00 %** | 20,00 % | 0,00 % | 60,00 % | — |
 | 2026-10-badge-directory-updates | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -198,7 +198,7 @@
 | 2026-07-autoclipping-default-override | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-06-web-translate-dom-guard | **0,00 %** | 1,00 % | 0,00 % | 99,00 % | — |
 | 2026-06-upscale-small-captured-frames | **0,50 %** | 0,50 % | 0,00 % | 99,00 % | — |
-| 2026-06-otp-orders-phase-1 | **0,25 %** | 0,00 % | 0,00 % | 99,75 % | — |
+| 2026-06-otp-orders-phase-1 | **0,50 %** | 1,00 % | 0,00 % | 98,50 % | — |
 | 2026-06-nitro-gdm-cap-increase | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-06-mobile-media-viewer-share | **30,00 %** | 0,00 % | 0,00 % | 70,00 % | — |
 | 2026-06-gift-acom-order | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
@@ -880,7 +880,7 @@
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-10-clips-drag-and-drop
-- Variant 1 (treatment) : 30,00 % · plages 0 – 3000
+- Variant 1 (treatment) : 50,00 % · plages 0 – 5000
 
 ### 2026-10-clips-default-on-geo
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
@@ -1154,7 +1154,8 @@
 - Variant 1 (treatment) : 0,50 % · plages 100 – 150
 
 ### 2026-06-otp-orders-phase-1
-- Variant 1 (treatment) : 0,25 % · plages 0 – 25
+- Variant 0 (control) : 1,00 % · plages 0 – 50 , 100 – 150
+- Variant 1 (treatment) : 0,50 % · plages 50 – 100
 
 ### 2026-06-nitro-gdm-cap-increase
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
