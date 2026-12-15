@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-15T20:19:55.896Z",
+ "generatedAt": "2026-12-15T22:44:09.555Z",
  "semantics": "couverture de l'espace de buckets (gist agnonotdev) — ni une proportion d'utilisateurs, ni une mesure d'accès réel ; multi-populations = couverture projetée non pondérée",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "updatedAt": "2026-12-15T20:17:39Z",
-  "revision": "e62845c89ac4e3f72e41d870f1e9c147da8c5b21"
+  "updatedAt": "2026-12-15T22:43:23Z",
+  "revision": "dc0e822a657c1e80faa499984f5a97e49c4ac7e9"
  },
  "stats": {
-  "total": 1138,
-  "user": 405,
-  "userData": 226,
+  "total": 1139,
+  "user": 406,
+  "userData": 228,
   "guild": 39,
   "unclassified": 694,
-  "noData": 268
+  "noData": 267
  },
  "experiments": [
   {
@@ -146,18 +146,18 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 4.75,
+   "treatmentPct": 9.5,
    "projectedTreatmentPct": null,
-   "controlPct": 0.25,
+   "controlPct": 0.5,
    "notEligiblePct": 0,
-   "unassignedPct": 95,
+   "unassignedPct": 90,
    "byVariant": {
     "0": {
-     "pct": 0.25,
+     "pct": 0.5,
      "role": "control"
     },
     "1": {
-     "pct": 4.75,
+     "pct": 9.5,
      "role": "treatment"
     }
    }
@@ -1063,6 +1063,31 @@
   {
    "id": "2026-11-nitro-trials-brand-refresh",
    "title": "2026-11-nitro-trials-brand-refresh",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 50,
+   "projectedTreatmentPct": null,
+   "controlPct": 50,
+   "notEligiblePct": 0,
+   "unassignedPct": 0,
+   "byVariant": {
+    "0": {
+     "pct": 50,
+     "role": "control"
+    },
+    "1": {
+     "pct": 50,
+     "role": "treatment"
+    }
+   }
+  },
+  {
+   "id": "2026-11-mobile-voice-message-playback-speed",
+   "title": "2026-11-mobile-voice-message-playback-speed",
    "type": "user",
    "hasData": true,
    "totalsAvailable": true,
@@ -3053,19 +3078,26 @@
    "id": "2026-10-badges-unread-state",
    "title": "2026-10-badges-unread-state",
    "type": "user",
-   "hasData": false,
-   "totalsAvailable": false,
+   "hasData": true,
+   "totalsAvailable": true,
    "ambiguous": false,
    "projected": false,
-   "flags": [
-    "no_data"
-   ],
-   "treatmentPct": null,
+   "flags": [],
+   "treatmentPct": 5,
    "projectedTreatmentPct": null,
-   "controlPct": null,
-   "notEligiblePct": null,
-   "unassignedPct": null,
-   "byVariant": {}
+   "controlPct": 5,
+   "notEligiblePct": 0,
+   "unassignedPct": 90,
+   "byVariant": {
+    "0": {
+     "pct": 5,
+     "role": "control"
+    },
+    "1": {
+     "pct": 5,
+     "role": "treatment"
+    }
+   }
   },
   {
    "id": "2026-10-badge-directory-updates",
