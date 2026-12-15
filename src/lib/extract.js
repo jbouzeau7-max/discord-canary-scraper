@@ -12,6 +12,7 @@
 const fs = require('fs-extra');
 const path = require('path');
 const os = require('os');
+const crypto = require('crypto');
 const { Worker } = require('worker_threads');
 const {
   downloadList,
@@ -19,6 +20,7 @@ const {
   clearAssetsDir,
   getDownloadStats,
   resetDownloadStats,
+  isImmutableName,
   DOWNLOAD_CONCURRENCY,
 } = require('./download');
 const { inferType } = require('./infer_type');
@@ -122,6 +124,269 @@ async function scanChunksParallel(dir, files) {
   return { routes, dismissible, experiments, coverage, workers: count };
 }
 
+// ── Cache de scan par chunk immuable ─────────────────────────────────────────
+// Les noms de chunks Discord contiennent un hash de contenu : entre deux builds,
+// ~99 % des ~7 000 fichiers (≈154 Mo) sont identiques. Mesuré en production :
+// le scan complet coûtait ~1,5 s à CHAQUE build, juste avant la notification.
+// Le résultat de chaque fichier est mis en cache (clé : nom immuable + taille +
+// empreinte du code d'extraction) ; seuls les fichiers nouveaux sont lus.
+// La fusion reproduit EXACTEMENT celle du scan parallèle (mêmes tranches,
+// mêmes règles) : la sortie est identique, avec ou sans cache.
+const SCAN_CACHE = process.env.CHUNK_SCAN_CACHE !== '0';
+const LOCALE_EARLY_PARSE = process.env.LOCALE_EARLY_PARSE !== '0';
+
+/** Parse les locales dans un worker ; null en cas d'échec (repli séquentiel). */
+function parseLocalesInWorker(dir, names) {
+  return new Promise((resolve) => {
+    let worker;
+    try {
+      worker = new Worker(path.join(__dirname, 'locale_parse_worker.js'), { workerData: { dir, names } });
+    } catch {
+      resolve(null);
+      return;
+    }
+    let settled = false;
+    const done = (v) => {
+      if (!settled) {
+        settled = true;
+        resolve(v);
+      }
+    };
+    worker.once('message', (msg) => done(msg && msg.ok ? msg : null));
+    worker.once('error', () => done(null));
+    worker.once('exit', () => done(null));
+  });
+}
+const SCAN_CACHE_VERSION = 1;
+const SCAN_INLINE_MAX = envNumber('CHUNK_SCAN_INLINE_MAX', 48, { min: 0, int: true });
+
+let extractorFingerprintMemo = null;
+/** Empreinte du code d'extraction : toute modification invalide le cache. */
+function extractorFingerprint() {
+  if (extractorFingerprintMemo) return extractorFingerprintMemo;
+  const h = crypto.createHash('sha256');
+  h.update(String(SCAN_CACHE_VERSION) + ':' + MAX_CHUNK_SCAN_BYTES + ':');
+  for (const f of ['extract.js', 'dismissible_content.js', 'infer_type.js', 'chunk_scan_worker.js']) {
+    try {
+      h.update(fs.readFileSync(path.join(__dirname, f)));
+    } catch {
+      h.update('missing:' + f);
+    }
+  }
+  extractorFingerprintMemo = h.digest('hex').slice(0, 32);
+  return extractorFingerprintMemo;
+}
+
+const scanCacheFileFor = (dir) => path.resolve(dir) + '.scancache.json';
+
+async function loadScanCache(file) {
+  try {
+    const raw = await fs.readJson(file);
+    if (!raw || raw.v !== SCAN_CACHE_VERSION || raw.fp !== extractorFingerprint()) return new Map();
+    if (!raw.entries || typeof raw.entries !== 'object') return new Map();
+    return new Map(Object.entries(raw.entries));
+  } catch {
+    return new Map();
+  }
+}
+
+async function saveScanCache(file, entries) {
+  const body = JSON.stringify({ v: SCAN_CACHE_VERSION, fp: extractorFingerprint(), entries });
+  const tmp = file + '.tmp-' + process.pid + '-' + Math.random().toString(36).slice(2, 8);
+  try {
+    await fs.writeFile(tmp, body);
+    await fs.rename(tmp, file);
+  } catch (e) {
+    await fs.remove(tmp).catch(() => {});
+    console.warn('scan cache write failed:', e.message);
+  }
+}
+
+/** Résultat ISOLÉ d'un fichier (cartes vierges) — base du cache de scan. */
+function scanFileIsolated(dir, f, maxScanBytes = MAX_CHUNK_SCAN_BYTES) {
+  const fp = path.join(dir, f);
+  let size = 0;
+  let content;
+  try {
+    size = fs.statSync(fp).size;
+    if (size === 0) return { f, s: 'empty', size };
+    if (size > maxScanBytes) return { f, s: 'oversize', size };
+    content = fs.readFileSync(fp, 'utf8');
+  } catch {
+    return { f, s: 'readError', size };
+  }
+  const routes = {};
+  const experiments = new Map();
+  const dismissible = {};
+  extractRoutes(content, routes);
+  extractExperiments(content, experiments);
+  extractDismissibleContent(content, dismissible);
+  const out = { f, s: 'scanned', size };
+  if (Object.keys(routes).length) out.routes = routes;
+  if (experiments.size) out.experiments = [...experiments.values()];
+  if (Object.keys(dismissible).length) out.dismissible = dismissible;
+  return out;
+}
+
+function scanFilesInWorker(dir, files, maxScanBytes) {
+  return new Promise((resolve, reject) => {
+    const worker = new Worker(path.join(__dirname, 'chunk_scan_worker.js'), {
+      workerData: { dir, files, maxScanBytes, perFile: true },
+    });
+    let settled = false;
+    const done = (fn, value) => {
+      if (settled) return;
+      settled = true;
+      fn(value);
+    };
+    worker.once('message', (msg) => done(resolve, msg && Array.isArray(msg.perFile) ? msg.perFile : []));
+    worker.once('error', (err) => done(reject, err));
+    worker.once('exit', (code) => {
+      if (code !== 0) done(reject, new Error('chunk scan worker exit ' + code));
+    });
+  });
+}
+
+/**
+ * Fusion d'une tranche à partir des résultats par fichier : identique au scan
+ * séquentiel de la tranche par le worker (setRoute / mergeExpRecord sont
+ * commutatifs ; Dismissible : le premier fichier non vide de la tranche gagne,
+ * comme extractDismissibleContent qui s'arrête dès que la carte est remplie).
+ */
+function mergeSliceResults(results) {
+  const routes = {};
+  const dismissible = {};
+  const experiments = new Map();
+  const coverage = {
+    scanned: 0,
+    skippedEmpty: 0,
+    skippedOversize: 0,
+    readErrors: 0,
+    bytesScanned: 0,
+    bytesSkippedOversize: 0,
+  };
+  for (const r of results) {
+    if (!r) {
+      coverage.readErrors++;
+      continue;
+    }
+    if (r.s === 'empty') { coverage.skippedEmpty++; continue; }
+    if (r.s === 'oversize') {
+      coverage.skippedOversize++;
+      coverage.bytesSkippedOversize += Number(r.size) || 0;
+      continue;
+    }
+    if (r.s !== 'scanned') { coverage.readErrors++; continue; }
+    for (const [k, v] of Object.entries(r.routes || {})) setRoute(routes, k, v);
+    for (const e of r.experiments || []) mergeExpRecord(experiments, e);
+    if (r.dismissible && !Object.keys(dismissible).length) Object.assign(dismissible, r.dismissible);
+    coverage.scanned++;
+    coverage.bytesScanned += Number(r.size) || 0;
+  }
+  return { routes, dismissible, experiments: [...experiments.values()], coverage };
+}
+
+/** Fusion inter-tranches : STRICTEMENT celle de scanChunksParallel. */
+function mergeScanParts(parts) {
+  const routes = {};
+  const dismissible = {};
+  const experiments = new Map();
+  const coverage = {
+    scanned: 0,
+    skippedEmpty: 0,
+    skippedOversize: 0,
+    readErrors: 0,
+    bytesScanned: 0,
+    bytesSkippedOversize: 0,
+  };
+  for (const part of parts) {
+    if (!part) continue;
+    Object.assign(routes, part.routes || {});
+    Object.assign(dismissible, part.dismissible || {});
+    for (const e of part.experiments || []) {
+      if (e && e.id != null && !experiments.has(String(e.id))) experiments.set(String(e.id), e);
+    }
+    const c = part.coverage || {};
+    for (const k of Object.keys(coverage)) coverage[k] += Number(c[k]) || 0;
+  }
+  return { routes, dismissible, experiments, coverage };
+}
+
+/**
+ * Scan parallèle avec cache par fichier immuable. Même contrat que
+ * scanChunksParallel (null → l'appelant retombe sur le chemin historique).
+ */
+async function scanChunksCached(dir, files, opts = {}) {
+  const count = opts.workers || chunkScanWorkerCount(files.length);
+  if (count <= 1) return null;
+  const maxScanBytes = opts.maxScanBytes || MAX_CHUNK_SCAN_BYTES;
+  const cacheFile = opts.cacheFile || scanCacheFileFor(dir);
+  try {
+    const cache = await loadScanCache(cacheFile);
+    const sizes = new Map();
+    let cursor = 0;
+    const statWorker = async () => {
+      while (cursor < files.length) {
+        const f = files[cursor++];
+        try {
+          sizes.set(f, (await fs.stat(path.join(dir, f))).size);
+        } catch {
+          sizes.set(f, -1);
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(64, files.length || 1) }, statWorker));
+
+    const results = new Map();
+    const misses = [];
+    for (const f of files) {
+      const hit = cache.get(f);
+      if (hit && isImmutableName(f) && sizes.get(f) >= 0 && hit.size === sizes.get(f) && hit.s !== 'readError') {
+        results.set(f, { ...hit, f });
+      } else {
+        misses.push(f);
+      }
+    }
+
+    if (misses.length) {
+      let scanned;
+      if (misses.length <= SCAN_INLINE_MAX) {
+        scanned = misses.map((f) => scanFileIsolated(dir, f, maxScanBytes));
+      } else {
+        const k = Math.max(1, Math.min(count, misses.length));
+        const slices = Array.from({ length: k }, () => []);
+        misses.forEach((f, i) => slices[i % k].push(f));
+        scanned = (await Promise.all(slices.map((slice) => scanFilesInWorker(dir, slice, maxScanBytes)))).flat();
+      }
+      for (const r of scanned) if (r && r.f) results.set(r.f, r);
+    }
+
+    const sliceFiles = Array.from({ length: count }, () => []);
+    files.forEach((f, i) => sliceFiles[i % count].push(f));
+    const merged = mergeScanParts(sliceFiles.map((slice) => mergeSliceResults(slice.map((f) => results.get(f)))));
+
+    const entries = {};
+    let changed = misses.length > 0 || cache.size !== 0;
+    for (const f of files) {
+      const r = results.get(f);
+      if (!r || r.s === 'readError' || !isImmutableName(f)) continue;
+      const { f: _name, ...rest } = r;
+      entries[f] = rest;
+    }
+    if (!misses.length && Object.keys(entries).length === cache.size) changed = false;
+    if (changed) await saveScanCache(cacheFile, entries);
+
+    return {
+      ...merged,
+      workers: count,
+      cache: { hits: files.length - misses.length, misses: misses.length },
+    };
+  } catch (e) {
+    console.warn('scan cache indisponible, scan complet:', e.message);
+    return null;
+  }
+}
+
 /**
  * Une coupure réseau isolée (« Premature close ») sur un chunk de locale
  * laissait le fichier absent : le batch parallèle tolérait l'échec (ratio
@@ -135,7 +400,7 @@ async function repairMissingLocales(localeUrls, assetsDir) {
     const name = path.basename(String(url).split('?')[0]);
     if (!(await fs.pathExists(path.join(assetsDir, name)))) missing.push(url);
   }
-  if (!missing.length) return [];
+  if (!missing.length) return Object.assign([], { repaired: 0 });
   console.warn('LOCALE repair pass pour', missing.length, 'chunk(s) manquant(s)');
   for (const url of missing) {
     const name = path.basename(String(url).split('?')[0]);
@@ -150,7 +415,9 @@ async function repairMissingLocales(localeUrls, assetsDir) {
     const name = path.basename(String(url).split('?')[0]);
     if (!(await fs.pathExists(path.join(assetsDir, name)))) stillMissing.push(name);
   }
-  return stillMissing;
+  // `repaired` > 0 : des fichiers ont été (ré)écrits après la fin du lot ; un
+  // parsing précoce a pu lire un état antérieur, il ne doit pas être réutilisé.
+  return Object.assign(stillMissing, { repaired: missing.length });
 }
 
 async function analyzeAssets(build, { forceRefresh, assetsDir, cacheDir, onCore }) {
@@ -229,6 +496,13 @@ async function analyzeAssets(build, { forceRefresh, assetsDir, cacheDir, onCore 
       })
     : Promise.resolve();
   console.log('en-US locale chunks:', localeUrls.length);
+  // Parsing des locales en worker dès leur arrivée (en parallèle des chunks).
+  // Échec ou téléchargement incomplet → null : le chemin séquentiel historique
+  // (réparation + lecture stricte) reprend la main, erreurs comprises.
+  const localeNamesOrdered = localeUrls.map((u) => path.basename(String(u).split('?')[0]));
+  const earlyLocale = localeUrls.length && LOCALE_EARLY_PARSE
+    ? localePromise.then(() => (localeError ? null : parseLocalesInWorker(assetsDir, localeNamesOrdered))).catch(() => null)
+    : Promise.resolve(null);
 
   // CORE (web.*) + notifications urgentes PENDANT les téléchargements.
   if (webContent) {
@@ -272,7 +546,17 @@ async function analyzeAssets(build, { forceRefresh, assetsDir, cacheDir, onCore 
     console.warn('locale download error ignorée : tous les chunks sont présents après réparation');
   }
 
-  if (localeUrls.length) {
+  const early = localeUrls.length ? await earlyLocale : null;
+  const earlyUsable = !(stillMissingLocales.repaired > 0);
+  if (localeUrls.length && earlyUsable && early && early.ok && early.perFile.length === localeUrls.length) {
+    let fromLocale = 0;
+    for (const { strings: parsed } of early.perFile) {
+      const before = Object.keys(strings).length;
+      Object.assign(strings, parsed);
+      fromLocale += Object.keys(strings).length - before;
+    }
+    console.log('Strings from en-US locales +', fromLocale, 'total', Object.keys(strings).length, '(parsed early)');
+  } else if (localeUrls.length) {
     let fromLocale = 0;
     for (const url of localeUrls) {
       const name = path.basename(url.split('?')[0]);
@@ -322,7 +606,9 @@ async function analyzeAssets(build, { forceRefresh, assetsDir, cacheDir, onCore 
 
   // Scan des chunks : plusieurs workers (le scan séquentiel de ~150 Mo coûtait
   // ~6,6 s juste avant la notification) avec repli séquentiel si un worker casse.
-  const parallelScan = await scanChunksParallel(assetsDir, toScan.map((s) => s.f));
+  const scanFiles = toScan.map((s) => s.f);
+  const parallelScan = (SCAN_CACHE ? await scanChunksCached(assetsDir, scanFiles) : null)
+    || await scanChunksParallel(assetsDir, scanFiles);
   if (parallelScan) {
     Object.assign(routes, parallelScan.routes);
     Object.assign(dismissibleContent, parallelScan.dismissible);
@@ -332,7 +618,8 @@ async function analyzeAssets(build, { forceRefresh, assetsDir, cacheDir, onCore 
     for (const k of Object.keys(parallelScan.coverage)) coverage[k] += parallelScan.coverage[k];
     coverage.scanWorkers = parallelScan.workers;
     console.log(
-      `Chunk scan parallel: ${parallelScan.workers} workers, ${parallelScan.coverage.scanned} fichiers, ${(parallelScan.coverage.bytesScanned / 1048576).toFixed(0)} MB`,
+      `Chunk scan parallel: ${parallelScan.workers} workers, ${parallelScan.coverage.scanned} fichiers, ${(parallelScan.coverage.bytesScanned / 1048576).toFixed(0)} MB`
+        + (parallelScan.cache ? ` (cache ${parallelScan.cache.hits} hits, ${parallelScan.cache.misses} lus)` : ''),
     );
   } else {
     // Stat + read en parallèle (batch de 16 pour limiter la mémoire)
@@ -1003,27 +1290,7 @@ function upsertExp(map, id, kind, content, posAfter) {
     expWindow(content, posAfter, 2800),
   );
   const system = hasTreatmentsArray ? 'legacy' : 'apex';
-  const existing = map.get(id);
-  if (existing) {
-    if (kind === 'guild') {
-      existing.type = 'guild';
-      existing.kind = 'guild';
-    }
-    const newVariationCount = variations ? Object.keys(variations).length : -1;
-    const oldVariationCount = existing.variations ? Object.keys(existing.variations).length : -1;
-    if (variations && (newVariationCount > oldVariationCount ||
-      (newVariationCount === oldVariationCount && stableJson(variations) < stableJson(existing.variations)))) {
-      existing.variations = variations;
-      existing.variationCount = Object.keys(variations).length;
-    }
-    if (defaultConfig && (!existing.defaultConfig || stableJson(defaultConfig) < stableJson(existing.defaultConfig))) {
-      existing.defaultConfig = defaultConfig;
-    }
-    if (label && (!existing.label || label < existing.label)) existing.label = label;
-    if (system === 'legacy' || !existing.system) existing.system = system;
-    return;
-  }
-  map.set(id, {
+  mergeExpRecord(map, {
     id,
     type: kind,
     kind,
@@ -1034,6 +1301,57 @@ function upsertExp(map, id, kind, content, posAfter) {
     variationCount: variations ? Object.keys(variations).length : 0,
     source: 'discord',
   });
+}
+
+/**
+ * Fusionne une fiche d'expérience dans `map` — SOURCE UNIQUE des règles de
+ * fusion (upsertExp, scan parallèle, cache de scan). Les règles sont
+ * commutatives et associatives (guild > user, legacy > apex, plus de
+ * variations puis JSON le plus petit, plus petit defaultConfig / label) :
+ * fusionner des fiches par fichier donne exactement le même résultat qu'un
+ * scan séquentiel de tous les fichiers, dans n'importe quel ordre.
+ * La fiche entrante n'est jamais mutée ni partagée (clone à l'insertion).
+ */
+function mergeExpRecord(map, rec) {
+  if (!rec || !rec.id) return;
+  const existing = map.get(rec.id);
+  if (!existing) {
+    map.set(rec.id, {
+      id: rec.id,
+      type: rec.type || rec.kind,
+      kind: rec.kind || rec.type,
+      label: rec.label || null,
+      system: rec.system,
+      defaultConfig: rec.defaultConfig ? cloneJson(rec.defaultConfig) : null,
+      variations: rec.variations ? cloneJson(rec.variations) : rec.variations,
+      variationCount: rec.variations ? Object.keys(rec.variations).length : 0,
+      source: rec.source || 'discord',
+    });
+    return;
+  }
+  if (rec.kind === 'guild' || rec.type === 'guild') {
+    existing.type = 'guild';
+    existing.kind = 'guild';
+  }
+  const variations = rec.variations;
+  const newVariationCount = variations ? Object.keys(variations).length : -1;
+  const oldVariationCount = existing.variations ? Object.keys(existing.variations).length : -1;
+  if (variations && (newVariationCount > oldVariationCount ||
+    (newVariationCount === oldVariationCount && stableJson(variations) < stableJson(existing.variations)))) {
+    existing.variations = cloneJson(variations);
+    existing.variationCount = Object.keys(variations).length;
+  }
+  const defaultConfig = rec.defaultConfig;
+  if (defaultConfig && (!existing.defaultConfig || stableJson(defaultConfig) < stableJson(existing.defaultConfig))) {
+    existing.defaultConfig = cloneJson(defaultConfig);
+  }
+  const label = rec.label;
+  if (label && (!existing.label || label < existing.label)) existing.label = label;
+  if (rec.system === 'legacy' || !existing.system) existing.system = rec.system;
+}
+
+function cloneJson(v) {
+  return v == null || typeof v !== 'object' ? v : JSON.parse(JSON.stringify(v));
 }
 
 function countVariationsNear(content, from) {
@@ -1201,6 +1519,13 @@ function findMatchingDelimiter(source, openIndex, open, close) {
 module.exports = {
   analyzeAssets,
   scanChunksParallel,
+  scanChunksCached,
+  scanFileIsolated,
+  mergeExpRecord,
+  mergeSliceResults,
+  mergeScanParts,
+  scanCacheFileFor,
+  extractorFingerprint,
   chunkScanWorkerCount,
   MAX_CHUNK_SCAN_BYTES,
   getDownloadStats,

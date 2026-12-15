@@ -44,6 +44,10 @@ const FP_MIN_SAMPLES = envNumber('EXP_FP_MIN_SAMPLES', 12, { min: 2, max: 500, i
 // Marge (points de %) tolérée entre la borne de Wilson et 0 / 100 pour
 // annoncer « pas commencé » / « rollout complet ».
 const FP_EDGE_MARGIN_PCT = envNumber('EXP_FP_EDGE_MARGIN_PCT', 10, { min: 0, max: 100 });
+// Coupe-circuit : N échecs consécutifs (API Discord injoignable, 403, 5xx)
+// arrêtent l'échantillonnage — sinon 50 tirages × (timeout 15 s + délai 5 s)
+// faisaient tourner le job ~15 min pour ne rien mesurer.
+const FP_MAX_CONSECUTIVE_FAIL = envNumber('EXP_FP_MAX_CONSECUTIVE_FAIL', 5, { min: 1, max: 500, int: true });
 
 // ── HTTP helpers ──────────────────────────────────────
 
@@ -341,19 +345,27 @@ function classifySampledPercentage(enrolled, samples, opts = {}) {
  * @param {Map<number, {id, type, title}>} hashToId - hash → experiment info
  * @returns {Map<number, {hash, samples, enrolled, percentage, hashResults}>}
  */
-async function sampleFingerprintRollouts(hashToId) {
-  console.log(`\n=== Fingerprint sampling (${FP_SAMPLES} samples, concurrency ${FP_CONCURRENCY}) ===`);
+async function sampleFingerprintRollouts(hashToId, deps = {}) {
+  const samples = deps.samples != null ? deps.samples : FP_SAMPLES;
+  const delayMs = deps.delayMs != null ? deps.delayMs : FP_DELAY_MS;
+  const maxConsecutiveFail = deps.maxConsecutiveFail != null ? deps.maxConsecutiveFail : FP_MAX_CONSECUTIVE_FAIL;
+  const fingerprint = deps.getFingerprint || getFingerprint;
+  const experimentsWithFp = deps.getExperimentsWithFp || getExperimentsWithFp;
+  const wait = deps.sleep || sleep;
+  console.log(`\n=== Fingerprint sampling (${samples} samples, concurrency ${FP_CONCURRENCY}) ===`);
 
   const stats = new Map(); // hash → { samples, enrolled, hashResults, treatments }
   let success = 0;
   let fail = 0;
   let lastProgress = 0;
 
+  let consecutiveFail = 0;
+
   async function sampleOne() {
     try {
-      const fp = await getFingerprint();
-      if (FP_DELAY_MS > 0) await sleep(FP_DELAY_MS / 2);
-      const data = await getExperimentsWithFp(fp);
+      const fp = await fingerprint();
+      if (delayMs > 0) await wait(delayMs / 2);
+      const data = await experimentsWithFp(fp);
       const assignments = (data && data.assignments) || {};
 
       for (const [, val] of Object.entries(assignments)) {
@@ -372,11 +384,13 @@ async function sampleFingerprintRollouts(hashToId) {
         if (hashResult != null && hashResult >= 0) s.hashResults.push(hashResult);
       }
       success++;
+      consecutiveFail = 0;
     } catch {
       fail++;
+      consecutiveFail++;
     }
 
-    const progress = Math.floor(((success + fail) / FP_SAMPLES) * 100);
+    const progress = Math.floor(((success + fail) / Math.max(1, samples)) * 100);
     if (progress >= lastProgress + 10) {
       lastProgress = progress;
       const hits = [...stats.values()].reduce((a, s) => a + s.samples, 0);
@@ -385,10 +399,14 @@ async function sampleFingerprintRollouts(hashToId) {
   }
 
   // Run sequentially (Discord rate-limits fingerprint generation)
-  for (let i = 0; i < FP_SAMPLES; i++) {
+  for (let i = 0; i < samples; i++) {
     await sampleOne();
-    if (FP_DELAY_MS > 0 && i < FP_SAMPLES - 1) {
-      await sleep(FP_DELAY_MS);
+    if (consecutiveFail >= maxConsecutiveFail) {
+      console.warn(`  ${consecutiveFail} échecs consécutifs — échantillonnage interrompu (${success} ok)`);
+      break;
+    }
+    if (delayMs > 0 && i < samples - 1) {
+      await wait(delayMs);
     }
   }
 
@@ -423,7 +441,34 @@ async function sampleFingerprintRollouts(hashToId) {
     });
   }
 
+  // Compteurs exposés (propriétés non énumérées par for…of) : main() en a
+  // besoin pour distinguer « aucune expérience vue » de « API injoignable ».
+  results.success = success;
+  results.fail = fail;
   return results;
+}
+
+/**
+ * Panne totale de l'échantillonnage (0 tirage réussi) : les pourcentages
+ * utilisateur du run précédent sont reconduits, marqués `stale`, au lieu de
+ * disparaître du fichier publié. Un échantillonnage partiellement réussi est
+ * toujours une mesure fraîche et n'est jamais complété par l'ancien état.
+ */
+function fallbackFingerprintRollouts(previous, fresh) {
+  const cur = Array.isArray(fresh) ? fresh : [];
+  if (cur.length || (fresh && Number(fresh.success) > 0)) return { list: cur, stale: false };
+  const prev = previous && Array.isArray(previous.matchedExperiments)
+    ? previous.matchedExperiments.filter((e) => e && e.source === 'fingerprint_sampling' && e.hash != null)
+    : [];
+  if (!prev.length) return { list: cur, stale: false };
+  const list = prev.map((e) => ({
+    ...e,
+    samples: e.samples != null ? e.samples : e.fpSamples,
+    enrolled: e.enrolled != null ? e.enrolled : e.fpEnrolled,
+    treatmentDistribution: e.treatmentDistribution || e.fpTreatmentDist || {},
+    stale: true,
+  }));
+  return { list, stale: true };
 }
 
 // ── Main ─────────────────────────────────────────────
@@ -553,12 +598,24 @@ async function main() {
       uniqueHashes: fpRollouts.length,
       matched: fpRollouts.filter((r) => r.id).length,
     };
-    for (const r of fpRollouts) {
+    const fb = fallbackFingerprintRollouts(previousOutput, fpRollouts);
+    if (fb.stale) {
+      console.warn('Échantillonnage indisponible — conservation de', fb.list.length, 'rollouts user du run précédent');
+      results.sources.fingerprintSampling.stale = true;
+      results.sources.fingerprintSampling.fallbackCount = fb.list.length;
+    }
+    for (const r of fb.list) {
       fpResults.push(r);
     }
   } catch (e) {
     console.warn('Fingerprint sampling failed:', e.message);
     results.sources.fingerprintSampling = { error: e.message };
+    const fb = fallbackFingerprintRollouts(previousOutput, []);
+    if (fb.stale) {
+      results.sources.fingerprintSampling.stale = true;
+      results.sources.fingerprintSampling.fallbackCount = fb.list.length;
+      for (const r of fb.list) fpResults.push(r);
+    }
   }
 
   // 5. Merge guild rollouts from Discord API with fingerprint samples
@@ -681,4 +738,5 @@ module.exports = {
   getExperimentsWithFp,
   sampleFingerprintRollouts,
   fallbackGuildRollouts,
+  fallbackFingerprintRollouts,
 };

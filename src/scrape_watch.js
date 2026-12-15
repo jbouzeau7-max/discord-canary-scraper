@@ -24,6 +24,7 @@ const fetch = require('node-fetch');
 const { spawn } = require('child_process');
 const { DEFAULT_UA, sleep, envNumber } = require('./lib/utils');
 const { parseGlobalEnv, CANARY_APP } = require('./lib/canary');
+const { startPrewarm } = require('./lib/pool_prewarm');
 
 const ROOT = path.join(__dirname, '..');
 const BUILD_FILE = path.join(ROOT, 'data', 'build.json');
@@ -35,6 +36,8 @@ const HTML_EVERY = envNumber('SCRAPE_WATCH_HTML_EVERY', 5, { min: 1, int: true }
 const SCRAPE_TIMEOUT_MS = envNumber('SCRAPE_WATCH_RUN_TIMEOUT_MS', 10 * 60 * 1000, { min: 10000 });
 const PROBE_TIMEOUT_MS = envNumber('SCRAPE_WATCH_PROBE_TIMEOUT_MS', 4000, { min: 500 });
 const RETRYABLE_SCRAPE_CODES = new Set([2]);
+const ASSETS_DIR = path.join(ROOT, 'assets');
+const CHUNK_MANIFEST = path.join(ROOT, 'data', 'chunk_manifest.json');
 
 const HEADERS = { 'User-Agent': DEFAULT_UA, 'Cache-Control': 'no-cache', Pragma: 'no-cache' };
 
@@ -93,7 +96,7 @@ function isRetryableScrapeCode(code) {
   return RETRYABLE_SCRAPE_CODES.has(Number(code));
 }
 
-function runChild(cmd, args, timeoutMs) {
+function runChild(cmd, args, timeoutMs, extraEnv = null) {
   return new Promise((resolve) => {
     let done = false;
     const finish = (c) => {
@@ -104,7 +107,8 @@ function runChild(cmd, args, timeoutMs) {
     };
     let child;
     try {
-      child = spawn(cmd, args, { cwd: ROOT, env: process.env, stdio: 'inherit' });
+      const env = extraEnv ? { ...process.env, ...extraEnv } : process.env;
+      child = spawn(cmd, args, { cwd: ROOT, env, stdio: 'inherit' });
     } catch {
       return finish(1);
     }
@@ -125,6 +129,23 @@ function runChild(cmd, args, timeoutMs) {
   });
 }
 
+// Pré-chauffage du pool (voir src/lib/pool_prewarm.js) : un seul par run,
+// interrompu dès qu'un scrape démarre.
+let prewarm = null;
+function beginPrewarm(start = startPrewarm) {
+  if (prewarm || process.env.SCRAPE_WATCH_PREWARM === '0') return prewarm;
+  const t = Date.now();
+  prewarm = start({ assetsDir: ASSETS_DIR, manifestFile: CHUNK_MANIFEST });
+  prewarm.done.then((r) => {
+    console.log('[watch] prewarm', r && r.error ? 'error ' + r.error : JSON.stringify(r), `(${Date.now() - t}ms)`);
+  });
+  return prewarm;
+}
+async function haltPrewarm() {
+  if (!prewarm) return null;
+  return prewarm.stop();
+}
+
 let commitChain = Promise.resolve();
 let commitFailureCode = 0;
 function commitState() {
@@ -139,15 +160,29 @@ function commitState() {
   return commitChain;
 }
 
-async function scrapeOnce(reason, deps = {}) {
+/**
+ * @param {string} reason
+ * @param {object} [deps] injections (tests)
+ * @param {{expectedHash?:string}} [hint] hash annoncé par version.canary.json :
+ *   index.js attend en place que /app le serve au lieu d'un FAST SKIP.
+ */
+async function scrapeOnce(reason, deps = {}, hint = {}) {
   const t = Date.now();
+  // Le pré-chauffage ne doit jamais concurrencer le scrape (bande passante).
+  await haltPrewarm();
   // jamais de scrape pendant un commit (rebase --autostash sur data/)
   await (deps.waitForCommit ? deps.waitForCommit() : commitChain);
   if (commitFailureCode !== 0) return commitFailureCode;
   console.log(`[watch] SCRAPE (${reason}) @ ${new Date().toISOString()}`);
+  const expectedHash = hint && typeof hint.expectedHash === 'string' ? hint.expectedHash : '';
   const code = deps.runScrape
-    ? await deps.runScrape(reason)
-    : await runChild(process.execPath, [path.join(__dirname, 'index.js')], SCRAPE_TIMEOUT_MS);
+    ? await deps.runScrape(reason, { expectedHash })
+    : await runChild(
+      process.execPath,
+      [path.join(__dirname, 'index.js')],
+      SCRAPE_TIMEOUT_MS,
+      expectedHash ? { EXPECTED_VERSION_HASH: expectedHash } : null,
+    );
   console.log(`[watch] scrape exit=${code} en ${Date.now() - t}ms`);
   if (code === 0) {
     // commit en arrière-plan : la sonde reprend tout de suite
@@ -160,7 +195,13 @@ async function scrapeOnce(reason, deps = {}) {
   return code;
 }
 
-async function main({ fetchImpl = fetch, scrape = scrapeOnce, watchMs = WATCH_MS, tickMs = TICK_MS } = {}) {
+async function main({
+  fetchImpl = fetch,
+  scrape = scrapeOnce,
+  watchMs = WATCH_MS,
+  tickMs = TICK_MS,
+  prewarm: prewarmStart = null,
+} = {}) {
   const t0 = Date.now();
   console.log(`[watch] start tick=${tickMs}ms html/${HTML_EVERY} ticks watch=${Math.round(watchMs / 1000)}s`);
   // passe initiale : couvre le trou entre deux jobs (FAST SKIP si rien de neuf)
@@ -172,6 +213,7 @@ async function main({ fetchImpl = fetch, scrape = scrapeOnce, watchMs = WATCH_MS
   if (startupCode !== 0) {
     console.warn('[watch] startup notification failed; keeping the build pending for retry');
   }
+  if (prewarmStart) beginPrewarm(prewarmStart === true ? startPrewarm : prewarmStart);
   let tick = 0;
   let local = null;
   let confirmed = null;
@@ -191,7 +233,10 @@ async function main({ fetchImpl = fetch, scrape = scrapeOnce, watchMs = WATCH_MS
     if (remote && hash && !remote.versionHash) remote.versionHash = hash;
     if (remote && (!local || Date.now() >= refreshAt)) {
       await commitChain; // le rebase du commit peut modifier le snapshot local
-      if (commitFailureCode) return { ok: false, reason: 'commit-failed', code: commitFailureCode };
+      if (commitFailureCode) {
+        await haltPrewarm();
+        return { ok: false, reason: 'commit-failed', code: commitFailureCode };
+      }
       local = await readLocal();
       if (local.versionHash && local.buildNumber) {
         if (confirmed && Number(local.buildNumber) > Number(confirmed.buildNumber) && local.versionHash !== confirmed.versionHash) {
@@ -210,15 +255,21 @@ async function main({ fetchImpl = fetch, scrape = scrapeOnce, watchMs = WATCH_MS
       if (key !== lastAttemptKey || Date.now() - lastAttemptAt > Math.max(4000, tickMs)) {
         lastAttemptKey = key;
         lastAttemptAt = Date.now();
-        const code = await scrape(`remote ${remote.buildNumber || '?'} ${String(remote.versionHash || '').slice(0, 8)} vs local ${local.buildNumber} ${String(local.versionHash || '').slice(0, 8)}`);
+        const code = await scrape(
+          `remote ${remote.buildNumber || '?'} ${String(remote.versionHash || '').slice(0, 8)} vs local ${local.buildNumber} ${String(local.versionHash || '').slice(0, 8)}`,
+          undefined,
+          { expectedHash: remote.versionHash || '' },
+        );
         local = null; // relire après chaque scrape, même si le hash est identique
         if (code !== 0) {
-          if (isRetryableScrapeCode(code)) {
-            console.warn('[watch] notification failed; keeping the build pending for retry');
-            continue;
+          if (!isRetryableScrapeCode(code)) {
+            await haltPrewarm();
+            await commitChain;
+            return { ok: false, reason: 'remote-scrape-failed', code };
           }
-          await commitChain;
-          return { ok: false, reason: 'remote-scrape-failed', code };
+          // Pas de `continue` : la pause du tick s'applique aussi après un
+          // échec (sinon une sonde repartait immédiatement, sans délai).
+          console.warn('[watch] notification failed; keeping the build pending for retry');
         }
 
       }
@@ -226,6 +277,7 @@ async function main({ fetchImpl = fetch, scrape = scrapeOnce, watchMs = WATCH_MS
     const wait = tickMs - (Date.now() - started);
     if (wait > 0) await sleep(wait);
   }
+  await haltPrewarm();
   await commitChain;
   console.log('[watch] fin du budget temps');
   if (commitFailureCode !== 0) {
@@ -235,7 +287,7 @@ async function main({ fetchImpl = fetch, scrape = scrapeOnce, watchMs = WATCH_MS
 }
 
 if (require.main === module) {
-  main()
+  main({ prewarm: true })
     .then((result) => {
       if (result && result.ok === false) process.exitCode = 1;
     })
@@ -245,4 +297,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { main, scrapeOnce, shouldScrape, isRetryableScrapeCode, probeVersionHash, probeHtml, VERSION_URL };
+module.exports = { main, scrapeOnce, beginPrewarm, haltPrewarm, shouldScrape, isRetryableScrapeCode, probeVersionHash, probeHtml, VERSION_URL };

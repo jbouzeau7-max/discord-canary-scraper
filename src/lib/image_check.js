@@ -45,13 +45,15 @@ async function probe(url, method, timeout) {
 async function isRenderableImage(url, { timeout = 8000 } = {}) {
   if (!looksRenderable(url)) return false;
   if (cache.has(url)) return cache.get(url);
-  let ok = false;
+  let ok;
   try {
     let r = await probe(url, 'HEAD', timeout);
     if (!r.ok || !r.type) r = await probe(url, 'GET', timeout);
     ok = r.ok && RENDERABLE.test(r.type);
   } catch (_) {
-    ok = false;
+    // Erreur réseau / timeout : transitoire → pas de mise en cache (sinon une
+    // image valide resterait refusée pour toute la durée du processus).
+    return false;
   }
   cacheSet(url, ok);
   return ok;

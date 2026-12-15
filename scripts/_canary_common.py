@@ -40,6 +40,16 @@ DEFAULT_EVENT = "trigger-scraping"
 
 
 # ── HTTP ───────────────────────────────────────────────────
+def env_int(name: str, default: int, minimum: int = 0) -> int:
+    """Entier d'environnement tolérant (vide / invalide → défaut, borné bas)."""
+    raw = (os.environ.get(name) or "").strip()
+    try:
+        value = int(float(raw)) if raw else default
+    except (TypeError, ValueError, OverflowError):
+        value = default
+    return max(minimum, value)
+
+
 def http_get(url: str, timeout: int = 20, ua: str = DEFAULT_UA) -> str:
     """Fetch URL and return decoded text."""
     req = urllib.request.Request(

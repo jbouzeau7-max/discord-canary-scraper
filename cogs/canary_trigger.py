@@ -22,10 +22,23 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-import discord
 from discord.ext import commands, tasks
 
 from .mobile_trigger_policy import mobile_dispatch_due
+
+def _env_int(name: str, default: int, minimum: int) -> int:
+    """Entier d'environnement tolérant : valeur vide / invalide → défaut.
+
+    Avant, ``int("2.5")`` ou ``int(" ")`` levait ValueError au chargement du
+    module et empêchait le cog entier de démarrer.
+    """
+    raw = (os.environ.get(name) or "").strip()
+    try:
+        value = int(float(raw)) if raw else default
+    except (TypeError, ValueError, OverflowError):
+        value = default
+    return max(minimum, value)
+
 
 # ═══════════════════════════════════════════════════════
 # CONFIG
@@ -58,11 +71,11 @@ EXTRA_EVENTS = [
 # qui ANNIULAIT le précédent → ~95 % des runs « Scrape » restaient annulés.
 # Le workflow a déjà un cron */5 en filet de sécurité : on force maintenant le
 # scrape bien moins souvent (SCRAPE_FORCE_INTERVAL_SECONDS, défaut 900 s).
-POLL_SECONDS = max(2, int(os.environ.get("CANARY_POLL_SECONDS", "2")))
+POLL_SECONDS = _env_int("CANARY_POLL_SECONDS", 2, 2)
 FORCE_INTERVAL_SECONDS = 65
-SCRAPE_FORCE_INTERVAL_SECONDS = max(60, int(os.environ.get("SCRAPE_FORCE_INTERVAL_SECONDS", "900")))
-MOBILE_INTERVAL_SECONDS = max(60, int(os.environ.get("MOBILE_TRIGGER_INTERVAL_SECONDS", "300")))
-MOBILE_RETRY_SECONDS = max(30, int(os.environ.get("MOBILE_TRIGGER_RETRY_SECONDS", "45")))
+SCRAPE_FORCE_INTERVAL_SECONDS = _env_int("SCRAPE_FORCE_INTERVAL_SECONDS", 900, 60)
+MOBILE_INTERVAL_SECONDS = _env_int("MOBILE_TRIGGER_INTERVAL_SECONDS", 300, 60)
+MOBILE_RETRY_SECONDS = _env_int("MOBILE_TRIGGER_RETRY_SECONDS", 45, 30)
 INTERVAL_SECONDS = POLL_SECONDS  # compat
 FORCE_ALWAYS = True
 # Extras : toutes les N ticks force (~6 * 65s ≈ 6–7 min)
@@ -256,7 +269,7 @@ def _tick_fast() -> str | None:
 
 def _tick_force(build: str | None = None, vhash: str | None = None) -> str:
     """Canary + user-rollouts ~2 min + extras périodiques."""
-    global _tick_count, _last_force, _last_seen_token
+    global _tick_count, _last_force, _last_seen_token, _last_scrape_force
     _tick_count += 1
     _last_force = time.monotonic()
 

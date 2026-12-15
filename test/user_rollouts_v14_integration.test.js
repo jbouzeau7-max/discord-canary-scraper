@@ -322,3 +322,34 @@ test('intégration : delta calculé contre acknowledged, pas contre la dernière
   st = readState(dir);
   assert.equal(st.acknowledged['900001'].b['1'], 50);
 });
+
+// ─── Panne totale : aucun échantillon valide ─────────────────────────────────
+
+test('intégration : panne totale (0 échantillon OK) → état précédent conservé octet pour octet', async () => {
+  const dir = tmpDir();
+  const stateFile = path.join(dir, 'user_rollouts.json');
+  const reportFile = path.join(dir, 'user_rollouts.md');
+  const deps = { stateFile, reportFile };
+  await runMain({ ...deps, sampler: makeSampler({ 900001: { buckets: { 1: 20 } } }), postWebhook: makeWebhook([]) });
+  const before = fs.readFileSync(stateFile, 'utf8');
+  const webhook = makeWebhook([]);
+  for (const sampler of [
+    async () => ({ byHash: new Map(), byRev: new Map(), ok: 0, fail: 120 }),
+    async () => { throw new Error('ENOTFOUND discord.com'); },
+  ]) {
+    await runMain({ ...deps, sampler, postWebhook: webhook });
+    assert.equal(fs.readFileSync(stateFile, 'utf8'), before, 'aucune réécriture en panne totale');
+  }
+  assert.equal(webhook.calls.length, 0, 'aucune notification en panne totale');
+  // Un run sain ensuite repart de l'état conservé (pas de re-seed « premier run »).
+  await runMain({ ...deps, sampler: makeSampler({ 900001: { buckets: { 1: 20 } } }), postWebhook: makeWebhook([]) });
+  assert.equal(readState(dir).experiments.length, 1);
+});
+
+test('intégration : premier run en panne totale → état initial écrit (pas de crash)', async () => {
+  const dir = tmpDir();
+  const stateFile = path.join(dir, 'user_rollouts.json');
+  await runMain({ stateFile, reportFile: path.join(dir, 'user_rollouts.md'),
+    sampler: async () => ({ byHash: new Map(), byRev: new Map(), ok: 0, fail: 5 }), postWebhook: makeWebhook([]) });
+  assert.deepEqual(readState(dir).experiments, []);
+});

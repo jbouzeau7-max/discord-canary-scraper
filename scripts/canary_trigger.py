@@ -29,12 +29,13 @@ from _canary_common import (
     dispatch_github_actions,
     DEFAULT_REPO,
     DEFAULT_EVENT,
+    env_int,
 )
 
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
 REPO = os.environ.get("GITHUB_REPO", DEFAULT_REPO)
 EVENT = os.environ.get("DISPATCH_EVENT", DEFAULT_EVENT)
-INTERVAL = int(os.environ.get("INTERVAL", "5"))
+INTERVAL = env_int("INTERVAL", 5, 1)
 STATE = Path(os.environ.get("STATE_FILE", str(Path(__file__).resolve().parent / "last_canary_build.txt")))
 
 
