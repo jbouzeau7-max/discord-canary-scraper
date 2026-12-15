@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-15T22-46-49-188Z_696340_mt44gr",
-  "buildNumber": "696340",
-  "scrapedAt": "2026-12-15T22:46:49.188Z",
+  "runId": "2026-12-15T22-48-43-292Z_696344_isalfp",
+  "buildNumber": "696344",
+  "scrapedAt": "2026-12-15T22:48:43.292Z",
   "totals": {
     "all": 407,
     "legacy": 24,
@@ -5673,7 +5673,17 @@
         }
       },
       "variationCount": 2,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 5,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "e4c8e67e2fb2307e8feb637a9750dc6b631f28c4a8dc67771f307fa7edd10422"
     },
     {
       "id": "2026-10-bloons-bf-deal",
@@ -9619,10 +9629,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 4.75,
+        "value": 9.5,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "242aa9115dfc0fa9f0eec4112c9130ff48a48f3b09b0f67f4a2dfa43d16d9c33"
+      "fingerprint": "ada75ead132262edcce5623992f542719c1d83b92e2a23fc66fe7ab64a291ca6"
     },
     {
       "id": "2026-12-phoenix-rollout-desktop",
