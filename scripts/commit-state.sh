@@ -312,7 +312,7 @@ save_recovery_patch() {
 # Certains producteurs font une dernière écriture atomique après le premier
 # git add/commit. Reprend jusqu'à trois fois les changements du périmètre
 # demandé avant le rebase afin de ne pas laisser l'état data/ unstaged.
-for settle_attempt in 1 2 3; do
+for _settle_attempt in 1 2 3; do
   stage "$@"
   if git diff --cached --quiet; then
     break
