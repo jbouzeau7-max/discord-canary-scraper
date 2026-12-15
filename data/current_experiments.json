@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-15T20-29-39-786Z_696127_m4tx4p",
-  "buildNumber": "696127",
-  "updatedAt": "2026-12-15T20:29:39.786Z",
-  "count": 409,
+  "runId": "2026-12-15T20-41-43-928Z_696133_cz31is",
+  "buildNumber": "696133",
+  "updatedAt": "2026-12-15T20:41:43.928Z",
+  "count": 408,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -21236,53 +21236,6 @@
         "value": null
       },
       "fingerprint": "9cfd7a1a4e60ebd97888f54c002b9e37f70ef2c1b6652df0378781b9311e590e"
-    },
-    {
-      "id": "2026-12-otp-server-order-summary",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "label": null,
-      "title": null,
-      "description": null,
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 1,
-      "raw": {
-        "id": "2026-12-otp-server-order-summary",
-        "type": "user",
-        "kind": "user",
-        "label": null,
-        "system": "apex",
-        "defaultConfig": {
-          "enabled": false
-        },
-        "variations": {
-          "1": {
-            "enabled": true
-          }
-        },
-        "variationCount": 1,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 100,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "cc6ab7b92dab2e6d2da82b72f8bc185fa13b47c2d964e2cf953e4fbd2639efc8"
     },
     {
       "id": "2026-12-phoenix-nitro-marketing",
