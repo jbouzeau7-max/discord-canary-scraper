@@ -91,6 +91,23 @@ def get_canary_build(ua: str = DEFAULT_UA, timeout: int = 8) -> tuple:
     return None, None
 
 
+def is_newer_build(last: str | None, build: str | None) -> bool:
+    """Vrai si ``build`` est plus récent que ``last`` (numéros décimaux).
+
+    Un edge CDN en retard peut resservir un build déjà traité : on ne
+    redéclenche pas (et on ne recule pas le point de reprise) dans ce cas.
+    """
+    if not build:
+        return False
+    if not last:
+        return True
+    last = str(last).partition(":")[0]
+    build = str(build)
+    if last.isascii() and last.isdecimal() and build.isascii() and build.isdecimal():
+        return int(build) > int(last)
+    return build != last
+
+
 # ── State file I/O ─────────────────────────────────────────
 def read_state(state_file) -> str | None:
     """Read last known build number from state file."""

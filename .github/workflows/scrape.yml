@@ -21,6 +21,8 @@ permissions:
 # Tout conflit hors périmètre ou non JSON reste fail-closed.
 env:
   COMMIT_STATE_CONFLICT: local
+  # 1 = watcher temps réel (défaut), 0 = mode « un seul scrape » manuel.
+  WATCH_MODE: ${{ (github.event_name == 'workflow_dispatch' && inputs.once) && '0' || '1' }}
 
 concurrency:
   group: canary-scrape
@@ -29,7 +31,7 @@ concurrency:
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v7
         with:
@@ -47,7 +49,13 @@ jobs:
           # Watcher : sonde version.canary.json toutes les 0,5 s et lance le
           # scrape dès qu'un build sort (runner déjà chaud → pas de 30 s+ de
           # démarrage). Le run suivant (cron */5) attend en relais.
-          SCRAPE_WATCH_MS: "1680000"
+          # 58 min au lieu de 28 : chaque relais laisse ~9 s sans surveillance
+          # (fin du job + démarrage du suivant + checkout) ; deux fois moins de
+          # relais = deux fois moins de builds retardés. Le build sorti pendant
+          # un relais est rattrapé par le scrape de démarrage (jamais perdu).
+          # Chaque scrape (10 min) et chaque commit (3 min) a sa propre limite :
+          # un blocage ne peut pas monopoliser le runner jusqu'au timeout.
+          SCRAPE_WATCH_MS: "3480000"
           SCRAPE_WATCH_TICK_MS: "500"
           # Mode ONCE : build vu par le déclencheur ; si l'edge CDN du runner
           # sert encore l'ancien build, on attend (≤25 s) au lieu d'un FAST SKIP.
@@ -61,6 +69,22 @@ jobs:
           else
             node src/scrape_watch.js
           fi
+
+      # Auto-relais : le watcher se relance lui-même à la fin d'un run réussi,
+      # pour que la surveillance continue même si le bot déclencheur est
+      # arrêté (le cron */5 a souvent 5–20 min de retard). GitHub autorise un
+      # repository_dispatch envoyé avec le GITHUB_TOKEN à créer un run. Pas de
+      # relais après un échec : on évite une boucle de runs en erreur.
+      - name: Relay to next watcher
+        if: success() && env.WATCH_MODE == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in 1 2 3; do
+            gh api "repos/${{ github.repository }}/dispatches" -f event_type=trigger-scraping && exit 0
+            sleep $((i * 2))
+          done
+          echo "::warning::relais non envoyé — le bot ou le cron relancera"
 
       - name: Commit state
         id: commit_state

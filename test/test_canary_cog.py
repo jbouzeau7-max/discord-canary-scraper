@@ -111,6 +111,61 @@ class CanaryCogTickTests(unittest.TestCase):
         self.assertIn("build=?", out)
 
 
+    def test_missing_hash_does_not_cause_dispatch_storm(self):
+        # Une lecture sans VERSION_HASH (HTML tronqué) ne doit pas passer pour
+        # un nouveau build, ni dans un sens ni dans l'autre.
+        reads = [("700000", "abcdef012345"), ("700000", None), ("700000", "abcdef012345"), ("700000", None)]
+        with patch.object(cog, "_read_build_fast", side_effect=reads), patch.object(
+            cog, "_last_force", float("inf")
+        ), patch.object(cog, "_dispatch", return_value=(True, "ok")) as dispatch:
+            for _ in reads:
+                cog._tick_fast()
+        self.assertEqual(dispatch.call_count, 1)
+
+    def test_stale_edge_older_build_is_ignored(self):
+        reads = [("700002", "bbbbbbbb0000"), ("700001", "aaaaaaaa0000"), ("700002", "bbbbbbbb0000"), ("700003", "cccccccc0000")]
+        with patch.object(cog, "_read_build_fast", side_effect=reads), patch.object(
+            cog, "_last_force", float("inf")
+        ), patch.object(cog, "_dispatch", return_value=(True, "ok")) as dispatch:
+            for _ in reads:
+                cog._tick_fast()
+        builds = [c.args[1]["build"] for c in dispatch.call_args_list]
+        self.assertEqual(builds, ["700002", "700003"])
+        self.assertEqual(cog._read_last(), "700003:cccccccc0000")
+
+    def test_failed_fast_dispatch_is_retried_next_tick(self):
+        reads = [("700010", "dddddddd0000")] * 2
+        with patch.object(cog, "_read_build_fast", side_effect=reads), patch.object(
+            cog, "_last_force", float("inf")
+        ), patch.object(cog, "_dispatch", side_effect=[(False, "HTTP 502"), (True, "ok")]) as dispatch:
+            cog._tick_fast()
+            cog._tick_fast()
+        self.assertEqual(dispatch.call_count, 2, "un build jamais dispatché n'est pas oublié")
+        self.assertEqual(cog._read_last(), "700010:dddddddd0000")
+
+
+class IsNewBuildTests(unittest.TestCase):
+    def test_rules(self):
+        f = cog._is_new_build
+        self.assertTrue(f(None, "700000", None))
+        self.assertTrue(f("699999:aaaa", "700000", None))
+        self.assertFalse(f("700001:aaaa", "700000", "bbbb"))
+        self.assertFalse(f("700000:aaaaaaaa", "700000", None))
+        self.assertFalse(f("700000", "700000", "aaaaaaaa"))
+        self.assertTrue(f("700000:aaaaaaaa", "700000", "bbbbbbbb"), "re-publication même numéro")
+        self.assertFalse(f("700000:aaaaaaaa", None, None))
+
+    def test_standalone_is_newer_build(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import _canary_common as common
+
+        self.assertTrue(common.is_newer_build(None, "120"))
+        self.assertTrue(common.is_newer_build("119", "120"))
+        self.assertFalse(common.is_newer_build("121", "120"))
+        self.assertFalse(common.is_newer_build("120:abc", "120"))
+        self.assertFalse(common.is_newer_build("120", None))
+
+
 class EnvIntTests(unittest.TestCase):
     def test_invalid_or_empty_values_fall_back_to_default(self):
         for raw in ("", "  ", "abc", "nan", "inf", "-inf", "1e999"):

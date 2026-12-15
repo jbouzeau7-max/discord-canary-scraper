@@ -24,6 +24,7 @@ from pathlib import Path
 
 from _canary_common import (
     get_canary_build,
+    is_newer_build,
     read_state,
     write_state,
     dispatch_github_actions,
@@ -47,12 +48,12 @@ def tick() -> str:
     if last == bn:
         return f"build={bn} inchangé"
     # Deux caches CDN peuvent servir successivement un build neuf puis un ancien.
-    if last and last.isascii() and last.isdecimal() and bn.isascii() and bn.isdecimal():
-        previous, current = last.lstrip('0'), bn.lstrip('0')
-        if (len(current), current) <= (len(previous), previous):
-            return f"build={bn} déjà dépassé (dernier={last})"
+    if not is_newer_build(last, bn):
+        return f"build={bn} déjà dépassé (dernier={last})"
     # nouveau build
-    ok, msg = dispatch_github_actions(TOKEN, REPO, EVENT, client_payload={"build": str(bn)})
+    ok, msg = dispatch_github_actions(
+        TOKEN, REPO, EVENT, client_payload={"build": str(bn), "hash": _vh or ""}
+    )
     if ok:
         write_state(STATE, bn)
         return f"NOUVEAU build={bn} (prev={last}) → {msg}"

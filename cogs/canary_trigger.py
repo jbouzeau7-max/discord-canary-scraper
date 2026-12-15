@@ -173,6 +173,39 @@ def _state_token(build: str, version_hash: str | None) -> str:
     return build
 
 
+def _split_token(token: str | None) -> tuple[str | None, str | None]:
+    if not token:
+        return None, None
+    build, _, vhash = str(token).partition(":")
+    return (build or None), (vhash or None)
+
+
+def _is_new_build(last_token: str | None, build: str | None, version_hash: str | None) -> bool:
+    """Le build lu est-il réellement nouveau par rapport au dernier dispatché ?
+
+    Avant, le jeton « build:hash » était comparé tel quel : une lecture où le
+    hash manquait (HTML tronqué) donnait « 700000 » ≠ « 700000:abc… » et
+    déclenchait un dispatch, puis un autre à la lecture suivante ; un edge CDN
+    en retard qui resservait l'ANCIEN build faisait de même. Chaque dispatch
+    crée un run en attente qui annule le précédent : du bruit, et un vrai
+    nouveau build pouvait attendre derrière.
+    """
+    if not build:
+        return False
+    last_build, last_hash = _split_token(last_token)
+    if not last_build:
+        return True
+    if build.isdecimal() and last_build.isdecimal():
+        if int(build) < int(last_build):
+            return False  # edge en retard : build déjà traité
+        if int(build) > int(last_build):
+            return True
+    elif build != last_build:
+        return True
+    # Même numéro : nouveau seulement si les DEUX hashes sont connus et diffèrent.
+    return bool(version_hash and last_hash and version_hash[:12] != last_hash[:12])
+
+
 def _dispatch(event: str, client_payload: dict | None = None) -> tuple[bool, str]:
     global _last_dispatch_ok
 
@@ -251,7 +284,7 @@ def _tick_fast() -> str | None:
         token = _state_token(build, vhash)
         if _last_seen_token is None:
             _last_seen_token = _read_last()
-        if token != _last_seen_token:
+        if _is_new_build(_last_seen_token, build, vhash):
             ok, msg = _dispatch(DISPATCH_EVENT, {"build": build, "hash": vhash or ""})
             if ok:
                 prev = _last_seen_token
@@ -277,7 +310,7 @@ def _tick_force(build: str | None = None, vhash: str | None = None) -> str:
         build, vhash = _read_build_fast(CANARY_URL)
     token = _state_token(build, vhash) if build else "?"
     last = _read_last()
-    changed = bool(build) and last != token
+    changed = _is_new_build(last, build, vhash)
     scrape_force_due = time.monotonic() - _last_scrape_force >= SCRAPE_FORCE_INTERVAL_SECONDS
 
     # 1) Canary scrape — UNIQUement si nouveau build, ou filet de sécurité

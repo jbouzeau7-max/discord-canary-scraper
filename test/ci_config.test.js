@@ -40,3 +40,23 @@ test('le workflow scrape utilise WEBHOOK_URL si le secret Discord dédié manque
     /DISCORD_WEBHOOK_URL:\s*\$\{\{\s*secrets\.DISCORD_WEBHOOK_URL\s*\|\|\s*secrets\.WEBHOOK_URL\s*\}\}/,
   );
 });
+
+test('scrape : le watcher se relaie lui-même, seulement après un succès', () => {
+  const scrape = read('.github/workflows/scrape.yml');
+  const relay = scrape.slice(scrape.indexOf('- name: Relay to next watcher'), scrape.indexOf('- name: Commit state'));
+  assert.ok(relay.length > 0, 'étape de relais présente');
+  assert.match(relay, /if:\s*success\(\)\s*&&\s*env\.WATCH_MODE == '1'/);
+  assert.match(relay, /dispatches" -f event_type=trigger-scraping/);
+  assert.match(scrape, /WATCH_MODE:.*inputs\.once.*'0'.*'1'/);
+  // Le relais doit précéder la fin du job mais pas casser le mode « once ».
+  assert.ok(scrape.indexOf('- name: Relay to next watcher') > scrape.indexOf('- name: Scrape'));
+});
+
+test('scrape : fenêtre du watcher sous le timeout du job, avec marge', () => {
+  const scrape = read('.github/workflows/scrape.yml');
+  const watchMs = Number((scrape.match(/SCRAPE_WATCH_MS:\s*"(\d+)"/) || [])[1]);
+  const timeoutMin = Number((scrape.match(/timeout-minutes:\s*(\d+)/) || [])[1]);
+  assert.ok(watchMs > 0 && timeoutMin > 0);
+  // marge ≥ un scrape complet (10 min) + un commit (3 min) après la fin du budget
+  assert.ok(timeoutMin * 60000 - watchMs >= 13 * 60000, `${watchMs} ms vs ${timeoutMin} min`);
+});
