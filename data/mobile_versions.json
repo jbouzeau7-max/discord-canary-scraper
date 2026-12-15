@@ -1,20 +1,20 @@
 {
-  "scrapedAt": "2026-12-15T02:31:55.963Z",
+  "scrapedAt": "2026-12-15T02:38:32.660Z",
   "channels": [
     {
       "platform": "ios",
       "channel": "stable",
-      "version": "357.1",
+      "version": "358.0",
       "build": null,
-      "size": "230.1 MB",
+      "size": "227.2 MB",
       "requires": "iOS 16.0+",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e9/8d/f9/e98df9c6-cd48-9dd4-5bdb-b50cbe708671/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
-      "releaseDate": "2026-12-10T23:30:34Z",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4c/b5/81/4cb58180-f3b4-0fb8-7d4f-4b629872bdd5/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+      "releaseDate": "2026-12-14T19:09:44Z",
       "releaseNotes": "We’ve been hard at work making Discord better for you. This includes bug fixes and performance enhancements. For more detailed information, go to your profile in the app and scroll down to “What’s New”.",
       "source": "itunes_lookup",
       "storeUrl": "https://apps.apple.com/app/id985746746",
       "available": true,
-      "checkedAt": "2026-12-15T02:31:55.963Z"
+      "checkedAt": "2026-12-15T02:38:32.660Z"
     },
     {
       "platform": "ios",
@@ -42,8 +42,8 @@
       "source": "play_html",
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
-      "checkedAt": "2026-12-15T02:31:55.963Z",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e9/8d/f9/e98df9c6-cd48-9dd4-5bdb-b50cbe708671/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
+      "checkedAt": "2026-12-15T02:38:32.660Z",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4c/b5/81/4cb58180-f3b4-0fb8-7d4f-4b629872bdd5/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
     },
     {
       "platform": "android",
@@ -72,8 +72,8 @@
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
       "note": "Track-labeled on datamining_commits",
-      "checkedAt": "2026-12-15T02:31:55.963Z",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e9/8d/f9/e98df9c6-cd48-9dd4-5bdb-b50cbe708671/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
+      "checkedAt": "2026-12-15T02:38:32.660Z",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4c/b5/81/4cb58180-f3b4-0fb8-7d4f-4b629872bdd5/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
     }
   ],
   "otaIndex": {
@@ -173,12 +173,6 @@
         "build": "112390",
         "commit": "b9d5565eb6de1e24aae2d0b56caccd3fc5f80aa5",
         "releaseName": null
-      },
-      {
-        "version": "343.0",
-        "build": "112391",
-        "commit": "b700a7213bdf0597ac859579619da7657f6e8ef2",
-        "releaseName": null
       }
     ],
     "android": [
@@ -271,12 +265,6 @@
         "build": "34401300441846",
         "commit": "d92b64791e447e828fbe7e93cd2f67beef6d539a",
         "releaseName": "discord_android@344.13.441846-0+34401300441846"
-      },
-      {
-        "version": "343.12",
-        "build": "34301200441847",
-        "commit": "5ecb04fcd1988a1d42c386c24479f1ad5ce65232",
-        "releaseName": "discord_android@343.12.441847-0+34301200441847"
       }
     ]
   },
@@ -342,6 +330,13 @@
     "discordMinVersion": "388"
   },
   "history": [
+    {
+      "at": "2026-12-15T02:38:32.660Z",
+      "key": "ios/stable",
+      "from": "357.1",
+      "to": "358.0",
+      "build": null
+    },
     {
       "at": "2026-12-14T23:37:14.042Z",
       "key": "android/alpha",
@@ -680,12 +675,21 @@
     "ios|stable|356.0",
     "android|alpha|359.12",
     "ios|stable|357.1",
+    "ios|stable|358.0",
     "ios|beta|355.0",
     "android|stable|357.17",
     "android|beta|355.6",
     "android|alpha|360.0"
   ],
-  "changes": [],
+  "changes": [
+    {
+      "type": "updated",
+      "key": "ios/stable",
+      "from": "357.1",
+      "to": "358.0",
+      "build": null
+    }
+  ],
   "paused": false,
   "notifyOk": true
 }
