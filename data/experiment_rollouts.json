@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-15T02:38:36.983Z",
+  "fetchedAt": "2026-12-15T02:51:55.254Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -4352,6 +4352,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-12-phoenix-nitro-marketing",
+      "hash": 4094665537,
+      "type": "user",
+      "title": "2026-12-phoenix-nitro-marketing",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-12-phoenix-rollout-desktop",
       "hash": 865574362,
       "type": "user",
@@ -4433,11 +4443,11 @@
     }
   ],
   "summary": {
-    "total": 413,
+    "total": 414,
     "guild": 40,
-    "user": 373,
+    "user": 374,
     "withPercentage": 8,
-    "withoutPercentage": 405,
+    "withoutPercentage": 406,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
