@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-15T00-43-10-708Z_695386_lf5kqd",
-  "buildNumber": "695386",
-  "updatedAt": "2026-12-15T00:43:10.709Z",
+  "runId": "2026-12-15T00-53-04-510Z_695399_vktfd2",
+  "buildNumber": "695399",
+  "updatedAt": "2026-12-15T00:53:04.510Z",
   "count": 409,
   "experiments": [
     {
@@ -7128,10 +7128,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 0.25,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "bd7e9b0c593054f2f382d47616d33dc0ffd1e6b74789fb4f7c72e1b52d4f0087"
+      "fingerprint": "48d331f5bd070d8cb4281c63fb3c8f216913294f368b55941b97cf963353a315"
     },
     {
       "id": "2026-06-post-call-survey-assets",
@@ -14142,10 +14143,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 50,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "7971ab8eebdbfc240fc16e400cedd97503cef9fdd5e7a2b3f1631fe8037bc951"
+      "fingerprint": "cbb0db63e2390389c9338c0ce713c75a0c4e3b88e323d3075ea3ef68a93b56b1"
     },
     {
       "id": "2026-10-e2e-latency-measurement",
@@ -17802,10 +17804,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 5,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "2db15defa6404af7daeff2f639ba166e9062c73cd320af16dc286a32ad0370f4"
+      "fingerprint": "8202f1d4692d771bc4c79eadcd61d74f59a80dd818dc47d914a7cdb26f90a0c1"
     },
     {
       "id": "2026-11-holiday-ringtone",
@@ -18263,10 +18266,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 3,
+        "value": 5,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "2ecce4859ae5d329f83d93357fcd4b719d7eb68da0ae9b48fb35ab594f8f1a7b"
+      "fingerprint": "dd22e9895eec0787238cbfb547d350215597efd5e3e972346c1048bcec19c4ed"
     },
     {
       "id": "2026-11-notify-friends-on-custom-status-update",
@@ -19526,11 +19529,10 @@
         "value": null
       },
       "userPercentage": {
-        "status": "provided",
-        "value": 10,
-        "source": "gist_user_rollouts"
+        "status": "unknown",
+        "value": null
       },
-      "fingerprint": "a98e82167619530e949939e858e5c0167f34c934e058e09a960df4348ca8dbcb"
+      "fingerprint": "ea82013a5b8077c7977b0efafeb9c43866f68b93f5220ed2e4bd3827cde504f4"
     },
     {
       "id": "2026-11-server-cap-upsell-brand-refresh",
@@ -19629,10 +19631,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 5,
+        "value": 15,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "86be8de90faee4f602a41678f43ae298d6ed874cff37bf99f2c706cd89646bbc"
+      "fingerprint": "37246057e7d5bdcb3c814470e7006ad68c859a365fca394fab120b9e8a820815"
     },
     {
       "id": "2026-11-shop-promotion-expiry-refetch",
@@ -20381,10 +20383,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 10,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "0db04650f5fc1634ee7bcc2cddd6ba95cb8465d671a22e3ef12f45aad938445a"
+      "fingerprint": "893e4a3c6b4e82959653c64f829ffbd2edf25165e6c8a1d979227d8f893b8a6c"
     },
     {
       "id": "2026-12-account-popout-hide-badges-menu-item",
@@ -21321,10 +21324,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 30,
+        "value": 50,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "dbfd88d7b509a65a13b96c21246106449276da134eea77a859123f6b44b0dd0f"
+      "fingerprint": "3a3b01c1816f64c9f27eaf28c544a445e90f078aff696b14b4166a65ba2cab33"
     },
     {
       "id": "2026-12-phoenix-rollout-desktop",
