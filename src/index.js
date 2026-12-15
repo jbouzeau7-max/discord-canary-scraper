@@ -191,6 +191,27 @@ function computeExpDiff(findingsExps, lastExp, knownExp, opts) {
   const lastExpCount = previous.length;
   const extractedExpCount = current.length;
 
+  // Baseline absente / trop petite (premier run, fichier corrompu) mais
+  // extraction complète : seed SILENCIEUX de la baseline, comme pour les
+  // strings (advanceStringSnapshot). Avant, la baseline < 40 était conservée
+  // telle quelle → elle ne grandissait jamais, aucun diff d'expérience n'était
+  // plus jamais calculé et needsExtractSeed forçait un re-téléchargement
+  // complet à chaque run.
+  if (extractedExpCount >= MIN_EXP_FOR_DIFF && lastExpCount < 40) {
+    return {
+      expDiff: { added: [], modified: [], removed: [], categoryChanged: [] },
+      nextExpSnap: { ...(lastExp || {}), ...nextExpSnap },
+      coverage: experimentState.assessCoverage({
+        currentCount: extractedExpCount,
+        previousCount: lastExpCount,
+        extractionStatus: 'complete',
+        currentIds: current.map((e) => e.id),
+        previousIds: previous.map((e) => e.id),
+      }),
+      seeded: true,
+    };
+  }
+
   // Guard: not enough data for a reliable diff (same thresholds as before)
   if (extractedExpCount < MIN_EXP_FOR_DIFF || lastExpCount < 40) {
     // Ne pas acquitter non plus les ids présents dans un extract incomplet :

@@ -117,10 +117,36 @@ test('la prochaine extraction complète rapporte ajout, modification et suppress
 });
 
 // 7
-test('une baseline de 39 expériences reste insuffisante même si l’extraction est grande', () => {
+test('une baseline de 39 expériences : aucun diff annoncé, mais seed depuis une extraction complète', () => {
   const previous = expSnapshot(39);
-  const current = Array.from({ length: MIN_EXP_FOR_DIFF }, (_, i) => exp(i));
-  assert.deepEqual(computeExpDiff(current, previous, new Set()).nextExpSnap, previous);
+  const current = Array.from({ length: MIN_EXP_FOR_DIFF }, (_, i) => exp(i, i === 0 ? 'changed' : 'old'));
+  const result = computeExpDiff(current, previous, new Set());
+  assert.deepEqual(result.expDiff, { added: [], modified: [], removed: [], categoryChanged: [] });
+  assert.equal(result.seeded, true);
+  assert.equal(Object.keys(result.nextExpSnap).length, MIN_EXP_FOR_DIFF, 'baseline initialisée');
+  assert.equal(result.nextExpSnap[exp(0).id].label, 'changed');
+});
+
+test('baseline vide (premier run / fichier corrompu) : seed puis diffs normaux au run suivant (pas de blocage)', () => {
+  const full = Array.from({ length: 100 }, (_, i) => exp(i));
+  for (const empty of [{}, null, undefined]) {
+    const seed = computeExpDiff(full, empty, new Set());
+    assert.equal(seed.expDiff.added.length, 0, 'pas de flood au seed');
+    assert.equal(Object.keys(seed.nextExpSnap).length, 100);
+    const next = full.slice(0, 99).concat([exp(0, 'changed'), exp(500)]).filter((e, i) => i !== 0);
+    const run2 = computeExpDiff(next, seed.nextExpSnap, new Set());
+    assert.notEqual(run2.seeded, true);
+    assert.ok(run2.expDiff.added.some((e) => e.id === exp(500).id));
+    assert.ok(run2.expDiff.modified.some((e) => e.id === exp(0).id));
+  }
+});
+
+test('baseline < 40 et extraction incomplète : baseline conservée, pas de seed partiel', () => {
+  const previous = expSnapshot(10);
+  const current = Array.from({ length: MIN_EXP_FOR_DIFF - 1 }, (_, i) => exp(i));
+  const result = computeExpDiff(current, previous, new Set());
+  assert.deepEqual(result.nextExpSnap, previous);
+  assert.notEqual(result.seeded, true);
 });
 
 // 8
