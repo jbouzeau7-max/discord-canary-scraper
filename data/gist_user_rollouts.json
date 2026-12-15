@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261215T201455_gist",
- "scrapedAt": "2026-12-15T20:14:55.675Z",
+ "runId": "20261215T201754_gist",
+ "scrapedAt": "2026-12-15T20:17:54.589Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
   "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw",
   "updatedAt": null,
   "revision": null,
-  "fetchedAt": "2026-12-15T20:14:55.675Z",
+  "fetchedAt": "2026-12-15T20:17:54.589Z",
   "fallback": false,
   "rawFallback": true,
   "canonicalId": null
@@ -20,6 +20,7 @@
   "gistId": "192b2ce20539ce1021b5c8cb01b17ff0",
   "diverged": true,
   "divergingIds": [
+   "2026-12-phoenix-nitro-marketing",
    "2026-12-soundboard-new-sounds-badge-mobile",
    "2026-12-soundboard-mobile-nux",
    "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
@@ -206,9 +207,9 @@
   ]
  },
  "stats": {
-  "total": 1137,
-  "user": 404,
-  "userData": 225,
+  "total": 1138,
+  "user": 405,
+  "userData": 226,
   "guild": 39,
   "unclassified": 694,
   "noData": 268
@@ -23509,22 +23510,43 @@
    "projectedCoverage": null,
    "projected": false,
    "variantsCount": 2
+  },
+  "2026-12-phoenix-nitro-marketing": {
+   "key": "7b0f192bf64e0267",
+   "hasData": true,
+   "sig": "0:control|1:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 0.25,
+     "role": "control"
+    },
+    "1": {
+     "pct": 4.75,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 4.75
+   },
+   "control": {
+    "pct": 0.25
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
   }
  },
  "lastRun": {
-  "changes": 6,
-  "delivered": 6,
+  "changes": 1,
+  "delivered": 1,
   "firstRun": false,
   "semanticsMigrated": 0,
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-15T01:01:32.649Z",
-   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
-   "changes": 1,
-   "delivered": 1
-  },
   {
    "at": "2026-12-15T01:19:30.567Z",
    "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
@@ -23818,6 +23840,12 @@
    "revision": null,
    "changes": 6,
    "delivered": 6
+  },
+  {
+   "at": "2026-12-15T20:17:54.589Z",
+   "revision": null,
+   "changes": 1,
+   "delivered": 1
   }
  ]
 }

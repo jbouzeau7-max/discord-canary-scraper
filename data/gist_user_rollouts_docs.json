@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-15T20:14:55.682Z",
+ "generatedAt": "2026-12-15T20:17:54.597Z",
  "semantics": "couverture de l'espace de buckets (gist agnonotdev) — ni une proportion d'utilisateurs, ni une mesure d'accès réel ; multi-populations = couverture projetée non pondérée",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
@@ -8,9 +8,9 @@
   "revision": null
  },
  "stats": {
-  "total": 1137,
-  "user": 404,
-  "userData": 225,
+  "total": 1138,
+  "user": 405,
+  "userData": 226,
   "guild": 39,
   "unclassified": 694,
   "noData": 268
@@ -133,6 +133,31 @@
     },
     "1": {
      "pct": 1,
+     "role": "treatment"
+    }
+   }
+  },
+  {
+   "id": "2026-12-phoenix-nitro-marketing",
+   "title": "2026-12-phoenix-nitro-marketing",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 4.75,
+   "projectedTreatmentPct": null,
+   "controlPct": 0.25,
+   "notEligiblePct": 0,
+   "unassignedPct": 95,
+   "byVariant": {
+    "0": {
+     "pct": 0.25,
+     "role": "control"
+    },
+    "1": {
+     "pct": 4.75,
      "role": "treatment"
     }
    }
