@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261215T185215_gist",
- "scrapedAt": "2026-12-15T18:52:15.205Z",
+ "runId": "20261215T185520_gist",
+ "scrapedAt": "2026-12-15T18:55:20.633Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
   "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw",
   "updatedAt": null,
   "revision": null,
-  "fetchedAt": "2026-12-15T18:52:15.205Z",
+  "fetchedAt": "2026-12-15T18:55:20.633Z",
   "fallback": false,
   "rawFallback": true,
   "canonicalId": null
@@ -32,12 +32,12 @@
    "2026-12-phoenix-app-access-desktop",
    "2026-12-mega-lettuce",
    "2026-12-desktop-channel-tabs",
+   "2026-11-norbs-2",
    "2026-11-gifting-post-purchase-modal",
+   "2026-11-clips-live-ranking",
    "2026-11-shop-pdp-similar-items",
    "2026-11-screen-share-dtx",
-   "2026-11-norbs-2",
    "2026-11-copy-refresh-v2",
-   "2026-11-clips-live-ranking",
    "2026-11-holiday-ringtone",
    "2026-11-badge-social-comparison-mobile",
    "2026-11-badge-social-comparison",
@@ -23238,24 +23238,24 @@
    "variantsCount": 1
   },
   "2026-11-clips-live-ranking": {
-   "key": "ce89d1df73759b97",
+   "key": "65631de462f11310",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 1,
+     "pct": 3,
      "role": "control"
     },
     "1": {
-     "pct": 9,
+     "pct": 27,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 9
+    "pct": 27
    },
    "control": {
-    "pct": 1
+    "pct": 3
    },
    "notEligible": {
     "pct": 0
@@ -23265,17 +23265,17 @@
    "variantsCount": 2
   },
   "2026-11-norbs-2": {
-   "key": "0420a2740c95a6f7",
+   "key": "7969daec1f1ff520",
    "hasData": true,
    "sig": "1:treatment",
    "byVariant": {
     "1": {
-     "pct": 5,
+     "pct": 10,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 5
+    "pct": 10
    },
    "control": {
     "pct": 0
@@ -23369,24 +23369,24 @@
    "variantsCount": 3
   },
   "2026-11-gifting-post-purchase-modal": {
-   "key": "b3b9adcf2eca826f",
+   "key": "9a6b93ae3ba53144",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 5,
+     "pct": 50,
      "role": "control"
     },
     "1": {
-     "pct": 5,
+     "pct": 50,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 5
+    "pct": 50
    },
    "control": {
-    "pct": 5
+    "pct": 50
    },
    "notEligible": {
     "pct": 0
@@ -23424,19 +23424,13 @@
   }
  },
  "lastRun": {
-  "changes": 0,
-  "delivered": 0,
+  "changes": 3,
+  "delivered": 3,
   "firstRun": false,
   "semanticsMigrated": 0,
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-15T00:36:09.460Z",
-   "revision": "59e3b0b91206cd40a967744e327eab945c5b196e",
-   "changes": 10,
-   "delivered": 10
-  },
   {
    "at": "2026-12-15T00:36:16.999Z",
    "revision": "59e3b0b91206cd40a967744e327eab945c5b196e",
@@ -23730,6 +23724,12 @@
    "revision": null,
    "changes": 0,
    "delivered": 0
+  },
+  {
+   "at": "2026-12-15T18:55:20.633Z",
+   "revision": null,
+   "changes": 3,
+   "delivered": 3
   }
  ]
 }

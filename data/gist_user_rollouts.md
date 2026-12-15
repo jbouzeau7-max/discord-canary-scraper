@@ -1,6 +1,6 @@
 # Rollouts user — couverture gist (v1)
 
-> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-15 18:52 UTC
+> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-15 18:55 UTC
 
 **Sémantique** : couvertures calculées exactement à partir des plages fournies par la source (0-10000), à 0,01 point près. Totaux par rôle = UNION des plages (un bucket appartient à un rôle s'il tombe dans l'union de ses plages). Quand la structure révèle plusieurs populations aplaties (drapeau `multi_population`) ou des rôles conflictuels/inconnus, l'agrégation est indéterminée (poids des populations absents du gist) : totaux principaux indisponibles, l'union est montrée en métrique secondaire étiquetée « projetée » (non pondérée). L'absence du drapeau ne prouve PAS une population unique — le gist n'en garde pas les frontières. Cohérent avec notre décodage wire apex (mêmes plages → mêmes nombres). Ce n'est ni une estimation statistique, ni la proportion de vrais utilisateurs éligibles, ni une mesure d'accès réel. Les expériences `guild` sont exclues (mesurées à part par le décodage wire apex).
 
@@ -46,7 +46,7 @@
 | 2026-11-phoenix-app-access | **2,00 %** | 0,00 % | 0,00 % | 98,00 % | — |
 | 2026-11-payment-element-accordion-layout | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
 | 2026-11-notify-friends-on-custom-status-update | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
-| 2026-11-norbs-2 | **5,00 %** | 0,00 % | 0,00 % | 95,00 % | — |
+| 2026-11-norbs-2 | **10,00 %** | 0,00 % | 0,00 % | 90,00 % | — |
 | 2026-11-norbs | **69,90 %** | 0,10 % | 0,00 % | 30,00 % | — |
 | 2026-11-nitro-upload-badge | **15,00 %** | 15,00 % | 0,00 % | 70,00 % | — |
 | 2026-11-nitro-trials-brand-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
@@ -56,12 +56,12 @@
 | 2026-11-mana-global-banner | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
 | [STAFF] Test Guild Report | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-holiday-ringtone | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
-| 2026-11-gifting-post-purchase-modal | **5,00 %** | 5,00 % | 0,00 % | 90,00 % | — |
+| 2026-11-gifting-post-purchase-modal | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-generic-user-offers | **0,00 %** | 100,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-game-stats-widget-skip-connect-modal | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-cti-new-presets | **20,00 %** | 20,00 % | 0,00 % | 60,00 % | — |
 | 2026-11-copy-refresh-v2 | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
-| 2026-11-clips-live-ranking | **9,00 %** | 1,00 % | 0,00 % | 90,00 % | — |
+| 2026-11-clips-live-ranking | **27,00 %** | 3,00 % | 0,00 % | 70,00 % | — |
 | 2026-11-badge-social-comparison-mobile | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-badge-social-comparison | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-android-nitro-gift-orders | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -618,7 +618,7 @@
 - Variant 1 (treatment) : 50,00 % · plages 100 – 200 , 1100 – 2000 , 3500 – 5000 , 7500 – 10000
 
 ### 2026-11-norbs-2
-- Variant 1 (treatment) : 5,00 % · plages 0 – 500
+- Variant 1 (treatment) : 10,00 % · plages 0 – 1000
 
 ### 2026-11-norbs
 - Variant 0 (control) : 0,10 % · plages 500 – 510
@@ -654,8 +654,8 @@
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-11-gifting-post-purchase-modal
-- Variant 0 (control) : 5,00 % · plages 0 – 500
-- Variant 1 (treatment) : 5,00 % · plages 500 – 1000
+- Variant 0 (control) : 50,00 % · plages 0 – 500 , 1000 – 5500
+- Variant 1 (treatment) : 50,00 % · plages 500 – 1000 , 5500 – 10000
 
 ### 2026-11-generic-user-offers
 - Variant 0 (control) : 100,00 % · plages 0 – 10000
@@ -673,8 +673,8 @@
 - Variant 3 (treatment) : 10,00 % · plages 100 – 200 , 1100 – 2000
 
 ### 2026-11-clips-live-ranking
-- Variant 0 (control) : 1,00 % · plages 0 – 100
-- Variant 1 (treatment) : 9,00 % · plages 100 – 1000
+- Variant 0 (control) : 3,00 % · plages 0 – 100 , 1000 – 1200
+- Variant 1 (treatment) : 27,00 % · plages 100 – 1000 , 1200 – 3000
 
 ### 2026-11-badge-social-comparison-mobile
 - Variant 0 (control) : 50,00 % · plages 0 – 100 , 200 – 600 , 1000 – 5500

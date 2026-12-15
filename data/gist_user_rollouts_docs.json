@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-15T18:52:15.218Z",
+ "generatedAt": "2026-12-15T18:55:20.641Z",
  "semantics": "couverture de l'espace de buckets (gist agnonotdev) — ni une proportion d'utilisateurs, ni une mesure d'accès réel ; multi-populations = couverture projetée non pondérée",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
@@ -927,14 +927,14 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 5,
+   "treatmentPct": 10,
    "projectedTreatmentPct": null,
    "controlPct": 0,
    "notEligiblePct": 0,
-   "unassignedPct": 95,
+   "unassignedPct": 90,
    "byVariant": {
     "1": {
-     "pct": 5,
+     "pct": 10,
      "role": "treatment"
     }
    }
@@ -1161,18 +1161,18 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 5,
+   "treatmentPct": 50,
    "projectedTreatmentPct": null,
-   "controlPct": 5,
+   "controlPct": 50,
    "notEligiblePct": 0,
-   "unassignedPct": 90,
+   "unassignedPct": 0,
    "byVariant": {
     "0": {
-     "pct": 5,
+     "pct": 50,
      "role": "control"
     },
     "1": {
-     "pct": 5,
+     "pct": 50,
      "role": "treatment"
     }
    }
@@ -1282,18 +1282,18 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 9,
+   "treatmentPct": 27,
    "projectedTreatmentPct": null,
-   "controlPct": 1,
+   "controlPct": 3,
    "notEligiblePct": 0,
-   "unassignedPct": 90,
+   "unassignedPct": 70,
    "byVariant": {
     "0": {
-     "pct": 1,
+     "pct": 3,
      "role": "control"
     },
     "1": {
-     "pct": 9,
+     "pct": 27,
      "role": "treatment"
     }
    }
