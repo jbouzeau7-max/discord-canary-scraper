@@ -22,7 +22,6 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-import discord
 from discord.ext import commands, tasks
 
 from .mobile_trigger_policy import mobile_dispatch_due
@@ -256,7 +255,7 @@ def _tick_fast() -> str | None:
 
 def _tick_force(build: str | None = None, vhash: str | None = None) -> str:
     """Canary + user-rollouts ~2 min + extras périodiques."""
-    global _tick_count, _last_force, _last_seen_token
+    global _tick_count, _last_force, _last_seen_token, _last_scrape_force
     _tick_count += 1
     _last_force = time.monotonic()
 

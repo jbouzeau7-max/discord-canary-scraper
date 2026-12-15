@@ -23,6 +23,16 @@ shift
 
 REQUESTED=("$@")
 
+# Garde-fou : ce script pousse sur origin/$COMMIT_BRANCH (main par défaut).
+# Hors GitHub Actions (poste de dev, conteneur de test, lancement manuel d'un
+# watcher), un run sans réseau Discord produit un état dégradé qui écraserait
+# l'état de production. Le push n'est donc autorisé que dans Actions, ou sur
+# demande explicite (COMMIT_STATE_ALLOW_LOCAL=1).
+if [ "${GITHUB_ACTIONS:-}" != "true" ] && [ "${COMMIT_STATE_ALLOW_LOCAL:-}" != "1" ]; then
+  echo "commit-state: hors GitHub Actions — aucun commit ni push (COMMIT_STATE_ALLOW_LOCAL=1 pour forcer) — $MSG"
+  exit 0
+fi
+
 REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || {
   echo "commit-state: impossible de trouver la racine du dépôt git" >&2
   exit 1

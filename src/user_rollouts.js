@@ -956,6 +956,14 @@ async function main(deps = {}) {
     : { byHash: new Map(), byRev: new Map(), ok: 0, fail: 0, samples: [] };
   const { byHash, byRev, ok, fail } = sampled;
   const curSamples = Array.isArray(sampled.samples) ? sampled.samples : [];
+  if (!ok && !curSamples.length && !isFirst) {
+    // Panne totale (réseau / API) : aucune mesure nouvelle. Réécrire l'état
+    // ne ferait que vieillir la fenêtre — si elle a expiré, les expériences
+    // tomberaient à [] et le run suivant se croirait « premier run ».
+    // Le dernier état valide est conservé tel quel.
+    console.warn('Aucun échantillon valide (fail', fail, ') — dernier état conservé, aucune écriture');
+    return;
+  }
   if (ok < MIN_OK) {
     console.warn('Too few ok samples', ok, '<', MIN_OK, '— estimation fenêtre seulement');
   }

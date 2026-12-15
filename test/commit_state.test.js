@@ -15,7 +15,7 @@ const SCRIPT = path.join(__dirname, '..', 'scripts', 'commit-state.sh');
 function sh(cwd, cmd, env = {}) {
   return execFileSync('bash', ['-c', cmd], {
     cwd,
-    env: { ...process.env, GIT_TERMINAL_PROMPT: '0', ...env },
+    env: { ...process.env, GIT_TERMINAL_PROMPT: '0', COMMIT_STATE_ALLOW_LOCAL: '1', ...env },
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],
   });
@@ -24,7 +24,7 @@ function sh(cwd, cmd, env = {}) {
 function run(cwd, cmd, env = {}) {
   return spawnSync('bash', ['-c', cmd], {
     cwd,
-    env: { ...process.env, GIT_TERMINAL_PROMPT: '0', ...env },
+    env: { ...process.env, GIT_TERMINAL_PROMPT: '0', COMMIT_STATE_ALLOW_LOCAL: '1', ...env },
     encoding: 'utf8',
   });
 }
@@ -356,4 +356,24 @@ test('fetch impossible : échec explicite, patch de récupération et aucun push
   assert.match(result.stdout + result.stderr, /aucun push/);
   assert.ok(fs.existsSync(recoveryPatch), 'le patch doit rester récupérable');
   assert.match(fs.readFileSync(recoveryPatch, 'utf8'), /offline/);
+});
+
+test('hors GitHub Actions sans autorisation explicite : ni commit ni push', () => {
+  const { a, b } = setup();
+  const head = sh(a, 'git rev-parse HEAD').trim();
+  sh(a, `echo '{"v":"offline"}' > data/s.json`);
+  const out = sh(a, `${SCRIPT} "state" data/s.json`, { GITHUB_ACTIONS: '', COMMIT_STATE_ALLOW_LOCAL: '' });
+  assert.match(out, /hors GitHub Actions/);
+  assert.equal(sh(a, 'git rev-parse HEAD').trim(), head, 'aucun commit local');
+  sh(b, 'git pull -q');
+  assert.equal(fs.readFileSync(path.join(b, 'data/s.json'), 'utf8').trim(), '{"v":0}', 'origin intact');
+});
+
+test('dans GitHub Actions (GITHUB_ACTIONS=true) : push autorisé sans variable locale', () => {
+  const { a, b } = setup();
+  sh(a, `echo '{"v":"ci"}' > data/s.json`);
+  const out = sh(a, `${SCRIPT} "state" data/s.json`, { GITHUB_ACTIONS: 'true', COMMIT_STATE_ALLOW_LOCAL: '' });
+  assert.match(out, /push OK/);
+  sh(b, 'git pull -q');
+  assert.equal(fs.readFileSync(path.join(b, 'data/s.json'), 'utf8').trim(), '{"v":"ci"}');
 });
