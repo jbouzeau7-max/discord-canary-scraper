@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-15T20:30:12.202Z",
+  "fetchedAt": "2026-12-15T20:43:33.780Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        57.14
+        36.36
       ],
       "confidence": "low",
-      "samples": 3,
+      "samples": 7,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 3
+        "0": 7
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 3,
+      "fpSamples": 7,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 3
+        "0": 7
       }
     },
     {
@@ -4332,16 +4332,6 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
-      "id": "2026-12-otp-server-order-summary",
-      "hash": 2604026932,
-      "type": "user",
-      "title": "2026-12-otp-server-order-summary",
-      "percentage": null,
-      "status": "no_rollout_data",
-      "source": "client_bundle",
-      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
-    },
-    {
       "id": "2026-12-phoenix-nitro-marketing",
       "hash": 4094665537,
       "type": "user",
@@ -4433,11 +4423,11 @@
     }
   ],
   "summary": {
-    "total": 413,
+    "total": 412,
     "guild": 40,
-    "user": 373,
+    "user": 372,
     "withPercentage": 8,
-    "withoutPercentage": 405,
+    "withoutPercentage": 404,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
