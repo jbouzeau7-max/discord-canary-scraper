@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-15T22-20-03-957Z_696304_bx6dxn",
-  "buildNumber": "696304",
-  "updatedAt": "2026-12-15T22:20:03.957Z",
-  "count": 76,
+  "runId": "2026-12-15T22-21-58-366Z_696309_bk4iil",
+  "buildNumber": "696309",
+  "updatedAt": "2026-12-15T22:21:58.366Z",
+  "count": 77,
   "experiments": [
     {
       "id": "2026-06-av1-encode-linux",
@@ -535,6 +535,13 @@
       "label": null,
       "removedAt": "2026-12-15T20:41:43.949Z",
       "lastBuild": "696133"
+    },
+    {
+      "id": "2026-02-expiring-powerup-coachmark",
+      "kind": "user",
+      "label": null,
+      "removedAt": "2026-12-15T22:21:58.399Z",
+      "lastBuild": "696309"
     }
   ]
 }

@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-15T22-20-03-957Z_696304_bx6dxn",
-  "buildNumber": "696304",
-  "scrapedAt": "2026-12-15T22:20:03.957Z",
+  "runId": "2026-12-15T22-21-58-366Z_696309_bk4iil",
+  "buildNumber": "696309",
+  "scrapedAt": "2026-12-15T22:21:58.366Z",
   "totals": {
-    "all": 408,
+    "all": 407,
     "legacy": 24,
-    "apex": 384
+    "apex": 383
   },
   "experiments": [
     {
@@ -1243,36 +1243,6 @@
       },
       "variationCount": 1,
       "source": "discord"
-    },
-    {
-      "id": "2026-02-expiring-powerup-coachmark",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "0": {
-          "enabled": false
-        },
-        "1": {
-          "enabled": true
-        }
-      },
-      "variationCount": 2,
-      "source": "discord",
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 20,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "021393feb36c76864a7908dbf60ccad1c1aed7db91ae38e8877edb32fa7c3bbe"
     },
     {
       "id": "2026-02-friends-list",
