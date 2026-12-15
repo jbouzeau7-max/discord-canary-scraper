@@ -1,24 +1,24 @@
 {
   "format": 2,
-  "scrapedAt": "2026-12-14T23:37:35.414Z",
+  "scrapedAt": "2026-12-15T17:14:46.284Z",
   "sourceRepo": "https://github.com/Wumpus-Central/discord-mobile-datamining.git",
-  "sourceCommit": "e35a67b5",
-  "sourceCommitFull": "e35a67b5a4cff9a86c66900f3b74544a507638ae",
-  "sourceMessage": "360.0 (360200) runtime",
-  "build": "360.0 (360200)",
-  "experimentCount": 345,
-  "stringCount": 10004,
+  "sourceCommit": "d766b766",
+  "sourceCommitFull": "d766b7664ed3785c6b20c24eb7be89bc0106c462",
+  "sourceMessage": "360.1 (360201) runtime",
+  "build": "360.1 (360201)",
+  "experimentCount": 347,
+  "stringCount": 10007,
   "routeCount": 1098,
   "lastDiff": {
     "experiments": {
-      "added": 0,
+      "added": 3,
       "modified": 0,
       "removed": 1,
       "categoryChanged": 0
     },
     "strings": {
-      "added": 5,
-      "removed": 0
+      "added": 4,
+      "removed": 1
     },
     "routes": {
       "added": 0,
@@ -32,6 +32,7 @@
     "2025-08-browser-hevc",
     "2025-11-age-verification-expressive-everywhere",
     "2025-11-defer-load-late-lazy-cache",
+    "2026-01-android-rmle",
     "2026-01-ios-push-notif-json-fix",
     "2026-02-private-channel-hiding",
     "2026-03-acom-modify-dark-launch",
@@ -838,13 +839,6 @@
       },
       "file": "discord_app/modules/telemetry_ring/native/ZoomedInAnalyticsExperiment.tsx",
       "source": "mobile_files"
-    },
-    {
-      "id": "2026-01-android-rmle",
-      "kind": "user",
-      "type": "user",
-      "system": "unknown",
-      "source": "mobile_files_ref"
     },
     {
       "id": "2026-01-bug-reporter",
@@ -3439,6 +3433,22 @@
       "source": "mobile_files"
     },
     {
+      "id": "2026-09-linked-guilds",
+      "kind": "guild",
+      "type": "guild",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/game_organizations/LinkedGameOrganizationExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
       "id": "2026-09-linux-gpu-decode",
       "kind": "user",
       "type": "user",
@@ -4804,6 +4814,25 @@
         }
       },
       "file": "discord_app/modules/request_to_stream/RequestToStreamNonGamesExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
+      "id": "2026-10-restore-first-unread-recovery",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/messages/experiments/RestoreFirstUnreadRecoveryExperiment.tsx",
       "source": "mobile_files"
     },
     {
@@ -6253,6 +6282,25 @@
       "source": "mobile_files"
     },
     {
+      "id": "2026-12-mobile-shop-search",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/collectibles/experiments/MobileShopSearchExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
       "id": "2026-12-profile-widget-read-state",
       "kind": "user",
       "type": "user",
@@ -7064,6 +7112,7 @@
     "2FQFiw": "Set the color to **{newValue}** $[](newColorHook)",
     "2FoUnk": "Copy Server Banner Image Link",
     "2GJLK2": "Play eligible games for {targetMinutes, number} minutes and unlock **{rewardNameWithArticle}**.",
+    "2GKrvn": "Subscription Credit",
     "2GrOCN": "Vote yes (thumbs up)",
     "2HRHJO": "Open-World",
     "2IW3C5": "With reason **{newValue}**",
@@ -9031,6 +9080,7 @@
     "EyjDRE": "discount applied",
     "EyygeM": "Added on {linkedAtDate, date, medium}",
     "F+MTAZ": "For gaming",
+    "F+nFTZ": "This code is included in a confirmation email we just sent you.",
     "F+x38C": "Spoiler",
     "F/ID+9": "Mute {username}",
     "F/IQCI": "Meet classmates from your school, discover communities, and share your servers.",
@@ -12177,7 +12227,6 @@
     "YtsXFD": "What do you want to post about in #{channelName}?",
     "Yu+52W": "Laggy or slow",
     "YuNoIm": "Show me",
-    "YugZY0": "Account Credit",
     "Yw5Hr2": "A preview of {applicationName}",
     "YwEyQM": "Continue to Monthly",
     "YwXceg": "Start watching your favorite anime on Crunchyroll to try it out.",
@@ -12491,6 +12540,7 @@
     "aqlsGS": "Nameplate Preview: None applied",
     "ar0WW+": "{count, plural, one {# like} other {# likes}}",
     "ar4qYO": "Changed the channel to **{newValue}**",
+    "arz34K": "Search the Shop",
     "asInft": "Show Role Mentions",
     "asPo8x": "Additional Actions",
     "atP0yX": "The app's behavior",
@@ -13421,6 +13471,7 @@
     "gwyU/J": "This is the beginning of this server.",
     "gxD5I6": "New messages in {channelName} channel{count, plural, =0 {} one {, and # more channel} other {, and # more channels}}",
     "gxyKvr": "Wondering who to invite? Start by inviting anyone who can help you build the server!",
+    "gyeFRQ": "{message} (code: {code})",
     "gz+HRq": "Your nickname on this server has been changed to **{nick}**.",
     "gzUfNS": "Platinum",
     "gzXECH": "Country Codes",
