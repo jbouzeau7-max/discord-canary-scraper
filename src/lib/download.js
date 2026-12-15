@@ -202,10 +202,12 @@ async function clearAssetsDir(assetsDir) {
   console.log('assetsDir cleared' + (pooled ? ' (pooled ' + pooled + ' immutable chunks)' : ''));
 }
 
-/** Reprend un chunk immuable depuis le pool (true si réutilisé). */
-async function takeFromPool(assetsDir, name, fp) {
-  if (!ASSET_POOL || !isImmutableName(name)) return false;
-  const src = path.join(poolDirFor(assetsDir), name);
+/** Dossier rempli en arrière-plan par le watcher (pool_prewarm.js). */
+const prewarmDirFor = (assetsDir) => path.resolve(assetsDir) + '.prewarm';
+
+/** Déplace `name` depuis `dir` vers `fp` si son intégrité est prouvée. */
+async function takeFromDir(dir, name, fp) {
+  const src = path.join(dir, name);
   const sidecar = integrityPath(src);
   try {
     const st = await fs.stat(src);
@@ -225,6 +227,21 @@ async function takeFromPool(assetsDir, name, fp) {
     await fs.remove(sidecar).catch(() => {});
     return false;
   }
+}
+
+/**
+ * Reprend un chunk immuable depuis le pool du build précédent, puis depuis le
+ * dossier pré-chauffé par le watcher (true si réutilisé). Le pré-chauffage
+ * évite au PREMIER build de chaque runner de re-télécharger ~7 000 chunks
+ * (mesuré : 12–14,6 s au lieu de ~6 s).
+ */
+async function takeFromPool(assetsDir, name, fp) {
+  if (!ASSET_POOL || !isImmutableName(name)) return false;
+  for (const dir of [poolDirFor(assetsDir), prewarmDirFor(assetsDir)]) {
+    if (!(await fs.pathExists(path.join(dir, name)))) continue;
+    if (await takeFromDir(dir, name, fp)) return true;
+  }
+  return false;
 }
 
 async function assertWebBundle(assetsDir) {
@@ -491,6 +508,13 @@ module.exports = {
   clearAssetsDir,
   isImmutableName,
   poolDirFor,
+  prewarmDirFor,
+  takeFromPool,
+  readBodyWithLimit,
+  looksLikeHtml,
+  sha256,
+  integrityPath,
+  MAX_ASSET_BYTES,
   getDownloadStats,
   resetDownloadStats,
   retryAfterMs,

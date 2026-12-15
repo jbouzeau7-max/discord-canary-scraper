@@ -19,6 +19,7 @@ const { writeJsonAtomic } = require('./lib/atomic');
 const { trimRecent } = require('./lib/utils');
 const experimentState = require('./lib/experiment_state');
 const { publishDataGeneration } = require('./lib/publish_data');
+const { awaitExpectedVersionHash, versionHashMatches } = require('./lib/expected_build');
 const ALREADY_NOTIFIED = require('./lib/already_notified');
 const {
   loadRolloutPercentageMaps,
@@ -322,6 +323,25 @@ async function main() {
   } catch (e) {
     console.error('fetchBuild failed', e.message);
     process.exit(1);
+  }
+
+  // Le watcher a lancé ce scrape parce que version.canary.json annonce un
+  // nouveau hash : si /app sert encore le build déjà traité, on re-sonde en
+  // place (≤ EXPECTED_HASH_WAIT_MS) au lieu d'un FAST SKIP suivi d'un nouveau
+  // process 4 s plus tard.
+  {
+    const expectedHash = String(process.env.EXPECTED_VERSION_HASH || '').trim();
+    const prevNum = prev.build && prev.build.buildNumber;
+    if (
+      expectedHash &&
+      !versionHashMatches(build.versionHash, expectedHash) &&
+      String(build.buildNumber) === String(prevNum || '')
+    ) {
+      const waitMs = Number(process.env.EXPECTED_HASH_WAIT_MS);
+      build = await awaitExpectedVersionHash(build, expectedHash, {
+        maxWaitMs: Number.isFinite(waitMs) && waitMs >= 0 ? waitMs : 8000,
+      });
+    }
   }
 
   const prevBuildNum = prev.build && prev.build.buildNumber;

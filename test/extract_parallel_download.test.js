@@ -138,3 +138,27 @@ test('échec du téléchargement des chunks : analyzeAssets rejette (jamais aval
     /simulated download failure/,
   );
 });
+
+async function runCapturingLogs(opts) {
+  const lines = [];
+  const orig = console.log;
+  console.log = (...a) => { lines.push(a.join(' ')); };
+  try {
+    const out = await run(opts);
+    return { ...out, lines };
+  } finally {
+    console.log = orig;
+  }
+}
+
+test('locales parsées en worker dès leur arrivée (chemin rapide), même résultat', async () => {
+  const { res, lines } = await runCapturingLogs();
+  assert.ok(lines.some((l) => /Strings from en-US locales \+ 1 .*\(parsed early\)/.test(l)), lines.join('\n'));
+  assert.equal(res.strings.hello1, 'Bonjour tout le monde');
+});
+
+test('locale manquante au premier passage : repli séquentiel après réparation (pas de parsing précoce)', async () => {
+  const { res, lines } = await runCapturingLogs({ dropLocaleOnce: true });
+  assert.ok(lines.some((l) => /Strings from en-US locales/.test(l) && !/parsed early/.test(l)));
+  assert.equal(res.strings.hello1, 'Bonjour tout le monde');
+});
