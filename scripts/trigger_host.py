@@ -20,6 +20,7 @@ import time
 
 from _canary_common import (
     get_canary_build,
+    is_newer_build,
     read_state,
     write_state,
     dispatch_github_actions,
@@ -48,8 +49,14 @@ def tick() -> None:
     if last == build:
         log(f"build {build} inchangé — pas de dispatch")
         return
+    # Edge CDN en retard : build déjà traité, pas de dispatch ni de recul.
+    if not is_newer_build(last, build):
+        log(f"build {build} déjà dépassé (dernier={last}) — pas de dispatch")
+        return
     log(f"NOUVEAU build {last} → {build} — dispatch Actions")
-    ok, msg = dispatch_github_actions(TOKEN, REPO, EVENT, client_payload={"build": str(build)})
+    ok, msg = dispatch_github_actions(
+        TOKEN, REPO, EVENT, client_payload={"build": str(build), "hash": _vh or ""}
+    )
     if ok:
         write_state(STATE_FILE, build)
     else:
