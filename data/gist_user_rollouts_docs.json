@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-15T19:50:43.860Z",
+ "generatedAt": "2026-12-15T20:14:55.682Z",
  "semantics": "couverture de l'espace de buckets (gist agnonotdev) — ni une proportion d'utilisateurs, ni une mesure d'accès réel ; multi-populations = couverture projetée non pondérée",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
@@ -8,12 +8,12 @@
   "revision": null
  },
  "stats": {
-  "total": 1135,
-  "user": 402,
-  "userData": 221,
+  "total": 1137,
+  "user": 404,
+  "userData": 225,
   "guild": 39,
   "unclassified": 694,
-  "noData": 270
+  "noData": 268
  },
  "experiments": [
   {
@@ -83,6 +83,56 @@
     },
     "1": {
      "pct": 50,
+     "role": "treatment"
+    }
+   }
+  },
+  {
+   "id": "2026-12-soundboard-new-sounds-badge-mobile",
+   "title": "2026-12-soundboard-new-sounds-badge-mobile",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 1,
+   "projectedTreatmentPct": null,
+   "controlPct": 1,
+   "notEligiblePct": 0,
+   "unassignedPct": 98,
+   "byVariant": {
+    "0": {
+     "pct": 1,
+     "role": "control"
+    },
+    "1": {
+     "pct": 1,
+     "role": "treatment"
+    }
+   }
+  },
+  {
+   "id": "2026-12-soundboard-mobile-nux",
+   "title": "2026-12-soundboard-mobile-nux",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 1,
+   "projectedTreatmentPct": null,
+   "controlPct": 1,
+   "notEligiblePct": 0,
+   "unassignedPct": 98,
+   "byVariant": {
+    "0": {
+     "pct": 1,
+     "role": "control"
+    },
+    "1": {
+     "pct": 1,
      "role": "treatment"
     }
    }
@@ -189,18 +239,14 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 50,
+   "treatmentPct": 100,
    "projectedTreatmentPct": null,
-   "controlPct": 50,
+   "controlPct": 0,
    "notEligiblePct": 0,
    "unassignedPct": 0,
    "byVariant": {
-    "0": {
-     "pct": 50,
-     "role": "control"
-    },
     "1": {
-     "pct": 50,
+     "pct": 100,
      "role": "treatment"
     }
    }
@@ -214,22 +260,22 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 10,
+   "treatmentPct": 50,
    "projectedTreatmentPct": null,
-   "controlPct": 5,
+   "controlPct": 25,
    "notEligiblePct": 0,
-   "unassignedPct": 85,
+   "unassignedPct": 25,
    "byVariant": {
     "0": {
-     "pct": 5,
+     "pct": 25,
      "role": "control"
     },
     "1": {
-     "pct": 5,
+     "pct": 25,
      "role": "treatment"
     },
     "2": {
-     "pct": 5,
+     "pct": 25,
      "role": "treatment"
     }
    }
@@ -5609,37 +5655,47 @@
    "id": "2026-07-clips-on-profile-viewer",
    "title": "2026-07-clips-on-profile-viewer",
    "type": "user",
-   "hasData": false,
-   "totalsAvailable": false,
+   "hasData": true,
+   "totalsAvailable": true,
    "ambiguous": false,
    "projected": false,
-   "flags": [
-    "no_data"
-   ],
-   "treatmentPct": null,
+   "flags": [],
+   "treatmentPct": 100,
    "projectedTreatmentPct": null,
-   "controlPct": null,
-   "notEligiblePct": null,
-   "unassignedPct": null,
-   "byVariant": {}
+   "controlPct": 0,
+   "notEligiblePct": 0,
+   "unassignedPct": 0,
+   "byVariant": {
+    "1": {
+     "pct": 100,
+     "role": "treatment"
+    }
+   }
   },
   {
    "id": "2026-07-clips-on-profile-setter",
    "title": "2026-07-clips-on-profile-setter",
    "type": "user",
-   "hasData": false,
-   "totalsAvailable": false,
+   "hasData": true,
+   "totalsAvailable": true,
    "ambiguous": false,
    "projected": false,
-   "flags": [
-    "no_data"
-   ],
-   "treatmentPct": null,
+   "flags": [],
+   "treatmentPct": 1,
    "projectedTreatmentPct": null,
-   "controlPct": null,
-   "notEligiblePct": null,
-   "unassignedPct": null,
-   "byVariant": {}
+   "controlPct": 1,
+   "notEligiblePct": 0,
+   "unassignedPct": 98,
+   "byVariant": {
+    "0": {
+     "pct": 1,
+     "role": "control"
+    },
+    "1": {
+     "pct": 1,
+     "role": "treatment"
+    }
+   }
   },
   {
    "id": "2026-07-clips-game-events-on-player",

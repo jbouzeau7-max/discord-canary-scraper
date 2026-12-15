@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261215T195043_gist",
- "scrapedAt": "2026-12-15T19:50:43.847Z",
+ "runId": "20261215T201455_gist",
+ "scrapedAt": "2026-12-15T20:14:55.675Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
   "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw",
   "updatedAt": null,
   "revision": null,
-  "fetchedAt": "2026-12-15T19:50:43.847Z",
+  "fetchedAt": "2026-12-15T20:14:55.675Z",
   "fallback": false,
   "rawFallback": true,
   "canonicalId": null
@@ -20,11 +20,13 @@
   "gistId": "192b2ce20539ce1021b5c8cb01b17ff0",
   "diverged": true,
   "divergingIds": [
-   "2026-12-otp-server-order-summary",
+   "2026-12-soundboard-new-sounds-badge-mobile",
+   "2026-12-soundboard-mobile-nux",
+   "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
    "2026-12-account-popout-cleanup",
+   "2026-12-otp-server-order-summary",
    "2026-12-screen-share-dtx-av-sync",
    "2026-12-steam-streaming-audio-device-warning",
-   "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
    "2026-12-gift-nitro-expiration-winback",
    "2026-12-word-count-upsell-brand-refresh",
    "2026-12-krisp-bf16-sgemv",
@@ -184,6 +186,8 @@
    "2026-08-mark-channel-unread",
    "2026-08-find-coded-links-regex",
    "2026-08-split-payments",
+   "2026-07-clips-on-profile-viewer",
+   "2026-07-clips-on-profile-setter",
    "2026-07-custom-app-store-overlay",
    "2026-07-autoclipping-default-override",
    "2026-07-quest-home-default-banner-removal",
@@ -202,12 +206,12 @@
   ]
  },
  "stats": {
-  "total": 1135,
-  "user": 402,
-  "userData": 221,
+  "total": 1137,
+  "user": 404,
+  "userData": 225,
   "guild": 39,
   "unclassified": 694,
-  "noData": 270
+  "noData": 268
  },
  "acknowledged": {
   "2026-11-soundboard-upsells-brand-refresh": {
@@ -2852,20 +2856,54 @@
    }
   },
   "2026-07-clips-on-profile-viewer": {
-   "key": "no_data",
-   "hasData": false,
-   "sig": "",
+   "key": "95f46bfc73a52751",
+   "hasData": true,
+   "sig": "1:treatment",
+   "byVariant": {
+    "1": {
+     "pct": 100,
+     "role": "treatment"
+    }
+   },
    "treatment": {
-    "pct": null
-   }
+    "pct": 100
+   },
+   "control": {
+    "pct": 0
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 1
   },
   "2026-07-clips-on-profile-setter": {
-   "key": "no_data",
-   "hasData": false,
-   "sig": "",
+   "key": "19a2e309986d6b83",
+   "hasData": true,
+   "sig": "0:control|1:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 1,
+     "role": "control"
+    },
+    "1": {
+     "pct": 1,
+     "role": "treatment"
+    }
+   },
    "treatment": {
-    "pct": null
-   }
+    "pct": 1
+   },
+   "control": {
+    "pct": 1
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
   },
   "2026-07-clips-game-events-on-player": {
    "key": "no_data",
@@ -22807,31 +22845,27 @@
    "variantsCount": 1
   },
   "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal": {
-   "key": "15b6a0377bfaeed7",
+   "key": "95f46bfc73a52751",
    "hasData": true,
-   "sig": "0:control|1:treatment",
+   "sig": "1:treatment",
    "byVariant": {
-    "0": {
-     "pct": 50,
-     "role": "control"
-    },
     "1": {
-     "pct": 50,
+     "pct": 100,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 50
+    "pct": 100
    },
    "control": {
-    "pct": 50
+    "pct": 0
    },
    "notEligible": {
     "pct": 0
    },
    "projectedCoverage": null,
    "projected": false,
-   "variantsCount": 2
+   "variantsCount": 1
   },
   "2026-11-waterwheels-discover": {
    "key": "08b3befb18d193df",
@@ -23338,28 +23372,28 @@
    "variantsCount": 1
   },
   "2026-12-account-popout-cleanup": {
-   "key": "764b4df6bbc5111a",
+   "key": "24b09b177d4b3304",
    "hasData": true,
    "sig": "0:control|1:treatment|2:treatment",
    "byVariant": {
     "0": {
-     "pct": 5,
+     "pct": 25,
      "role": "control"
     },
     "1": {
-     "pct": 5,
+     "pct": 25,
      "role": "treatment"
     },
     "2": {
-     "pct": 5,
+     "pct": 25,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 10
+    "pct": 50
    },
    "control": {
-    "pct": 5
+    "pct": 25
    },
    "notEligible": {
     "pct": 0
@@ -23421,22 +23455,70 @@
    "projectedCoverage": null,
    "projected": false,
    "variantsCount": 2
+  },
+  "2026-12-soundboard-new-sounds-badge-mobile": {
+   "key": "19a2e309986d6b83",
+   "hasData": true,
+   "sig": "0:control|1:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 1,
+     "role": "control"
+    },
+    "1": {
+     "pct": 1,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 1
+   },
+   "control": {
+    "pct": 1
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
+  },
+  "2026-12-soundboard-mobile-nux": {
+   "key": "19a2e309986d6b83",
+   "hasData": true,
+   "sig": "0:control|1:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 1,
+     "role": "control"
+    },
+    "1": {
+     "pct": 1,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 1
+   },
+   "control": {
+    "pct": 1
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
   }
  },
  "lastRun": {
-  "changes": 0,
-  "delivered": 0,
+  "changes": 6,
+  "delivered": 6,
   "firstRun": false,
   "semanticsMigrated": 0,
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-15T00:50:22.182Z",
-   "revision": "59e3b0b91206cd40a967744e327eab945c5b196e",
-   "changes": 0,
-   "delivered": 0
-  },
   {
    "at": "2026-12-15T01:01:32.649Z",
    "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
@@ -23730,6 +23812,12 @@
    "revision": null,
    "changes": 0,
    "delivered": 0
+  },
+  {
+   "at": "2026-12-15T20:14:55.675Z",
+   "revision": null,
+   "changes": 6,
+   "delivered": 6
   }
  ]
 }
