@@ -2,8 +2,13 @@ node_modules/
 npm-shrinkwrap.json
 yarn.lock
 
-# working download cache (re-fetched each run)
-assets/
+# working download cache (re-fetched each run). Les avatars de webhook, eux,
+# DOIVENT être versionnés : un PNG non suivi donne un 404 côté Discord.
+/assets/*
+!/assets/README.md
+!/assets/webhook-avatar.png
+!/assets/webhook-avatars/
+/assets/webhook-avatars/preview.png
 assets.pool/
 assets.prewarm/
 assets.scancache.json

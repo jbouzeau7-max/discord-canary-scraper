@@ -40,7 +40,7 @@ Variables d'environnement utiles :
 - `src/lib/download.js` — téléchargement robuste
 - `src/lib/extract.js` — expériences / routes / strings
 - `src/lib/notify.js` + `webhook*.js` — notifications Discord
-- `assets/webhook-avatars/` — photos de profil des webhooks (une image par système, servies via raw.githubusercontent ; régénérées par `scripts/gen_avatars.py` et le workflow « Webhook Avatars »)
+- `assets/webhook-avatars/` — photos de profil des webhooks (une image par système, servies via raw.githubusercontent ; régénérées par `scripts/gen_avatars.js`)
 - `src/lib/state.js` / `atomic.js` — persistance
 - `scripts/` — triggers Python, commit-state, utilitaires
 - `src/discord_status.js` — incidents Discord en quasi temps réel (discordstatus.com)

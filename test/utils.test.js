@@ -61,7 +61,7 @@ test('DEFAULT_BOT_NAME est une chaîne non vide', () => {
 
 test('DEFAULT_AVATAR_URL est une URL valide', () => {
   assert.ok(DEFAULT_AVATAR_URL.startsWith('https://'));
-  assert.match(DEFAULT_AVATAR_URL, /^https:\/\/raw\.githubusercontent\.com\/jbouzeau7-max\/discord-canary-scraper\/main\/assets\/webhook-avatars\/[A-Za-z0-9]+\.png$/);
+  assert.match(DEFAULT_AVATAR_URL, /^https:\/\/raw\.githubusercontent\.com\/jbouzeau7-max\/discord-canary-scraper\/main\/assets\/webhook-avatars\/[A-Za-z0-9]+\.png\?v=\d+$/);
   assert.ok(!DEFAULT_AVATAR_URL.includes('kmljkjj/discord-canary-scraper'));
 });
 

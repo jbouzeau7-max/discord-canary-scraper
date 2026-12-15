@@ -40,7 +40,7 @@ const DEFAULT_BOT_NAME = process.env.ORBIT_BOT_NAME || 'Datamining';
 const AVATAR_BASE =
   'https://raw.githubusercontent.com/jbouzeau7-max/discord-canary-scraper/main/assets/webhook-avatars';
 /** Default webhook icon URL (icône « experiments »). */
-const DEFAULT_WEBHOOK_ICON_URL = `${AVATAR_BASE}/experiments.png`;
+const DEFAULT_WEBHOOK_ICON_URL = `${AVATAR_BASE}/experiments.png?v=2`;
 /** Default avatar URL for webhook messages. */
 const DEFAULT_AVATAR_URL =
   process.env.ORBIT_AVATAR_URL ||
@@ -48,7 +48,7 @@ const DEFAULT_AVATAR_URL =
 /** Default avatar for mobile/blog/quest scripts. */
 const DEFAULT_MOBILE_AVATAR =
   process.env.ORBIT_BOT_AVATAR ||
-  `${AVATAR_BASE}/mobile.png`;
+  `${AVATAR_BASE}/mobile.png?v=2`;
 
 /**
  * Promise-based sleep.

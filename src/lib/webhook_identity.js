@@ -47,8 +47,11 @@ const LABELS = Object.freeze({
 // files.manuscdn.com (fichiers de session temporaires → avatars cassés).
 const AVATAR_BASE =
   'https://raw.githubusercontent.com/jbouzeau7-max/discord-canary-scraper/main/assets/webhook-avatars';
+// Discord met les avatars en cache par URL : changer AVATAR_VERSION à chaque
+// régénération (scripts/gen_avatars.js) force l'affichage des nouvelles images.
+const AVATAR_VERSION = '2';
 const AVATAR_URLS = Object.freeze(Object.fromEntries(
-  Object.keys(LABELS).map((key) => [key, `${AVATAR_BASE}/${key}.png`]),
+  Object.keys(LABELS).map((key) => [key, `${AVATAR_BASE}/${key}.png?v=${AVATAR_VERSION}`]),
 ));
 
 function avatarEnvName(key) {
@@ -68,4 +71,4 @@ function webhookIdentity(type) {
   return { username: `Datamining · ${entry[0]}`, avatar_url: entry[1] };
 }
 
-module.exports = { webhookIdentity, IDENTITIES, AVATAR_URLS };
+module.exports = { webhookIdentity, IDENTITIES, AVATAR_URLS, AVATAR_VERSION };
