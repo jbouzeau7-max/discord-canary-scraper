@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261215T002112_gist",
- "scrapedAt": "2026-12-15T00:21:12.353Z",
+ "runId": "20261215T003626_gist",
+ "scrapedAt": "2026-12-15T00:36:26.936Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/0b55a034211ae15358a39a63683a8b952dd4984c/rollouts-tag.json",
-  "updatedAt": "2026-12-14T21:34:27Z",
-  "revision": "d25448215c53e641b9cec9cfac94cadc6687390d",
-  "fetchedAt": "2026-12-15T00:21:12.353Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/61d0b792ef6c7070f079254c7a16d6e41de4529b/rollouts-tag.json",
+  "updatedAt": "2026-12-15T00:35:46Z",
+  "revision": "59e3b0b91206cd40a967744e327eab945c5b196e",
+  "fetchedAt": "2026-12-15T00:36:26.936Z",
   "fallback": false,
   "rawFallback": false,
   "canonicalId": null
@@ -21,6 +21,8 @@
   "diverged": true,
   "divergingIds": [
    "2026-12-otp-server-order-summary",
+   "2026-12-account-popout-cleanup",
+   "2026-12-screen-share-dtx-av-sync",
    "2026-12-steam-streaming-audio-device-warning",
    "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
    "2026-12-gift-nitro-expiration-winback",
@@ -30,9 +32,11 @@
    "2026-12-phoenix-app-access-desktop",
    "2026-12-mega-lettuce",
    "2026-12-desktop-channel-tabs",
-   "2026-11-copy-refresh-v2",
+   "2026-11-gifting-post-purchase-modal",
    "2026-11-shop-pdp-similar-items",
+   "2026-11-screen-share-dtx",
    "2026-11-norbs-2",
+   "2026-11-copy-refresh-v2",
    "2026-11-clips-live-ranking",
    "2026-11-holiday-ringtone",
    "2026-11-badge-social-comparison-mobile",
@@ -75,7 +79,9 @@
    "2026-11-premium-group-continuation-40",
    "2026-11-soundboard-upsells-brand-refresh",
    "2026-11-mobile-did-background-app-native",
-   "2026-11-screen-share-dtx",
+   "2026-10-recurring-referral-reminder",
+   "2026-10-game-profiles-server-preview",
+   "2026-10-dm-gift-back-button",
    "2026-10-badges-unread-state",
    "2026-10-nitro-home-badge-directory",
    "2026-10-shop-twelve-days-promo",
@@ -110,7 +116,6 @@
    "2026-10-mobile-rtc-v2",
    "2026-10-fix-soundboard-muting-iconography",
    "2026-10-express-checkout",
-   "2026-10-game-profiles-server-preview",
    "2026-10-android-seamless-pip",
    "2026-10-android-nitro-fetch",
    "2026-10-profile-default-tab-with-content",
@@ -131,7 +136,6 @@
    "2026-10-media-viewer-video-perf-android",
    "2026-10-media-viewer-entrance-jank",
    "2026-10-bulk-nitro-gifting-discounts",
-   "2026-10-recurring-referral-reminder",
    "2026-10-user-profile-widget-suggestions",
    "2026-10-embedded-app-storage-access",
    "2026-10-badge-directory-updates",
@@ -183,6 +187,7 @@
    "2026-07-custom-app-store-overlay",
    "2026-07-autoclipping-default-override",
    "2026-07-quest-home-default-banner-removal",
+   "2026-06-otp-orders-phase-1",
    "2026-06-mobile-media-viewer-share",
    "2026-06-nitro-gdm-cap-increase",
    "2026-06-bounties-shop-carousel",
@@ -197,12 +202,12 @@
   ]
  },
  "stats": {
-  "total": 1131,
-  "user": 399,
-  "userData": 219,
-  "guild": 38,
+  "total": 1135,
+  "user": 402,
+  "userData": 221,
+  "guild": 39,
   "unclassified": 694,
-  "noData": 269
+  "noData": 270
  },
  "acknowledged": {
   "2026-11-soundboard-upsells-brand-refresh": {
@@ -233,31 +238,12 @@
    "variantsCount": 2
   },
   "2026-11-screen-share-dtx": {
-   "key": "dc6996c724bb242e",
-   "hasData": true,
-   "sig": "0:control|1:treatment",
-   "byVariant": {
-    "0": {
-     "pct": 10,
-     "role": "control"
-    },
-    "1": {
-     "pct": 10,
-     "role": "treatment"
-    }
-   },
+   "key": "no_data",
+   "hasData": false,
+   "sig": "",
    "treatment": {
-    "pct": 10
-   },
-   "control": {
-    "pct": 10
-   },
-   "notEligible": {
-    "pct": 0
-   },
-   "projectedCoverage": null,
-   "projected": false,
-   "variantsCount": 2
+    "pct": null
+   }
   },
   "2026-11-return-full-quest-status-in-decision": {
    "key": "3ee6781cce6a92c2",
@@ -3043,12 +3029,27 @@
    }
   },
   "2026-06-otp-orders-phase-1": {
-   "key": "no_data",
-   "hasData": false,
-   "sig": "",
+   "key": "93c45c5bedd89d07",
+   "hasData": true,
+   "sig": "1:treatment",
+   "byVariant": {
+    "1": {
+     "pct": 0.25,
+     "role": "treatment"
+    }
+   },
    "treatment": {
-    "pct": null
-   }
+    "pct": 0.25
+   },
+   "control": {
+    "pct": 0
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 1
   },
   "2026-06-orbs-holdout": {
    "key": "no_data",
@@ -4616,35 +4617,27 @@
    "variantsCount": 1
   },
   "2026-10-recurring-referral-reminder": {
-   "key": "f97922126292200d",
+   "key": "16e432fd014af240",
    "hasData": true,
-   "sig": "0:control|1:treatment|2:treatment",
+   "sig": "2:treatment",
    "byVariant": {
-    "0": {
-     "pct": 33.33,
-     "role": "control"
-    },
-    "1": {
-     "pct": 33.33,
-     "role": "treatment"
-    },
     "2": {
-     "pct": 33.33,
+     "pct": 100,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 66.66
+    "pct": 100
    },
    "control": {
-    "pct": 33.33
+    "pct": 0
    },
    "notEligible": {
     "pct": 0
    },
    "projectedCoverage": null,
    "projected": false,
-   "variantsCount": 3
+   "variantsCount": 1
   },
   "2026-10-media-viewer-video-perf-android": {
    "key": "dbb456fc20cc308d",
@@ -4786,31 +4779,12 @@
    "variantsCount": 1
   },
   "2026-10-game-profiles-server-preview": {
-   "key": "1c8ca9b61fca071b",
-   "hasData": true,
-   "sig": "0:control|1:treatment",
-   "byVariant": {
-    "0": {
-     "pct": 50,
-     "role": "control"
-    },
-    "1": {
-     "pct": 50,
-     "role": "treatment"
-    }
-   },
+   "key": "no_data",
+   "hasData": false,
+   "sig": "",
    "treatment": {
-    "pct": 50
-   },
-   "control": {
-    "pct": 50
-   },
-   "notEligible": {
-    "pct": 0
-   },
-   "projectedCoverage": null,
-   "projected": false,
-   "variantsCount": 2
+    "pct": null
+   }
   },
   "2026-10-android-stop-and-pause-video": {
    "key": "95f46bfc73a52751",
@@ -23287,17 +23261,17 @@
    "variantsCount": 2
   },
   "2026-11-norbs-2": {
-   "key": "ba397fe1c21a2f02",
+   "key": "0420a2740c95a6f7",
    "hasData": true,
    "sig": "1:treatment",
    "byVariant": {
     "1": {
-     "pct": 3,
+     "pct": 5,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 3
+    "pct": 5
    },
    "control": {
     "pct": 0
@@ -23310,6 +23284,87 @@
    "variantsCount": 1
   },
   "2026-11-shop-pdp-similar-items": {
+   "key": "d0c5010cb050477e",
+   "hasData": true,
+   "sig": "0:control|1:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 15,
+     "role": "control"
+    },
+    "1": {
+     "pct": 15,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 15
+   },
+   "control": {
+    "pct": 15
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
+  },
+  "2026-12-otp-server-order-summary": {
+   "key": "6dc35c17c61f3cb7",
+   "hasData": true,
+   "sig": "1:treatment",
+   "byVariant": {
+    "1": {
+     "pct": 50,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 50
+   },
+   "control": {
+    "pct": 0
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 1
+  },
+  "2026-12-account-popout-cleanup": {
+   "key": "764b4df6bbc5111a",
+   "hasData": true,
+   "sig": "0:control|1:treatment|2:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 5,
+     "role": "control"
+    },
+    "1": {
+     "pct": 5,
+     "role": "treatment"
+    },
+    "2": {
+     "pct": 5,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 10
+   },
+   "control": {
+    "pct": 5
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 3
+  },
+  "2026-11-gifting-post-purchase-modal": {
    "key": "b3b9adcf2eca826f",
    "hasData": true,
    "sig": "0:control|1:treatment",
@@ -23336,28 +23391,32 @@
    "projected": false,
    "variantsCount": 2
   },
-  "2026-12-otp-server-order-summary": {
-   "key": "c52c1a195a61c67e",
+  "2026-10-dm-gift-back-button": {
+   "key": "a624203af7186263",
    "hasData": true,
-   "sig": "1:treatment",
+   "sig": "0:control|1:treatment",
    "byVariant": {
+    "0": {
+     "pct": 50,
+     "role": "control"
+    },
     "1": {
-     "pct": 30,
+     "pct": 50,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 30
+    "pct": 50
    },
    "control": {
-    "pct": 0
+    "pct": 50
    },
    "notEligible": {
     "pct": 0
    },
    "projectedCoverage": null,
    "projected": false,
-   "variantsCount": 1
+   "variantsCount": 2
   }
  },
  "lastRun": {
@@ -23368,24 +23427,6 @@
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-14T06:50:18.356Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T07:19:26.453Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T07:48:35.485Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
-   "changes": 0,
-   "delivered": 0
-  },
   {
    "at": "2026-12-14T08:17:44.297Z",
    "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
@@ -23665,6 +23706,24 @@
   {
    "at": "2026-12-15T00:21:12.353Z",
    "revision": "d25448215c53e641b9cec9cfac94cadc6687390d",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T00:36:09.460Z",
+   "revision": "59e3b0b91206cd40a967744e327eab945c5b196e",
+   "changes": 10,
+   "delivered": 10
+  },
+  {
+   "at": "2026-12-15T00:36:16.999Z",
+   "revision": "59e3b0b91206cd40a967744e327eab945c5b196e",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T00:36:26.936Z",
+   "revision": "59e3b0b91206cd40a967744e327eab945c5b196e",
    "changes": 0,
    "delivered": 0
   }
