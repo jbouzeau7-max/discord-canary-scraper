@@ -37,9 +37,11 @@ jobs:
         id: mirrors
         # Optionnel : la page APKMirror est derrière Cloudflare, un fetch HTTP
         # reçoit 403. Ce step lit la page avec un Chromium réel (Xvfb) et
-        # complète data/external_versions.json. Activer avec la variable de
-        # dépôt MOBILE_MIRROR_BROWSER=1 ; un échec ne bloque jamais le run.
-        if: vars.MOBILE_MIRROR_BROWSER == '1'
+        # complète data/external_versions.json. Actif par défaut (c'est la
+        # seule source qui lit la page « uploads » quand Aptoide/RSS sont
+        # bloqués) ; désactiver avec la variable de dépôt
+        # MOBILE_MIRROR_BROWSER=0. Un échec ne bloque jamais le run.
+        if: vars.MOBILE_MIRROR_BROWSER != '0'
         continue-on-error: true
         run: |
           npm i -D playwright --no-save --no-audit --no-fund

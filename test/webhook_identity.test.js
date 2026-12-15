@@ -49,20 +49,19 @@ test('chaque identité a un badge public distinct et adapté à son domaine', ()
     assert.equal(identity.avatar_url, avatar);
     assert.match(
       avatar,
-      /^https:\/\/raw\.githubusercontent\.com\/jbouzeau7-max\/discord-canary-scraper\/main\/assets\/webhook-avatars\/[A-Za-z0-9]+\.png$/,
+      /^https:\/\/raw\.githubusercontent\.com\/jbouzeau7-max\/discord-canary-scraper\/main\/assets\/webhook-avatars\/[A-Za-z0-9]+\.png\?v=\d+$/,
       key,
     );
-    // Les PNG sont générés par scripts/gen_avatars.py (cairosvg) et committés
-    // par le workflow « Webhook Avatars ». Sur un checkout fraîchement cloné
-    // ils peuvent ne pas exister encore : on les valide quand ils sont là,
-    // sinon on rappelle juste comment les produire (le test reste vert).
+    // Chaque identité DOIT avoir son PNG versionné (scripts/gen_avatars.js) :
+    // une image absente donne un 404 et Discord affiche l'avatar par défaut
+    // (c'était le cas de 7 identités sur 36).
     const imagePath = path.join(__dirname, '..', 'assets', 'webhook-avatars', `${key}.png`);
-    if (fs.existsSync(imagePath)) {
-      const image = fs.readFileSync(imagePath);
-      assert.deepEqual([...image.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], key);
-    } else {
-      console.warn(`avatar local absent (${key}.png) — python3 scripts/gen_avatars.py`);
-    }
+    assert.ok(fs.existsSync(imagePath), `avatar manquant : ${key}.png — node scripts/gen_avatars.js`);
+    const image = fs.readFileSync(imagePath);
+    assert.deepEqual([...image.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], key);
+    // Dimensions lues dans l'en-tête IHDR : 512 × 512.
+    assert.equal(image.readUInt32BE(16), 512, key);
+    assert.equal(image.readUInt32BE(20), 512, key);
     assert.ok(identity.username.length <= 80);
   }
 });
