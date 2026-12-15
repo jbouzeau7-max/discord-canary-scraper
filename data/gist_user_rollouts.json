@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261215T005022_gist",
- "scrapedAt": "2026-12-15T00:50:22.182Z",
+ "runId": "20261215T010132_gist",
+ "scrapedAt": "2026-12-15T01:01:32.649Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/61d0b792ef6c7070f079254c7a16d6e41de4529b/rollouts-tag.json",
-  "updatedAt": "2026-12-15T00:35:46Z",
-  "revision": "59e3b0b91206cd40a967744e327eab945c5b196e",
-  "fetchedAt": "2026-12-15T00:50:22.182Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/2813b39da47b8782e2893b6798b10f01ff94d1bd/rollouts-tag.json",
+  "updatedAt": "2026-12-15T01:00:32Z",
+  "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
+  "fetchedAt": "2026-12-15T01:01:32.649Z",
   "fallback": false,
   "rawFallback": false,
   "canonicalId": null
@@ -23311,17 +23311,17 @@
    "variantsCount": 2
   },
   "2026-12-otp-server-order-summary": {
-   "key": "6dc35c17c61f3cb7",
+   "key": "95f46bfc73a52751",
    "hasData": true,
    "sig": "1:treatment",
    "byVariant": {
     "1": {
-     "pct": 50,
+     "pct": 100,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 50
+    "pct": 100
    },
    "control": {
     "pct": 0
@@ -23420,19 +23420,13 @@
   }
  },
  "lastRun": {
-  "changes": 0,
-  "delivered": 0,
+  "changes": 1,
+  "delivered": 1,
   "firstRun": false,
   "semanticsMigrated": 0,
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-14T08:47:04.815Z",
-   "revision": null,
-   "changes": 0,
-   "delivered": 0
-  },
   {
    "at": "2026-12-14T09:16:14.799Z",
    "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
@@ -23726,6 +23720,12 @@
    "revision": "59e3b0b91206cd40a967744e327eab945c5b196e",
    "changes": 0,
    "delivered": 0
+  },
+  {
+   "at": "2026-12-15T01:01:32.649Z",
+   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
+   "changes": 1,
+   "delivered": 1
   }
  ]
 }
