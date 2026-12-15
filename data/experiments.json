@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-15T20-11-04-301Z_696108_1i7936",
-  "buildNumber": "696108",
-  "scrapedAt": "2026-12-15T20:11:04.301Z",
+  "runId": "2026-12-15T20-20-58-678Z_696117_x2eszk",
+  "buildNumber": "696117",
+  "scrapedAt": "2026-12-15T20:20:58.678Z",
   "totals": {
-    "all": 410,
+    "all": 409,
     "legacy": 24,
-    "apex": 386
+    "apex": 385
   },
   "experiments": [
     {
@@ -9440,33 +9440,6 @@
       },
       "variationCount": 3,
       "source": "discord"
-    },
-    {
-      "id": "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "variationCount": 1,
-      "source": "discord",
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 50,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "788a379dc946945052f2a37e9248b5a4d4a39614bf552b43babe3c43ec33178a"
     },
     {
       "id": "2026-12-desktop-channel-tabs",
