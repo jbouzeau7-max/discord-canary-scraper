@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-14T21:55:14.971Z",
+ "generatedAt": "2026-12-15T20:19:55.896Z",
  "semantics": "couverture de l'espace de buckets (gist agnonotdev) — ni une proportion d'utilisateurs, ni une mesure d'accès réel ; multi-populations = couverture projetée non pondérée",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "updatedAt": "2026-12-14T21:34:27Z",
-  "revision": "d25448215c53e641b9cec9cfac94cadc6687390d"
+  "updatedAt": "2026-12-15T20:17:39Z",
+  "revision": "e62845c89ac4e3f72e41d870f1e9c147da8c5b21"
  },
  "stats": {
-  "total": 1131,
-  "user": 399,
-  "userData": 219,
-  "guild": 38,
+  "total": 1138,
+  "user": 405,
+  "userData": 226,
+  "guild": 39,
   "unclassified": 694,
-  "noData": 269
+  "noData": 268
  },
  "experiments": [
   {
@@ -88,6 +88,81 @@
    }
   },
   {
+   "id": "2026-12-soundboard-new-sounds-badge-mobile",
+   "title": "2026-12-soundboard-new-sounds-badge-mobile",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 1,
+   "projectedTreatmentPct": null,
+   "controlPct": 1,
+   "notEligiblePct": 0,
+   "unassignedPct": 98,
+   "byVariant": {
+    "0": {
+     "pct": 1,
+     "role": "control"
+    },
+    "1": {
+     "pct": 1,
+     "role": "treatment"
+    }
+   }
+  },
+  {
+   "id": "2026-12-soundboard-mobile-nux",
+   "title": "2026-12-soundboard-mobile-nux",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 1,
+   "projectedTreatmentPct": null,
+   "controlPct": 1,
+   "notEligiblePct": 0,
+   "unassignedPct": 98,
+   "byVariant": {
+    "0": {
+     "pct": 1,
+     "role": "control"
+    },
+    "1": {
+     "pct": 1,
+     "role": "treatment"
+    }
+   }
+  },
+  {
+   "id": "2026-12-phoenix-nitro-marketing",
+   "title": "2026-12-phoenix-nitro-marketing",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 4.75,
+   "projectedTreatmentPct": null,
+   "controlPct": 0.25,
+   "notEligiblePct": 0,
+   "unassignedPct": 95,
+   "byVariant": {
+    "0": {
+     "pct": 0.25,
+     "role": "control"
+    },
+    "1": {
+     "pct": 4.75,
+     "role": "treatment"
+    }
+   }
+  },
+  {
    "id": "2026-12-otp-server-order-summary",
    "title": "2026-12-otp-server-order-summary",
    "type": "user",
@@ -96,14 +171,14 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 30,
+   "treatmentPct": 100,
    "projectedTreatmentPct": null,
    "controlPct": 0,
    "notEligiblePct": 0,
-   "unassignedPct": 70,
+   "unassignedPct": 0,
    "byVariant": {
     "1": {
-     "pct": 30,
+     "pct": 100,
      "role": "treatment"
     }
    }
@@ -189,18 +264,43 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 50,
+   "treatmentPct": 100,
    "projectedTreatmentPct": null,
-   "controlPct": 50,
+   "controlPct": 0,
    "notEligiblePct": 0,
    "unassignedPct": 0,
    "byVariant": {
+    "1": {
+     "pct": 100,
+     "role": "treatment"
+    }
+   }
+  },
+  {
+   "id": "2026-12-account-popout-cleanup",
+   "title": "2026-12-account-popout-cleanup",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 50,
+   "projectedTreatmentPct": null,
+   "controlPct": 25,
+   "notEligiblePct": 0,
+   "unassignedPct": 25,
+   "byVariant": {
     "0": {
-     "pct": 50,
+     "pct": 25,
      "role": "control"
     },
     "1": {
-     "pct": 50,
+     "pct": 25,
+     "role": "treatment"
+    },
+    "2": {
+     "pct": 25,
      "role": "treatment"
     }
    }
@@ -481,18 +581,18 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 5,
+   "treatmentPct": 15,
    "projectedTreatmentPct": null,
-   "controlPct": 5,
+   "controlPct": 15,
    "notEligiblePct": 0,
-   "unassignedPct": 90,
+   "unassignedPct": 70,
    "byVariant": {
     "0": {
-     "pct": 5,
+     "pct": 15,
      "role": "control"
     },
     "1": {
-     "pct": 5,
+     "pct": 15,
      "role": "treatment"
     }
    }
@@ -526,26 +626,19 @@
    "id": "2026-11-screen-share-dtx",
    "title": "2026-11-screen-share-dtx",
    "type": "user",
-   "hasData": true,
-   "totalsAvailable": true,
+   "hasData": false,
+   "totalsAvailable": false,
    "ambiguous": false,
    "projected": false,
-   "flags": [],
-   "treatmentPct": 10,
+   "flags": [
+    "no_data"
+   ],
+   "treatmentPct": null,
    "projectedTreatmentPct": null,
-   "controlPct": 10,
-   "notEligiblePct": 0,
-   "unassignedPct": 80,
-   "byVariant": {
-    "0": {
-     "pct": 10,
-     "role": "control"
-    },
-    "1": {
-     "pct": 10,
-     "role": "treatment"
-    }
-   }
+   "controlPct": null,
+   "notEligiblePct": null,
+   "unassignedPct": null,
+   "byVariant": {}
   },
   {
    "id": "2026-11-return-full-quest-status-in-decision",
@@ -905,14 +998,14 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 3,
+   "treatmentPct": 10,
    "projectedTreatmentPct": null,
    "controlPct": 0,
    "notEligiblePct": 0,
-   "unassignedPct": 97,
+   "unassignedPct": 90,
    "byVariant": {
     "1": {
-     "pct": 3,
+     "pct": 10,
      "role": "treatment"
     }
    }
@@ -1131,6 +1224,31 @@
    }
   },
   {
+   "id": "2026-11-gifting-post-purchase-modal",
+   "title": "2026-11-gifting-post-purchase-modal",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 50,
+   "projectedTreatmentPct": null,
+   "controlPct": 50,
+   "notEligiblePct": 0,
+   "unassignedPct": 0,
+   "byVariant": {
+    "0": {
+     "pct": 50,
+     "role": "control"
+    },
+    "1": {
+     "pct": 50,
+     "role": "treatment"
+    }
+   }
+  },
+  {
    "id": "2026-11-generic-user-offers",
    "title": "2026-11-generic-user-offers",
    "type": "user",
@@ -1235,18 +1353,18 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 9,
+   "treatmentPct": 27,
    "projectedTreatmentPct": null,
-   "controlPct": 1,
+   "controlPct": 3,
    "notEligiblePct": 0,
-   "unassignedPct": 90,
+   "unassignedPct": 70,
    "byVariant": {
     "0": {
-     "pct": 1,
+     "pct": 3,
      "role": "control"
     },
     "1": {
-     "pct": 9,
+     "pct": 27,
      "role": "treatment"
     }
    }
@@ -1741,22 +1859,14 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 66.66,
+   "treatmentPct": 100,
    "projectedTreatmentPct": null,
-   "controlPct": 33.33,
+   "controlPct": 0,
    "notEligiblePct": 0,
-   "unassignedPct": 0.01,
+   "unassignedPct": 0,
    "byVariant": {
-    "0": {
-     "pct": 33.33,
-     "role": "control"
-    },
-    "1": {
-     "pct": 33.33,
-     "role": "treatment"
-    },
     "2": {
-     "pct": 33.33,
+     "pct": 100,
      "role": "treatment"
     }
    }
@@ -2368,26 +2478,19 @@
    "id": "2026-10-game-profiles-server-preview",
    "title": "2026-10-game-profiles-server-preview",
    "type": "user",
-   "hasData": true,
-   "totalsAvailable": true,
+   "hasData": false,
+   "totalsAvailable": false,
    "ambiguous": false,
    "projected": false,
-   "flags": [],
-   "treatmentPct": 50,
+   "flags": [
+    "no_data"
+   ],
+   "treatmentPct": null,
    "projectedTreatmentPct": null,
-   "controlPct": 50,
-   "notEligiblePct": 0,
-   "unassignedPct": 0,
-   "byVariant": {
-    "0": {
-     "pct": 50,
-     "role": "control"
-    },
-    "1": {
-     "pct": 50,
-     "role": "treatment"
-    }
-   }
+   "controlPct": null,
+   "notEligiblePct": null,
+   "unassignedPct": null,
+   "byVariant": {}
   },
   {
    "id": "2026-10-game-exit-promo-rust",
@@ -2558,6 +2661,31 @@
    "notEligiblePct": null,
    "unassignedPct": null,
    "byVariant": {}
+  },
+  {
+   "id": "2026-10-dm-gift-back-button",
+   "title": "2026-10-dm-gift-back-button",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 50,
+   "projectedTreatmentPct": null,
+   "controlPct": 50,
+   "notEligiblePct": 0,
+   "unassignedPct": 0,
+   "byVariant": {
+    "0": {
+     "pct": 50,
+     "role": "control"
+    },
+    "1": {
+     "pct": 50,
+     "role": "treatment"
+    }
+   }
   },
   {
    "id": "2026-10-desktop-tti-perf",
@@ -2827,14 +2955,14 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 30,
+   "treatmentPct": 50,
    "projectedTreatmentPct": null,
    "controlPct": 0,
    "notEligiblePct": 0,
-   "unassignedPct": 70,
+   "unassignedPct": 50,
    "byVariant": {
     "1": {
-     "pct": 30,
+     "pct": 50,
      "role": "treatment"
     }
    }
@@ -5552,37 +5680,47 @@
    "id": "2026-07-clips-on-profile-viewer",
    "title": "2026-07-clips-on-profile-viewer",
    "type": "user",
-   "hasData": false,
-   "totalsAvailable": false,
+   "hasData": true,
+   "totalsAvailable": true,
    "ambiguous": false,
    "projected": false,
-   "flags": [
-    "no_data"
-   ],
-   "treatmentPct": null,
+   "flags": [],
+   "treatmentPct": 100,
    "projectedTreatmentPct": null,
-   "controlPct": null,
-   "notEligiblePct": null,
-   "unassignedPct": null,
-   "byVariant": {}
+   "controlPct": 0,
+   "notEligiblePct": 0,
+   "unassignedPct": 0,
+   "byVariant": {
+    "1": {
+     "pct": 100,
+     "role": "treatment"
+    }
+   }
   },
   {
    "id": "2026-07-clips-on-profile-setter",
    "title": "2026-07-clips-on-profile-setter",
    "type": "user",
-   "hasData": false,
-   "totalsAvailable": false,
+   "hasData": true,
+   "totalsAvailable": true,
    "ambiguous": false,
    "projected": false,
-   "flags": [
-    "no_data"
-   ],
-   "treatmentPct": null,
+   "flags": [],
+   "treatmentPct": 1,
    "projectedTreatmentPct": null,
-   "controlPct": null,
-   "notEligiblePct": null,
-   "unassignedPct": null,
-   "byVariant": {}
+   "controlPct": 1,
+   "notEligiblePct": 0,
+   "unassignedPct": 98,
+   "byVariant": {
+    "0": {
+     "pct": 1,
+     "role": "control"
+    },
+    "1": {
+     "pct": 1,
+     "role": "treatment"
+    }
+   }
   },
   {
    "id": "2026-07-clips-game-events-on-player",
@@ -5853,19 +5991,26 @@
    "id": "2026-06-otp-orders-phase-1",
    "title": "2026-06-otp-orders-phase-1",
    "type": "user",
-   "hasData": false,
-   "totalsAvailable": false,
+   "hasData": true,
+   "totalsAvailable": true,
    "ambiguous": false,
    "projected": false,
-   "flags": [
-    "no_data"
-   ],
-   "treatmentPct": null,
+   "flags": [],
+   "treatmentPct": 2.5,
    "projectedTreatmentPct": null,
-   "controlPct": null,
-   "notEligiblePct": null,
-   "unassignedPct": null,
-   "byVariant": {}
+   "controlPct": 2.5,
+   "notEligiblePct": 0,
+   "unassignedPct": 95,
+   "byVariant": {
+    "0": {
+     "pct": 2.5,
+     "role": "control"
+    },
+    "1": {
+     "pct": 2.5,
+     "role": "treatment"
+    }
+   }
   },
   {
    "id": "2026-06-orbs-holdout",

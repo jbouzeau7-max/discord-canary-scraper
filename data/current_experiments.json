@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-14T23-00-25-187Z_695179_4epcl1",
-  "buildNumber": "695179",
-  "updatedAt": "2026-12-14T23:00:25.187Z",
-  "count": 408,
+  "runId": "2026-12-15T20-29-39-786Z_696127_m4tx4p",
+  "buildNumber": "696127",
+  "updatedAt": "2026-12-15T20:29:39.786Z",
+  "count": 409,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -7128,10 +7128,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 2.5,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "bd7e9b0c593054f2f382d47616d33dc0ffd1e6b74789fb4f7c72e1b52d4f0087"
+      "fingerprint": "d683a01d61448b8c60456ef21747b57dbdc06958216fefa432ed1d359a8c5ec8"
     },
     {
       "id": "2026-06-post-call-survey-assets",
@@ -7795,10 +7796,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 1,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "f2f531cc31195b38324f261c97e0e962700255dcb52623b74254770f8239d21e"
+      "fingerprint": "9dbb3c38bbfb90525389a943161bc546d264bf888e82e3b5141bc80cc24c0f65"
     },
     {
       "id": "2026-07-clips-on-profile-viewer",
@@ -7847,10 +7849,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 100,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "1a622fc68a5a949fe5fec43cfe02cf7c6eb132ba47960cad321ff3bd0ff16889"
+      "fingerprint": "7b347dc60ee4134088397f543b76410ba60685f5c5e91e8f1eb68dc07899e62a"
     },
     {
       "id": "2026-07-cobalt",
@@ -13230,10 +13233,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 30,
+        "value": 50,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "31bf8ef9f19fda68c2af832c47e026e892a5cd05cec19fffc26ea3ea5cbb9525"
+      "fingerprint": "e2edf086af6ec34f838ed1ce4f67d8777f64248a49eb8854b97763f0670895a7"
     },
     {
       "id": "2026-10-code-blurple",
@@ -14142,10 +14145,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 50,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "7971ab8eebdbfc240fc16e400cedd97503cef9fdd5e7a2b3f1631fe8037bc951"
+      "fingerprint": "cbb0db63e2390389c9338c0ce713c75a0c4e3b88e323d3075ea3ef68a93b56b1"
     },
     {
       "id": "2026-10-e2e-latency-measurement",
@@ -15683,6 +15687,58 @@
       "fingerprint": "e179dc2e057cd1adc12ea4c6cb59c17046cf898d5868ac274ac51fa71de279bb"
     },
     {
+      "id": "2026-10-restore-first-unread-recovery",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 2,
+      "raw": {
+        "id": "2026-10-restore-first-unread-recovery",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "enabled": false
+        },
+        "variations": {
+          "0": {
+            "enabled": false
+          },
+          "1": {
+            "enabled": true
+          }
+        },
+        "variationCount": 2,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "963415aab555158327e74b287cf3ae0b1f85592e7c078245541075110601e056"
+    },
+    {
       "id": "2026-10-rust-bf-deal",
       "kind": "user",
       "type": "user",
@@ -17094,10 +17150,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 9,
+        "value": 27,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "7e6b52d47e0efe5a28364101ea88882e926e79938da42f9be4e49e9716b518b2"
+      "fingerprint": "cf8ebd7254df431ae9e8d653a3b6efda44c5c4642b22f6fb7ed44e5c943aad56"
     },
     {
       "id": "2026-11-console-connection-coachmark",
@@ -17750,10 +17806,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 50,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "2db15defa6404af7daeff2f639ba166e9062c73cd320af16dc286a32ad0370f4"
+      "fingerprint": "8de0634d9556ed6b025a530976c278acc401f457dd9ca5efd88401c5c127ef65"
     },
     {
       "id": "2026-11-holiday-ringtone",
@@ -18211,10 +18268,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 3,
+        "value": 10,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "2ecce4859ae5d329f83d93357fcd4b719d7eb68da0ae9b48fb35ab594f8f1a7b"
+      "fingerprint": "9d4ae576502f2c10c97c6b88a7192244c2139e4e9290f84c19a04f39deecaf18"
     },
     {
       "id": "2026-11-notify-friends-on-custom-status-update",
@@ -19474,11 +19531,10 @@
         "value": null
       },
       "userPercentage": {
-        "status": "provided",
-        "value": 10,
-        "source": "gist_user_rollouts"
+        "status": "unknown",
+        "value": null
       },
-      "fingerprint": "a98e82167619530e949939e858e5c0167f34c934e058e09a960df4348ca8dbcb"
+      "fingerprint": "ea82013a5b8077c7977b0efafeb9c43866f68b93f5220ed2e4bd3827cde504f4"
     },
     {
       "id": "2026-11-server-cap-upsell-brand-refresh",
@@ -19577,10 +19633,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 5,
+        "value": 15,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "86be8de90faee4f602a41678f43ae298d6ed874cff37bf99f2c706cd89646bbc"
+      "fingerprint": "37246057e7d5bdcb3c814470e7006ad68c859a365fca394fab120b9e8a820815"
     },
     {
       "id": "2026-11-shop-promotion-expiry-refetch",
@@ -20329,10 +20385,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 50,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "0db04650f5fc1634ee7bcc2cddd6ba95cb8465d671a22e3ef12f45aad938445a"
+      "fingerprint": "f7e20ce07d75d71e97f260f2bbc2deef74369959997b2d756738d0cbb51c6dad"
     },
     {
       "id": "2026-12-account-popout-hide-badges-menu-item",
@@ -20815,53 +20872,6 @@
       "fingerprint": "5f2aeca01765cdd371f6a71b56e042c7e030351ed1182c93562fbd5a3d3c0404"
     },
     {
-      "id": "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "label": null,
-      "title": null,
-      "description": null,
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 1,
-      "raw": {
-        "id": "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
-        "type": "user",
-        "kind": "user",
-        "label": null,
-        "system": "apex",
-        "defaultConfig": {
-          "enabled": false
-        },
-        "variations": {
-          "1": {
-            "enabled": true
-          }
-        },
-        "variationCount": 1,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 50,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "788a379dc946945052f2a37e9248b5a4d4a39614bf552b43babe3c43ec33178a"
-    },
-    {
       "id": "2026-12-desktop-channel-tabs",
       "kind": "user",
       "type": "user",
@@ -21269,10 +21279,57 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 30,
+        "value": 100,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "dbfd88d7b509a65a13b96c21246106449276da134eea77a859123f6b44b0dd0f"
+      "fingerprint": "cc6ab7b92dab2e6d2da82b72f8bc185fa13b47c2d964e2cf953e4fbd2639efc8"
+    },
+    {
+      "id": "2026-12-phoenix-nitro-marketing",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 1,
+      "raw": {
+        "id": "2026-12-phoenix-nitro-marketing",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "enabled": false
+        },
+        "variations": {
+          "1": {
+            "enabled": true
+          }
+        },
+        "variationCount": 1,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 4.75,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "242aa9115dfc0fa9f0eec4112c9130ff48a48f3b09b0f67f4a2dfa43d16d9c33"
     },
     {
       "id": "2026-12-phoenix-rollout-desktop",

@@ -1,27 +1,27 @@
 {
   "format": 2,
-  "scrapedAt": "2026-12-13T15:16:08.731Z",
+  "scrapedAt": "2026-12-15T17:14:46.284Z",
   "sourceRepo": "https://github.com/Wumpus-Central/discord-mobile-datamining.git",
-  "sourceCommit": "4a119894",
-  "sourceCommitFull": "4a1198940d6630c5d92fa7ea9ef08b4ffbda55af",
-  "sourceMessage": "359.12 (359212) runtime",
-  "build": "359.12 (359212)",
-  "experimentCount": 346,
-  "stringCount": 9999,
+  "sourceCommit": "d766b766",
+  "sourceCommitFull": "d766b7664ed3785c6b20c24eb7be89bc0106c462",
+  "sourceMessage": "360.1 (360201) runtime",
+  "build": "360.1 (360201)",
+  "experimentCount": 347,
+  "stringCount": 10007,
   "routeCount": 1098,
   "lastDiff": {
     "experiments": {
-      "added": 1,
+      "added": 3,
       "modified": 0,
-      "removed": 0,
+      "removed": 1,
       "categoryChanged": 0
     },
     "strings": {
-      "added": 0,
-      "removed": 0
+      "added": 4,
+      "removed": 1
     },
     "routes": {
-      "added": 2,
+      "added": 0,
       "modified": 0,
       "removed": 0
     }
@@ -32,6 +32,7 @@
     "2025-08-browser-hevc",
     "2025-11-age-verification-expressive-everywhere",
     "2025-11-defer-load-late-lazy-cache",
+    "2026-01-android-rmle",
     "2026-01-ios-push-notif-json-fix",
     "2026-02-private-channel-hiding",
     "2026-03-acom-modify-dark-launch",
@@ -72,6 +73,7 @@
     "2026-10-maple-syrup-1",
     "2026-10-maple-syrup-2",
     "2026-10-maple-syrup-3",
+    "2026-10-media-viewer-improvements",
     "2026-10-user-profile-mobile-save-prompt",
     "2026-11-mobile-orb-redemption-thru-orders",
     "2026-11-multiquest-client",
@@ -703,7 +705,7 @@
       "system": "apex",
       "defaultConfig": {
         "timeoutMs": "JSON",
-        "hidden": null
+        "hidden": "JSON"
       },
       "variations": {
         "1": {},
@@ -837,13 +839,6 @@
       },
       "file": "discord_app/modules/telemetry_ring/native/ZoomedInAnalyticsExperiment.tsx",
       "source": "mobile_files"
-    },
-    {
-      "id": "2026-01-android-rmle",
-      "kind": "user",
-      "type": "user",
-      "system": "unknown",
-      "source": "mobile_files_ref"
     },
     {
       "id": "2026-01-bug-reporter",
@@ -1479,7 +1474,7 @@
       "type": "user",
       "system": "apex",
       "defaultConfig": {
-        "keybindOverride": "isArray"
+        "keybindOverride": "fileFinishedImporting"
       },
       "variations": {
         "1": {},
@@ -3438,6 +3433,22 @@
       "source": "mobile_files"
     },
     {
+      "id": "2026-09-linked-guilds",
+      "kind": "guild",
+      "type": "guild",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/game_organizations/LinkedGameOrganizationExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
       "id": "2026-09-linux-gpu-decode",
       "kind": "user",
       "type": "user",
@@ -4444,22 +4455,6 @@
       "source": "mobile_files"
     },
     {
-      "id": "2026-10-media-viewer-improvements",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "file": "discord_app/modules/media_viewer/native/MediaViewerImprovementsExperiment.tsx",
-      "source": "mobile_files"
-    },
-    {
       "id": "2026-10-media-viewer-video-perf-android",
       "kind": "user",
       "type": "user",
@@ -4819,6 +4814,25 @@
         }
       },
       "file": "discord_app/modules/request_to_stream/RequestToStreamNonGamesExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
+      "id": "2026-10-restore-first-unread-recovery",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/messages/experiments/RestoreFirstUnreadRecoveryExperiment.tsx",
       "source": "mobile_files"
     },
     {
@@ -6268,6 +6282,25 @@
       "source": "mobile_files"
     },
     {
+      "id": "2026-12-mobile-shop-search",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/collectibles/experiments/MobileShopSearchExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
       "id": "2026-12-profile-widget-read-state",
       "kind": "user",
       "type": "user",
@@ -7079,6 +7112,7 @@
     "2FQFiw": "Set the color to **{newValue}** $[](newColorHook)",
     "2FoUnk": "Copy Server Banner Image Link",
     "2GJLK2": "Play eligible games for {targetMinutes, number} minutes and unlock **{rewardNameWithArticle}**.",
+    "2GKrvn": "Subscription Credit",
     "2GrOCN": "Vote yes (thumbs up)",
     "2HRHJO": "Open-World",
     "2IW3C5": "With reason **{newValue}**",
@@ -8533,6 +8567,7 @@
     "BlAMme": "You shared this report with {count, plural, =1 {{parent1}} =2 {{parent1} and {parent2}} other {{parent1}, {parent2}, and {parent3}}}",
     "BlSW1e": "Buy Profile Frame",
     "Bm0A/p": "Incoming call from {callLocation}",
+    "Bm7DFg": "An internal server error has occurred, please try again.",
     "Bn1J+a": "Redeem your gift",
     "BnSq1I": "Not Connected",
     "BnUXZi": "Only the freshest content",
@@ -9045,6 +9080,7 @@
     "EyjDRE": "discount applied",
     "EyygeM": "Added on {linkedAtDate, date, medium}",
     "F+MTAZ": "For gaming",
+    "F+nFTZ": "This code is included in a confirmation email we just sent you.",
     "F+x38C": "Spoiler",
     "F/ID+9": "Mute {username}",
     "F/IQCI": "Meet classmates from your school, discover communities, and share your servers.",
@@ -11630,6 +11666,7 @@
     "VPu695": "Locked",
     "VPxzCd": "Ukraine",
     "VQKK5O": "System storage snapshot",
+    "VQeOps": "A network error has occurred.",
     "VQq92a": "your game",
     "VRczbQ": "{count, plural, =0 {No mention suggestions} one {# mention suggestion available} other {# mention suggestions available}}",
     "VRh/QL": "Monaco",
@@ -12190,7 +12227,6 @@
     "YtsXFD": "What do you want to post about in #{channelName}?",
     "Yu+52W": "Laggy or slow",
     "YuNoIm": "Show me",
-    "YugZY0": "Account Credit",
     "Yw5Hr2": "A preview of {applicationName}",
     "YwEyQM": "Continue to Monthly",
     "YwXceg": "Start watching your favorite anime on Crunchyroll to try it out.",
@@ -12504,6 +12540,7 @@
     "aqlsGS": "Nameplate Preview: None applied",
     "ar0WW+": "{count, plural, one {# like} other {# likes}}",
     "ar4qYO": "Changed the channel to **{newValue}**",
+    "arz34K": "Search the Shop",
     "asInft": "Show Role Mentions",
     "asPo8x": "Additional Actions",
     "atP0yX": "The app's behavior",
@@ -13064,6 +13101,7 @@
     "edQ5va": "Only Discord employees would be able to join this server.",
     "eeJvfA": "This DM is empty 🦗",
     "eevFb6": "{daysAgo, plural, =0 {Today} one {Yesterday} other {# days ago}}",
+    "eeyL+q": "Couldn't check for updates",
     "ef7e1y": "Family",
     "egIBDH": "Nature",
     "ehBaMc": "Video hidden by spoiler",
@@ -13433,6 +13471,7 @@
     "gwyU/J": "This is the beginning of this server.",
     "gxD5I6": "New messages in {channelName} channel{count, plural, =0 {} one {, and # more channel} other {, and # more channels}}",
     "gxyKvr": "Wondering who to invite? Start by inviting anyone who can help you build the server!",
+    "gyeFRQ": "{message} (code: {code})",
     "gz+HRq": "Your nickname on this server has been changed to **{nick}**.",
     "gzUfNS": "Platinum",
     "gzXECH": "Country Codes",
@@ -13950,6 +13989,7 @@
     "kEfv89": "External Browser",
     "kEk9pr": "{size, number}KB",
     "kEqgr7": "Manage Threads",
+    "kEzA9E": "Operation took too long to complete, please try again.",
     "kFwAsa": "Remove Attachment",
     "kH3JR5": "Privacy Policy",
     "kHGYj3": "The Clips widget isn’t available on this platform yet. Try the web or desktop app to reorder that widget.",
@@ -15431,6 +15471,7 @@
     "tu6tOR": "This server is eligible for Server Discovery again and has been automatically relisted!",
     "tuHPRX": "List",
     "tuL9TW": "No members were found.",
+    "tumMRx": "A network SSL error has occurred.  Please ensure your system clock is synced.",
     "tuwPcC": "It wasn’t relevant to me",
     "tw/SSq": "Make some noise with [{nitroTierName}]({onClick})",
     "twB3fz": "Remove Avatar",

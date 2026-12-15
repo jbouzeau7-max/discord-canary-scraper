@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-14T22:37:14.624Z",
+  "fetchedAt": "2026-12-15T20:23:30.249Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        66.67
+        80
       ],
       "confidence": "low",
-      "samples": 2,
+      "samples": 1,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 2
+        "0": 1
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 2,
+      "fpSamples": 1,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 2
+        "0": 1
       }
     },
     {
@@ -3352,6 +3352,16 @@
       "note": "No rollout data found in the Discord API."
     },
     {
+      "id": "2026-10-restore-first-unread-recovery",
+      "hash": 2556645801,
+      "type": "user",
+      "title": "2026-10-restore-first-unread-recovery",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-10-rust-bf-deal",
       "hash": 102685613,
       "type": "user",
@@ -4262,16 +4272,6 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
-      "id": "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
-      "hash": 975302770,
-      "type": "user",
-      "title": "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
-      "percentage": null,
-      "status": "no_rollout_data",
-      "source": "client_bundle",
-      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
-    },
-    {
       "id": "2026-12-desktop-channel-tabs",
       "hash": 2585849795,
       "type": "user",
@@ -4336,6 +4336,16 @@
       "hash": 2604026932,
       "type": "user",
       "title": "2026-12-otp-server-order-summary",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
+      "id": "2026-12-phoenix-nitro-marketing",
+      "hash": 4094665537,
+      "type": "user",
+      "title": "2026-12-phoenix-nitro-marketing",
       "percentage": null,
       "status": "no_rollout_data",
       "source": "client_bundle",
@@ -4423,11 +4433,11 @@
     }
   ],
   "summary": {
-    "total": 412,
+    "total": 413,
     "guild": 40,
-    "user": 372,
+    "user": 373,
     "withPercentage": 8,
-    "withoutPercentage": 404,
+    "withoutPercentage": 405,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,

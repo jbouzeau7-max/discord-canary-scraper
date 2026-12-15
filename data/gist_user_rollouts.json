@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261214T225340_gist",
- "scrapedAt": "2026-12-14T22:53:40.796Z",
+ "runId": "20261215T201955_gist",
+ "scrapedAt": "2026-12-15T20:19:55.882Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/0b55a034211ae15358a39a63683a8b952dd4984c/rollouts-tag.json",
-  "updatedAt": "2026-12-14T21:34:27Z",
-  "revision": "d25448215c53e641b9cec9cfac94cadc6687390d",
-  "fetchedAt": "2026-12-14T22:53:40.796Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/4f71a13fdfc75e930f96be88b53d6f49779278b8/rollouts-tag.json",
+  "updatedAt": "2026-12-15T20:17:39Z",
+  "revision": "e62845c89ac4e3f72e41d870f1e9c147da8c5b21",
+  "fetchedAt": "2026-12-15T20:19:55.882Z",
   "fallback": false,
   "rawFallback": false,
   "canonicalId": null
@@ -20,9 +20,14 @@
   "gistId": "192b2ce20539ce1021b5c8cb01b17ff0",
   "diverged": true,
   "divergingIds": [
-   "2026-12-otp-server-order-summary",
-   "2026-12-steam-streaming-audio-device-warning",
+   "2026-12-phoenix-nitro-marketing",
+   "2026-12-soundboard-new-sounds-badge-mobile",
+   "2026-12-soundboard-mobile-nux",
    "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
+   "2026-12-account-popout-cleanup",
+   "2026-12-otp-server-order-summary",
+   "2026-12-screen-share-dtx-av-sync",
+   "2026-12-steam-streaming-audio-device-warning",
    "2026-12-gift-nitro-expiration-winback",
    "2026-12-word-count-upsell-brand-refresh",
    "2026-12-krisp-bf16-sgemv",
@@ -30,10 +35,12 @@
    "2026-12-phoenix-app-access-desktop",
    "2026-12-mega-lettuce",
    "2026-12-desktop-channel-tabs",
-   "2026-11-copy-refresh-v2",
-   "2026-11-shop-pdp-similar-items",
    "2026-11-norbs-2",
+   "2026-11-gifting-post-purchase-modal",
    "2026-11-clips-live-ranking",
+   "2026-11-shop-pdp-similar-items",
+   "2026-11-screen-share-dtx",
+   "2026-11-copy-refresh-v2",
    "2026-11-holiday-ringtone",
    "2026-11-badge-social-comparison-mobile",
    "2026-11-badge-social-comparison",
@@ -75,7 +82,10 @@
    "2026-11-premium-group-continuation-40",
    "2026-11-soundboard-upsells-brand-refresh",
    "2026-11-mobile-did-background-app-native",
-   "2026-11-screen-share-dtx",
+   "2026-10-clips-drag-and-drop",
+   "2026-10-recurring-referral-reminder",
+   "2026-10-game-profiles-server-preview",
+   "2026-10-dm-gift-back-button",
    "2026-10-badges-unread-state",
    "2026-10-nitro-home-badge-directory",
    "2026-10-shop-twelve-days-promo",
@@ -88,7 +98,6 @@
    "2026-10-mobile-media-playback",
    "2026-10-server-tag-upsell-on-profile",
    "2026-10-embedded-app-shim-v2",
-   "2026-10-clips-drag-and-drop",
    "2026-10-gifted-subscriptions",
    "2026-10-windows-playout-buffer-duration",
    "2026-10-stage-unified-call",
@@ -110,7 +119,6 @@
    "2026-10-mobile-rtc-v2",
    "2026-10-fix-soundboard-muting-iconography",
    "2026-10-express-checkout",
-   "2026-10-game-profiles-server-preview",
    "2026-10-android-seamless-pip",
    "2026-10-android-nitro-fetch",
    "2026-10-profile-default-tab-with-content",
@@ -131,7 +139,6 @@
    "2026-10-media-viewer-video-perf-android",
    "2026-10-media-viewer-entrance-jank",
    "2026-10-bulk-nitro-gifting-discounts",
-   "2026-10-recurring-referral-reminder",
    "2026-10-user-profile-widget-suggestions",
    "2026-10-embedded-app-storage-access",
    "2026-10-badge-directory-updates",
@@ -180,9 +187,12 @@
    "2026-08-mark-channel-unread",
    "2026-08-find-coded-links-regex",
    "2026-08-split-payments",
+   "2026-07-clips-on-profile-viewer",
+   "2026-07-clips-on-profile-setter",
    "2026-07-custom-app-store-overlay",
    "2026-07-autoclipping-default-override",
    "2026-07-quest-home-default-banner-removal",
+   "2026-06-otp-orders-phase-1",
    "2026-06-mobile-media-viewer-share",
    "2026-06-nitro-gdm-cap-increase",
    "2026-06-bounties-shop-carousel",
@@ -197,12 +207,12 @@
   ]
  },
  "stats": {
-  "total": 1131,
-  "user": 399,
-  "userData": 219,
-  "guild": 38,
+  "total": 1138,
+  "user": 405,
+  "userData": 226,
+  "guild": 39,
   "unclassified": 694,
-  "noData": 269
+  "noData": 268
  },
  "acknowledged": {
   "2026-11-soundboard-upsells-brand-refresh": {
@@ -233,31 +243,12 @@
    "variantsCount": 2
   },
   "2026-11-screen-share-dtx": {
-   "key": "dc6996c724bb242e",
-   "hasData": true,
-   "sig": "0:control|1:treatment",
-   "byVariant": {
-    "0": {
-     "pct": 10,
-     "role": "control"
-    },
-    "1": {
-     "pct": 10,
-     "role": "treatment"
-    }
-   },
+   "key": "no_data",
+   "hasData": false,
+   "sig": "",
    "treatment": {
-    "pct": 10
-   },
-   "control": {
-    "pct": 10
-   },
-   "notEligible": {
-    "pct": 0
-   },
-   "projectedCoverage": null,
-   "projected": false,
-   "variantsCount": 2
+    "pct": null
+   }
   },
   "2026-11-return-full-quest-status-in-decision": {
    "key": "3ee6781cce6a92c2",
@@ -2866,20 +2857,54 @@
    }
   },
   "2026-07-clips-on-profile-viewer": {
-   "key": "no_data",
-   "hasData": false,
-   "sig": "",
+   "key": "95f46bfc73a52751",
+   "hasData": true,
+   "sig": "1:treatment",
+   "byVariant": {
+    "1": {
+     "pct": 100,
+     "role": "treatment"
+    }
+   },
    "treatment": {
-    "pct": null
-   }
+    "pct": 100
+   },
+   "control": {
+    "pct": 0
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 1
   },
   "2026-07-clips-on-profile-setter": {
-   "key": "no_data",
-   "hasData": false,
-   "sig": "",
+   "key": "19a2e309986d6b83",
+   "hasData": true,
+   "sig": "0:control|1:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 1,
+     "role": "control"
+    },
+    "1": {
+     "pct": 1,
+     "role": "treatment"
+    }
+   },
    "treatment": {
-    "pct": null
-   }
+    "pct": 1
+   },
+   "control": {
+    "pct": 1
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
   },
   "2026-07-clips-game-events-on-player": {
    "key": "no_data",
@@ -3043,12 +3068,31 @@
    }
   },
   "2026-06-otp-orders-phase-1": {
-   "key": "no_data",
-   "hasData": false,
-   "sig": "",
+   "key": "9830c612ff68c893",
+   "hasData": true,
+   "sig": "0:control|1:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 2.5,
+     "role": "control"
+    },
+    "1": {
+     "pct": 2.5,
+     "role": "treatment"
+    }
+   },
    "treatment": {
-    "pct": null
-   }
+    "pct": 2.5
+   },
+   "control": {
+    "pct": 2.5
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
   },
   "2026-06-orbs-holdout": {
    "key": "no_data",
@@ -4616,35 +4660,27 @@
    "variantsCount": 1
   },
   "2026-10-recurring-referral-reminder": {
-   "key": "f97922126292200d",
+   "key": "16e432fd014af240",
    "hasData": true,
-   "sig": "0:control|1:treatment|2:treatment",
+   "sig": "2:treatment",
    "byVariant": {
-    "0": {
-     "pct": 33.33,
-     "role": "control"
-    },
-    "1": {
-     "pct": 33.33,
-     "role": "treatment"
-    },
     "2": {
-     "pct": 33.33,
+     "pct": 100,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 66.66
+    "pct": 100
    },
    "control": {
-    "pct": 33.33
+    "pct": 0
    },
    "notEligible": {
     "pct": 0
    },
    "projectedCoverage": null,
    "projected": false,
-   "variantsCount": 3
+   "variantsCount": 1
   },
   "2026-10-media-viewer-video-perf-android": {
    "key": "dbb456fc20cc308d",
@@ -4786,31 +4822,12 @@
    "variantsCount": 1
   },
   "2026-10-game-profiles-server-preview": {
-   "key": "1c8ca9b61fca071b",
-   "hasData": true,
-   "sig": "0:control|1:treatment",
-   "byVariant": {
-    "0": {
-     "pct": 50,
-     "role": "control"
-    },
-    "1": {
-     "pct": 50,
-     "role": "treatment"
-    }
-   },
+   "key": "no_data",
+   "hasData": false,
+   "sig": "",
    "treatment": {
-    "pct": 50
-   },
-   "control": {
-    "pct": 50
-   },
-   "notEligible": {
-    "pct": 0
-   },
-   "projectedCoverage": null,
-   "projected": false,
-   "variantsCount": 2
+    "pct": null
+   }
   },
   "2026-10-android-stop-and-pause-video": {
    "key": "95f46bfc73a52751",
@@ -22829,31 +22846,27 @@
    "variantsCount": 1
   },
   "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal": {
-   "key": "15b6a0377bfaeed7",
+   "key": "95f46bfc73a52751",
    "hasData": true,
-   "sig": "0:control|1:treatment",
+   "sig": "1:treatment",
    "byVariant": {
-    "0": {
-     "pct": 50,
-     "role": "control"
-    },
     "1": {
-     "pct": 50,
+     "pct": 100,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 50
+    "pct": 100
    },
    "control": {
-    "pct": 50
+    "pct": 0
    },
    "notEligible": {
     "pct": 0
    },
    "projectedCoverage": null,
    "projected": false,
-   "variantsCount": 2
+   "variantsCount": 1
   },
   "2026-11-waterwheels-discover": {
    "key": "08b3befb18d193df",
@@ -22960,17 +22973,17 @@
    "variantsCount": 1
   },
   "2026-10-clips-drag-and-drop": {
-   "key": "c52c1a195a61c67e",
+   "key": "6dc35c17c61f3cb7",
    "hasData": true,
    "sig": "1:treatment",
    "byVariant": {
     "1": {
-     "pct": 30,
+     "pct": 50,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 30
+    "pct": 50
    },
    "control": {
     "pct": 0
@@ -23260,24 +23273,24 @@
    "variantsCount": 1
   },
   "2026-11-clips-live-ranking": {
-   "key": "ce89d1df73759b97",
+   "key": "65631de462f11310",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 1,
+     "pct": 3,
      "role": "control"
     },
     "1": {
-     "pct": 9,
+     "pct": 27,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 9
+    "pct": 27
    },
    "control": {
-    "pct": 1
+    "pct": 3
    },
    "notEligible": {
     "pct": 0
@@ -23287,17 +23300,17 @@
    "variantsCount": 2
   },
   "2026-11-norbs-2": {
-   "key": "ba397fe1c21a2f02",
+   "key": "7969daec1f1ff520",
    "hasData": true,
    "sig": "1:treatment",
    "byVariant": {
     "1": {
-     "pct": 3,
+     "pct": 10,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 3
+    "pct": 10
    },
    "control": {
     "pct": 0
@@ -23310,24 +23323,24 @@
    "variantsCount": 1
   },
   "2026-11-shop-pdp-similar-items": {
-   "key": "b3b9adcf2eca826f",
+   "key": "d0c5010cb050477e",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 5,
+     "pct": 15,
      "role": "control"
     },
     "1": {
-     "pct": 5,
+     "pct": 15,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 5
+    "pct": 15
    },
    "control": {
-    "pct": 5
+    "pct": 15
    },
    "notEligible": {
     "pct": 0
@@ -23337,17 +23350,17 @@
    "variantsCount": 2
   },
   "2026-12-otp-server-order-summary": {
-   "key": "c52c1a195a61c67e",
+   "key": "95f46bfc73a52751",
    "hasData": true,
    "sig": "1:treatment",
    "byVariant": {
     "1": {
-     "pct": 30,
+     "pct": 100,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 30
+    "pct": 100
    },
    "control": {
     "pct": 0
@@ -23358,6 +23371,172 @@
    "projectedCoverage": null,
    "projected": false,
    "variantsCount": 1
+  },
+  "2026-12-account-popout-cleanup": {
+   "key": "24b09b177d4b3304",
+   "hasData": true,
+   "sig": "0:control|1:treatment|2:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 25,
+     "role": "control"
+    },
+    "1": {
+     "pct": 25,
+     "role": "treatment"
+    },
+    "2": {
+     "pct": 25,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 50
+   },
+   "control": {
+    "pct": 25
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 3
+  },
+  "2026-11-gifting-post-purchase-modal": {
+   "key": "9a6b93ae3ba53144",
+   "hasData": true,
+   "sig": "0:control|1:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 50,
+     "role": "control"
+    },
+    "1": {
+     "pct": 50,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 50
+   },
+   "control": {
+    "pct": 50
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
+  },
+  "2026-10-dm-gift-back-button": {
+   "key": "a624203af7186263",
+   "hasData": true,
+   "sig": "0:control|1:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 50,
+     "role": "control"
+    },
+    "1": {
+     "pct": 50,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 50
+   },
+   "control": {
+    "pct": 50
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
+  },
+  "2026-12-soundboard-new-sounds-badge-mobile": {
+   "key": "19a2e309986d6b83",
+   "hasData": true,
+   "sig": "0:control|1:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 1,
+     "role": "control"
+    },
+    "1": {
+     "pct": 1,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 1
+   },
+   "control": {
+    "pct": 1
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
+  },
+  "2026-12-soundboard-mobile-nux": {
+   "key": "19a2e309986d6b83",
+   "hasData": true,
+   "sig": "0:control|1:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 1,
+     "role": "control"
+    },
+    "1": {
+     "pct": 1,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 1
+   },
+   "control": {
+    "pct": 1
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
+  },
+  "2026-12-phoenix-nitro-marketing": {
+   "key": "7b0f192bf64e0267",
+   "hasData": true,
+   "sig": "0:control|1:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 0.25,
+     "role": "control"
+    },
+    "1": {
+     "pct": 4.75,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 4.75
+   },
+   "control": {
+    "pct": 0.25
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
   }
  },
  "lastRun": {
@@ -23369,302 +23548,302 @@
  },
  "history": [
   {
-   "at": "2026-12-14T05:22:44.030Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
+   "at": "2026-12-15T01:48:37.794Z",
+   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
    "changes": 0,
    "delivered": 0
   },
   {
-   "at": "2026-12-14T05:51:54.737Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T06:21:06.826Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T06:50:18.356Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T07:19:26.453Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T07:48:35.485Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T08:17:44.297Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T08:47:04.815Z",
+   "at": "2026-12-15T02:17:57.623Z",
    "revision": null,
    "changes": 0,
    "delivered": 0
   },
   {
-   "at": "2026-12-14T09:16:14.799Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
+   "at": "2026-12-15T02:47:11.883Z",
+   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
    "changes": 0,
    "delivered": 0
   },
   {
-   "at": "2026-12-14T09:45:26.868Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
+   "at": "2026-12-15T03:16:20.314Z",
+   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
    "changes": 0,
    "delivered": 0
   },
   {
-   "at": "2026-12-14T10:14:34.709Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
+   "at": "2026-12-15T03:45:33.789Z",
+   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
    "changes": 0,
    "delivered": 0
   },
   {
-   "at": "2026-12-14T10:43:43.926Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
+   "at": "2026-12-15T04:14:44.885Z",
+   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
    "changes": 0,
    "delivered": 0
   },
   {
-   "at": "2026-12-14T11:12:52.334Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
+   "at": "2026-12-15T04:43:52.985Z",
+   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
    "changes": 0,
    "delivered": 0
   },
   {
-   "at": "2026-12-14T11:42:03.150Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
+   "at": "2026-12-15T05:13:01.960Z",
+   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
    "changes": 0,
    "delivered": 0
   },
   {
-   "at": "2026-12-14T12:11:12.122Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
+   "at": "2026-12-15T05:42:15.615Z",
+   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
    "changes": 0,
    "delivered": 0
   },
   {
-   "at": "2026-12-14T12:40:20.269Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
+   "at": "2026-12-15T06:11:24.650Z",
+   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
    "changes": 0,
    "delivered": 0
   },
   {
-   "at": "2026-12-14T13:09:30.946Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
+   "at": "2026-12-15T06:40:32.568Z",
+   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
    "changes": 0,
    "delivered": 0
   },
   {
-   "at": "2026-12-14T13:38:53.660Z",
+   "at": "2026-12-15T07:09:51.430Z",
+   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T07:39:03.743Z",
+   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T08:08:24.248Z",
    "revision": null,
    "changes": 0,
    "delivered": 0
   },
   {
-   "at": "2026-12-14T14:08:06.191Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
+   "at": "2026-12-15T08:37:45.026Z",
+   "revision": null,
    "changes": 0,
    "delivered": 0
   },
   {
-   "at": "2026-12-14T14:37:16.716Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
+   "at": "2026-12-15T09:06:59.463Z",
+   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
    "changes": 0,
    "delivered": 0
   },
   {
-   "at": "2026-12-14T15:06:27.262Z",
-   "revision": "becf422bdf37d89d4dbbf1184bfa6949d9ebd274",
+   "at": "2026-12-15T09:36:07.763Z",
+   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
    "changes": 0,
    "delivered": 0
   },
   {
-   "at": "2026-12-14T15:07:36.805Z",
-   "revision": "0c01f0dd83a1f460497536b5506ef46490c79a5a",
+   "at": "2026-12-15T10:05:27.138Z",
+   "revision": null,
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T10:34:40.460Z",
+   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T11:03:51.573Z",
+   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T11:32:59.726Z",
+   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T12:02:06.974Z",
+   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T12:31:14.976Z",
+   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T13:00:24.883Z",
+   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T13:29:33.995Z",
+   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T13:58:51.050Z",
+   "revision": null,
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T14:28:01.182Z",
+   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T14:54:47.549Z",
+   "revision": "7f0d35d4abc58a8999c5229a872bf01af1db8471",
+   "changes": 2,
+   "delivered": 2
+  },
+  {
+   "at": "2026-12-15T14:54:56.039Z",
+   "revision": "7f0d35d4abc58a8999c5229a872bf01af1db8471",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T14:55:06.235Z",
+   "revision": "7f0d35d4abc58a8999c5229a872bf01af1db8471",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T14:58:39.475Z",
+   "revision": "7f0d35d4abc58a8999c5229a872bf01af1db8471",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T15:27:50.463Z",
+   "revision": "7f0d35d4abc58a8999c5229a872bf01af1db8471",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T15:57:03.134Z",
+   "revision": "7f0d35d4abc58a8999c5229a872bf01af1db8471",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T16:26:14.604Z",
+   "revision": "7f0d35d4abc58a8999c5229a872bf01af1db8471",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T16:47:04.825Z",
+   "revision": "7905d54b0f4772ddcab33cd97c58c4624578b50c",
+   "changes": 1,
+   "delivered": 1
+  },
+  {
+   "at": "2026-12-15T16:47:19.225Z",
+   "revision": "7905d54b0f4772ddcab33cd97c58c4624578b50c",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T16:47:39.284Z",
+   "revision": "7905d54b0f4772ddcab33cd97c58c4624578b50c",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T16:47:44.425Z",
+   "revision": "7905d54b0f4772ddcab33cd97c58c4624578b50c",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T16:47:54.244Z",
+   "revision": "7905d54b0f4772ddcab33cd97c58c4624578b50c",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T16:55:26.254Z",
+   "revision": "7905d54b0f4772ddcab33cd97c58c4624578b50c",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T17:24:33.736Z",
+   "revision": "7905d54b0f4772ddcab33cd97c58c4624578b50c",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T17:53:42.853Z",
+   "revision": "7905d54b0f4772ddcab33cd97c58c4624578b50c",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T18:22:53.457Z",
+   "revision": "7905d54b0f4772ddcab33cd97c58c4624578b50c",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T18:52:15.205Z",
+   "revision": null,
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-15T18:55:20.633Z",
+   "revision": null,
    "changes": 3,
    "delivered": 3
   },
   {
-   "at": "2026-12-14T15:35:37.692Z",
-   "revision": "0c01f0dd83a1f460497536b5506ef46490c79a5a",
+   "at": "2026-12-15T19:21:23.500Z",
+   "revision": "384a5ee59670e5d7a66be65cd9cca50caed29dc3",
    "changes": 0,
    "delivered": 0
   },
   {
-   "at": "2026-12-14T16:04:56.616Z",
-   "revision": "0c01f0dd83a1f460497536b5506ef46490c79a5a",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T16:34:07.474Z",
+   "at": "2026-12-15T19:50:43.847Z",
    "revision": null,
    "changes": 0,
    "delivered": 0
   },
   {
-   "at": "2026-12-14T17:03:19.544Z",
-   "revision": "0c01f0dd83a1f460497536b5506ef46490c79a5a",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T17:09:09.612Z",
-   "revision": "1578af179814a0e47f79e9537f24c4d9deb3d247",
-   "changes": 3,
-   "delivered": 3
-  },
-  {
-   "at": "2026-12-14T17:09:13.210Z",
-   "revision": "1578af179814a0e47f79e9537f24c4d9deb3d247",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T17:09:18.281Z",
-   "revision": "1578af179814a0e47f79e9537f24c4d9deb3d247",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T17:32:34.270Z",
-   "revision": "1578af179814a0e47f79e9537f24c4d9deb3d247",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T18:01:46.410Z",
-   "revision": "1578af179814a0e47f79e9537f24c4d9deb3d247",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T18:30:54.322Z",
-   "revision": "1578af179814a0e47f79e9537f24c4d9deb3d247",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T18:52:50.375Z",
-   "revision": "b0ff521dd91064a206b88f7b1599eabbcdeaa5b1",
-   "changes": 5,
-   "delivered": 5
-  },
-  {
-   "at": "2026-12-14T18:52:54.447Z",
-   "revision": "b0ff521dd91064a206b88f7b1599eabbcdeaa5b1",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T18:52:59.487Z",
-   "revision": "b0ff521dd91064a206b88f7b1599eabbcdeaa5b1",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T19:00:03.945Z",
-   "revision": "b0ff521dd91064a206b88f7b1599eabbcdeaa5b1",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T19:29:13.489Z",
-   "revision": "b0ff521dd91064a206b88f7b1599eabbcdeaa5b1",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T19:58:29.885Z",
+   "at": "2026-12-15T20:14:55.675Z",
    "revision": null,
-   "changes": 0,
-   "delivered": 0
+   "changes": 6,
+   "delivered": 6
   },
   {
-   "at": "2026-12-14T20:27:41.804Z",
-   "revision": "b0ff521dd91064a206b88f7b1599eabbcdeaa5b1",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T20:40:02.837Z",
-   "revision": "6d0cb88cfc0aa6edaf4904f4734196af42a7b4d2",
-   "changes": 3,
-   "delivered": 3
-  },
-  {
-   "at": "2026-12-14T20:56:51.469Z",
-   "revision": "6d0cb88cfc0aa6edaf4904f4734196af42a7b4d2",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T21:26:05.703Z",
+   "at": "2026-12-15T20:17:54.589Z",
    "revision": null,
-   "changes": 0,
-   "delivered": 0
+   "changes": 1,
+   "delivered": 1
   },
   {
-   "at": "2026-12-14T21:34:40.394Z",
-   "revision": null,
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T21:34:45.379Z",
-   "revision": null,
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T21:34:51.785Z",
-   "revision": "d25448215c53e641b9cec9cfac94cadc6687390d",
-   "changes": 5,
-   "delivered": 5
-  },
-  {
-   "at": "2026-12-14T21:34:55.309Z",
-   "revision": "d25448215c53e641b9cec9cfac94cadc6687390d",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T21:35:00.316Z",
-   "revision": null,
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T21:55:14.954Z",
-   "revision": "d25448215c53e641b9cec9cfac94cadc6687390d",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T22:24:24.132Z",
-   "revision": "d25448215c53e641b9cec9cfac94cadc6687390d",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-14T22:53:40.796Z",
-   "revision": "d25448215c53e641b9cec9cfac94cadc6687390d",
+   "at": "2026-12-15T20:19:55.882Z",
+   "revision": "e62845c89ac4e3f72e41d870f1e9c147da8c5b21",
    "changes": 0,
    "delivered": 0
   }
