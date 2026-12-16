@@ -85,13 +85,15 @@ class TestPreviews:
         assert data.startswith(PNG_MAGIC)
         img = Image.open(io.BytesIO(data))
         assert img.size == (m.PREVIEW_WIDTH, m.PREVIEW_HEIGHT)
-        assert img.mode == "RGBA"
-        # Coins arrondis transparents, centre opaque.
-        assert img.getpixel((0, 0))[3] == 0
-        assert img.getpixel((m.PREVIEW_WIDTH // 2, m.PREVIEW_HEIGHT // 2))[3] == 255
+        # Pleine largeur, sans transparence : Discord arrondit lui-même les angles.
+        assert img.mode == "RGB"
+        # Jamais de noir pur (règle de design) : le fond est un quasi-noir teinté.
+        assert img.getpixel((2, 2)) != (0, 0, 0)
         # Image réellement dessinée (pas un aplat) : beaucoup de couleurs.
-        colors = img.convert("RGB").resize((300, 135)).getcolors(maxcolors=100_000)
+        colors = img.resize((300, 150)).getcolors(maxcolors=100_000)
         assert colors is None or len(colors) > 500
+        # Poids raisonnable (envoyé à chaque clic).
+        assert len(data) < 400_000
 
     def test_accent_color_is_visible(self, m):
         """La couleur de l'action doit se retrouver dans l'image (pictogramme / puces)."""
@@ -150,7 +152,7 @@ class TestPreviews:
         m.PREVIEW_CACHE.clear()
         spec = m.preview_spec("guide")
         first = m.render_preview_sync(spec)
-        assert m.PREVIEW_CACHE.get(spec) is first
+        assert m.PREVIEW_CACHE.get(("hero", spec)) is first
         assert m.render_preview_sync(spec) is first
 
     def test_cache_is_lru_bounded(self, m):
@@ -164,14 +166,16 @@ class TestPreviews:
         assert cache.get(a) == b"a" and cache.get(c) == b"c"
 
     async def test_build_preview_file(self, m):
-        f = await m.build_preview_file("roblox_unlink")
-        assert isinstance(f, discord.File)
-        assert f.filename == "apercu_roblox_unlink.png"
-        assert f.fp.read(8) == PNG_MAGIC
-        gallery = m.preview_gallery(f)
-        assert isinstance(gallery, ui.MediaGallery)
+        v = await m.build_preview_file("roblox_unlink")
+        assert isinstance(v, m.VisualAnswer)
+        assert v.filename == "apercu_roblox_unlink.png" and v.steps == []
+        files = m.preview_files(v)
+        assert [f.filename for f in files] == ["apercu_roblox_unlink.png"]
+        assert files[0].fp.read(8) == PNG_MAGIC
+        gallery = v.hero_gallery()
         assert gallery.items[0].media.url == "attachment://apercu_roblox_unlink.png"
-        assert m.preview_gallery(None) is None
+        assert gallery.items[0].description.startswith("Retirer mon compte Roblox")
+        assert m.preview_files(None) == []
         assert await m.build_preview_file("inconnu") is None
 
     def test_preview_filename_is_sanitised(self, m):
@@ -283,7 +287,7 @@ class TestComponentLimits:
         )
         assert await cog._customize_preview(prefs) is None
         plain = (await self._default_prefs(m, cog, guild_id))._replace(custom_banner_url=None)
-        assert isinstance(await cog._customize_preview(plain), discord.File)
+        assert isinstance(await cog._customize_preview(plain), m.VisualAnswer)
 
     @staticmethod
     async def _default_prefs(m, cog, guild_id):
@@ -340,7 +344,7 @@ class TestComponentLimits:
     @pytest.mark.parametrize("enabled,interval", [(True, 15), (False, 120), (True, 240)])
     async def test_reminder_panel(self, m, cog, guild_id, enabled, interval):
         panel, preview = await m.ReminderPanel.create(cog, guild_id, 7, enabled, interval)
-        assert isinstance(preview, discord.File)
+        assert isinstance(preview, m.VisualAnswer)
         assert panel.total_children_count <= MAX_COMPONENTS
         assert galleries(panel)
         assert any(isinstance(c, m.ReminderCloseButton) for c in walk(panel))
@@ -608,8 +612,16 @@ class TestCogWiring:
     async def test_prewarm_fills_cache(self, m, cog):
         m.PREVIEW_CACHE.clear()
         await cog._prewarm_previews()
-        assert m.PREVIEW_CACHE.get(m.preview_spec("guide")) is not None
-        assert m.PREVIEW_CACHE.get(m.preview_spec("report")) is not None
+        for key in ("guide", "report", "pause", "roblox_unlink"):
+            spec = m.preview_spec(key)
+            assert m.PREVIEW_CACHE.get(("hero", spec)) is not None, key
+            assert m.PREVIEW_CACHE.get(("step", spec, 2)) is not None, key
+        # Les rappels (pastilles dynamiques) sont déjà prêts : ouvrir le panneau ne rend rien.
+        before = len(m.PREVIEW_CACHE)
+        for enabled in (True, False):
+            for minutes in m.REMINDER_MINUTES:
+                await m.ReminderPanel.create(cog, 1, 2, enabled, minutes)
+        assert len(m.PREVIEW_CACHE) == before
 
     def test_old_duplicate_roblox_flow_removed(self, m):
         assert not hasattr(m, "RobloxVerificationStartButton")

@@ -214,9 +214,11 @@ class TestGuide:
     async def test_open_from_menu(self, m, cog):
         i = FakeInteraction(10)
         await cog.handle_open_guide(i)
-        name, kw = i.response.calls[0]
-        assert name == "send_message" and kw["ephemeral"] is True
-        assert attached(kw) == ["apercu_guide.png"]
+        # Acquittement privé immédiat, puis la réponse visuelle complète.
+        assert i.response.calls[0] == ("defer", {"ephemeral": True, "thinking": True})
+        name, kw = i.sent[0]
+        assert name == "edit_original_response"
+        assert attached(kw) == ["apercu_guide.png"] + [f"apercu_guide_etape{n}.png" for n in (1, 2, 3)]
         assert isinstance(kw["view"], m.GuidePanel)
 
     async def test_private_selection_edits_in_place(self, m, cog):
@@ -225,7 +227,7 @@ class TestGuide:
         await panel.show(i, "pause")
         name, kw = i.response.calls[0]
         assert name == "edit_message"
-        assert attached(kw) == ["apercu_pause.png"]
+        assert attached(kw)[0] == "apercu_pause.png" and len(attached(kw)) == 4
         assert m.preview_spec("pause").title in text_of(kw["view"])
 
     async def test_public_selection_answers_privately(self, m, cog):
@@ -234,13 +236,15 @@ class TestGuide:
         await panel.show(i, "roblox")
         name, kw = i.response.calls[0]
         assert name == "send_message" and kw["ephemeral"] is True   # le message public ne bouge pas
-        assert attached(kw) == ["apercu_roblox.png"]
+        assert attached(kw)[0] == "apercu_roblox.png"
 
     async def test_every_guide_entry_opens(self, m, cog):
         for key, _label, _desc in m.GUIDE_ENTRIES:
             i = FakeInteraction(10)
             await m.GuidePanel(cog, preview=None).show(i, key)
-            assert attached(i.response.calls[0][1]) == [m.preview_filename(key)]
+            files = attached(i.response.calls[0][1])
+            assert files[0] == m.preview_filename(key)
+            assert files[1:] == [m.preview_filename(key, f"_etape{n}") for n in (1, 2, 3)]
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -251,8 +255,9 @@ class TestReport:
     async def test_preview_then_form(self, m, cog):
         i = FakeInteraction(10, guild_id=1)
         await cog.handle_report_preview(i)
-        name, kw = i.response.calls[0]
-        assert name == "send_message" and attached(kw) == ["apercu_report.png"]
+        assert i.response.calls[0][0] == "defer"
+        name, kw = i.sent[0]
+        assert name == "edit_original_response" and attached(kw)[0] == "apercu_report.png"
         view = kw["view"]
         assert isinstance(view, m.ActionConfirmLayout)
         # Ouvrir l'aperçu ne consomme pas le délai anti-spam.
@@ -315,7 +320,8 @@ class TestPauseFlow:
         i = await self._click_pause(db_cog, guild_id, message)
         assert i.response.calls[0] == ("defer", {"ephemeral": True, "thinking": True})
         name, kw = i.sent[0]
-        assert name == "edit_original_response" and attached(kw) == ["apercu_pause.png"]
+        assert name == "edit_original_response"
+        assert attached(kw) == ["apercu_pause.png"] + [f"apercu_pause_etape{n}.png" for n in (1, 2, 3)]
         preview_view = kw["view"]
         assert "Pause 1/2" in text_of(preview_view)
         # Rien n'a changé tant que l'utilisateur n'a pas confirmé.
@@ -334,7 +340,7 @@ class TestPauseFlow:
         db_cog._pause_toggle_last_click.clear()
         i2 = await self._click_pause(db_cog, guild_id, message)
         _name, kw2 = i2.sent[0]
-        assert attached(kw2) == ["apercu_resume.png"]
+        assert attached(kw2)[0] == "apercu_resume.png"
         confirm2 = FakeInteraction(40, guild_id=guild_id)
         await buttons(kw2["view"])[0].callback(confirm2)
         paused, _at, _secs, count = await db_cog.get_pause_state(guild_id, 40)

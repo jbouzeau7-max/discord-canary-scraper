@@ -127,6 +127,16 @@ Les anciens embeds (erreurs, signalements DM) sont aussi passés en V2.
     • wipe_user_for_guild supprime AUSSI l'historique session_history
       pour ce serveur (politique explicite).
 
+── RÉPONSES VISUELLES (révision 16) ──
+Les images arrivent en haut de la réponse, comme les réponses illustrées
+des assistants modernes ; chacune s'ouvre en grand avec sa légende :
+  • image principale : titre + explication, et une MAQUETTE du résultat
+    (la fiche après l'action : chrono gelé, compte lié, liste…) ;
+  • galerie « Ce qui va se passer » : 3 cartes d'étapes légendées ;
+  • guide illustré parcourable (Précédent / Suivant) ;
+  • design : quasi-noir teinté, grille de 8 px, contrastes ≥ 4,5:1 vérifiés
+    par les tests, zone de sécurité contre le recadrage de Discord.
+
 ── APERÇUS ILLUSTRÉS DES ACTIONS (révision 15) ──
 Avant chaque action importante, le bot montre une IMAGE qui explique
 exactement ce qui va se passer, puis demande confirmation :
@@ -1028,8 +1038,8 @@ class TD(ui.TextDisplay):
 class NoticeLayout(ui.LayoutView):
     """Petit message d'information / d'erreur en Components V2 (container coloré).
 
-    preview : image d'aperçu (discord.File) affichée en haut du cadre — le
-    fichier doit être joint au même envoi (files=[preview])."""
+    preview : réponse visuelle (VisualAnswer) affichée en haut du cadre — ses
+    fichiers doivent être joints au même envoi (files=preview_files(preview))."""
 
     def __init__(
         self,
@@ -1038,14 +1048,11 @@ class NoticeLayout(ui.LayoutView):
         title: Optional[str] = None,
         color: int = COLOR_NORMAL,
         footer: bool = False,
-        preview: Optional[discord.File] = None,
+        preview: Preview = None,
     ) -> None:
         super().__init__(timeout=None)
         container = ui.Container(accent_color=color)
-        if preview is not None:
-            container.add_item(
-                ui.MediaGallery(discord.MediaGalleryItem(media=f"attachment://{preview.filename}"))
-            )
+        add_preview(container, preview)
         if title:
             container.add_item(TD(f"## {auto_icon(title, color)}"))
         container.add_item(TD(auto_icon(text, color) if not title else text))
@@ -1488,7 +1495,7 @@ class ReminderEnabledButton(ui.Button):
                 self.guild_id, self.user_id, enabled=not self.enabled, interval_minutes=self.interval
             )
             panel, preview = await ReminderPanel.create(self.cog, self.guild_id, self.user_id, not self.enabled, self.interval)
-            await interaction.response.edit_message(view=panel, attachments=[preview] if preview else [])
+            await interaction.response.edit_message(view=panel, attachments=preview_files(preview))
         except Exception:
             log.exception("Erreur lors du changement d'état des rappels.")
             await _notify_callback_error(interaction)
@@ -1519,7 +1526,7 @@ class ReminderIntervalSelect(ui.Select):
                 self.guild_id, self.user_id, enabled=self.enabled, interval_minutes=interval
             )
             panel, preview = await ReminderPanel.create(self.cog, self.guild_id, self.user_id, self.enabled, interval)
-            await interaction.response.edit_message(view=panel, attachments=[preview] if preview else [])
+            await interaction.response.edit_message(view=panel, attachments=preview_files(preview))
         except Exception:
             log.exception("Erreur lors du choix de la fréquence des rappels.")
             await _notify_callback_error(interaction)
@@ -1543,14 +1550,12 @@ class ReminderCloseButton(ui.Button):
 class ReminderPanel(ui.LayoutView):
     def __init__(
         self, cog: "ConnectionManagerWWTest", guild_id: int, user_id: int, enabled: bool, interval: int,
-        *, preview: Optional[discord.File] = None,
+        *, preview: Preview = None,
     ) -> None:
         super().__init__(timeout=CUSTOMIZE_PANEL_TIMEOUT_SECONDS)
         self.user_id = int(user_id)
         container = ui.Container(accent_color=COLOR_NORMAL)
-        gallery = preview_gallery(preview)
-        if gallery is not None:
-            container.add_item(gallery)
+        add_preview(container, preview)
         state = "activés" if enabled else "désactivés (par défaut)"
         frequency = f"{interval} minutes" if interval < 60 else f"{interval // 60} h"
         container.add_item(TD(
@@ -1568,16 +1573,17 @@ class ReminderPanel(ui.LayoutView):
         ))
         self.add_item(container)
 
+    @staticmethod
+    def chips_for(enabled: bool, interval: int) -> Tuple[str, str]:
+        every = f"Toutes les {interval} min" if interval < 60 else f"Toutes les {interval // 60} h"
+        return ("Activés" if enabled else "Désactivés"), every
+
     @classmethod
     async def create(
         cls, cog: "ConnectionManagerWWTest", guild_id: int, user_id: int, enabled: bool, interval: int,
-    ) -> Tuple["ReminderPanel", Optional[discord.File]]:
+    ) -> Tuple["ReminderPanel", Preview]:
         """Construit le panneau ET son image d'en-tête (à joindre au même envoi)."""
-        preview = await build_preview_file(
-            "reminders",
-            chips=(("Activés" if enabled else "Désactivés"),
-                   (f"Toutes les {interval} min" if interval < 60 else f"Toutes les {interval // 60} h")),
-        )
+        preview = await build_preview_file("reminders", chips=cls.chips_for(enabled, interval))
         return cls(cog, guild_id, user_id, enabled, interval, preview=preview), preview
 
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
@@ -1931,7 +1937,7 @@ class RobloxManagePanel(ui.LayoutView):
         roblox_profile: Tuple[Optional[int], Optional[str], Optional[str]],
         *,
         timeout_seconds: float = CUSTOMIZE_PANEL_TIMEOUT_SECONDS,
-        preview: Optional[discord.File] = None,
+        preview: Preview = None,
     ) -> None:
         super().__init__(timeout=timeout_seconds)
         self.cog = cog
@@ -1941,9 +1947,7 @@ class RobloxManagePanel(ui.LayoutView):
 
         roblox_id, roblox_username, roblox_display_name = roblox_profile
         container = ui.Container(accent_color=COLOR_NORMAL)
-        gallery = preview_gallery(preview)
-        if gallery is not None:
-            container.add_item(gallery)
+        add_preview(container, preview)
 
         if roblox_id is None:
             container.add_item(
@@ -2035,8 +2039,8 @@ class RobloxDelButton(ui.Button):
                     attachments=[],
                 )
             shown = discord.utils.escape_markdown(str(display_name or username or f"ID {rid}"))
-            preview = await build_preview_file(
-                "roblox_unlink", chips=((f"@{username}" if username else f"ID {rid}")[:32], "Réversible"),
+            preview = await build_visual(
+                "roblox_unlink", steps=True, chips=((f"@{username}" if username else f"ID {rid}")[:32], "Réversible"),
             )
             cog, guild_id, requester_id = self.cog, self.guild_id, self.requester_id
 
@@ -2066,7 +2070,7 @@ class RobloxDelButton(ui.Button):
                 confirm_style=discord.ButtonStyle.danger,
                 on_confirm=_confirm,
             )
-            await interaction.response.edit_message(view=view, attachments=[preview] if preview else [])
+            await interaction.response.edit_message(view=view, attachments=preview_files(preview))
             view.origin_interaction = interaction
         except Exception:
             log.exception("Erreur dans RobloxDelButton.")
@@ -2388,7 +2392,7 @@ class CustomizeLayout(ui.LayoutView):
         owner_id: int,
         prefs: UserPrefs,
         *,
-        preview: Optional[discord.File] = None,
+        preview: Preview = None,
     ) -> None:
         super().__init__(timeout=CUSTOMIZE_PANEL_TIMEOUT_SECONDS)
         self.cog = cog
@@ -2400,9 +2404,7 @@ class CustomizeLayout(ui.LayoutView):
         # Image d'aperçu en tête. Discord limite un message à 40 composants :
         # l'appelant ne la fournit que si la bannière perso n'occupe pas déjà
         # une galerie (voir ConnectionManagerWWTest._customize_preview).
-        gallery = preview_gallery(preview)
-        if gallery is not None:
-            container.add_item(gallery)
+        add_preview(container, preview)
 
         container.add_item(
             TD(
@@ -2915,7 +2917,7 @@ class AdminPanel(ui.LayoutView):
         self.output = ""
         self.paused_only = False
         self._interaction: Optional[discord.Interaction] = None
-        self._preview_name: Optional[str] = None   # image d'accueil jointe au message
+        self._preview: Preview = None   # image d'accueil jointe au message
         self.rebuild()
 
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
@@ -2936,8 +2938,8 @@ class AdminPanel(ui.LayoutView):
     def rebuild(self, *, sessions: Optional[List[Dict[str, object]]] = None) -> None:
         self.clear_items()
         c = ui.Container(accent_color=COLOR_ADMIN)
-        if self.section == "home" and self._preview_name:
-            c.add_item(ui.MediaGallery(discord.MediaGalleryItem(media=f"attachment://{self._preview_name}")))
+        if self.section == "home":
+            add_preview(c, self._preview, "hero")
         titles = {"home": "Administration", "sessions": "Administration · Sessions",
                   "config": "Administration · Configuration", "monitor": "Administration · Surveillance"}
         c.add_item(TD(f"## 🛠️ {titles.get(self.section, 'Administration')}"))
@@ -3003,9 +3005,9 @@ class AdminPanel(ui.LayoutView):
     async def _show(self, interaction: discord.Interaction, **kw) -> None:
         self._interaction = interaction
         preview = await build_preview_file("admin") if self.section == "home" else None
-        self._preview_name = preview.filename if preview else None
+        self._preview = preview
         self.rebuild(**kw)
-        attachments = [preview] if preview else []
+        attachments = preview_files(preview)
         if interaction.response.is_done():
             await interaction.edit_original_response(view=self, attachments=attachments)
         else:
@@ -3061,7 +3063,7 @@ class AdminPanel(ui.LayoutView):
         guild = self.cog.bot.get_guild(self.guild_id)
         member = guild.get_member(uid) if guild else None
         name = member.display_name if member else f"ID {uid}"
-        preview = await build_preview_file("force_disconnect", chips=(name[:28], "Irréversible"))
+        preview = await build_visual("force_disconnect", steps=True, chips=(name[:28], "Irréversible"))
         panel = self
 
         async def _confirm(i: discord.Interaction) -> None:
@@ -3288,74 +3290,78 @@ class PlayersPanel(ui.LayoutView):
 
 
 # ═════════════════════════════════════════════════════════════════════════
-#  APERÇUS ILLUSTRÉS DES ACTIONS (nouveau)
+#  RÉPONSES VISUELLES (rév. 16) — images d'aperçu des actions
 # ═════════════════════════════════════════════════════════════════════════
-# Chaque action importante (pause, reprise, signalement, suppression de
-# l'association Roblox, déconnexion forcée…) affiche AVANT d'être exécutée
-# une image d'aperçu qui explique clairement ce qui va se passer :
-#   • une tuile d'icône dessinée en vectoriel (aucune image externe) ;
-#   • un titre + une phrase d'explication ;
-#   • les 3 étapes de l'action (« 1 Tu confirmes → 2 … → 3 … ») ;
-#   • des pastilles d'information dynamiques (pauses restantes, limites…) ;
-#   • en option une barre de progression (ex. temps minimum avant ?td).
-# Les images sont rendues avec PIL dans un thread (jamais dans la boucle
-# asyncio), en suréchantillonnage x2 pour des bords nets, puis mises en
-# cache (LRU) : le même aperçu n'est jamais recalculé deux fois.
+# Comme les réponses illustrées de ChatGPT : les images arrivent EN HAUT de
+# la réponse, chacune s'ouvre en grand (avec sa légende) d'un simple clic.
+#   • Image principale : titre + explication à gauche, et à droite une
+#     MAQUETTE du résultat (la fiche telle qu'elle sera après l'action :
+#     chrono gelé, badge « En pause », compte Roblox lié…).
+#   • Galerie d'étapes : 3 cartes « Étape 1 / 2 / 3 » avec légendes.
+#
+# Principes de design appliqués (règles classiques de design d'interface) :
+#   • jamais de noir pur ni de blanc pur : quasi-noir TEINTÉ de la couleur de
+#     l'action, quasi-blanc pour le texte ;
+#   • espacements sur une grille de 8 px, rayons d'angle cohérents ;
+#   • hiérarchie par la graisse et la couleur (pas seulement la taille) ;
+#   • contrastes vérifiés (WCAG ≥ 4,5:1 pour tout texte, tests à l'appui) ;
+#   • une seule lumière d'ambiance discrète, pas d'effets néon partout ;
+#   • zone de sécurité centrale sur les cartes d'étapes : Discord recadre
+#     les images d'une galerie en mosaïque, rien d'important n'est coupé.
+# Rendu PIL dans un thread (jamais dans la boucle asyncio), suréchantillonné
+# x2 puis réduit (bords nets), et mis en cache (LRU).
 
 PREVIEW_WIDTH = 1200
-PREVIEW_HEIGHT = 540
+PREVIEW_HEIGHT = 600
+STEP_CARD_SIZE = 720
 PREVIEW_SUPERSAMPLE = 2
-PREVIEW_CACHE_SIZE = 96
+PREVIEW_CACHE_SIZE = 192
 PREVIEW_BRAND = "Valmoria RolePlay  ·  Système de connexion"
+# Zone de sécurité des cartes d'étapes (fractions de la taille) : tout le
+# contenu essentiel y tient, même si Discord recadre la vignette.
+STEP_SAFE_ZONE = (0.18, 0.24, 0.82, 0.76)
 
 # Polices recherchées dans cet ordre : dossier « assets/fonts » à côté du
-# cog (dépose-y Inter-Bold.ttf / Inter-Regular.ttf pour le meilleur rendu),
-# puis les polices système les plus courantes (Linux, Windows, macOS).
+# cog (dépose-y Inter-*.ttf pour le meilleur rendu), puis les polices système
+# les plus courantes (Linux, Windows, macOS).
 _PREVIEW_FONT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "fonts")
+
+
+def _font_paths(inter: str, fallbacks: Tuple[str, ...]) -> Tuple[str, ...]:
+    return (
+        os.path.join(_PREVIEW_FONT_DIR, f"Inter-{inter}.ttf"),
+        os.path.join(_PREVIEW_FONT_DIR, f"Inter-{inter}.otf"),
+        f"/usr/share/fonts/opentype/inter/Inter-{inter}.otf",
+        f"/usr/share/fonts/truetype/inter/Inter-{inter}.ttf",
+    ) + fallbacks
+
+
+_BOLD_FALLBACKS = (
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+    "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+    "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
+    "C:/Windows/Fonts/segoeuib.ttf",
+    "C:/Windows/Fonts/arialbd.ttf",
+    "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+    "/Library/Fonts/Arial Bold.ttf",
+    "DejaVuSans-Bold.ttf",
+)
+_REGULAR_FALLBACKS = (
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+    "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
+    "/usr/share/fonts/truetype/freefont/FreeSans.ttf",
+    "C:/Windows/Fonts/segoeui.ttf",
+    "C:/Windows/Fonts/arial.ttf",
+    "/System/Library/Fonts/Supplemental/Arial.ttf",
+    "DejaVuSans.ttf",
+)
 _PREVIEW_FONT_CANDIDATES: Dict[str, Tuple[str, ...]] = {
-    "bold": (
-        os.path.join(_PREVIEW_FONT_DIR, "Inter-Bold.ttf"),
-        os.path.join(_PREVIEW_FONT_DIR, "Inter-Bold.otf"),
-        "/usr/share/fonts/opentype/inter/Inter-Bold.otf",
-        "/usr/share/fonts/truetype/inter/Inter-Bold.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-        "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
-        "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
-        "C:/Windows/Fonts/segoeuib.ttf",
-        "C:/Windows/Fonts/arialbd.ttf",
-        "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
-        "/Library/Fonts/Arial Bold.ttf",
-        "DejaVuSans-Bold.ttf",
-    ),
-    "semibold": (
-        os.path.join(_PREVIEW_FONT_DIR, "Inter-SemiBold.ttf"),
-        os.path.join(_PREVIEW_FONT_DIR, "Inter-SemiBold.otf"),
-        "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf",
-        "/usr/share/fonts/truetype/inter/Inter-SemiBold.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-        "/usr/share/fonts/truetype/noto/NotoSans-SemiBold.ttf",
-        "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
-        "C:/Windows/Fonts/seguisb.ttf",
-        "C:/Windows/Fonts/arialbd.ttf",
-        "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
-        "DejaVuSans-Bold.ttf",
-    ),
-    "regular": (
-        os.path.join(_PREVIEW_FONT_DIR, "Inter-Regular.ttf"),
-        os.path.join(_PREVIEW_FONT_DIR, "Inter-Regular.otf"),
-        "/usr/share/fonts/opentype/inter/Inter-Regular.otf",
-        "/usr/share/fonts/truetype/inter/Inter-Regular.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-        "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
-        "/usr/share/fonts/truetype/freefont/FreeSans.ttf",
-        "C:/Windows/Fonts/segoeui.ttf",
-        "C:/Windows/Fonts/arial.ttf",
-        "/System/Library/Fonts/Supplemental/Arial.ttf",
-        "DejaVuSans.ttf",
-    ),
+    "bold": _font_paths("Bold", _BOLD_FALLBACKS),
+    "semibold": _font_paths("SemiBold", ("C:/Windows/Fonts/seguisb.ttf",) + _BOLD_FALLBACKS),
+    "medium": _font_paths("Medium", _REGULAR_FALLBACKS),
+    "regular": _font_paths("Regular", _REGULAR_FALLBACKS),
 }
 
 
@@ -3369,9 +3375,11 @@ class ActionPreviewSpec(NamedTuple):
     steps: Tuple[str, ...] = ()
     chips: Tuple[str, ...] = ()
     kicker: str = "APERÇU DE L'ACTION"
-    progress: Optional[float] = None          # 0.0 → 1.0 : affiche une barre au lieu des étapes
+    progress: Optional[float] = None          # 0.0 → 1.0 : jauge circulaire à la place de la maquette
     progress_label: str = ""
     progress_right: str = ""
+    step_glyphs: Tuple[str, ...] = ()         # pictogramme de chaque carte d'étape
+    scene: str = ""                           # maquette à dessiner (par défaut : la clé)
 
 
 def _preview_defaults() -> Dict[str, ActionPreviewSpec]:
@@ -3379,118 +3387,135 @@ def _preview_defaults() -> Dict[str, ActionPreviewSpec]:
     peuvent être modifiées à chaud depuis le panneau d'administration."""
     pause_min = max(1, MAX_PAUSE_DURATION_SECONDS // 60)
     min_session = max(1, MIN_SESSION_SECONDS // 60)
+    S = ActionPreviewSpec
     return {
-        "connect": ActionPreviewSpec(
+        "connect": S(
             "connect", "Connexion",
             "Ta session démarre : ta fiche apparaît dans le salon de connexion et le chrono se lance.",
             "login", COLOR_FIRST_CONNECTION,
             ("Tape ?tc dans le salon", "Ta fiche est publiée", "Le chrono démarre"),
             (f"Session max {AUTO_DISCONNECT_HOURS:g} h", f"{MAX_PAUSES_PER_SESSION} pauses possibles"),
+            step_glyphs=("chat", "card", "clock"),
         ),
-        "disconnect": ActionPreviewSpec(
+        "disconnect": S(
             "disconnect", "Déconnexion",
             "Ta session se termine : le temps effectif (sans les pauses) est archivé dans ton historique.",
             "logout", COLOR_ERROR,
             ("Tape ?td dans le salon", "Ta fiche est clôturée", "Le temps est archivé"),
-            (f"Minimum {min_session} min de session", "Historique mis à jour"),
+            (f"Minimum {min_session} min", "Historique mis à jour"),
+            step_glyphs=("chat", "lock", "archive"),
         ),
-        "pause": ActionPreviewSpec(
+        "pause": S(
             "pause", "Mettre en pause",
             "Le chrono de ta session s'arrête : le temps passé en pause ne compte pas.",
             "pause", 0xF0B232,
             ("Tu confirmes", "Le chrono est gelé", "Tu reprends quand tu veux"),
-            (f"Pause max {pause_min} min", "Reprise automatique ensuite"),
+            (f"Pause max {pause_min} min", "Reprise automatique"),
+            step_glyphs=("cursor", "pause", "play"),
         ),
-        "resume": ActionPreviewSpec(
+        "resume": S(
             "resume", "Reprendre la session",
             "Le chrono repart exactement là où il s'était arrêté.",
             "play", COLOR_FIRST_CONNECTION,
             ("Tu confirmes", "La pause se termine", "Le chrono repart"),
             ("Aucune pause consommée",),
+            step_glyphs=("cursor", "hourglass", "play"),
         ),
-        "menu": ActionPreviewSpec(
+        "menu": S(
             "menu", "Menu des options",
             "Toutes les actions de ta fiche, rangées derrière un seul bouton.",
             "dots", 0x5865F2,
             ("Ouvre le menu", "Choisis une action", "Referme-le d'un clic"),
             ("Pause", "Personnalisation", "Historique"),
+            step_glyphs=("dots", "cursor", "x"),
         ),
-        "customize": ActionPreviewSpec(
+        "customize": S(
             "customize", "Personnaliser ma fiche",
             "Couleur, ordre des infos, style, bannière : tout s'affiche en aperçu avant d'être enregistré.",
             "palette", COLOR_PREMIUM,
             ("Choisis tes réglages", "Vérifie l'aperçu", "Confirme ou annule"),
-            ("Rien n'est enregistré sans confirmation",),
+            ("Aperçu avant d'enregistrer",),
+            step_glyphs=("sliders", "eye", "check"),
         ),
-        "connected_list": ActionPreviewSpec(
+        "connected_list": S(
             "connected_list", "Sessions en cours",
             "La liste privée des membres connectés sur ce serveur, avec leur temps effectif.",
             "users", COLOR_NORMAL,
             ("Ouvre la liste", "Parcours les pages", "Actualise à tout moment"),
             ("Visible par toi seul", f"{PAGE_SIZE_CONNECTED_LIST} par page"),
+            step_glyphs=("users", "list", "refresh"),
         ),
-        "history": ActionPreviewSpec(
+        "history": S(
             "history", "Mon historique",
             "Tes dernières sessions terminées : durée effective, pauses et motif de fin.",
             "history", 0x1ABC9C,
             ("Ouvre ton historique", "Parcours tes sessions", "Compare tes durées"),
             ("Visible par toi seul", f"{PAGE_SIZE_HISTORY} par page"),
+            step_glyphs=("history", "list", "chart"),
         ),
-        "roblox": ActionPreviewSpec(
+        "roblox": S(
             "roblox", "Associer mon compte Roblox",
             "Ton compte Roblox s'affiche sur ta fiche une fois que tu as prouvé qu'il t'appartient.",
             "link", 0xE03E3E,
             ("Donne ton pseudo", "Ajoute le code au profil", "Clique sur Vérifier"),
             (f"Code valable {ROBLOX_VERIFY_TTL_SECONDS // 60} min", f"{ROBLOX_VERIFY_MAX_ATTEMPTS} essais"),
+            step_glyphs=("user", "key", "shield_check"),
         ),
-        "roblox_unlink": ActionPreviewSpec(
+        "roblox_unlink": S(
             "roblox_unlink", "Retirer mon compte Roblox",
             "Ton compte Roblox ne sera plus affiché sur ta fiche. Tu pourras le réassocier plus tard.",
             "unlink", COLOR_ERROR,
             ("Tu confirmes", "L'association est retirée", "Ta fiche est actualisée"),
             ("Session non modifiée", "Réversible"),
+            step_glyphs=("cursor", "unlink", "card"),
         ),
-        "reminders": ActionPreviewSpec(
+        "reminders": S(
             "reminders", "Rappels privés",
             "Reçois un message privé à intervalle régulier tant que ta session est ouverte.",
             "bell", 0xF1C40F,
             ("Choisis une fréquence", "Active les rappels", "Ils s'arrêtent à la déconnexion"),
             ("Désactivés par défaut", "De 15 min à 4 h"),
+            step_glyphs=("clock", "bell", "logout"),
         ),
-        "report": ActionPreviewSpec(
+        "report": S(
             "report", "Signaler un problème",
             "Ton message est envoyé en privé à l'équipe du bot, avec le serveur et le salon concernés.",
             "flag", COLOR_REPORT,
             ("Décris le problème", "Envoie le formulaire", "L'équipe est prévenue"),
             (f"1 signalement / {REPORT_COOLDOWN_SECONDS} s", "Reste confidentiel"),
+            step_glyphs=("pencil", "send", "shield_check"),
         ),
-        "players": ActionPreviewSpec(
+        "players": S(
             "players", "Joueurs en jeu",
             "Les membres ayant associé leur compte Roblox et actuellement en jeu sur Valmoria.",
             "gamepad", 0x00B0F4,
             ("Ouvre la liste", "Vois qui est en jeu", "Actualise en direct"),
             (f"{PLAYERS_MAX_SHOWN} joueurs max", "Comptes vérifiés"),
+            step_glyphs=("list", "gamepad", "refresh"),
         ),
-        "admin": ActionPreviewSpec(
+        "admin": S(
             "admin", "Administration",
             "Gère les sessions, la configuration du serveur et la santé du bot.",
             "shield", COLOR_ADMIN,
             ("Sessions", "Configuration", "Surveillance"),
             ("Réservé à l'équipe",),
+            step_glyphs=("users", "sliders", "chart"),
         ),
-        "force_disconnect": ActionPreviewSpec(
+        "force_disconnect": S(
             "force_disconnect", "Déconnexion forcée",
             "La session du membre est terminée immédiatement et archivée comme forcée.",
             "logout", COLOR_ERROR,
             ("Tu confirmes", "La session est close", "Les fiches sont actualisées"),
             ("Action d'administration", "Irréversible"),
+            step_glyphs=("cursor", "lock", "card"),
         ),
-        "guide": ActionPreviewSpec(
+        "guide": S(
             "guide", "Guide illustré",
             "Choisis une action dans la liste pour voir exactement ce qu'elle fait.",
             "book", 0x5865F2,
             ("Choisis une action", "Regarde l'aperçu", "Lance-la en confiance"),
             ("Visible par toi seul",),
+            step_glyphs=("list", "eye", "check"),
         ),
     }
 
@@ -3512,8 +3537,184 @@ GUIDE_ENTRIES: Tuple[Tuple[str, str, str], ...] = (
 )
 
 
+# ── Couleurs : contraste WCAG et palette teintée ──
+RGB = Tuple[int, int, int]
+_NEAR_WHITE: RGB = (242, 243, 245)
+_NEAR_BLACK: RGB = (16, 17, 21)
+
+
+def _rgb(color: int) -> RGB:
+    return (color >> 16) & 0xFF, (color >> 8) & 0xFF, color & 0xFF
+
+
+def _mix(a: Tuple[int, ...], b: Tuple[int, ...], t: float) -> RGB:
+    t = max(0.0, min(1.0, t))
+    return tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))  # type: ignore[return-value]
+
+
+def relative_luminance(c: Tuple[int, ...]) -> float:
+    def lin(v: int) -> float:
+        x = v / 255
+        return x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4
+    return 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2])
+
+
+def contrast_ratio(a: Tuple[int, ...], b: Tuple[int, ...]) -> float:
+    la, lb = relative_luminance(a), relative_luminance(b)
+    hi, lo = max(la, lb), min(la, lb)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def ensure_contrast(fg: RGB, bg: RGB, target: float = 4.5) -> RGB:
+    """Éclaircit (fond sombre) ou assombrit (fond clair) fg jusqu'au contraste visé."""
+    toward = _NEAR_WHITE if relative_luminance(bg) < 0.4 else _NEAR_BLACK
+    out = fg
+    for i in range(1, 21):
+        if contrast_ratio(out, bg) >= target:
+            return out
+        out = _mix(fg, toward, i / 20)
+    return toward
+
+
+class PreviewPalette(NamedTuple):
+    accent: RGB
+    bg: RGB          # fond général (quasi-noir teinté)
+    stage: RGB       # panneau de la maquette
+    surface: RGB     # cartes
+    surface2: RGB    # éléments dans les cartes
+    surface3: RGB    # squelettes / boutons
+    text: RGB        # texte principal (quasi-blanc)
+    text2: RGB       # texte secondaire
+    text3: RGB       # légendes
+    accent_text: RGB  # accent lisible sur fond / cartes
+    accent_soft: RGB  # fond teinté d'accent (pastilles)
+    on_accent: RGB   # texte / pictogramme posé sur l'accent
+
+
+def palette_for(color: int) -> PreviewPalette:
+    acc = _rgb(color)
+    bg = _mix((13, 14, 18), acc, 0.05)
+    stage = _mix((21, 22, 28), acc, 0.07)
+    surface = _mix((30, 31, 38), acc, 0.06)
+    surface2 = _mix((39, 41, 49), acc, 0.07)
+    surface3 = _mix((56, 58, 68), acc, 0.08)
+    text = _NEAR_WHITE
+    text2 = ensure_contrast(_mix((176, 181, 190), acc, 0.04), surface2, 4.5)
+    text3 = ensure_contrast(_mix((136, 141, 152), acc, 0.05), stage, 4.5)
+    accent_text = ensure_contrast(acc, surface2, 4.5)
+    accent_soft = _mix(surface, acc, 0.22)
+    on_accent = _NEAR_WHITE if contrast_ratio(_NEAR_WHITE, acc) >= contrast_ratio(_NEAR_BLACK, acc) else _NEAR_BLACK
+    return PreviewPalette(acc, bg, stage, surface, surface2, surface3, text, text2, text3,
+                          accent_text, accent_soft, on_accent)
+
+
+GREEN, YELLOW, RED, BLURPLE = _rgb(0x23A55A), _rgb(0xF0B232), _rgb(0xF23F43), _rgb(0x5865F2)
+
+
+class _Canvas:
+    """Toile suréchantillonnée : toutes les coordonnées sont en pixels FINAUX."""
+
+    def __init__(self, w: int, h: int, bg: RGB, ss: int = PREVIEW_SUPERSAMPLE) -> None:
+        self.w, self.h, self.ss = w, h, ss
+        self.img = Image.new("RGB", (w * ss, h * ss), bg)
+        self.d = ImageDraw.Draw(self.img, "RGBA")   # RGBA : les couleurs translucides se mélangent
+
+    def s(self, v: float) -> int:
+        return int(round(v * self.ss))
+
+    def font(self, weight: str, size: float):
+        return ActionPreviewRenderer.font(weight, self.s(size))
+
+    def tw(self, text: str, weight: str, size: float) -> float:
+        return self.d.textlength(text, font=self.font(weight, size)) / self.ss
+
+    def rrect(self, x0, y0, x1, y1, r, fill=None, outline=None, width=1.0) -> None:
+        r = max(0.0, min(r, (x1 - x0) / 2, (y1 - y0) / 2))
+        self.d.rounded_rectangle(
+            (self.s(x0), self.s(y0), self.s(x1), self.s(y1)), radius=self.s(r),
+            fill=fill, outline=outline, width=max(1, self.s(width)) if outline else 0,
+        )
+
+    def ellipse(self, cx, cy, r, fill=None, outline=None, width=1.0) -> None:
+        self.d.ellipse((self.s(cx - r), self.s(cy - r), self.s(cx + r), self.s(cy + r)),
+                       fill=fill, outline=outline, width=max(1, self.s(width)) if outline else 0)
+
+    def line(self, pts, fill, width=1.0) -> None:
+        self.d.line([(self.s(x), self.s(y)) for x, y in pts], fill=fill, width=max(1, self.s(width)), joint="curve")
+
+    def text(self, x, y, text, weight, size, fill, anchor="la") -> None:
+        self.d.text((self.s(x), self.s(y)), text, font=self.font(weight, size), fill=fill, anchor=anchor)
+
+    def tracked(self, x, y, text, weight, size, fill, tracking=1.2, anchor_mid=True) -> float:
+        """Texte en capitales espacées (légendes) ; renvoie la largeur."""
+        cx = x
+        for ch in text:
+            self.text(cx, y, ch, weight, size, fill, anchor="lm" if anchor_mid else "la")
+            cx += self.tw(ch, weight, size) + tracking
+        return cx - x - tracking
+
+    def tracked_width(self, text, weight, size, tracking=1.2) -> float:
+        return sum(self.tw(ch, weight, size) for ch in text) + tracking * max(0, len(text) - 1)
+
+    def wrap(self, text: str, weight: str, size: float, max_width: float, max_lines: int) -> List[str]:
+        font = self.font(weight, size)
+        return ActionPreviewRenderer.wrap(self.d, text, font, self.s(max_width), max_lines)
+
+    def glyph(self, name: str, cx: float, cy: float, size: float, color: Tuple[int, ...]) -> None:
+        sz = max(4, self.s(size))
+        mask = ActionPreviewRenderer.glyph_mask(name, sz)
+        if len(color) == 4 and color[3] < 255:
+            alpha = color[3]
+            mask = mask.point(lambda v: v * alpha // 255)
+        self.img.paste(Image.new("RGB", (sz, sz), tuple(color[:3])),
+                       (self.s(cx) - sz // 2, self.s(cy) - sz // 2), mask)
+
+    def _soft(self, x0, y0, x1, y1, r, blur, color, alpha, ellipse=False) -> None:
+        """Forme floue (ombre / lumière) calculée en basse résolution sur sa seule zone."""
+        q = 4  # facteur de réduction pour la vitesse
+        pad = blur * 2.2
+        bx0, by0 = x0 - pad, y0 - pad
+        w_px = max(1, int((x1 - x0 + 2 * pad) * self.ss / q))
+        h_px = max(1, int((y1 - y0 + 2 * pad) * self.ss / q))
+        mask = Image.new("L", (w_px, h_px), 0)
+        md = ImageDraw.Draw(mask)
+        k = self.ss / q
+        box = (pad * k, pad * k, (x1 - x0 + pad) * k, (y1 - y0 + pad) * k)
+        if ellipse:
+            md.ellipse(box, fill=alpha)
+        else:
+            md.rounded_rectangle(box, radius=max(0.0, r * k), fill=alpha)
+        mask = mask.filter(ImageFilter.GaussianBlur(max(0.5, blur * k / 2)))
+        full = (self.s(x1 - x0 + 2 * pad), self.s(y1 - y0 + 2 * pad))
+        mask = mask.resize(full, Image.BILINEAR)
+        self.img.paste(Image.new("RGB", full, tuple(color[:3])), (self.s(bx0), self.s(by0)), mask)
+
+    def shadow(self, x0, y0, x1, y1, r, blur=24, alpha=120, dy=12) -> None:
+        self._soft(x0, y0 + dy, x1, y1 + dy, r, blur, (0, 0, 0), alpha)
+
+    def glow(self, cx, cy, rx, ry, color, alpha) -> None:
+        self._soft(cx - rx, cy - ry, cx + rx, cy + ry, 0, max(rx, ry) * 0.45, color, alpha, ellipse=True)
+
+    def gradient_rrect(self, x0, y0, x1, y1, r, top: RGB, bottom: RGB) -> None:
+        w_px, h_px = max(1, self.s(x1 - x0)), max(1, self.s(y1 - y0))
+        lut = [_mix(top, bottom, i / 255) for i in range(256)]
+        col = Image.new("RGB", (1, 256))
+        col.putdata(lut)
+        tile = col.resize((w_px, h_px), Image.BILINEAR)
+        mask = Image.new("L", (w_px, h_px), 0)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, w_px - 1, h_px - 1),
+                                               radius=self.s(min(r, (x1 - x0) / 2, (y1 - y0) / 2)), fill=255)
+        self.img.paste(tile, (self.s(x0), self.s(y0)), mask)
+
+    def encode(self) -> bytes:
+        out = self.img.resize((self.w, self.h), Image.LANCZOS)
+        buf = io.BytesIO()
+        out.save(buf, format="PNG", compress_level=6)
+        return buf.getvalue()
+
+
 class ActionPreviewRenderer:
-    """Rendu PIL des aperçus d'action. Toutes les méthodes sont synchrones
+    """Rendu PIL des réponses visuelles. Toutes les méthodes sont synchrones
     et sans effet de bord (à appeler dans un thread)."""
 
     _font_cache: Dict[Tuple[str, int], object] = {}
@@ -3540,7 +3741,7 @@ class ActionPreviewRenderer:
                     cls._font_warning_done = True
                     log.warning(
                         "Aucune police TrueType trouvée pour les aperçus : police par défaut utilisée. "
-                        "Dépose Inter-Bold.ttf / Inter-Regular.ttf dans %s pour un meilleur rendu.",
+                        "Dépose les fichiers Inter-*.ttf dans %s pour un meilleur rendu.",
                         _PREVIEW_FONT_DIR,
                     )
                 try:
@@ -3550,24 +3751,19 @@ class ActionPreviewRenderer:
             cls._font_cache[key] = font
             return font
 
-    # ── Couleurs ──
+    # ── Couleurs (compatibilité) ──
     @staticmethod
-    def rgb(color: int) -> Tuple[int, int, int]:
-        return (color >> 16) & 0xFF, (color >> 8) & 0xFF, color & 0xFF
+    def rgb(color: int) -> RGB:
+        return _rgb(color)
 
     @staticmethod
-    def mix(a: Tuple[int, int, int], b: Tuple[int, int, int], t: float) -> Tuple[int, int, int]:
-        t = max(0.0, min(1.0, t))
-        return tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))  # type: ignore[return-value]
+    def mix(a: Tuple[int, ...], b: Tuple[int, ...], t: float) -> RGB:
+        return _mix(a, b, t)
 
     @classmethod
-    def readable_accent(cls, color: int) -> Tuple[int, int, int]:
-        """Accent éclairci si trop sombre (lisible sur fond sombre)."""
-        r, g, b = cls.rgb(color)
-        lum = 0.2126 * r + 0.7152 * g + 0.0722 * b
-        if lum < 110:
-            return cls.mix((r, g, b), (255, 255, 255), (110 - lum) / 160)
-        return r, g, b
+    def readable_accent(cls, color: int) -> RGB:
+        """Accent lisible (contraste ≥ 4,5:1) sur les cartes sombres."""
+        return palette_for(color).accent_text
 
     # ── Texte ──
     @staticmethod
@@ -3588,6 +3784,11 @@ class ActionPreviewRenderer:
                 current = word
         if current:
             lines.append(current)
+        # mot isolé trop long pour la ligne : coupé avec une ellipse
+        for i, ln in enumerate(lines):
+            while ln and cls.text_width(draw, ln, font) > max_width and len(ln) > 1:
+                ln = ln[:-2] + "…"
+            lines[i] = ln
         if len(lines) > max_lines:
             lines = lines[:max_lines]
             last = lines[-1]
@@ -3739,236 +3940,696 @@ class ActionPreviewRenderer:
             line([(24, 88), (76, 88)])
             d.polygon([P(30, 16), P(70, 16), P(54, 50), P(70, 84), P(30, 84), P(46, 50)], fill=255)
             d.polygon([P(38, 22), P(62, 22), P(50, 42)], fill=0)
+        elif name == "chat":
+            rrect(10, 14, 90, 70, 18)
+            line([(28, 68), (24, 88), (46, 70)])
+            for cx in (32, 50, 68):
+                circle(cx, 42, 6, fill=True)
+        elif name == "card":
+            rrect(8, 20, 92, 80, 12)
+            circle(28, 42, 9, fill=True)
+            line([(44, 37), (76, 37)])
+            line([(44, 50), (64, 50)])
+            line([(22, 64), (78, 64)], width=max(2, round(w * 0.7)))
+        elif name == "clock":
+            circle(50, 50, 38)
+            line([(50, 28), (50, 52), (66, 62)])
+        elif name == "archive":
+            rrect(10, 18, 90, 38, 6)
+            rrect(17, 38, 83, 84, 6)
+            line([(40, 56), (60, 56)])
+        elif name == "cursor":
+            d.polygon([P(26, 10), P(26, 80), P(43, 64), P(56, 90), P(68, 84), P(55, 59), P(78, 58)], fill=255)
+        elif name == "lock":
+            arc(50, 38, 20, 180, 360)
+            line([(30, 38), (30, 46)])
+            line([(70, 38), (70, 46)])
+            d.rounded_rectangle((*P(18, 44), *P(82, 90)), radius=10 * u, fill=255)
+            d.ellipse((*P(44, 56), *P(56, 68)), fill=0)
+            d.rectangle((*P(47, 64), *P(53, 78)), fill=0)
+        elif name == "refresh":
+            arc(50, 50, 34, 40, 320)
+            end = (50 + 34 * math.cos(math.radians(320)), 50 + 34 * math.sin(math.radians(320)))
+            arrow_head(end, (-math.sin(math.radians(320)), math.cos(math.radians(320))), 18)
+        elif name == "list":
+            for y in (24, 50, 76):
+                circle(18, y, 7, fill=True)
+                line([(34, y), (86, y)])
+        elif name == "sliders":
+            line([(14, 30), (86, 30)])
+            line([(14, 70), (86, 70)])
+            circle(36, 30, 12, fill=True)
+            circle(64, 70, 12, fill=True)
+        elif name == "eye":
+            d.ellipse((*P(8, 26), *P(92, 74)), outline=255, width=w)
+            circle(50, 50, 14, fill=True)
+        elif name == "chart":
+            for x0, y0 in ((12, 56), (42, 34), (72, 14)):
+                d.rounded_rectangle((*P(x0, y0), *P(x0 + 18, 88)), radius=4 * u, fill=255)
+        elif name == "user":
+            circle(50, 32, 18, fill=True)
+            d.pieslice((*P(16, 56), *P(84, 124)), 180, 360, fill=255)
+        elif name == "key":
+            circle(30, 50, 18)
+            line([(48, 50), (90, 50)])
+            line([(78, 50), (78, 66)])
+            line([(64, 50), (64, 62)])
+        elif name == "pencil":
+            d.polygon([P(18, 82), P(24, 62), P(66, 20), P(80, 34), P(38, 76)], fill=255)
+            d.line([P(58, 28), P(72, 42)], fill=0, width=max(2, round(w * 0.5)))
+        elif name == "send":
+            d.polygon([P(10, 46), P(90, 12), P(62, 90), P(48, 56)], fill=255)
+            d.line([P(48, 56), P(90, 12)], fill=0, width=max(2, round(w * 0.45)))
+        elif name == "x":
+            line([(26, 26), (74, 74)])
+            line([(74, 26), (26, 74)])
+        elif name == "plus":
+            line([(50, 22), (50, 78)])
+            line([(22, 50), (78, 50)])
+        elif name == "chevron_down":
+            line([(26, 38), (50, 62), (74, 38)])
         else:  # "check" et repli
             line([(20, 52), (42, 74), (82, 28)])
 
         return m.resize((size, size), Image.LANCZOS)
 
-    # ── Rendu principal ──
+    # ── Image principale : texte à gauche, maquette du résultat à droite ──
     @classmethod
     def render(cls, spec: ActionPreviewSpec) -> bytes:
-        SS = PREVIEW_SUPERSAMPLE
-        W, H = PREVIEW_WIDTH * SS, PREVIEW_HEIGHT * SS
+        W, H = PREVIEW_WIDTH, PREVIEW_HEIGHT
+        P = palette_for(spec.color)
+        c = _Canvas(W, H, P.bg)
 
-        def s(v: float) -> int:
-            return int(round(v * SS))
+        # Une seule lumière d'ambiance, derrière la maquette.
+        c.glow(890, 300, 330, 260, P.accent, 64)
+        c.glow(120, 0, 360, 200, (255, 255, 255), 9)
 
-        accent = cls.rgb(spec.color)
-        accent_text = cls.readable_accent(spec.color)
-        bg_top, bg_bottom = (24, 25, 30), (17, 18, 21)
-
-        # Fond : dégradé vertical sombre
-        grad = Image.new("RGB", (1, 256))
-        for y in range(256):
-            grad.putpixel((0, y), cls.mix(bg_top, bg_bottom, y / 255))
-        # Base OPAQUE en RGB : ImageDraw("RGBA") y mélange les couleurs translucides
-        # (sur une base RGBA, PIL remplacerait les pixels au lieu de les mélanger).
-        img = grad.resize((W, H), Image.BILINEAR)
-
-        # Halos lumineux de la couleur de l'action (flous)
-        glow = Image.new("RGBA", (W // 4, H // 4), (0, 0, 0, 0))
-        gd = ImageDraw.Draw(glow)
-        gw, gh = glow.size
-        gd.ellipse((-gw * 0.10, -gh * 0.35, gw * 0.42, gh * 0.75), fill=(*accent, 120))
-        gd.ellipse((gw * 0.70, gh * 0.55, gw * 1.25, gh * 1.45), fill=(*accent, 55))
-        glow = glow.filter(ImageFilter.GaussianBlur(radius=gw * 0.07))
-        glow = glow.resize((W, H), Image.BILINEAR)
-        img.paste(glow, (0, 0), glow)
-
-        # Fine trame de points (texture discrète)
-        dots = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        dd = ImageDraw.Draw(dots)
-        step = s(28)
-        r = max(1, s(1.3))
-        for yy in range(step // 2, H, step):
-            for xx in range(W - s(420) + step // 2, W, step):
-                dd.ellipse((xx - r, yy - r, xx + r, yy + r), fill=(255, 255, 255, 16))
-        img.paste(dots, (0, 0), dots)
-
-        draw = ImageDraw.Draw(img, "RGBA")  # mode RGBA : les couleurs translucides se mélangent
-        margin = s(56)
-
-        # ── Tuile d'icône ──
-        tile = s(196)
-        tx, ty = margin, s(58)
-        # Ombre portée : floutée uniquement sur sa zone (beaucoup plus rapide qu'en plein cadre)
-        pad = s(60)
-        shadow = Image.new("RGBA", (tile + 2 * pad, tile + 2 * pad), (0, 0, 0, 0))
-        ImageDraw.Draw(shadow).rounded_rectangle(
-            (pad, pad + s(14), pad + tile, pad + tile + s(14)), radius=s(50), fill=(0, 0, 0, 150))
-        shadow = shadow.filter(ImageFilter.GaussianBlur(s(18)))
-        img.paste(shadow, (tx - pad, ty - pad), shadow)
-
-        tile_grad = Image.new("RGB", (1, 256))
-        light = cls.mix(accent, (255, 255, 255), 0.22)
-        dark = cls.mix(accent, (0, 0, 0), 0.35)
-        for y in range(256):
-            tile_grad.putpixel((0, y), cls.mix(light, dark, y / 255))
-        tile_img = tile_grad.resize((tile, tile), Image.BILINEAR).convert("RGBA")
-        tile_mask = Image.new("L", (tile, tile), 0)
-        ImageDraw.Draw(tile_mask).rounded_rectangle((0, 0, tile - 1, tile - 1), radius=s(50), fill=255)
-        img.paste(tile_img, (tx, ty), tile_mask)
-        # reflet en haut de la tuile
-        sheen = Image.new("RGBA", (tile, tile), (0, 0, 0, 0))
-        ImageDraw.Draw(sheen).rounded_rectangle((s(6), s(6), tile - s(6), tile // 2), radius=s(44), fill=(255, 255, 255, 28))
-        img.paste(sheen, (tx, ty), sheen)
-        draw.rounded_rectangle((tx, ty, tx + tile, ty + tile), radius=s(50), outline=(255, 255, 255, 60), width=max(1, s(1.5)))
-
-        gsize = s(104)
-        gmask = cls.glyph_mask(spec.glyph, gsize)
-        gx, gy = tx + (tile - gsize) // 2, ty + (tile - gsize) // 2
-        gshadow = Image.new("RGBA", (gsize, gsize), (0, 0, 0, 0))
-        gshadow.putalpha(gmask.point(lambda v: v * 90 // 255))
-        gshadow = gshadow.filter(ImageFilter.GaussianBlur(s(4)))
-        img.paste(gshadow, (gx, gy + s(4)), gshadow)
-        white = Image.new("RGBA", (gsize, gsize), (255, 255, 255, 255))
-        white.putalpha(gmask)
-        img.paste(white, (gx, gy), white)
-
-        # ── Bloc texte ──
-        text_x = tx + tile + s(44)
-        text_w = W - text_x - margin
-        kicker_font = cls.font("semibold", s(22))
-        kx = text_x
-        ky = ty + s(6)
-        pill_w = cls.text_width(draw, spec.kicker, kicker_font) + s(36)
-        draw.rounded_rectangle((kx, ky, kx + pill_w, ky + s(38)), radius=s(19),
-                               fill=(*accent, 46), outline=(*accent_text, 120), width=max(1, s(1.5)))
-        draw.text((kx + s(18), ky + s(19)), spec.kicker, font=kicker_font, fill=(*accent_text, 255), anchor="lm")
-
-        title_font = cls.fit_font(draw, spec.title, "bold", s(62), text_w, s(36))
-        title_y = ky + s(58)
-        draw.text((text_x, title_y), spec.title, font=title_font, fill=(255, 255, 255, 255), anchor="lt")
-        tb = draw.textbbox((text_x, title_y), spec.title, font=title_font, anchor="lt")
-
-        sub_font = cls.font("regular", s(29))
-        sub_lines = cls.wrap(draw, spec.subtitle, sub_font, text_w, 2)
-        sy = tb[3] + s(16)
-        for line in sub_lines:
-            draw.text((text_x, sy), line, font=sub_font, fill=(196, 200, 207, 255), anchor="lt")
-            sy += s(40)
-
-        # ── Zone du bas : étapes OU barre de progression ──
-        zone_top = ty + tile + s(40)
-        zone_h = s(104)
+        # Scène (maquette) dans un panneau légèrement plus clair.
+        sx0, sy0, sx1, sy1 = 608, 40, 1160, 560
+        c.rrect(sx0, sy0, sx1, sy1, 32, fill=(*P.stage, 232))
+        c.rrect(sx0, sy0, sx1, sy1, 32, outline=(255, 255, 255, 16), width=1)
+        box = (sx0 + 40, sy0 + 40, sx1 - 40, sy1 - 40)
         if spec.progress is not None:
-            cls._draw_progress(img, draw, spec, accent, accent_text, margin, zone_top, W - 2 * margin, zone_h, s)
-        elif spec.steps:
-            cls._draw_steps(img, draw, spec, accent, accent_text, margin, zone_top, W - 2 * margin, zone_h, s)
+            _scene_gauge(c, P, spec, *box)
+        else:
+            _SCENES.get(spec.scene or spec.key, _scene_generic)(c, P, spec, *box)
 
-        # ── Pastilles + signature ──
-        chip_y = zone_top + zone_h + s(26)
-        chip_font = cls.font("semibold", s(21))
-        cx = margin
-        for chip in spec.chips[:3]:
-            cw = cls.text_width(draw, chip, chip_font) + s(56)
-            if cx + cw > W - margin - s(380):
-                break
-            draw.rounded_rectangle((cx, chip_y, cx + cw, chip_y + s(42)), radius=s(21),
-                                   fill=(255, 255, 255, 14), outline=(255, 255, 255, 40), width=max(1, s(1.2)))
-            draw.ellipse((cx + s(16), chip_y + s(15), cx + s(28), chip_y + s(27)), fill=(*accent_text, 255))
-            draw.text((cx + s(38), chip_y + s(21)), chip, font=chip_font, fill=(226, 229, 234, 255), anchor="lm")
-            cx += cw + s(12)
-        brand_font = cls.font("regular", s(19))
-        draw.text((W - margin, chip_y + s(21)), PREVIEW_BRAND, font=brand_font,
-                  fill=(128, 132, 142, 255), anchor="rm")
+        # Colonne de texte (grille de 8 px), centrée verticalement.
+        # Discord affiche l'image à ~450 px de large : les tailles sont
+        # choisies pour rester lisibles une fois réduites (~÷2,5).
+        x, col_w = 64, 496
+        tile = 72
+        title_size = 56
+        lines = c.wrap(spec.title, "bold", title_size, col_w, 2)
+        while title_size > 40 and len(lines) > 1 and c.tw(spec.title, "bold", title_size) > col_w * 1.5:
+            title_size -= 4
+            lines = c.wrap(spec.title, "bold", title_size, col_w, 2)
+        sub_lines = c.wrap(spec.subtitle, "regular", 27, col_w, 3)
+        chips = [ch if len(ch) <= 30 else ch[:29] + "…" for ch in spec.chips[:3]]
+        block_h = tile + 40 + len(lines) * title_size * 1.12 + 16 + len(sub_lines) * 38 + (40 + 44 if chips else 0)
+        y = max(40.0, 40 + (480 - block_h) / 2)
 
-        # Bordure intérieure + coins arrondis (transparence hors carte)
-        draw.rounded_rectangle((s(1), s(1), W - s(2), H - s(2)), radius=s(34),
-                               outline=(255, 255, 255, 26), width=max(1, s(1.5)))
-        corner = Image.new("L", (W, H), 0)
-        ImageDraw.Draw(corner).rounded_rectangle((0, 0, W - 1, H - 1), radius=s(34), fill=255)
-        img = img.convert("RGBA")
-        img.putalpha(corner)
+        c.shadow(x, y, x + tile, y + tile, 20, blur=18, alpha=110, dy=8)
+        c.gradient_rrect(x, y, x + tile, y + tile, 20, _mix(P.accent, (255, 255, 255), 0.18), _mix(P.accent, (0, 0, 0), 0.18))
+        c.rrect(x, y, x + tile, y + tile, 20, outline=(255, 255, 255, 40), width=1)
+        c.glyph(spec.glyph, x + tile / 2, y + tile / 2, 38, P.on_accent)
+        c.tracked(x + tile + 20, y + tile / 2, spec.kicker.upper(), "semibold", 17, P.accent_text, tracking=1.8)
+        y += tile + 40
+        for ln in lines:
+            c.text(x, y, ln, "bold", title_size, P.text, anchor="lt")
+            y += title_size * 1.12
+        y += 16
+        for ln in sub_lines:
+            c.text(x, y, ln, "regular", 27, P.text2, anchor="lt")
+            y += 38
 
-        out = img.resize((PREVIEW_WIDTH, PREVIEW_HEIGHT), Image.LANCZOS)
-        buf = io.BytesIO()
-        out.save(buf, format="PNG", compress_level=6)
-        return buf.getvalue()
+        # Pastilles d'information.
+        if chips:
+            cx, cy = x, y + 40
+            for label in chips:
+                cw = c.tw(label, "semibold", 19) + 50
+                if cx + cw > x + col_w + 8:
+                    break
+                c.rrect(cx, cy, cx + cw, cy + 44, 22, fill=P.surface)
+                c.rrect(cx, cy, cx + cw, cy + 44, 22, outline=(255, 255, 255, 14), width=1)
+                c.ellipse(cx + 21, cy + 22, 5, fill=P.accent_text)
+                c.text(cx + 34, cy + 22, label, "semibold", 19, P.text2, anchor="lm")
+                cx += cw + 10
+        c.text(x, 552, PREVIEW_BRAND, "regular", 15, P.text3, anchor="ls")
+        return c.encode()
 
+    # ── Carte d'étape (galerie façon « images dans la réponse ») ──
     @classmethod
-    def _draw_steps(cls, img, draw, spec, accent, accent_text, x0, y0, width, height, s) -> None:
-        steps = spec.steps[:3]
-        n = len(steps)
-        gap = s(46)
-        card_w = (width - gap * (n - 1)) / n
-        num_font = cls.font("bold", s(24))
-        step_font = cls.font("semibold", s(23))
-        for i, label in enumerate(steps):
-            cx0 = x0 + i * (card_w + gap)
-            cx1 = cx0 + card_w
-            fill_alpha = 30 if i == 0 else 16
-            draw.rounded_rectangle((cx0, y0, cx1, y0 + height), radius=s(24),
-                                   fill=(*accent, fill_alpha) if i == 0 else (255, 255, 255, fill_alpha),
-                                   outline=(*accent_text, 110) if i == 0 else (255, 255, 255, 34),
-                                   width=max(1, s(1.5)))
-            # pastille numérotée
-            bx, by, br = cx0 + s(46), y0 + height / 2, s(24)
-            draw.ellipse((bx - br, by - br, bx + br, by + br), fill=(*accent, 255))
-            draw.text((bx, by), str(i + 1), font=num_font, fill=(255, 255, 255, 255), anchor="mm")
-            tx = bx + br + s(18)
-            lines = cls.wrap(draw, label, step_font, cx1 - tx - s(16), 2)
-            lh = s(30)
-            ty = by - (len(lines) * lh) / 2 + lh / 2
-            for line in lines:
-                draw.text((tx, ty), line, font=step_font, fill=(240, 241, 243, 255), anchor="lm")
-                ty += lh
-            # chevron entre les cartes
-            if i < n - 1:
-                ax = cx1 + gap / 2
-                ay = y0 + height / 2
-                c = s(9)
-                draw.line([(ax - c * 0.6, ay - c), (ax + c * 0.6, ay), (ax - c * 0.6, ay + c)],
-                          fill=(*accent_text, 220), width=max(2, s(3.5)), joint="curve")
+    def render_step(cls, spec: ActionPreviewSpec, index: int) -> bytes:
+        N = STEP_CARD_SIZE
+        P = palette_for(spec.color)
+        c = _Canvas(N, N, P.bg)
+        total = max(1, len(spec.steps))
+        label = spec.steps[index] if index < len(spec.steps) else ""
+        glyph = spec.step_glyphs[index] if index < len(spec.step_glyphs) else spec.glyph
 
-    @classmethod
-    def _draw_progress(cls, img, draw, spec, accent, accent_text, x0, y0, width, height, s) -> None:
-        frac = max(0.0, min(1.0, float(spec.progress or 0.0)))
-        draw.rounded_rectangle((x0, y0, x0 + width, y0 + height), radius=s(24),
-                               fill=(255, 255, 255, 14), outline=(255, 255, 255, 34), width=max(1, s(1.5)))
-        label_font = cls.font("semibold", s(24))
-        right_font = cls.font("bold", s(24))
-        pad = s(28)
-        draw.text((x0 + pad, y0 + s(32)), spec.progress_label, font=label_font,
-                  fill=(240, 241, 243, 255), anchor="lm")
-        if spec.progress_right:
-            draw.text((x0 + width - pad, y0 + s(32)), spec.progress_right, font=right_font,
-                      fill=(*accent_text, 255), anchor="rm")
-        bar_y0, bar_y1 = y0 + s(58), y0 + s(80)
-        bx0, bx1 = x0 + pad, x0 + width - pad
-        draw.rounded_rectangle((bx0, bar_y0, bx1, bar_y1), radius=s(11), fill=(255, 255, 255, 28))
-        fill_x = bx0 + (bx1 - bx0) * frac
-        if fill_x - bx0 > s(22):
-            bar = Image.new("RGB", (256, 1))
-            light = cls.mix(accent, (255, 255, 255), 0.25)
-            for x in range(256):
-                bar.putpixel((x, 0), cls.mix(accent, light, x / 255))
-            bw, bh = int(fill_x - bx0), int(bar_y1 - bar_y0)
-            bar_img = bar.resize((bw, bh), Image.BILINEAR).convert("RGBA")
-            mask = Image.new("L", (bw, bh), 0)
-            ImageDraw.Draw(mask).rounded_rectangle((0, 0, bw - 1, bh - 1), radius=s(11), fill=255)
-            img.paste(bar_img, (int(bx0), int(bar_y0)), mask)
+        c.glow(N / 2, N * 0.42, 250, 210, P.accent, 70)
+        # anneaux concentriques très discrets autour de la tuile
+        for i, r in enumerate((150, 205, 260)):
+            c.ellipse(N / 2, N * 0.40, r, outline=(*P.accent, 26 - i * 7), width=1.5)
+
+        # en-tête (décor, hors zone de sécurité : peut être recadré)
+        head = f"ÉTAPE {index + 1} SUR {total}"
+        c.tracked(N / 2 - c.tracked_width(head, "semibold", 18, 2.0) / 2, 76, head, "semibold", 18, P.accent_text, tracking=2.0)
+
+        # tuile + numéro (dans la zone de sécurité)
+        t = 176
+        tx0, ty0 = N / 2 - t / 2, N * 0.40 - t / 2
+        c.shadow(tx0, ty0, tx0 + t, ty0 + t, 48, blur=30, alpha=130, dy=16)
+        c.gradient_rrect(tx0, ty0, tx0 + t, ty0 + t, 48, _mix(P.accent, (255, 255, 255), 0.18), _mix(P.accent, (0, 0, 0), 0.20))
+        c.rrect(tx0, ty0, tx0 + t, ty0 + t, 48, outline=(255, 255, 255, 46), width=1.5)
+        c.glyph(glyph, N / 2, N * 0.40, 92, P.on_accent)
+        bx, by = tx0 + t - 6, ty0 + 6
+        c.ellipse(bx, by, 32, fill=P.bg)
+        c.ellipse(bx, by, 26, fill=P.text)
+        c.text(bx, by + 1, str(index + 1), "bold", 28, P.bg, anchor="mm")
+
+        # légende (2 lignes max, centrée, dans la zone de sécurité)
+        lines = c.wrap(label, "bold", 44, N * (STEP_SAFE_ZONE[2] - STEP_SAFE_ZONE[0]), 2)
+        y = N * 0.40 + t / 2 + 36
+        for ln in lines:
+            c.text(N / 2, y, ln, "bold", 44, P.text, anchor="mt")
+            y += 54
+
+        # indicateur de progression (décor)
+        dots_w = (total - 1) * 22 + 34
+        dx = N / 2 - dots_w / 2
+        for i in range(total):
+            if i == index:
+                c.rrect(dx, 648, dx + 34, 660, 6, fill=P.accent_text)
+                dx += 34 + 12
+            else:
+                c.ellipse(dx + 6, 654, 6, fill=P.surface3)
+                dx += 22
+        return c.encode()
+
+
+# ═════════════════════════════════════════════════════════════════════════
+#  Maquettes (« à quoi ressemblera le résultat »)
+# ═════════════════════════════════════════════════════════════════════════
+
+def _pill(c: _Canvas, P: PreviewPalette, x, y, text, color: RGB, *, glyph: Optional[str] = None,
+          size: float = 18, h: float = 38, right: bool = False, solid: bool = False) -> float:
+    """Pastille d'état. x = bord gauche (ou droit si right=True). Renvoie la largeur."""
+    fg = ensure_contrast(color, P.surface2, 4.5) if not solid else P.on_accent
+    lead = h * 0.5 + size * 0.95 if glyph else h * 0.42 + 10
+    w = c.tw(text, "semibold", size) + lead + 16
+    if right:
+        x -= w
+    fill = color if solid else _mix(P.surface2, color, 0.20)
+    c.rrect(x, y, x + w, y + h, h / 2, fill=fill)
+    if glyph:
+        c.glyph(glyph, x + h * 0.5 + 1, y + h / 2, size * 0.95, fg)
+    else:
+        c.ellipse(x + h * 0.42, y + h / 2, 4, fill=fg)
+    c.text(x + lead, y + h / 2, text, "semibold", size, fg, anchor="lm")
+    return w
+
+
+def _avatar(c: _Canvas, P: PreviewPalette, cx, cy, r, color: RGB, *, square: bool = False) -> None:
+    light, dark = _mix(color, (255, 255, 255), 0.22), _mix(color, (0, 0, 0), 0.22)
+    rad = r * (0.42 if square else 1.0)
+    c.gradient_rrect(cx - r, cy - r, cx + r, cy + r, rad, light, dark)
+    on = _NEAR_WHITE if contrast_ratio(_NEAR_WHITE, color) >= 2.5 else _NEAR_BLACK
+    c.glyph("user", cx, cy + r * 0.08, r * 1.15, on)
+
+
+def _skeleton(c: _Canvas, P: PreviewPalette, x, y, w, h=10) -> None:
+    c.rrect(x, y, x + w, y + h, h / 2, fill=P.surface3)
+
+
+def _card(c: _Canvas, P: PreviewPalette, x0, y0, x1, y1, r=20, shadow=True) -> None:
+    if shadow:
+        c.shadow(x0, y0, x1, y1, r, blur=26, alpha=120, dy=12)
+    c.rrect(x0, y0, x1, y1, r, fill=P.surface)
+    c.rrect(x0, y0, x1, y1, r, outline=(255, 255, 255, 14), width=1)
+
+
+FICHE_H = 196
+
+
+def _fiche(c: _Canvas, P: PreviewPalette, x0, y0, x1, *, accent: RGB, status: str, status_color: RGB,
+           timer: str, timer_color: RGB, timer_glyph: str = "clock", note: Optional[Tuple[str, RGB, Optional[str]]] = None,
+           title: str = "Ta fiche", strike: bool = False) -> float:
+    """Mini fiche de connexion (comme dans le salon) : avatar, état, chrono."""
+    y1 = y0 + FICHE_H
+    _card(c, P, x0, y0, x1, y1)
+    c.rrect(x0 + 14, y0 + 18, x0 + 18, y1 - 18, 2, fill=accent)            # barre d'accent du cadre
+    _avatar(c, P, x0 + 62, y0 + 54, 26, accent)
+    c.text(x0 + 102, y0 + 32, title, "bold", 22, P.text, anchor="lt")
+    _skeleton(c, P, x0 + 102, y0 + 64, 112)
+    _pill(c, P, x1 - 20, y0 + 36, status, status_color, right=True)
+    c.line([(x0 + 34, y0 + 102), (x1 - 22, y0 + 102)], fill=(255, 255, 255, 16), width=1)
+    c.tracked(x0 + 34, y0 + 124, "TEMPS DE SESSION", "semibold", 12, P.text3, tracking=1.4)
+    c.glyph(timer_glyph, x0 + 48, y0 + 162, 26, timer_color)
+    c.text(x0 + 72, y0 + 162, timer, "bold", 36, timer_color, anchor="lm")
+    if strike:
+        tw = c.tw(timer, "bold", 36)
+        c.line([(x0 + 70, y0 + 163), (x0 + 74 + tw, y0 + 163)], fill=(*timer_color, 220), width=3)
+    if note:
+        _pill(c, P, x1 - 20, y0 + 146, note[0], note[1], glyph=note[2], right=True, size=14, h=30)
+    return y1
+
+
+def _chat_input(c: _Canvas, P: PreviewPalette, x0, y0, x1, command: str) -> float:
+    h = 56
+    c.rrect(x0, y0, x1, y0 + h, 16, fill=P.surface2)
+    c.ellipse(x0 + 30, y0 + h / 2, 13, fill=P.surface3)
+    c.glyph("plus", x0 + 30, y0 + h / 2, 14, P.text2)
+    c.text(x0 + 56, y0 + h / 2, command, "semibold", 22, P.text, anchor="lm")
+    cw = c.tw(command, "semibold", 22)
+    c.rrect(x0 + 60 + cw, y0 + 16, x0 + 63 + cw, y0 + h - 16, 1.5, fill=P.accent_text)   # curseur
+    c.ellipse(x1 - 30, y0 + h / 2, 16, fill=P.accent)
+    c.glyph("send", x1 - 30, y0 + h / 2, 16, P.on_accent)
+    return y0 + h
+
+
+def _connector(c: _Canvas, P: PreviewPalette, cx, y0) -> float:
+    c.glyph("chevron_down", cx, y0 + 14, 22, P.text3)
+    return y0 + 28
+
+
+def _pills_row(c: _Canvas, P: PreviewPalette, x0, y0, x1, items) -> float:
+    widths = [c.tw(t, "semibold", 17) + ((19 + 17 * 0.95) if g else (38 * 0.42 + 10)) + 16 for t, _col, g in items]
+    total = sum(widths) + 8 * (len(items) - 1)
+    x = x0 + max(0.0, (x1 - x0 - total) / 2)
+    for (t, col, g), w in zip(items, widths):
+        if x + w > x1:
+            break
+        _pill(c, P, x, y0, t, col, glyph=g, size=17, h=38)
+        x += w + 8
+    return y0 + 38
+
+
+def _progress(c: _Canvas, P: PreviewPalette, x0, y0, x1, label: str, right: str, frac: float, color: RGB) -> float:
+    c.text(x0, y0, label, "semibold", 15, P.text2, anchor="lt")
+    c.text(x1, y0, right, "semibold", 15, ensure_contrast(color, P.stage), anchor="rt")
+    c.rrect(x0, y0 + 30, x1, y0 + 40, 5, fill=P.surface2)
+    frac = max(0.0, min(1.0, frac))
+    if frac > 0:
+        c.rrect(x0, y0 + 30, x0 + max(10, (x1 - x0) * frac), y0 + 40, 5, fill=color)
+    return y0 + 40
+
+
+def _stack(c, P, x0, y0, x1, y1, parts, gap=16) -> None:
+    """Empile des éléments (hauteur, fonction(y)) centrés verticalement."""
+    total = sum(h for h, _f in parts) + gap * (len(parts) - 1)
+    y = y0 + max(0.0, (y1 - y0 - total) / 2)
+    for h, fn in parts:
+        fn(y)
+        y += h + gap
+
+
+def _scene_connect(c, P, spec, x0, y0, x1, y1):
+    _stack(c, P, x0, y0, x1, y1, [
+        (56, lambda y: _chat_input(c, P, x0, y, x1, "?tc")),
+        (28, lambda y: _connector(c, P, (x0 + x1) / 2, y)),
+        (FICHE_H, lambda y: _fiche(c, P, x0, y, x1, accent=P.accent, status="En ligne", status_color=GREEN,
+                                   timer="00:00:12", timer_color=P.text, timer_glyph="play")),
+        (38, lambda y: _pills_row(c, P, x0, y, x1, [("Chrono lancé", GREEN, "clock")])),
+    ], gap=12)
+
+
+def _scene_disconnect(c, P, spec, x0, y0, x1, y1):
+    _stack(c, P, x0, y0, x1, y1, [
+        (56, lambda y: _chat_input(c, P, x0, y, x1, "?td")),
+        (28, lambda y: _connector(c, P, (x0 + x1) / 2, y)),
+        (FICHE_H, lambda y: _fiche(c, P, x0, y, x1, accent=P.accent, status="Terminée", status_color=RED,
+                                   timer="1 h 42 min", timer_color=P.text2, timer_glyph="lock")),
+        (38, lambda y: _pills_row(c, P, x0, y, x1, [("Archivée dans l'historique", P.accent, "archive")])),
+    ], gap=12)
+
+
+def _scene_pause(c, P, spec, x0, y0, x1, y1):
+    _stack(c, P, x0, y0, x1, y1, [
+        (FICHE_H, lambda y: _fiche(c, P, x0, y, x1, accent=P.accent, status="En pause", status_color=YELLOW,
+                                   timer="00:47:12", timer_color=P.text3, timer_glyph="pause",
+                                   note=("Gelé", YELLOW, None))),
+        (40, lambda y: _progress(c, P, x0 + 8, y, x1 - 8, "Pause en cours", f"12 / {max(1, MAX_PAUSE_DURATION_SECONDS // 60)} min", 0.4, YELLOW)),
+        (38, lambda y: _pills_row(c, P, x0, y, x1, [("Chrono gelé", YELLOW, "pause"), ("Reprise auto", P.text2, "clock")])),
+    ], gap=24)
+
+
+def _scene_resume(c, P, spec, x0, y0, x1, y1):
+    _stack(c, P, x0, y0, x1, y1, [
+        (FICHE_H, lambda y: _fiche(c, P, x0, y, x1, accent=P.accent, status="En ligne", status_color=GREEN,
+                                   timer="00:47:13", timer_color=P.text, timer_glyph="play",
+                                   note=("Repris", GREEN, None))),
+        (40, lambda y: _progress(c, P, x0 + 8, y, x1 - 8, "Temps de pause retiré", "12 min", 1.0, GREEN)),
+        (38, lambda y: _pills_row(c, P, x0, y, x1, [("Pause terminée", GREEN, "check")])),
+    ], gap=24)
+
+
+def _button_rows(c, P, x0, y0, x1, rows, highlight: str = "") -> float:
+    h, gap = 44, 10
+    for r, glyphs in enumerate(rows):
+        n = len(glyphs)
+        bw = (x1 - x0 - gap * 3) / 4
+        x = x0 + (x1 - x0 - (bw * n + gap * (n - 1))) / 2
+        y = y0 + r * (h + gap)
+        for g in glyphs:
+            on = g == highlight
+            c.rrect(x, y, x + bw, y + h, 12, fill=P.accent if on else P.surface3)
+            c.glyph(g, x + bw / 2, y + h / 2, 20, P.on_accent if on else P.text2)
+            x += bw + gap
+    return y0 + len(rows) * (h + gap) - gap
+
+
+def _scene_menu(c, P, spec, x0, y0, x1, y1):
+    rows = (("flag", "pause", "palette", "x"), ("users", "history", "link", "bell"), ("gamepad", "book", "shield"))
+    _stack(c, P, x0, y0, x1, y1, [
+        (FICHE_H, lambda y: _fiche(c, P, x0, y, x1, accent=P.accent, status="En ligne", status_color=GREEN,
+                                   timer="01:05:40", timer_color=P.text, timer_glyph="play")),
+        (152, lambda y: _button_rows(c, P, x0 + 8, y, x1 - 8, rows, highlight="pause")),
+    ], gap=20)
+
+
+def _toggle(c, P, x1, cy, on: bool) -> None:
+    w, h = 44, 24
+    c.rrect(x1 - w, cy - h / 2, x1, cy + h / 2, h / 2, fill=GREEN if on else P.surface3)
+    kx = x1 - h / 2 if on else x1 - w + h / 2
+    c.ellipse(kx, cy, h / 2 - 3, fill=_NEAR_WHITE)
+
+
+def _scene_customize(c, P, spec, x0, y0, x1, y1):
+    swatches = [_rgb(v) for v in (0x9B59B6, 0x5865F2, 0x3498DB, 0x1ABC9C, 0x2ECC71, 0xF1C40F, 0xE67E22, 0xE74C3C)]
+
+    def sw(y):
+        n = len(swatches)
+        step = (x1 - x0 - 16) / n
+        for i, col in enumerate(swatches):
+            cx = x0 + 8 + step * (i + 0.5)
+            if i == 0:
+                c.ellipse(cx, y + 22, 21, outline=_NEAR_WHITE, width=2.5)
+            c.ellipse(cx, y + 22, 15, fill=col)
+
+    def toggles(y):
+        for i, (label, on) in enumerate((("Afficher les badges", True), ("Mode compact", False))):
+            yy = y + i * 44
+            c.rrect(x0, yy, x1, yy + 36, 12, fill=P.surface)
+            c.text(x0 + 16, yy + 18, label, "medium", 16, P.text2, anchor="lm")
+            _toggle(c, P, x1 - 14, yy + 18, on)
+
+    _stack(c, P, x0, y0, x1, y1, [
+        (FICHE_H, lambda y: _fiche(c, P, x0, y, x1, accent=swatches[0], status="En ligne", status_color=GREEN,
+                                   timer="00:32:08", timer_color=P.text, timer_glyph="play")),
+        (44, sw),
+        (80, toggles),
+    ], gap=18)
+
+
+def _list_header(c, P, x0, y, x1, title: str, count: str, dot: Optional[RGB] = None) -> None:
+    c.text(x0 + 4, y + 16, title, "bold", 20, P.text, anchor="lm")
+    if dot:
+        c.ellipse(x0 + 12 + c.tw(title, "bold", 20), y + 17, 5, fill=dot)
+    if count:
+        _pill(c, P, x1 - 4, y, count, P.accent, right=True, size=14, h=30)
+
+
+def _list_rows(c, P, x0, y0, x1, rows, *, square=False) -> None:
+    for i, (color, name_w, right, right_col, badge) in enumerate(rows):
+        y = y0 + i * 66
+        c.rrect(x0, y, x1, y + 56, 16, fill=P.surface)
+        _avatar(c, P, x0 + 32, y + 28, 18, color, square=square)
+        _skeleton(c, P, x0 + 62, y + 18, name_w, 10)
+        _skeleton(c, P, x0 + 62, y + 34, name_w * 0.55, 8)
+        if badge:
+            _pill(c, P, x1 - 12, y + 12, badge[0], badge[1], glyph=badge[2], right=True, size=14, h=32)
+        else:
+            c.text(x1 - 16, y + 28, right, "bold", 18, right_col, anchor="rm")
+
+
+def _scene_connected_list(c, P, spec, x0, y0, x1, y1):
+    rows = [
+        (_rgb(0x5865F2), 120, "2 h 14", P.text, None),
+        (_rgb(0x2ECC71), 96, "1 h 05", P.text, None),
+        (_rgb(0xE67E22), 134, "", P.text, ("En pause", YELLOW, "pause")),
+        (_rgb(0xE91E63), 88, "18 min", P.text, None),
+    ]
+    _stack(c, P, x0, y0, x1, y1, [
+        (32, lambda y: _list_header(c, P, x0, y, x1, "Sessions en cours", "4 actives")),
+        (4 * 66 - 10, lambda y: _list_rows(c, P, x0, y, x1, rows)),
+    ], gap=16)
+
+
+def _scene_history(c, P, spec, x0, y0, x1, y1):
+    data = (("Hier", 0.82, "2 h 30"), ("Lun.", 0.55, "1 h 40"), ("Dim.", 1.0, "3 h 02"), ("Sam.", 0.30, "55 min"))
+
+    def rows(y0_):
+        for i, (day, frac, dur) in enumerate(data):
+            y = y0_ + i * 66
+            c.rrect(x0, y, x1, y + 56, 16, fill=P.surface)
+            c.text(x0 + 18, y + 28, day, "semibold", 16, P.text2, anchor="lm")
+            bx0, bx1 = x0 + 84, x1 - 96
+            c.rrect(bx0, y + 23, bx1, y + 33, 5, fill=P.surface3)
+            c.rrect(bx0, y + 23, bx0 + (bx1 - bx0) * frac, y + 33, 5, fill=P.accent)
+            c.text(x1 - 16, y + 28, dur, "bold", 17, P.text, anchor="rm")
+
+    _stack(c, P, x0, y0, x1, y1, [
+        (32, lambda y: _list_header(c, P, x0, y, x1, "Mes sessions", "Total 8 h 07")),
+        (4 * 66 - 10, rows),
+    ], gap=16)
+
+
+def _link_cards(c, P, x0, y0, x1, linked: bool) -> float:
+    h = 168
+    gap = 76
+    cw = (x1 - x0 - gap) / 2
+    for i, (label, color, square) in enumerate((("Discord", BLURPLE, False), ("Roblox", _rgb(0xE03E3E), True))):
+        cx0 = x0 + i * (cw + gap)
+        _card(c, P, cx0, y0, cx0 + cw, y0 + h)
+        _avatar(c, P, cx0 + cw / 2, y0 + 58, 30, color if (linked or i == 0) else P.surface3, square=square)
+        c.text(cx0 + cw / 2, y0 + 108, label, "bold", 18, P.text if (linked or i == 0) else P.text3, anchor="mt")
+        _skeleton(c, P, cx0 + cw / 2 - 40, y0 + 138, 80, 8)
+    mx, my = (x0 + x1) / 2, y0 + h / 2
+    if linked:
+        c.line([(x0 + cw, my), (x1 - cw, my)], fill=(*P.accent_text, 200), width=3)
+        c.ellipse(mx, my, 24, fill=P.accent)
+        c.glyph("link", mx, my, 26, P.on_accent)
+    else:
+        c.line([(x0 + cw, my), (mx - 16, my)], fill=(*P.text3, 160), width=3)
+        c.line([(mx + 16, my), (x1 - cw, my)], fill=(*P.text3, 160), width=3)
+        c.ellipse(mx, my, 24, fill=P.surface2)
+        c.glyph("unlink", mx, my, 28, P.accent_text)
+    return y0 + h
+
+
+def _scene_roblox(c, P, spec, x0, y0, x1, y1):
+    def code(y):
+        c.rrect(x0 + 40, y, x1 - 40, y + 52, 14, fill=P.surface2)
+        c.text(x0 + 60, y + 26, "Code", "medium", 16, P.text3, anchor="lm")
+        c.text(x1 - 60, y + 26, "VLM-7K2Q", "bold", 22, P.text, anchor="rm")
+        c.glyph("key", x0 + 118, y + 26, 20, P.accent_text)
+
+    _stack(c, P, x0, y0, x1, y1, [
+        (168, lambda y: _link_cards(c, P, x0, y, x1, True)),
+        (52, code),
+        (38, lambda y: _pills_row(c, P, x0, y, x1, [("Compte vérifié", GREEN, "shield_check")])),
+    ], gap=20)
+
+
+def _scene_roblox_unlink(c, P, spec, x0, y0, x1, y1):
+    _stack(c, P, x0, y0, x1, y1, [
+        (168, lambda y: _link_cards(c, P, x0, y, x1, False)),
+        (38, lambda y: _pills_row(c, P, x0, y, x1, [("Retiré de la fiche", P.accent, "unlink"),
+                                                       ("Réversible", P.text2, "refresh")])),
+    ], gap=28)
+
+
+def _scene_reminders(c, P, spec, x0, y0, x1, y1):
+    opts = ("15 min", "30 min", "1 h", "2 h")
+
+    def seg(y):
+        c.rrect(x0, y, x1, y + 48, 16, fill=P.surface)
+        w = (x1 - x0 - 8) / len(opts)
+        for i, o in enumerate(opts):
+            sx = x0 + 4 + i * w
+            if i == 2:
+                c.rrect(sx, y + 4, sx + w, y + 44, 12, fill=P.accent)
+            c.text(sx + w / 2, y + 24, o, "semibold", 16, P.on_accent if i == 2 else P.text2, anchor="mm")
+
+    def dm(y):
+        _card(c, P, x0, y, x1, y + 132)
+        _avatar(c, P, x0 + 44, y + 44, 22, BLURPLE)
+        c.text(x0 + 78, y + 30, "Valmoria", "bold", 18, P.text, anchor="lm")
+        _pill(c, P, x0 + 86 + c.tw("Valmoria", "bold", 18), y + 16, "Message privé", P.accent, size=12, h=26)
+        for i, ln in enumerate(c.wrap("Rappel : ta session est ouverte depuis 2 h. Pense à te déconnecter avec ?td.",
+                                      "regular", 16, x1 - x0 - 100, 3)):
+            c.text(x0 + 78, y + 58 + i * 24, ln, "regular", 16, P.text2, anchor="lt")
+        c.ellipse(x1 - 26, y + 26, 13, fill=P.accent)
+        c.glyph("bell", x1 - 26, y + 26, 14, P.on_accent)
+
+    _stack(c, P, x0, y0, x1, y1, [(48, seg), (132, dm),
+                                  (38, lambda y: _pills_row(c, P, x0, y, x1, [("Toutes les heures", P.accent, "clock")]))], gap=22)
+
+
+def _scene_report(c, P, spec, x0, y0, x1, y1):
+    def form(y):
+        h = 276
+        _card(c, P, x0, y, x1, y + h)
+        c.text(x0 + 24, y + 34, "Signaler un problème", "bold", 20, P.text, anchor="lm")
+        c.glyph("x", x1 - 30, y + 34, 16, P.text3)
+        c.tracked(x0 + 24, y + 74, "DÉCRIS LE PROBLÈME", "semibold", 12, P.text3, tracking=1.4)
+        c.rrect(x0 + 24, y + 90, x1 - 24, y + 190, 12, fill=P.bg)
+        c.rrect(x0 + 24, y + 90, x1 - 24, y + 190, 12, outline=(*P.accent_text, 170), width=1.5)
+        for i, w in enumerate((0.86, 0.72, 0.40)):
+            _skeleton(c, P, x0 + 40, y + 108 + i * 22, (x1 - x0 - 80) * w, 9)
+        c.rrect(x0 + 40 + (x1 - x0 - 80) * 0.40 + 6, y + 150, x0 + 43 + (x1 - x0 - 80) * 0.40 + 6, y + 168, 1.5, fill=P.accent_text)
+        c.glyph("lock", x0 + 34, y + 234, 16, P.text3)
+        c.text(x0 + 48, y + 234, "Envoyé en privé", "medium", 15, P.text3, anchor="lm")
+        bw = c.tw("Envoyer", "semibold", 17) + 64
+        c.rrect(x1 - 24 - bw, y + 212, x1 - 24, y + 256, 12, fill=P.accent)
+        c.glyph("send", x1 - 24 - bw + 26, y + 234, 16, P.on_accent)
+        c.text(x1 - 24 - bw + 44, y + 234, "Envoyer", "semibold", 17, P.on_accent, anchor="lm")
+
+    _stack(c, P, x0, y0, x1, y1, [(276, form)])
+
+
+def _scene_players(c, P, spec, x0, y0, x1, y1):
+    playing = ("En jeu", GREEN, "gamepad")
+    rows = [
+        (_rgb(0xE03E3E), 110, "", P.text, playing),
+        (_rgb(0x00B0F4), 90, "", P.text, playing),
+        (_rgb(0x9B59B6), 128, "", P.text, playing),
+        (_rgb(0xF1C40F), 100, "", P.text, playing),
+    ]
+    _stack(c, P, x0, y0, x1, y1, [
+        (32, lambda y: _list_header(c, P, x0, y, x1, "En jeu sur Valmoria", "5 joueurs", dot=GREEN)),
+        (4 * 66 - 10, lambda y: _list_rows(c, P, x0, y, x1, rows, square=True)),
+    ], gap=16)
+
+
+def _scene_admin(c, P, spec, x0, y0, x1, y1):
+    tiles = (("Sessions", "12", GREEN), ("En pause", "3", YELLOW), ("Latence", "42 ms", BLURPLE))
+
+    def stats(y):
+        gap = 12
+        w = (x1 - x0 - 2 * gap) / 3
+        for i, (label, value, col) in enumerate(tiles):
+            tx = x0 + i * (w + gap)
+            _card(c, P, tx, y, tx + w, y + 100, r=16, shadow=False)
+            c.ellipse(tx + 22, y + 26, 5, fill=col)
+            c.text(tx + 34, y + 26, label, "semibold", 14, P.text3, anchor="lm")
+            c.text(tx + 18, y + 70, value, "bold", 30, P.text, anchor="lm")
+
+    def chart(y):
+        _card(c, P, x0, y, x1, y + 150, r=16, shadow=False)
+        c.text(x0 + 20, y + 26, "Connexions (7 jours)", "semibold", 15, P.text2, anchor="lm")
+        pts = (0.35, 0.5, 0.42, 0.7, 0.62, 0.85, 0.78)
+        cx0, cx1, cy0, cy1 = x0 + 24, x1 - 24, y + 52, y + 130
+        coords = [(cx0 + (cx1 - cx0) * i / (len(pts) - 1), cy1 - (cy1 - cy0) * v) for i, v in enumerate(pts)]
+        for i in range(len(coords) - 1):
+            (ax, ay), (bx, by) = coords[i], coords[i + 1]
+            c.d.polygon([(c.s(ax), c.s(ay)), (c.s(bx), c.s(by)), (c.s(bx), c.s(cy1)), (c.s(ax), c.s(cy1))],
+                        fill=(*P.accent, 40))
+        c.line(coords, fill=P.accent_text, width=3)
+        lx, ly = coords[-1]
+        c.ellipse(lx, ly, 6, fill=P.accent_text)
+
+    _stack(c, P, x0, y0, x1, y1, [(100, stats), (150, chart),
+                                  (38, lambda y: _pills_row(c, P, x0, y, x1, [("Réservé à l'équipe", P.accent, "shield")]))], gap=16)
+
+
+def _scene_force_disconnect(c, P, spec, x0, y0, x1, y1):
+    _stack(c, P, x0, y0, x1, y1, [
+        (FICHE_H, lambda y: _fiche(c, P, x0, y, x1, accent=P.accent, title="Fiche du membre", status="Fermée",
+                                   status_color=RED, timer="2 h 05 min", timer_color=P.text2, timer_glyph="lock")),
+        (38, lambda y: _pills_row(c, P, x0, y, x1, [("Par un administrateur", _rgb(COLOR_ADMIN), "shield"),
+                                                       ("Archivée", P.text2, "archive")])),
+    ], gap=24)
+
+
+_GUIDE_SHORT = {
+    "connect": "Connexion", "pause": "Pause", "customize": "Style", "connected_list": "Connectés",
+    "history": "Historique", "roblox": "Roblox", "reminders": "Rappels", "report": "Signaler", "players": "En jeu",
+}
+
+
+def _scene_guide(c, P, spec, x0, y0, x1, y1):
+    defaults = _preview_defaults()
+    keys = ("connect", "pause", "customize", "connected_list", "history", "roblox", "reminders", "report", "players")
+    gap, cols = 14, 3
+    size = min((x1 - x0 - gap * (cols - 1)) / cols, (y1 - y0 - gap * 2) / 3)
+    gx0 = x0 + (x1 - x0 - (size * cols + gap * (cols - 1))) / 2
+    gy0 = y0 + (y1 - y0 - (size * 3 + gap * 2)) / 2
+    for i, key in enumerate(keys):
+        sp = defaults[key]
+        col = _rgb(sp.color)
+        r_, k = divmod(i, cols)
+        tx, ty = gx0 + k * (size + gap), gy0 + r_ * (size + gap)
+        selected = key == "pause"
+        c.rrect(tx, ty, tx + size, ty + size, 22, fill=_mix(P.surface, col, 0.16 if selected else 0.07))
+        if selected:
+            c.rrect(tx, ty, tx + size, ty + size, 22, outline=(*_NEAR_WHITE, 220), width=2.5)
+        c.ellipse(tx + size / 2, ty + size / 2 - 12, 26, fill=col)
+        on = _NEAR_WHITE if contrast_ratio(_NEAR_WHITE, col) >= contrast_ratio(_NEAR_BLACK, col) else _NEAR_BLACK
+        c.glyph(sp.glyph, tx + size / 2, ty + size / 2 - 12, 26, on)
+        label = _GUIDE_SHORT.get(key, sp.title)
+        c.text(tx + size / 2, ty + size - 22, label, "semibold", 17, P.text2, anchor="mm")
+
+
+def _scene_gauge(c, P, spec, x0, y0, x1, y1):
+    """Jauge circulaire (ex. temps minimum avant ?td)."""
+    frac = max(0.0, min(1.0, float(spec.progress or 0.0)))
+    cx, cy, r = (x0 + x1) / 2, y0 + 168, 132
+    c.glow(cx, cy, 170, 170, P.accent, 40)
+    c.ellipse(cx, cy, r, outline=P.surface2, width=22)
+    if frac > 0:
+        c.d.arc((c.s(cx - r), c.s(cy - r), c.s(cx + r), c.s(cy + r)), -90, -90 + 360 * frac,
+                fill=P.accent, width=c.s(22))
+        ang = math.radians(-90 + 360 * frac)
+        c.ellipse(cx + r * math.cos(ang), cy + r * math.sin(ang), 15, fill=_NEAR_WHITE)
+    c.text(cx, cy - 10, f"{round(frac * 100)} %", "bold", 56, P.text, anchor="mm")
+    c.text(cx, cy + 40, "du temps minimum", "medium", 17, P.text3, anchor="mm")
+    y = cy + r + 44
+    if spec.progress_label:
+        for ln in c.wrap(spec.progress_label, "semibold", 18, x1 - x0, 1):
+            c.text(cx, y, ln, "semibold", 18, P.text2, anchor="mt")
+        y += 34
+    if spec.progress_right:
+        _pills_row(c, P, x0, y, x1, [(spec.progress_right, P.accent, "hourglass")])
+
+
+def _scene_generic(c, P, spec, x0, y0, x1, y1):
+    _stack(c, P, x0, y0, x1, y1, [
+        (FICHE_H, lambda y: _fiche(c, P, x0, y, x1, accent=P.accent, status="En ligne", status_color=GREEN,
+                                   timer="00:10:00", timer_color=P.text, timer_glyph="clock")),
+    ])
+
+
+_SCENES = {
+    "connect": _scene_connect, "disconnect": _scene_disconnect, "pause": _scene_pause, "resume": _scene_resume,
+    "menu": _scene_menu, "customize": _scene_customize, "connected_list": _scene_connected_list,
+    "history": _scene_history, "roblox": _scene_roblox, "roblox_unlink": _scene_roblox_unlink,
+    "reminders": _scene_reminders, "report": _scene_report, "players": _scene_players, "admin": _scene_admin,
+    "force_disconnect": _scene_force_disconnect, "guide": _scene_guide,
+}
 
 
 class _PreviewCache:
-    """Cache LRU des PNG d'aperçu (clé = contenu complet du spec)."""
+    """Cache LRU des images rendues (clé = (type, spec complet, index))."""
 
     def __init__(self, max_size: int = PREVIEW_CACHE_SIZE) -> None:
-        self._data: "collections.OrderedDict[ActionPreviewSpec, bytes]" = collections.OrderedDict()
+        self._data: "collections.OrderedDict[object, bytes]" = collections.OrderedDict()
         self._max = max_size
         self._lock = threading.Lock()
 
-    def get(self, spec: ActionPreviewSpec) -> Optional[bytes]:
+    def get(self, key) -> Optional[bytes]:
         with self._lock:
-            data = self._data.get(spec)
+            data = self._data.get(key)
             if data is not None:
-                self._data.move_to_end(spec)
+                self._data.move_to_end(key)
             return data
 
-    def put(self, spec: ActionPreviewSpec, data: bytes) -> None:
+    def put(self, key, data: bytes) -> None:
         with self._lock:
-            self._data[spec] = data
-            self._data.move_to_end(spec)
+            self._data[key] = data
+            self._data.move_to_end(key)
             while len(self._data) > self._max:
                 self._data.popitem(last=False)
 
@@ -3976,55 +4637,158 @@ class _PreviewCache:
         with self._lock:
             self._data.clear()
 
+    def __len__(self) -> int:
+        with self._lock:
+            return len(self._data)
+
 
 PREVIEW_CACHE = _PreviewCache()
 
 
 def preview_spec(key: str, **overrides) -> Optional[ActionPreviewSpec]:
-    """Spec d'aperçu pour une action, avec surcharges dynamiques (chips, progress…)."""
     base = _preview_defaults().get(key)
     if base is None:
         return None
-    clean = {k: (tuple(v) if isinstance(v, list) else v) for k, v in overrides.items() if v is not None}
+    clean = {k: v for k, v in overrides.items() if k in ActionPreviewSpec._fields}
+    if "chips" in clean:
+        clean["chips"] = tuple(str(x) for x in clean["chips"] if x)
+    if "steps" in clean:
+        clean["steps"] = tuple(str(x) for x in clean["steps"])
     return base._replace(**clean) if clean else base
 
 
 def render_preview_sync(spec: ActionPreviewSpec) -> Optional[bytes]:
-    """Rendu (avec cache) — synchrone, à appeler via asyncio.to_thread."""
+    """Image principale (avec cache) — synchrone, à appeler via asyncio.to_thread."""
     if not PIL_AVAILABLE:
         return None
-    cached = PREVIEW_CACHE.get(spec)
+    key = ("hero", spec)
+    cached = PREVIEW_CACHE.get(key)
     if cached is not None:
         return cached
     data = ActionPreviewRenderer.render(spec)
-    PREVIEW_CACHE.put(spec, data)
+    PREVIEW_CACHE.put(key, data)
     return data
 
 
-def preview_filename(key: str) -> str:
-    return f"apercu_{re.sub(r'[^a-z0-9_]', '', key.lower()) or 'action'}.png"
+def render_step_sync(spec: ActionPreviewSpec, index: int) -> Optional[bytes]:
+    """Carte d'étape n° index (avec cache)."""
+    if not PIL_AVAILABLE:
+        return None
+    key = ("step", spec, int(index))
+    cached = PREVIEW_CACHE.get(key)
+    if cached is not None:
+        return cached
+    data = ActionPreviewRenderer.render_step(spec, int(index))
+    PREVIEW_CACHE.put(key, data)
+    return data
 
 
-async def build_preview_file(key: str, **overrides) -> Optional[discord.File]:
-    """discord.File prêt à envoyer (None si PIL absent ou rendu impossible)."""
+def preview_filename(key: str, suffix: str = "") -> str:
+    base = re.sub(r"[^a-z0-9_]", "", key.lower()) or "action"
+    return f"apercu_{base}{suffix}.png"
+
+
+class VisualAnswer:
+    """
+    Réponse visuelle prête à joindre à un message Components V2 :
+      • une image principale (pleine largeur, légendée) ;
+      • éventuellement une galerie de cartes d'étapes, chacune légendée
+        (la légende s'affiche quand on ouvre l'image en grand).
+    Les octets sont gardés : files() recrée des discord.File NEUFS à chaque
+    appel (un discord.File est consommé après un envoi).
+    """
+
+    def __init__(self, key: str, spec: ActionPreviewSpec, hero: bytes, steps: Optional[List[bytes]] = None) -> None:
+        self.key = key
+        self.spec = spec
+        self.hero = hero
+        self.steps = list(steps or [])
+        self.hero_name = preview_filename(key)
+        self.step_names = [preview_filename(key, f"_etape{i + 1}") for i in range(len(self.steps))]
+
+    # Compatibilité : nom du fichier principal (anciennes signatures « discord.File »).
+    @property
+    def filename(self) -> str:
+        return self.hero_name
+
+    @property
+    def hero_caption(self) -> str:
+        return f"{self.spec.title} — {self.spec.subtitle}"[:1000]
+
+    def step_caption(self, index: int) -> str:
+        label = self.spec.steps[index] if index < len(self.spec.steps) else ""
+        return f"Étape {index + 1} sur {len(self.steps)} — {label}"[:1000]
+
+    def files(self) -> List[discord.File]:
+        out = [discord.File(io.BytesIO(self.hero), filename=self.hero_name, description=self.hero_caption[:1000])]
+        for i, (data, name) in enumerate(zip(self.steps, self.step_names)):
+            out.append(discord.File(io.BytesIO(data), filename=name, description=self.step_caption(i)))
+        return out
+
+    def hero_gallery(self) -> ui.MediaGallery:
+        return ui.MediaGallery(discord.MediaGalleryItem(media=f"attachment://{self.hero_name}",
+                                                        description=self.hero_caption))
+
+    def steps_gallery(self) -> Optional[ui.MediaGallery]:
+        if not self.steps:
+            return None
+        return ui.MediaGallery(*[
+            discord.MediaGalleryItem(media=f"attachment://{name}", description=self.step_caption(i))
+            for i, name in enumerate(self.step_names)
+        ])
+
+    def steps_line(self) -> str:
+        """Résumé texte des étapes (accessibilité : lisible sans les images)."""
+        return "  →  ".join(f"**{i + 1}** {s}" for i, s in enumerate(self.spec.steps))
+
+
+Preview = Optional[VisualAnswer]
+
+
+def _render_visual_sync(key: str, spec: ActionPreviewSpec, with_steps: bool) -> Optional[VisualAnswer]:
+    hero = render_preview_sync(spec)
+    if not hero:
+        return None
+    steps: List[bytes] = []
+    if with_steps and spec.progress is None:
+        for i in range(min(3, len(spec.steps))):
+            data = render_step_sync(spec, i)
+            if data:
+                steps.append(data)
+    return VisualAnswer(key, spec, hero, steps)
+
+
+async def build_visual(key: str, *, steps: bool = False, **overrides) -> Preview:
+    """Réponse visuelle (None si PIL absent ou rendu impossible : le texte suffit alors)."""
     spec = preview_spec(key, **overrides)
     if spec is None:
         return None
     try:
-        data = await asyncio.to_thread(render_preview_sync, spec)
+        return await asyncio.to_thread(_render_visual_sync, key, spec, steps)
     except Exception:
         log.exception("Rendu de l'aperçu « %s » impossible.", key)
         return None
-    if not data:
-        return None
-    return discord.File(io.BytesIO(data), filename=preview_filename(key))
 
 
-def preview_gallery(file: Optional[discord.File]) -> Optional[ui.MediaGallery]:
-    """Galerie Components V2 qui affiche l'aperçu joint au message."""
-    if file is None:
-        return None
-    return ui.MediaGallery(discord.MediaGalleryItem(media=f"attachment://{file.filename}"))
+async def build_preview_file(key: str, **overrides) -> Preview:
+    """Image principale seule (en-têtes de panneaux)."""
+    return await build_visual(key, steps=False, **overrides)
+
+
+def preview_files(preview: Preview) -> List[discord.File]:
+    return preview.files() if preview is not None else []
+
+
+def add_preview(container: ui.Container, preview: Preview, part: str = "all") -> None:
+    """Ajoute l'image principale ("hero"), la galerie d'étapes ("steps") ou les deux ("all")."""
+    if preview is None:
+        return
+    if part in ("all", "hero"):
+        container.add_item(preview.hero_gallery())
+    if part in ("all", "steps"):
+        gallery = preview.steps_gallery()
+        if gallery is not None:
+            container.add_item(gallery)
 
 
 
@@ -4072,7 +4836,7 @@ class ActionConfirmLayout(ui.LayoutView):
         self,
         *,
         owner_id: int,
-        preview: Optional[discord.File],
+        preview: Preview,
         title: str,
         text: str,
         color: int,
@@ -4093,11 +4857,14 @@ class ActionConfirmLayout(ui.LayoutView):
         self._used = False
         self.origin_interaction: Optional[discord.Interaction] = None
 
+        # Réponse visuelle façon ChatGPT : l'image en premier, puis le texte,
+        # puis les étapes en images (chacune s'agrandit avec sa légende).
         container = ui.Container(accent_color=color)
-        gallery = preview_gallery(preview)
-        if gallery is not None:
-            container.add_item(gallery)
+        add_preview(container, preview, "hero")
         container.add_item(TD(f"## {title}\n{text}"))
+        if preview is not None and preview.steps:
+            container.add_item(TD("-# **Ce qui va se passer** · touche une image pour l’agrandir"))
+            add_preview(container, preview, "steps")
         container.add_item(ui.Separator(spacing=discord.SeparatorSpacing.small))
         container.add_item(ui.ActionRow(
             _ConfirmActionButton(self, confirm_label, confirm_emoji or E("confirm"), confirm_style),
@@ -4156,10 +4923,10 @@ async def _deny_interaction(interaction: discord.Interaction, text: str) -> None
 
 
 async def send_ephemeral_with_preview(
-    interaction: discord.Interaction, view: ui.LayoutView, preview: Optional[discord.File]
+    interaction: discord.Interaction, view: ui.LayoutView, preview: Preview
 ) -> None:
-    """Envoie un panneau privé avec son image d'aperçu, quel que soit l'état de l'interaction."""
-    files = [preview] if preview is not None else []
+    """Envoie un panneau privé avec ses images, quel que soit l'état de l'interaction."""
+    files = preview_files(preview)
     if not interaction.response.is_done():
         await interaction.response.send_message(view=view, files=files, ephemeral=True)
         if isinstance(view, ActionConfirmLayout):
@@ -4207,6 +4974,32 @@ class GuideCloseButton(ui.Button):
             log.exception("Impossible de fermer le guide.")
 
 
+_GUIDE_ORDER: Tuple[str, ...] = tuple(k for k, _l, _d in GUIDE_ENTRIES)
+
+
+class GuideNavButton(ui.Button):
+    """« Précédent » / « Suivant » : parcourt les actions comme un carrousel."""
+
+    def __init__(self, panel: "GuidePanel", delta: int) -> None:
+        super().__init__(label="Précédent" if delta < 0 else "Suivant",
+                         emoji=E("prev") if delta < 0 else E("next"), style=discord.ButtonStyle.secondary)
+        self.panel = panel
+        self.delta = delta
+
+    def target(self) -> str:
+        cur = self.panel.current
+        if cur not in _GUIDE_ORDER:
+            return _GUIDE_ORDER[0] if self.delta > 0 else _GUIDE_ORDER[-1]
+        return _GUIDE_ORDER[(_GUIDE_ORDER.index(cur) + self.delta) % len(_GUIDE_ORDER)]
+
+    async def callback(self, interaction: discord.Interaction) -> None:
+        try:
+            await self.panel.show(interaction, self.target())
+        except Exception:
+            log.exception("Erreur dans la navigation du guide.")
+            await _notify_callback_error(interaction)
+
+
 class GuidePanel(ui.LayoutView):
     """
     Guide illustré : un menu déroulant liste toutes les actions ; chaque choix
@@ -4218,21 +5011,25 @@ class GuidePanel(ui.LayoutView):
     """
 
     def __init__(self, cog: "ConnectionManagerWWTest", *, current: str = "guide",
-                 preview: Optional[discord.File] = None, public: bool = False) -> None:
+                 preview: Preview = None, public: bool = False) -> None:
         super().__init__(timeout=GUIDE_TIMEOUT_SECONDS)
         self.cog = cog
         self.public = public
         self.current = current
-        container = ui.Container(accent_color=0x5865F2)
-        gallery = preview_gallery(preview)
-        if gallery is not None:
-            container.add_item(gallery)
+        spec = preview_spec(current)
+        container = ui.Container(accent_color=spec.color if spec else 0x5865F2)
+        add_preview(container, preview, "hero")
         container.add_item(TD(self._text_for(current)))
+        add_preview(container, preview, "steps")
         container.add_item(ui.Separator(spacing=discord.SeparatorSpacing.small))
         container.add_item(ui.ActionRow(GuideSelect(self, current)))
         if not public:
-            container.add_item(ui.ActionRow(GuideCloseButton(self)))
-        container.add_item(TD("-# Guide illustré · " + ("chaque aperçu s’ouvre en privé" if public else "visible par toi seul")))
+            container.add_item(ui.ActionRow(GuideNavButton(self, -1), GuideNavButton(self, +1), GuideCloseButton(self)))
+        if current in _GUIDE_ORDER:
+            pos = f"Action {_GUIDE_ORDER.index(current) + 1} sur {len(_GUIDE_ORDER)} · "
+        else:
+            pos = ""
+        container.add_item(TD("-# Guide illustré · " + pos + ("chaque aperçu s’ouvre en privé" if public else "visible par toi seul")))
         self.add_item(container)
 
     @staticmethod
@@ -4240,17 +5037,18 @@ class GuidePanel(ui.LayoutView):
         spec = preview_spec(key)
         if spec is None:
             return "## 📋 Guide illustré"
-        steps = "\n".join(f"{i}. {step}" for i, step in enumerate(spec.steps, start=1))
-        return f"## {spec.title}\n{spec.subtitle}\n{steps}" if steps else f"## {spec.title}\n{spec.subtitle}"
+        text = f"## {spec.title}\n{spec.subtitle}"
+        if spec.steps:   # résumé texte : lisible même si les images ne chargent pas
+            text += "\n-# " + "  →  ".join(f"{i} · {step}" for i, step in enumerate(spec.steps, start=1))
+        return text
 
     async def show(self, interaction: discord.Interaction, key: str) -> None:
-        preview = await build_preview_file(key)
-        if self.public:
-            view = GuidePanel(self.cog, current=key, preview=preview, public=False)
-            return await send_ephemeral_with_preview(interaction, view, preview)
+        preview = await build_visual(key, steps=True)
         view = GuidePanel(self.cog, current=key, preview=preview, public=False)
+        if self.public:
+            return await send_ephemeral_with_preview(interaction, view, preview)
         self.stop()
-        await interaction.response.edit_message(view=view, attachments=[preview] if preview else [])
+        await interaction.response.edit_message(view=view, attachments=preview_files(preview))
 
 
 class GuideButton(ui.Button):
@@ -4389,10 +5187,10 @@ class AdminFeaturesMixin:
             return await self._ack_ephemeral(interaction, "Le système n'est pas activé sur ce serveur.")
         preview = await build_preview_file("admin")
         panel = AdminPanel(self, interaction.guild.id, interaction.user.id)
-        panel._preview_name = preview.filename if preview else None
+        panel._preview = preview
         panel.rebuild()
         panel._interaction = interaction
-        await interaction.response.send_message(view=panel, files=[preview] if preview else [], ephemeral=True)
+        await interaction.response.send_message(view=panel, files=preview_files(preview), ephemeral=True)
 
     async def handle_open_players(self, interaction: discord.Interaction) -> None:
         if interaction.guild is None or not self._is_allowed_guild(interaction.guild.id):
@@ -6156,7 +6954,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         destination: discord.abc.Messageable,
         text: str,
         *,
-        preview: Optional[discord.File] = None,
+        preview: Preview = None,
     ) -> None:
         """Message d'erreur en Components V2 (image d'aperçu optionnelle en tête)."""
         layout = NoticeLayout(
@@ -6167,7 +6965,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
             preview=preview,
         )
         await self._send_view_safe(
-            destination, layout, delete_after=ERROR_EMBED_DELETE_AFTER, files=[preview] if preview else None
+            destination, layout, delete_after=ERROR_EMBED_DELETE_AFTER, files=(preview_files(preview) or None)
         )
 
     async def _send_notice_layout(
@@ -8347,7 +9145,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
     # Recréation du message de connexion manquant
     # ─────────────────────────────────────────
 
-    async def _too_short_preview(self, remaining_seconds: int) -> Optional[discord.File]:
+    async def _too_short_preview(self, remaining_seconds: int) -> Preview:
         """Image « Encore un peu de patience » avec la barre du temps minimum."""
         total = max(1, MIN_SESSION_SECONDS)
         done = max(0, min(total, total - int(remaining_seconds)))
@@ -8670,8 +9468,8 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         if not is_paused:
             remaining_after = MAX_PAUSES_PER_SESSION - pause_count - 1
             plural = "s" if remaining_after > 1 else ""
-            preview = await build_preview_file(
-                "pause",
+            preview = await build_visual(
+                "pause", steps=True,
                 chips=(f"Pause max {max(1, MAX_PAUSE_DURATION_SECONDS // 60)} min",
                        f"{remaining_after} pause{plural} restante{plural} ensuite"),
             )
@@ -8684,8 +9482,8 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
             label, emoji, style, color = "Mettre en pause", E("pause"), discord.ButtonStyle.primary, 0xF0B232
         else:
             paused_for = min(MAX_PAUSE_DURATION_SECONDS, max(0, now_ts - (paused_at or now_ts)))
-            preview = await build_preview_file(
-                "resume",
+            preview = await build_visual(
+                "resume", steps=True,
                 chips=(f"En pause depuis {self._format_duration(paused_for)}", "Aucune pause consommée"),
             )
             title = "▶️ Reprendre ta session ?"
@@ -8978,7 +9776,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
             log.warning("Lecture de l'état du menu impossible : %r", exc)
             return False
 
-    async def _customize_preview(self, prefs: UserPrefs) -> Optional[discord.File]:
+    async def _customize_preview(self, prefs: UserPrefs) -> Preview:
         """Image d'en-tête du panneau (omise si la bannière perso occupe déjà
         une galerie : Discord limite un message à 40 composants)."""
         if prefs.custom_banner_url and prefs.show_banner:
@@ -8998,7 +9796,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         preview = await self._customize_preview(prefs)
         await interaction.response.send_message(
             view=CustomizeLayout(self, guild_id, owner_user_id, prefs, preview=preview),
-            files=[preview] if preview else [],
+            files=preview_files(preview),
             ephemeral=True,
         )
 
@@ -9053,7 +9851,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         try:
             await interaction.response.edit_message(
                 view=CustomizeLayout(self, guild_id, owner_id, prefs, preview=preview),
-                attachments=[preview] if preview else [],
+                attachments=preview_files(preview),
             )
         except discord.InteractionResponded:
             pass
@@ -9326,7 +10124,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         try:
             await interaction.response.send_message(
                 view=RobloxManagePanel(self, guild_id, requester_id, roblox_profile, preview=preview),
-                files=[preview] if preview else [],
+                files=preview_files(preview),
                 ephemeral=True,
             )
         except Exception:
@@ -9407,6 +10205,19 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
                 interaction, "Les informations Roblox ne sont pas disponibles pour l’instant."
             )
 
+    @staticmethod
+    async def _defer_private(interaction: discord.Interaction) -> None:
+        """Acquitte tout de suite (« réfléchit… » privé) : le rendu des images
+        ne risque jamais de dépasser la limite de 3 s de Discord."""
+        if interaction.response.is_done():
+            return
+        try:
+            await interaction.response.defer(ephemeral=True, thinking=True)
+        except discord.InteractionResponded:
+            pass
+        except Exception as exc:
+            log.warning("Acquittement impossible : %r", exc)
+
     async def handle_report_preview(self, interaction: discord.Interaction) -> None:
         """Bouton « Signaler » : aperçu illustré, puis le formulaire s'ouvre sur demande."""
         last = self._report_last_sent.get(interaction.user.id)
@@ -9417,7 +10228,8 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
                     interaction,
                     f"Tu pourras envoyer un autre signalement dans {remaining:.0f} s. Merci de patienter.",
                 )
-        preview = await build_preview_file("report")
+        await self._defer_private(interaction)
+        preview = await build_visual("report", steps=True)
         cog = self
 
         async def _open_form(i: discord.Interaction) -> None:
@@ -9441,27 +10253,38 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
 
     async def handle_open_guide(self, interaction: discord.Interaction) -> None:
         """Bouton « Guide » du menu : guide illustré privé."""
-        preview = await build_preview_file("guide")
+        await self._defer_private(interaction)
+        preview = await build_visual("guide", steps=True)
         view = GuidePanel(self, current="guide", preview=preview)
         await send_ephemeral_with_preview(interaction, view, preview)
 
     async def _prewarm_previews(self) -> None:
-        """Pré-calcule les aperçus statiques au démarrage : le premier clic
-        sur un bouton affiche son image instantanément."""
+        """Pré-calcule les images au démarrage : le premier clic sur un
+        bouton affiche sa réponse visuelle instantanément."""
         if not PIL_AVAILABLE:
             return
-        keys = ["guide", "customize", "roblox", "report", "admin"] + [k for k, _l, _d in GUIDE_ENTRIES]
-        for key in dict.fromkeys(keys):
+        jobs: List[Tuple[str, Dict[str, object], bool]] = []
+        for key in dict.fromkeys(["guide", "report", "pause", "resume", "roblox_unlink"]
+                                 + [k for k, _l, _d in GUIDE_ENTRIES]):
+            jobs.append((key, {}, True))
+        for key in ("customize", "roblox", "admin"):
+            jobs.append((key, {}, False))
+        for enabled in (True, False):
+            for minutes in REMINDER_MINUTES:
+                jobs.append(("reminders", {"chips": ReminderPanel.chips_for(enabled, minutes)}, False))
+        done = 0
+        for key, overrides, steps in jobs:
             if self._closing:
                 return
-            spec = preview_spec(key)
+            spec = preview_spec(key, **overrides)
             if spec is None:
                 continue
             try:
-                await asyncio.to_thread(render_preview_sync, spec)
+                await asyncio.to_thread(_render_visual_sync, key, spec, steps)
+                done += 1
             except Exception as exc:
                 log.warning("Pré-calcul de l'aperçu « %s » impossible : %r", key, exc)
-        log.info("Aperçus illustrés prêts (%d en cache).", len(dict.fromkeys(keys)))
+        log.info("Réponses visuelles prêtes (%d pré-calculées, %d images en cache).", done, len(PREVIEW_CACHE))
 
     def _schedule_connection_refresh(self, guild_id: int, user_id: int) -> None:
         """
@@ -9669,10 +10492,10 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         """
         if ctx.guild is None or not self._is_allowed_guild(ctx.guild.id):
             return await self._send_error_layout(ctx.channel, err("not_configured_guild"))
-        preview = await build_preview_file("guide")
+        preview = await build_visual("guide", steps=True)
         view = GuidePanel(self, current="guide", preview=preview, public=True)
         await self._send_view_safe(
-            ctx.channel, view, delete_after=GUIDE_TIMEOUT_SECONDS, files=[preview] if preview else None
+            ctx.channel, view, delete_after=GUIDE_TIMEOUT_SECONDS, files=(preview_files(preview) or None)
         )
 
     @commands.Cog.listener()
@@ -10202,7 +11025,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         enabled, interval = await self.get_reminder_preferences(interaction.guild.id, owner_id)
         panel, preview = await ReminderPanel.create(self, interaction.guild.id, owner_id, enabled, interval)
         await interaction.response.send_message(
-            view=panel, files=[preview] if preview else [], ephemeral=True
+            view=panel, files=preview_files(preview), ephemeral=True
         )
 
     _REMINDER_SESSION = (' AND EXISTS (SELECT 1 FROM connections c WHERE '
