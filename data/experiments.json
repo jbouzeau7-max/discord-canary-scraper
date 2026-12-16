@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-16T22-38-51-876Z_697427_gsegcy",
-  "buildNumber": "697427",
-  "scrapedAt": "2026-12-16T22:38:51.876Z",
+  "runId": "2026-12-16T22-40-33-289Z_697429_n8lcyp",
+  "buildNumber": "697429",
+  "scrapedAt": "2026-12-16T22:40:33.289Z",
   "totals": {
-    "all": 408,
+    "all": 409,
     "legacy": 24,
-    "apex": 384
+    "apex": 385
   },
   "experiments": [
     {
@@ -6966,10 +6966,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 50,
+        "value": 100,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "b48be8cfb2c549f8a76c2f8761f8e0e4b3db1fb5eae8eab92ce30b4ddb1b4828"
+      "fingerprint": "f1961581eb47d0633ac563962aa7eec2c5fd4841467a0f8068ffa769d348ed00"
     },
     {
       "id": "2026-10-request-to-stream-non-games",
@@ -7969,10 +7969,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 50,
+        "value": 5,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "8de0634d9556ed6b025a530976c278acc401f457dd9ca5efd88401c5c127ef65"
+      "fingerprint": "8202f1d4692d771bc4c79eadcd61d74f59a80dd818dc47d914a7cdb26f90a0c1"
     },
     {
       "id": "2026-11-holiday-ringtone",
@@ -9327,7 +9327,17 @@
         }
       },
       "variationCount": 1,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 1,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "582af30148ef34b47ada1b04b7e0a1b0a09c3646eaa65c2adbe399269ec7807f"
     },
     {
       "id": "2026-12-bear-claw",
@@ -9659,10 +9669,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 71.25,
+        "value": 95,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "6868d60b41b90bae6de4f763757541f89a99c247b42e0b7335553af061d6760e"
+      "fingerprint": "027577291f49ab251a988c7fa91a665e9512188b7d4b241310bdcf032768af7e"
     },
     {
       "id": "2026-12-phoenix-rollout-desktop",
@@ -9732,6 +9742,26 @@
         }
       },
       "variationCount": 4,
+      "source": "discord"
+    },
+    {
+      "id": "2026-12-steam-friend-matching",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "variationCount": 2,
       "source": "discord"
     },
     {
