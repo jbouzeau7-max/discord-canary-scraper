@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261215T234602_gist",
- "scrapedAt": "2026-12-15T23:46:02.298Z",
+ "runId": "20261216T001332_gist",
+ "scrapedAt": "2026-12-16T00:13:32.500Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/2eebe5d5a3c3f4d089bdfe32f74050127d3aede9/rollouts-tag.json",
-  "updatedAt": "2026-12-15T22:43:23Z",
-  "revision": "dc0e822a657c1e80faa499984f5a97e49c4ac7e9",
-  "fetchedAt": "2026-12-15T23:46:02.298Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/1fa0f8de0ee8ae1d027ede777caeb7bed40f6e7e/rollouts-tag.json",
+  "updatedAt": "2026-12-16T00:12:33Z",
+  "revision": "9045312c6faca5f13e8420cd172db8c185272bdf",
+  "fetchedAt": "2026-12-16T00:13:32.500Z",
   "fallback": false,
   "rawFallback": false,
   "canonicalId": null
@@ -83,11 +83,11 @@
    "2026-11-premium-group-continuation-40",
    "2026-11-soundboard-upsells-brand-refresh",
    "2026-11-mobile-did-background-app-native",
+   "2026-10-dm-gift-back-button",
    "2026-10-badges-unread-state",
    "2026-10-clips-drag-and-drop",
    "2026-10-recurring-referral-reminder",
    "2026-10-game-profiles-server-preview",
-   "2026-10-dm-gift-back-button",
    "2026-10-nitro-home-badge-directory",
    "2026-10-shop-twelve-days-promo",
    "2026-10-media-viewer-improvements",
@@ -23451,24 +23451,24 @@
    "variantsCount": 2
   },
   "2026-10-dm-gift-back-button": {
-   "key": "a624203af7186263",
+   "key": "b3d3b0933acb18c3",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 50,
+     "pct": 5,
      "role": "control"
     },
     "1": {
-     "pct": 50,
+     "pct": 5,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 50
+    "pct": 5
    },
    "control": {
-    "pct": 50
+    "pct": 5
    },
    "notEligible": {
     "pct": 0
@@ -23532,24 +23532,24 @@
    "variantsCount": 2
   },
   "2026-12-phoenix-nitro-marketing": {
-   "key": "efc0f5c6f8c2737e",
+   "key": "659444f53b56cee4",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 0.5,
+     "pct": 2.5,
      "role": "control"
     },
     "1": {
-     "pct": 9.5,
+     "pct": 47.5,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 9.5
+    "pct": 47.5
    },
    "control": {
-    "pct": 0.5
+    "pct": 2.5
    },
    "notEligible": {
     "pct": 0
@@ -23594,36 +23594,6 @@
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-15T06:40:32.568Z",
-   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-15T07:09:51.430Z",
-   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-15T07:39:03.743Z",
-   "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-15T08:08:24.248Z",
-   "revision": null,
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-15T08:37:45.026Z",
-   "revision": null,
-   "changes": 0,
-   "delivered": 0
-  },
   {
    "at": "2026-12-15T09:06:59.463Z",
    "revision": "539d28cc0e67f4605085454646e8b1dd58eabdc0",
@@ -23891,6 +23861,36 @@
   {
    "at": "2026-12-15T23:46:02.298Z",
    "revision": "dc0e822a657c1e80faa499984f5a97e49c4ac7e9",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-16T00:12:59.021Z",
+   "revision": "9045312c6faca5f13e8420cd172db8c185272bdf",
+   "changes": 2,
+   "delivered": 2
+  },
+  {
+   "at": "2026-12-16T00:13:02.352Z",
+   "revision": "9045312c6faca5f13e8420cd172db8c185272bdf",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-16T00:13:07.499Z",
+   "revision": "9045312c6faca5f13e8420cd172db8c185272bdf",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-16T00:13:17.402Z",
+   "revision": "9045312c6faca5f13e8420cd172db8c185272bdf",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-16T00:13:32.500Z",
+   "revision": "9045312c6faca5f13e8420cd172db8c185272bdf",
    "changes": 0,
    "delivered": 0
   }
