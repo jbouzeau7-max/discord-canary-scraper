@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-16T17-55-22-426Z_697006_kwv7td",
-  "buildNumber": "697006",
-  "updatedAt": "2026-12-16T17:55:22.426Z",
-  "count": 408,
+  "runId": "2026-12-16T18-03-31-475Z_697017_4tjqs1",
+  "buildNumber": "697017",
+  "updatedAt": "2026-12-16T18:03:31.475Z",
+  "count": 409,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -15134,6 +15134,52 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "584112daa79c653bb8bb38a6722c656f910a3c8a605d4dbc178d620068525277"
+    },
+    {
+      "id": "2026-10-open-in-favorites-guild",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "openInFavoritesGuild": false
+      },
+      "variations": {
+        "1": {
+          "openInFavoritesGuild": true
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 1,
+      "raw": {
+        "id": "2026-10-open-in-favorites-guild",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "openInFavoritesGuild": false
+        },
+        "variations": {
+          "1": {
+            "openInFavoritesGuild": true
+          }
+        },
+        "variationCount": 1,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "b6606bb6791c56f8242e70a90f08875f855ab5129bda8aa3b876bddf56d1f5d2"
     },
     {
       "id": "2026-10-orb-void",

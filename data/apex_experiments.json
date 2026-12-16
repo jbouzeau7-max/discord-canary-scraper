@@ -4108,6 +4108,19 @@
   },
   {
     "kind": "user",
+    "name": "2026-10-open-in-favorites-guild",
+    "defaultConfig": {
+      "openInFavoritesGuild": false
+    },
+    "variations": {
+      "1": {
+        "openInFavoritesGuild": true
+      }
+    },
+    "label": null
+  },
+  {
+    "kind": "user",
     "name": "2026-10-orb-void",
     "defaultConfig": {
       "enabled": false

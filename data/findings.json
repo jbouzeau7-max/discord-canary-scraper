@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-16T17-55-22-426Z_697006_kwv7td",
-  "buildNumber": "697006",
-  "scrapedAt": "2026-12-16T17:55:22.426Z",
+  "runId": "2026-12-16T18-03-31-475Z_697017_4tjqs1",
+  "buildNumber": "697017",
+  "scrapedAt": "2026-12-16T18:03:31.475Z",
   "totals": {
-    "all": 408
+    "all": 409
   },
   "experiments": [
     {
@@ -6771,6 +6771,23 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "584112daa79c653bb8bb38a6722c656f910a3c8a605d4dbc178d620068525277"
+    },
+    {
+      "id": "2026-10-open-in-favorites-guild",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "openInFavoritesGuild": false
+      },
+      "variations": {
+        "1": {
+          "openInFavoritesGuild": true
+        }
+      },
+      "variationCount": 1,
+      "source": "discord"
     },
     {
       "id": "2026-10-orb-void",
