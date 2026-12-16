@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-16T01-03-32-047Z_696608_sjuokt",
-  "buildNumber": "696608",
-  "scrapedAt": "2026-12-16T01:03:32.048Z",
+  "runId": "2026-12-16T01-07-41-407Z_696614_vd4ogz",
+  "buildNumber": "696614",
+  "scrapedAt": "2026-12-16T01:07:41.407Z",
   "totals": {
     "all": 407
   },
@@ -8667,14 +8667,20 @@
       "label": null,
       "system": "apex",
       "defaultConfig": {
-        "enabled": false
+        "enabled": false,
+        "unifiedSearch": true
       },
       "variations": {
         "1": {
-          "enabled": true
+          "enabled": true,
+          "unifiedSearch": true
+        },
+        "2": {
+          "enabled": true,
+          "unifiedSearch": false
         }
       },
-      "variationCount": 1,
+      "variationCount": 2,
       "source": "discord"
     },
     {

@@ -5390,11 +5390,17 @@
     "kind": "user",
     "name": "2026-11-reaction-menu-redesign",
     "defaultConfig": {
-      "enabled": false
+      "enabled": false,
+      "unifiedSearch": true
     },
     "variations": {
       "1": {
-        "enabled": true
+        "enabled": true,
+        "unifiedSearch": true
+      },
+      "2": {
+        "enabled": true,
+        "unifiedSearch": false
       }
     },
     "label": null
