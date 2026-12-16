@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-16T19-38-41-368Z_697140_p0j3r0",
-  "buildNumber": "697140",
-  "scrapedAt": "2026-12-16T19:38:41.368Z",
+  "runId": "2026-12-16T19-43-14-420Z_697151_ruem9t",
+  "buildNumber": "697151",
+  "scrapedAt": "2026-12-16T19:43:14.420Z",
   "totals": {
-    "all": 409
+    "all": 408
   },
   "experiments": [
     {
@@ -6635,17 +6635,6 @@
       "source": "discord"
     },
     {
-      "id": "2026-10-ios-jank-per-screen",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": null,
-      "variations": null,
-      "variationCount": 0,
-      "source": "discord"
-    },
-    {
       "id": "2026-10-mana-badge-refresh",
       "type": "user",
       "kind": "user",
@@ -7549,9 +7538,27 @@
         },
         "5": {
           "suppressions": true
+        },
+        "6": {
+          "libdiscoreBackend": true
+        },
+        "7": {
+          "libdiscoreBackend": true,
+          "reads": true,
+          "exposures": true,
+          "suppressions": true
+        },
+        "8": {
+          "libdiscoreBackend": true,
+          "reads": true
+        },
+        "9": {
+          "libdiscoreBackend": true,
+          "reads": true,
+          "exposures": true
         }
       },
-      "variationCount": 6,
+      "variationCount": 10,
       "source": "discord"
     },
     {

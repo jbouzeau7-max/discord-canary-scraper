@@ -4024,13 +4024,6 @@
   },
   {
     "kind": "user",
-    "name": "2026-10-ios-jank-per-screen",
-    "defaultConfig": null,
-    "variations": null,
-    "label": null
-  },
-  {
-    "kind": "user",
     "name": "2026-10-mana-badge-refresh",
     "defaultConfig": {
       "enabled": false
@@ -4656,6 +4649,24 @@
       },
       "5": {
         "suppressions": true
+      },
+      "6": {
+        "libdiscoreBackend": true
+      },
+      "7": {
+        "libdiscoreBackend": true,
+        "reads": true,
+        "exposures": true,
+        "suppressions": true
+      },
+      "8": {
+        "libdiscoreBackend": true,
+        "reads": true
+      },
+      "9": {
+        "libdiscoreBackend": true,
+        "reads": true,
+        "exposures": true
       }
     },
     "label": null
