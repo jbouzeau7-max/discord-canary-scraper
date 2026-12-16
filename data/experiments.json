@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-16T21-23-46-343Z_697310_5ip7og",
-  "buildNumber": "697310",
-  "scrapedAt": "2026-12-16T21:23:46.343Z",
+  "runId": "2026-12-16T21-27-18-879Z_697313_1yxon9",
+  "buildNumber": "697313",
+  "scrapedAt": "2026-12-16T21:27:18.879Z",
   "totals": {
-    "all": 407,
+    "all": 408,
     "legacy": 24,
-    "apex": 383
+    "apex": 384
   },
   "experiments": [
     {
@@ -8431,6 +8431,36 @@
       },
       "variationCount": 1,
       "source": "discord"
+    },
+    {
+      "id": "2026-11-profile-widget-add-animation",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "variationCount": 2,
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 100,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "1739430e22bea318d151787465978dc50e7715680fea744fc29c6f6e1f358132"
     },
     {
       "id": "2026-11-quest-home-bounties-shared-ad-refresh",
