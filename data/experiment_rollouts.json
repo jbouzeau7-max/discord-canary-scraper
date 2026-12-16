@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-16T18:03:23.376Z",
+  "fetchedAt": "2026-12-16T18:10:09.240Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -3242,6 +3242,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-10-open-in-favorites-guild",
+      "hash": 68438507,
+      "type": "user",
+      "title": "2026-10-open-in-favorites-guild",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-10-orb-void",
       "hash": 3236945601,
       "type": "user",
@@ -4423,11 +4433,11 @@
     }
   ],
   "summary": {
-    "total": 412,
+    "total": 413,
     "guild": 40,
-    "user": 372,
+    "user": 373,
     "withPercentage": 8,
-    "withoutPercentage": 404,
+    "withoutPercentage": 405,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
