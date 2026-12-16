@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261216T172054_gist",
- "scrapedAt": "2026-12-16T17:20:54.888Z",
+ "runId": "20261216T175010_gist",
+ "scrapedAt": "2026-12-16T17:50:10.636Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/1eb934ad659045d0a1e4d02f3abf04b934ecd970/rollouts-tag.json",
-  "updatedAt": "2026-12-16T16:02:31Z",
-  "revision": "36eba5cfd5c52322481ab5eb65237fc649543e98",
-  "fetchedAt": "2026-12-16T17:20:54.888Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/f3452b0df50f26b1664d6e21c965c029f3d2fb32/rollouts-tag.json",
+  "updatedAt": "2026-12-16T17:49:49Z",
+  "revision": "e3bd0330eca979dfcb7ba0382071dbd953fd2857",
+  "fetchedAt": "2026-12-16T17:50:10.636Z",
   "fallback": false,
   "rawFallback": false,
   "canonicalId": null
@@ -20,6 +20,7 @@
   "gistId": "192b2ce20539ce1021b5c8cb01b17ff0",
   "diverged": true,
   "divergingIds": [
+   "2026-12-eea-uk-immediate-delivery-checkbox",
    "2026-12-phoenix-nitro-marketing",
    "2026-12-soundboard-new-sounds-badge-mobile",
    "2026-12-soundboard-mobile-nux",
@@ -35,10 +36,10 @@
    "2026-12-phoenix-app-access-desktop",
    "2026-12-mega-lettuce",
    "2026-12-desktop-channel-tabs",
+   "2026-11-clips-live-ranking",
    "2026-11-mobile-voice-message-playback-speed",
    "2026-11-norbs-2",
    "2026-11-gifting-post-purchase-modal",
-   "2026-11-clips-live-ranking",
    "2026-11-shop-pdp-similar-items",
    "2026-11-screen-share-dtx",
    "2026-11-copy-refresh-v2",
@@ -208,9 +209,9 @@
   ]
  },
  "stats": {
-  "total": 1139,
-  "user": 406,
-  "userData": 228,
+  "total": 1140,
+  "user": 407,
+  "userData": 229,
   "guild": 39,
   "unclassified": 694,
   "noData": 267
@@ -23293,24 +23294,24 @@
    "variantsCount": 1
   },
   "2026-11-clips-live-ranking": {
-   "key": "65631de462f11310",
+   "key": "2d4905fe8bbf21ca",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 3,
+     "pct": 5,
      "role": "control"
     },
     "1": {
-     "pct": 27,
+     "pct": 45,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 27
+    "pct": 45
    },
    "control": {
-    "pct": 3
+    "pct": 5
    },
    "notEligible": {
     "pct": 0
@@ -23584,22 +23585,43 @@
    "projectedCoverage": null,
    "projected": false,
    "variantsCount": 2
+  },
+  "2026-12-eea-uk-immediate-delivery-checkbox": {
+   "key": "45d61aae7a327474",
+   "hasData": true,
+   "sig": "0:control|1:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 25,
+     "role": "control"
+    },
+    "1": {
+     "pct": 25,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 25
+   },
+   "control": {
+    "pct": 25
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
   }
  },
  "lastRun": {
-  "changes": 0,
-  "delivered": 0,
+  "changes": 2,
+  "delivered": 2,
   "firstRun": false,
   "semanticsMigrated": 0,
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-15T22:43:51.142Z",
-   "revision": "dc0e822a657c1e80faa499984f5a97e49c4ac7e9",
-   "changes": 3,
-   "delivered": 3
-  },
   {
    "at": "2026-12-15T22:44:04.425Z",
    "revision": "dc0e822a657c1e80faa499984f5a97e49c4ac7e9",
@@ -23893,6 +23915,12 @@
    "revision": "36eba5cfd5c52322481ab5eb65237fc649543e98",
    "changes": 0,
    "delivered": 0
+  },
+  {
+   "at": "2026-12-16T17:50:10.636Z",
+   "revision": "e3bd0330eca979dfcb7ba0382071dbd953fd2857",
+   "changes": 2,
+   "delivered": 2
   }
  ]
 }

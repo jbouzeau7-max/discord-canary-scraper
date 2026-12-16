@@ -1,14 +1,14 @@
 # Rollouts user — couverture gist (v1)
 
-> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-16 17:20 UTC
+> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-16 17:50 UTC
 
 **Sémantique** : couvertures calculées exactement à partir des plages fournies par la source (0-10000), à 0,01 point près. Totaux par rôle = UNION des plages (un bucket appartient à un rôle s'il tombe dans l'union de ses plages). Quand la structure révèle plusieurs populations aplaties (drapeau `multi_population`) ou des rôles conflictuels/inconnus, l'agrégation est indéterminée (poids des populations absents du gist) : totaux principaux indisponibles, l'union est montrée en métrique secondaire étiquetée « projetée » (non pondérée). L'absence du drapeau ne prouve PAS une population unique — le gist n'en garde pas les frontières. Cohérent avec notre décodage wire apex (mêmes plages → mêmes nombres). Ce n'est ni une estimation statistique, ni la proportion de vrais utilisateurs éligibles, ni une mesure d'accès réel. Les expériences `guild` sont exclues (mesurées à part par le décodage wire apex).
 
-**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision 36eba5cf · MAJ 2026-12-16T16:02:31Z · 1139 expériences au catalogue (406 user dont 228 avec données, 39 guild, 694 type inconnu, 267 sans données)
+**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision e3bd0330 · MAJ 2026-12-16T17:49:49Z · 1140 expériences au catalogue (407 user dont 229 avec données, 39 guild, 694 type inconnu, 267 sans données)
 
-⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-phoenix-nitro-marketing, 2026-12-soundboard-new-sounds-badge-mobile, 2026-12-soundboard-mobile-nux, 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal, 2026-12-account-popout-cleanup, 2026-12-otp-server-order-summary, 2026-12-screen-share-dtx-av-sync, 2026-12-steam-streaming-audio-device-warning, 2026-12-gift-nitro-expiration-winback, 2026-12-word-count-upsell-brand-refresh…
+⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-eea-uk-immediate-delivery-checkbox, 2026-12-phoenix-nitro-marketing, 2026-12-soundboard-new-sounds-badge-mobile, 2026-12-soundboard-mobile-nux, 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal, 2026-12-account-popout-cleanup, 2026-12-otp-server-order-summary, 2026-12-screen-share-dtx-av-sync, 2026-12-steam-streaming-audio-device-warning, 2026-12-gift-nitro-expiration-winback…
 
-## Expériences user avec données (228)
+## Expériences user avec données (229)
 
 | Expérience | Treatment | Control | Non éligible | Espace non décrit | Particularités |
 |---|---:|---:|---:|---:|---|
@@ -20,6 +20,7 @@
 | 2026-12-phoenix-nitro-marketing | **47,50 %** | 2,50 % | 0,00 % | 50,00 % | — |
 | 2026-12-otp-server-order-summary | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-12-gift-nitro-expiration-winback | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
+| 2026-12-eea-uk-immediate-delivery-checkbox | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
 | 2026-12-desktop-channel-tabs | **20,00 %** | 10,00 % | 0,00 % | 70,00 % | — |
 | 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-12-account-popout-cleanup | **50,00 %** | 25,00 % | 0,00 % | 25,00 % | — |
@@ -65,7 +66,7 @@
 | 2026-11-game-stats-widget-skip-connect-modal | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-cti-new-presets | **20,00 %** | 20,00 % | 0,00 % | 60,00 % | — |
 | 2026-11-copy-refresh-v2 | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
-| 2026-11-clips-live-ranking | **27,00 %** | 3,00 % | 0,00 % | 70,00 % | — |
+| 2026-11-clips-live-ranking | **45,00 %** | 5,00 % | 0,00 % | 50,00 % | — |
 | 2026-11-badge-social-comparison-mobile | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-badge-social-comparison | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-android-nitro-gift-orders | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -514,6 +515,10 @@
 - Variant 0 (control) : 50,00 % · plages 0 – 100 , 200 – 600 , 1000 – 1500 , 2000 – 3500 , 5000 – 7500
 - Variant 1 (treatment) : 50,00 % · plages 100 – 200 , 600 – 1000 , 1500 – 2000 , 3500 – 5000 , 7500 – 10000
 
+### 2026-12-eea-uk-immediate-delivery-checkbox
+- Variant 0 (control) : 25,00 % · plages 0 – 2500
+- Variant 1 (treatment) : 25,00 % · plages 2500 – 5000
+
 ### 2026-12-desktop-channel-tabs
 - Variant 0 (control) : 10,00 % · plages 0 – 300 , 900 – 1600
 - Variant 1 (treatment) : 10,00 % · plages 300 – 600 , 1600 – 2300
@@ -695,8 +700,8 @@
 - Variant 3 (treatment) : 10,00 % · plages 100 – 200 , 1100 – 2000
 
 ### 2026-11-clips-live-ranking
-- Variant 0 (control) : 3,00 % · plages 0 – 100 , 1000 – 1200
-- Variant 1 (treatment) : 27,00 % · plages 100 – 1000 , 1200 – 3000
+- Variant 0 (control) : 5,00 % · plages 0 – 100 , 1000 – 1200 , 3000 – 3200
+- Variant 1 (treatment) : 45,00 % · plages 100 – 1000 , 1200 – 3000 , 3200 – 5000
 
 ### 2026-11-badge-social-comparison-mobile
 - Variant 0 (control) : 50,00 % · plages 0 – 100 , 200 – 600 , 1000 – 5500
