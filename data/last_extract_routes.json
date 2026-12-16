@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-16T22-29-39-105Z_697413_onvtf1",
-  "buildNumber": "697413",
+  "runId": "2026-12-16T22-36-20-654Z_697422_9s67aa",
+  "buildNumber": "697422",
   "extractVersion": 3,
-  "updatedAt": "2026-12-16T22:29:39.105Z",
+  "updatedAt": "2026-12-16T22:36:20.654Z",
   "count": 1125,
   "data": {
     "DEV_LANDING": "/build",
@@ -1125,10 +1125,10 @@
     "POWERUP_STORE": "/channels/:param/boosts",
     "CONFERENCE_MODE_VOICE": "/conference-mode/voice/:param/:param",
     "QUEST_PREVIEW_TOOL_2": "/quest-home?tab=preview_tool&quest_id=:param",
+    "PROFILE_READ_STATE": "/users/@me/profile-read-states/:param",
     "SUMMARIES": "/guilds/:param/discoverable-content/summaries",
     "SUMMARY": "/guilds/:param/discoverable-content/summaries/:param",
     "REMOVE_SUMMARY": "/guilds/:param/discoverable-content/summaries/:param/remove",
-    "DISCOVERABLE_CONTENT": "/guilds/:param/discoverable-content",
-    "PROFILE_READ_STATE": "/users/@me/profile-read-states/:param"
+    "DISCOVERABLE_CONTENT": "/guilds/:param/discoverable-content"
   }
 }
