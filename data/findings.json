@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-16T17-51-45-197Z_697003_132jhb",
-  "buildNumber": "697003",
-  "scrapedAt": "2026-12-16T17:51:45.197Z",
+  "runId": "2026-12-16T17-55-22-426Z_697006_kwv7td",
+  "buildNumber": "697006",
+  "scrapedAt": "2026-12-16T17:55:22.426Z",
   "totals": {
     "all": 408
   },
@@ -7649,10 +7649,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 27,
+        "value": 45,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "cf8ebd7254df431ae9e8d653a3b6efda44c5c4642b22f6fb7ed44e5c943aad56"
+      "fingerprint": "98c7432d482215383b1509b0b542692b09ea7364cebeef6d99074ec6605b0635"
     },
     {
       "id": "2026-11-console-connection-coachmark",
@@ -9497,7 +9497,17 @@
         }
       },
       "variationCount": 1,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 25,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "e843d01c53ac220f088f55195f1ea0b50bfbd3cd1f9693544b43c269cbe70dec"
     },
     {
       "id": "2026-12-family-center-subscription-parental-consent",
