@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-16T01:37:30.606Z",
+  "fetchedAt": "2026-12-16T01:44:07.288Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        44.44
+        66.67
       ],
       "confidence": "low",
-      "samples": 5,
+      "samples": 2,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 5
+        "0": 2
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 5,
+      "fpSamples": 2,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 5
+        "0": 2
       }
     },
     {
@@ -4402,6 +4402,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-12-waterwheels-discover-content-types",
+      "hash": 2400166198,
+      "type": "user",
+      "title": "2026-12-waterwheels-discover-content-types",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-12-word-count-upsell-brand-refresh",
       "hash": 2474406336,
       "type": "user",
@@ -4413,11 +4423,11 @@
     }
   ],
   "summary": {
-    "total": 411,
+    "total": 412,
     "guild": 40,
-    "user": 371,
+    "user": 372,
     "withPercentage": 8,
-    "withoutPercentage": 403,
+    "withoutPercentage": 404,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
