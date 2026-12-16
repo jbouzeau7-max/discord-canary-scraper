@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-16T22-40-33-289Z_697429_n8lcyp",
-  "buildNumber": "697429",
-  "scrapedAt": "2026-12-16T22:40:33.289Z",
+  "runId": "2026-12-16T22-42-14-088Z_697431_x5u2br",
+  "buildNumber": "697431",
+  "scrapedAt": "2026-12-16T22:42:14.088Z",
   "totals": {
-    "all": 409,
+    "all": 408,
     "legacy": 24,
-    "apex": 385
+    "apex": 384
   },
   "experiments": [
     {
@@ -6662,36 +6662,6 @@
       },
       "variationCount": 2,
       "source": "discord"
-    },
-    {
-      "id": "2026-10-nitro-home-badge-directory",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "0": {
-          "enabled": false
-        },
-        "1": {
-          "enabled": true
-        }
-      },
-      "variationCount": 2,
-      "source": "discord",
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 100,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "859b6468a76d845d333c5e40cbb438335c3c5e11ea8bb7310e4876c8c14c707c"
     },
     {
       "id": "2026-10-nitro-settings-marketing-page-refresh",
