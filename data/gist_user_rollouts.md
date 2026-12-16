@@ -1,10 +1,10 @@
 # Rollouts user — couverture gist (v1)
 
-> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-16 18:48 UTC
+> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-16 19:07 UTC
 
 **Sémantique** : couvertures calculées exactement à partir des plages fournies par la source (0-10000), à 0,01 point près. Totaux par rôle = UNION des plages (un bucket appartient à un rôle s'il tombe dans l'union de ses plages). Quand la structure révèle plusieurs populations aplaties (drapeau `multi_population`) ou des rôles conflictuels/inconnus, l'agrégation est indéterminée (poids des populations absents du gist) : totaux principaux indisponibles, l'union est montrée en métrique secondaire étiquetée « projetée » (non pondérée). L'absence du drapeau ne prouve PAS une population unique — le gist n'en garde pas les frontières. Cohérent avec notre décodage wire apex (mêmes plages → mêmes nombres). Ce n'est ni une estimation statistique, ni la proportion de vrais utilisateurs éligibles, ni une mesure d'accès réel. Les expériences `guild` sont exclues (mesurées à part par le décodage wire apex).
 
-**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision e3bd0330 · MAJ 2026-12-16T17:49:49Z · 1140 expériences au catalogue (407 user dont 229 avec données, 39 guild, 694 type inconnu, 267 sans données)
+**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision 1c66a8c0 · MAJ 2026-12-16T19:06:34Z · 1140 expériences au catalogue (407 user dont 229 avec données, 39 guild, 694 type inconnu, 267 sans données)
 
 ⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-eea-uk-immediate-delivery-checkbox, 2026-12-phoenix-nitro-marketing, 2026-12-soundboard-new-sounds-badge-mobile, 2026-12-soundboard-mobile-nux, 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal, 2026-12-account-popout-cleanup, 2026-12-otp-server-order-summary, 2026-12-screen-share-dtx-av-sync, 2026-12-steam-streaming-audio-device-warning, 2026-12-gift-nitro-expiration-winback…
 
@@ -42,7 +42,7 @@
 | 2026-11-quest-home-hero-shared-ad-refresh | **20,00 %** | 0,00 % | 0,00 % | 80,00 % | — |
 | 2026-11-quest-bar-start-quest-on-click | **20,00 %** | 20,00 % | 0,00 % | 60,00 % | — |
 | 2026-11-quest-bar-expand-rate-asset-cta | **20,00 %** | 4,00 % | 0,00 % | 76,00 % | — |
-| 2026-11-profile-widget-add-animation | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
+| 2026-11-profile-widget-add-animation | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-profile-edit-sheet-nitro-updates | **20,00 %** | 10,00 % | 0,00 % | 70,00 % | — |
 | 2026-11-premium-group-continuation-40 | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-phoenix-switch-entrypoint | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -54,7 +54,7 @@
 | 2026-11-norbs | **69,90 %** | 0,10 % | 0,00 % | 30,00 % | — |
 | 2026-11-nitro-upload-badge | **15,00 %** | 15,00 % | 0,00 % | 70,00 % | — |
 | 2026-11-nitro-trials-brand-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
-| 2026-11-mobile-voice-message-playback-speed | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
+| 2026-11-mobile-voice-message-playback-speed | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-mobile-quest-bar-closed-state | **1,50 %** | 1,00 % | 0,00 % | 97,50 % | — |
 | 2026-11-mobile-orb-redemption-thru-orders | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-mobile-did-background-app-native | **1,00 %** | 1,00 % | 0,00 % | 98,00 % | — |
@@ -611,8 +611,7 @@
 - Variant 5 (treatment) : 4,00 % · plages 500 – 600 , 2100 – 2400
 
 ### 2026-11-profile-widget-add-animation
-- Variant 0 (control) : 50,00 % · plages 0 – 5000
-- Variant 1 (treatment) : 50,00 % · plages 5000 – 10000
+- Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-11-profile-edit-sheet-nitro-updates
 - Variant 0 (control) : 10,00 % · plages 0 – 100 , 300 – 1200
@@ -656,8 +655,7 @@
 - Variant 1 (treatment) : 50,00 % · plages 250 – 500 , 1250 – 2000 , 3500 – 5000 , 7500 – 10000
 
 ### 2026-11-mobile-voice-message-playback-speed
-- Variant 0 (control) : 50,00 % · plages 0 – 500 , 1000 – 5500
-- Variant 1 (treatment) : 50,00 % · plages 500 – 1000 , 5500 – 10000
+- Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-11-mobile-quest-bar-closed-state
 - Variant 0 (control) : 1,00 % · plages 0 – 100
