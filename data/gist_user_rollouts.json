@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261216T155327_gist",
- "scrapedAt": "2026-12-16T15:53:27.273Z",
+ "runId": "20261216T160249_gist",
+ "scrapedAt": "2026-12-16T16:02:49.085Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/1fa0f8de0ee8ae1d027ede777caeb7bed40f6e7e/rollouts-tag.json",
-  "updatedAt": "2026-12-16T00:12:33Z",
-  "revision": "9045312c6faca5f13e8420cd172db8c185272bdf",
-  "fetchedAt": "2026-12-16T15:53:27.273Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/1eb934ad659045d0a1e4d02f3abf04b934ecd970/rollouts-tag.json",
+  "updatedAt": "2026-12-16T16:02:31Z",
+  "revision": "36eba5cfd5c52322481ab5eb65237fc649543e98",
+  "fetchedAt": "2026-12-16T16:02:49.085Z",
   "fallback": false,
   "rawFallback": false,
   "canonicalId": null
@@ -3069,24 +3069,24 @@
    }
   },
   "2026-06-otp-orders-phase-1": {
-   "key": "9830c612ff68c893",
+   "key": "ce49f3ced13b3988",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 2.5,
+     "pct": 5,
      "role": "control"
     },
     "1": {
-     "pct": 2.5,
+     "pct": 5,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 2.5
+    "pct": 5
    },
    "control": {
-    "pct": 2.5
+    "pct": 5
    },
    "notEligible": {
     "pct": 0
@@ -23595,24 +23595,6 @@
  },
  "history": [
   {
-   "at": "2026-12-15T20:17:54.589Z",
-   "revision": null,
-   "changes": 1,
-   "delivered": 1
-  },
-  {
-   "at": "2026-12-15T20:19:55.882Z",
-   "revision": "e62845c89ac4e3f72e41d870f1e9c147da8c5b21",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-15T20:49:07.642Z",
-   "revision": "e62845c89ac4e3f72e41d870f1e9c147da8c5b21",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
    "at": "2026-12-15T21:18:28.111Z",
    "revision": "e62845c89ac4e3f72e41d870f1e9c147da8c5b21",
    "changes": 0,
@@ -23891,6 +23873,24 @@
   {
    "at": "2026-12-16T15:53:27.273Z",
    "revision": "9045312c6faca5f13e8420cd172db8c185272bdf",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-16T16:02:34.883Z",
+   "revision": "36eba5cfd5c52322481ab5eb65237fc649543e98",
+   "changes": 1,
+   "delivered": 1
+  },
+  {
+   "at": "2026-12-16T16:02:44.084Z",
+   "revision": "36eba5cfd5c52322481ab5eb65237fc649543e98",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-16T16:02:49.085Z",
+   "revision": "36eba5cfd5c52322481ab5eb65237fc649543e98",
    "changes": 0,
    "delivered": 0
   }
