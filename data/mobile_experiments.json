@@ -1,24 +1,24 @@
 {
   "format": 2,
-  "scrapedAt": "2026-12-16T08:12:23.535Z",
+  "scrapedAt": "2026-12-16T19:11:15.042Z",
   "sourceRepo": "https://github.com/Wumpus-Central/discord-mobile-datamining.git",
-  "sourceCommit": "a223be86",
-  "sourceCommitFull": "a223be860da667fd59ee712d0cd74494481a061b",
-  "sourceMessage": "360.2 (360202) runtime",
-  "build": "360.2 (360202)",
-  "experimentCount": 346,
-  "stringCount": 10009,
+  "sourceCommit": "723aa32a",
+  "sourceCommitFull": "723aa32a69727175214d80c6573908bc49b49236",
+  "sourceMessage": "360.4 (360204) runtime",
+  "build": "360.4 (360204)",
+  "experimentCount": 347,
+  "stringCount": 10015,
   "routeCount": 1098,
   "lastDiff": {
     "experiments": {
       "added": 1,
       "modified": 0,
-      "removed": 2,
+      "removed": 0,
       "categoryChanged": 0
     },
     "strings": {
-      "added": 2,
-      "removed": 0
+      "added": 9,
+      "removed": 3
     },
     "routes": {
       "added": 0,
@@ -370,7 +370,7 @@
       "variations": {
         "0": {
           "enabled": false,
-          "sortType": "isArray"
+          "sortType": "t"
         },
         "1": {
           "enabled": true,
@@ -6400,6 +6400,21 @@
       },
       "file": "discord_app/modules/syntax_highlighting/LinearSyntaxHighlightingExperiment.tsx",
       "source": "mobile_files"
+    },
+    {
+      "id": "2026-12-waterwheels-discover-content-types",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "contentTypes": []
+      },
+      "variations": {
+        "0": {},
+        "1": {}
+      },
+      "file": "discord_app/modules/waterwheels/discover/WaterwheelsDiscoverContentTypesExperiment.tsx",
+      "source": "mobile_files"
     }
   ],
   "strings": {
@@ -6667,6 +6682,7 @@
     "/WbTXD": "Your invite link expires in 30 minutes.",
     "/WcmcP": "Kind of hate it",
     "/X1ny6": "Browse the Shop and heart the items you love to add them here.",
+    "/X3fkf": "Banner Color",
     "/XWgfG": "Claim your code before {endDate}",
     "/XoqE6": "They can still message you and see your activity. They won't know you ignored them",
     "/YnINt": "Comics",
@@ -7236,7 +7252,6 @@
     "3CJlb1": "Sound Volume",
     "3CPsbo": "{skuName} is now available in your library. Go forth and play!",
     "3CX6Ev": "**{username}** has gifted you {skuName} for **{intervalCount, plural, one {# year} other {# years}}**!",
-    "3D5eox": "WOAH THERE. WAY TOO SPICY",
     "3D5yo/": "Settings",
     "3DzNjU": "Create Sticker",
     "3DzP7x": "— Online",
@@ -9315,6 +9330,7 @@
     "GVaAci": "Snowboarding/Skiing",
     "GWrZOd": "Profile Frame",
     "GX594D": "People",
+    "GX91jv": "Too fast! Wait a bit and try again.",
     "GXGNi3": "leagueoflegends",
     "GXqvC1": "We automatically check for launched games, but no one’s perfect. Hit the refresh button to check if you’ve launched {gameTitle}.",
     "GXs41w": "Top Sounds in {guildName}",
@@ -10526,6 +10542,7 @@
     "ONSqYd": "Must be between {min, number} and {max, number} in length.",
     "ONvWyr": "$[**{user}**](userHook) applied for monetization",
     "OO7ndG": "Live stage active",
+    "OPUqI3": "Meta Quest",
     "OPsckI": "Poll created!",
     "OQ0OUy": "[{username}]({usernameOnClick}) renewed **{tierName}** and has been a subscriber of [{guildName}]({roleSubscriptionOnClick}) for {months, plural, one {# month} other {# months}}!",
     "OQ9MKu": "Invite Links",
@@ -11377,6 +11394,7 @@
     "TbHyMG": "Report This User for Abuse",
     "TbMX9D": "{size, number}GB",
     "TbmL5o": "Entertainment",
+    "Tc/Ndl": "Try searching for something else",
     "TcFR5k": "Thanks for letting us know!",
     "TdEu5X": "Friends",
     "TdqRTh": "Filter by tags",
@@ -11473,6 +11491,7 @@
     "UD3OKX": "SQLite free",
     "UD5nn5": "{days, plural, one {# day} other {# days}} left",
     "UEK//z": "Iraq",
+    "UEiyvs": "It’s us, not you. Please try again later.",
     "UEmBq7": "Create or join a server to hang out with friends.",
     "UGN/Yy": "**{username}'s** application to **{guildName}** was rejected.",
     "UGO8fU": "Displays text with emphasis.",
@@ -12790,6 +12809,7 @@
     "caJwb5": "You might lose access to certain channels and permissions if you leave this role.",
     "cb78Ls": "Galactic Chrome",
     "cbdQy2": "Allows members to disconnect other members from this channel's threads. They will also be able to move somebody into other channels that they have this permission in.",
+    "ccGCTu": "iOS",
     "cd5smO": "games",
     "cdPmq8": "In a specific channel",
     "cdl0Yo": "With the name **{newValue}**",
@@ -14638,6 +14658,7 @@
     "odUCPE": "Your activity is shared with friends and any server you join with 200 or fewer members.",
     "oeBTVF": "Reset Game (Staff)",
     "oeb1vg": "Send Message",
+    "oezC3x": "No results found",
     "of/l5Z": "Unable to find a PS5 to connect to. Make sure your PS5 is registered to the account you have linked here.",
     "of2125": "Re-verify by Phone",
     "og4NNr": "Start chatting with your new friends!",
@@ -14655,7 +14676,6 @@
     "ol1DZi": "Sports",
     "ol4acF": "{name} reaction successfully added",
     "olADPs": "Searching Servers",
-    "olSp/D": "Switch Plans or Cancel Your Subscription",
     "olTaq4": "FPS",
     "olZgw5": "Accept Message",
     "olaBeG": "Unmute Category",
@@ -14712,6 +14732,7 @@
     "p5nSvy": "removed allow list keywords **{newValue}**",
     "p6vL0e": "Meta Quest",
     "p7i+li": "Deck out your profile! Subscribe to **Discord Nitro** and get an exclusive Nitro badge.",
+    "p8+qtU": "Something went wrong",
     "p82vky": "You can now hide badges on your profile. Plus, reorder them as a Nitro perk!",
     "p89ACt": "Yes",
     "p8FG1D": "Subscribe",
@@ -15444,7 +15465,6 @@
     "tpxJto": "Bookmark Message",
     "tq+6t/": "Included",
     "tqClly": "Cancel this Event",
-    "tqSSSA": "Switch Plans or Resume Your Subscription",
     "tqtDXC": "Linked Channels",
     "trSpHX": "Subscriptions",
     "trrip0": "View original message to interact",
@@ -15951,6 +15971,7 @@
     "wtk08S": "Voice Activity Notifications",
     "wu4gyV": "Not Available",
     "wuQm+j": "A message you set a reminder for could not be found.",
+    "wuQpJD": "Android",
     "wuRE8M": "Open Link",
     "wumolR": "You submitted that you're {age, plural, one {# year old} other {# years old}}. Is that correct?",
     "wvX+eD": "Ruby",
