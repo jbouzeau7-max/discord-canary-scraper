@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-17T14:18:04.805Z",
+ "generatedAt": "2026-12-17T14:35:20.536Z",
  "semantics": "couverture de l'espace de buckets (gist agnonotdev) — ni une proportion d'utilisateurs, ni une mesure d'accès réel ; multi-populations = couverture projetée non pondérée",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "updatedAt": "2026-12-16T22:36:26Z",
-  "revision": "f7b2317ec47ba98cab86685e9400306b122c54e6"
+  "updatedAt": null,
+  "revision": null
  },
  "stats": {
   "total": 1141,
   "user": 408,
-  "userData": 229,
+  "userData": 230,
   "guild": 39,
   "unclassified": 694,
-  "noData": 268
+  "noData": 267
  },
  "experiments": [
   {
@@ -2131,18 +2131,18 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 10,
+   "treatmentPct": 50,
    "projectedTreatmentPct": null,
-   "controlPct": 10,
+   "controlPct": 50,
    "notEligiblePct": 0,
-   "unassignedPct": 80,
+   "unassignedPct": 0,
    "byVariant": {
     "0": {
-     "pct": 10,
+     "pct": 50,
      "role": "control"
     },
     "1": {
-     "pct": 10,
+     "pct": 50,
      "role": "treatment"
     }
    }
@@ -3018,14 +3018,14 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 50,
+   "treatmentPct": 75,
    "projectedTreatmentPct": null,
    "controlPct": 0,
    "notEligiblePct": 0,
-   "unassignedPct": 50,
+   "unassignedPct": 25,
    "byVariant": {
     "1": {
-     "pct": 50,
+     "pct": 75,
      "role": "treatment"
     }
    }
@@ -3116,19 +3116,26 @@
    "id": "2026-10-badges-unread-state",
    "title": "2026-10-badges-unread-state",
    "type": "user",
-   "hasData": false,
-   "totalsAvailable": false,
+   "hasData": true,
+   "totalsAvailable": true,
    "ambiguous": false,
    "projected": false,
-   "flags": [
-    "no_data"
-   ],
-   "treatmentPct": null,
+   "flags": [],
+   "treatmentPct": 5,
    "projectedTreatmentPct": null,
-   "controlPct": null,
-   "notEligiblePct": null,
-   "unassignedPct": null,
-   "byVariant": {}
+   "controlPct": 5,
+   "notEligiblePct": 0,
+   "unassignedPct": 90,
+   "byVariant": {
+    "0": {
+     "pct": 5,
+     "role": "control"
+    },
+    "1": {
+     "pct": 5,
+     "role": "treatment"
+    }
+   }
   },
   {
    "id": "2026-10-badge-directory-updates",

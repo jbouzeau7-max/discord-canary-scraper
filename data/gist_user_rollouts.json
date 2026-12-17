@@ -3,17 +3,17 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261217T141804_gist",
- "scrapedAt": "2026-12-17T14:18:04.793Z",
+ "runId": "20261217T143520_gist",
+ "scrapedAt": "2026-12-17T14:35:20.529Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/85904d9001053ece464a1536415e89c69439e69d/rollouts-tag.json",
-  "updatedAt": "2026-12-16T22:36:26Z",
-  "revision": "f7b2317ec47ba98cab86685e9400306b122c54e6",
-  "fetchedAt": "2026-12-17T14:18:04.793Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw",
+  "updatedAt": null,
+  "revision": null,
+  "fetchedAt": "2026-12-17T14:35:20.529Z",
   "fallback": false,
-  "rawFallback": false,
+  "rawFallback": true,
   "canonicalId": null
  },
  "mirror": {
@@ -85,10 +85,11 @@
    "2026-11-premium-group-continuation-40",
    "2026-11-soundboard-upsells-brand-refresh",
    "2026-11-mobile-did-background-app-native",
+   "2026-10-clips-drag-and-drop",
+   "2026-10-mobile-timestamp-updating",
+   "2026-10-badges-unread-state",
    "2026-10-profile-read-state",
    "2026-10-dm-gift-back-button",
-   "2026-10-badges-unread-state",
-   "2026-10-clips-drag-and-drop",
    "2026-10-recurring-referral-reminder",
    "2026-10-game-profiles-server-preview",
    "2026-10-nitro-home-badge-directory",
@@ -114,7 +115,6 @@
    "2026-10-maple-syrup-3",
    "2026-10-maple-syrup-1",
    "2026-10-maple-syrup-2",
-   "2026-10-mobile-timestamp-updating",
    "2026-10-user-profile-mobile-save-prompt",
    "2026-10-fractional-nitro-pricing",
    "2026-10-game-profiles-v3-communities-tab-mobile",
@@ -212,10 +212,10 @@
  "stats": {
   "total": 1141,
   "user": 408,
-  "userData": 229,
+  "userData": 230,
   "guild": 39,
   "unclassified": 694,
-  "noData": 268
+  "noData": 267
  },
  "acknowledged": {
   "2026-11-soundboard-upsells-brand-refresh": {
@@ -22200,24 +22200,24 @@
    "variantsCount": 2
   },
   "2026-10-mobile-timestamp-updating": {
-   "key": "dc6996c724bb242e",
+   "key": "1c8ca9b61fca071b",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 10,
+     "pct": 50,
      "role": "control"
     },
     "1": {
-     "pct": 10,
+     "pct": 50,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 10
+    "pct": 50
    },
    "control": {
-    "pct": 10
+    "pct": 50
    },
    "notEligible": {
     "pct": 0
@@ -22262,12 +22262,31 @@
    "variantsCount": 2
   },
   "2026-10-badges-unread-state": {
-   "key": "no_data",
-   "hasData": false,
-   "sig": "",
+   "key": "b3b9adcf2eca826f",
+   "hasData": true,
+   "sig": "0:control|1:treatment",
+   "byVariant": {
+    "0": {
+     "pct": 5,
+     "role": "control"
+    },
+    "1": {
+     "pct": 5,
+     "role": "treatment"
+    }
+   },
    "treatment": {
-    "pct": null
-   }
+    "pct": 5
+   },
+   "control": {
+    "pct": 5
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 2
   },
   "2026-11-wishlist-countdown": {
    "key": "232e90594f3959c5",
@@ -22968,17 +22987,17 @@
    "variantsCount": 1
   },
   "2026-10-clips-drag-and-drop": {
-   "key": "6dc35c17c61f3cb7",
+   "key": "a00b7c6a9964c102",
    "hasData": true,
    "sig": "1:treatment",
    "byVariant": {
     "1": {
-     "pct": 50,
+     "pct": 75,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 50
+    "pct": 75
    },
    "control": {
     "pct": 0
@@ -23612,19 +23631,13 @@
   }
  },
  "lastRun": {
-  "changes": 0,
-  "delivered": 0,
+  "changes": 3,
+  "delivered": 3,
   "firstRun": false,
   "semanticsMigrated": 0,
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-16T16:51:44.854Z",
-   "revision": "36eba5cfd5c52322481ab5eb65237fc649543e98",
-   "changes": 0,
-   "delivered": 0
-  },
   {
    "at": "2026-12-16T17:20:54.888Z",
    "revision": "36eba5cfd5c52322481ab5eb65237fc649543e98",
@@ -23918,6 +23931,12 @@
    "revision": "f7b2317ec47ba98cab86685e9400306b122c54e6",
    "changes": 0,
    "delivered": 0
+  },
+  {
+   "at": "2026-12-17T14:35:20.529Z",
+   "revision": null,
+   "changes": 3,
+   "delivered": 3
   }
  ]
 }

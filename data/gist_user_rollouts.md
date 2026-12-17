@@ -1,14 +1,14 @@
 # Rollouts user — couverture gist (v1)
 
-> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-17 14:18 UTC
+> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-17 14:35 UTC
 
 **Sémantique** : couvertures calculées exactement à partir des plages fournies par la source (0-10000), à 0,01 point près. Totaux par rôle = UNION des plages (un bucket appartient à un rôle s'il tombe dans l'union de ses plages). Quand la structure révèle plusieurs populations aplaties (drapeau `multi_population`) ou des rôles conflictuels/inconnus, l'agrégation est indéterminée (poids des populations absents du gist) : totaux principaux indisponibles, l'union est montrée en métrique secondaire étiquetée « projetée » (non pondérée). L'absence du drapeau ne prouve PAS une population unique — le gist n'en garde pas les frontières. Cohérent avec notre décodage wire apex (mêmes plages → mêmes nombres). Ce n'est ni une estimation statistique, ni la proportion de vrais utilisateurs éligibles, ni une mesure d'accès réel. Les expériences `guild` sont exclues (mesurées à part par le décodage wire apex).
 
-**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision f7b2317e · MAJ 2026-12-16T22:36:26Z · 1141 expériences au catalogue (408 user dont 229 avec données, 39 guild, 694 type inconnu, 268 sans données)
+**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision ? · MAJ ? · 1141 expériences au catalogue (408 user dont 230 avec données, 39 guild, 694 type inconnu, 267 sans données)
 
 ⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-phoenix-nitro-marketing, 2026-12-amp-up-your-profile-negative-test, 2026-12-eea-uk-immediate-delivery-checkbox, 2026-12-soundboard-new-sounds-badge-mobile, 2026-12-soundboard-mobile-nux, 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal, 2026-12-account-popout-cleanup, 2026-12-otp-server-order-summary, 2026-12-screen-share-dtx-av-sync, 2026-12-steam-streaming-audio-device-warning…
 
-## Expériences user avec données (229)
+## Expériences user avec données (230)
 
 | Expérience | Treatment | Control | Non éligible | Espace non décrit | Particularités |
 |---|---:|---:|---:|---:|---|
@@ -94,7 +94,7 @@
 | 2026-10-nitro-tab-remove-account-age-restriction | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-nitro-settings-marketing-page-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-nitro-home-badge-directory | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
-| 2026-10-mobile-timestamp-updating | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
+| 2026-10-mobile-timestamp-updating | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-mobile-rtc-v2 | **30,00 %** | 15,00 % | 0,00 % | 55,00 % | — |
 | 2026-10-media-viewer-video-perf-android | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
 | 2026-10-media-viewer-improvements | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -123,9 +123,10 @@
 | 2026-10-code-blurple-marketing-holdout | **95,00 %** | 5,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-code-blurple | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-cod-relink | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
-| 2026-10-clips-drag-and-drop | **50,00 %** | 0,00 % | 0,00 % | 50,00 % | — |
+| 2026-10-clips-drag-and-drop | **75,00 %** | 0,00 % | 0,00 % | 25,00 % | — |
 | 2026-10-clips-default-on-geo | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-bulk-nitro-gifting-discounts | **20,00 %** | 20,00 % | 0,00 % | 60,00 % | — |
+| 2026-10-badges-unread-state | **5,00 %** | 5,00 % | 0,00 % | 90,00 % | — |
 | 2026-10-badge-directory-updates | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-avx512-entropy-histogram | **15,00 %** | 15,00 % | 0,00 % | 70,00 % | — |
 | 2026-10-app-store-consent-reinstate-endpoint | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -801,8 +802,8 @@
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-10-mobile-timestamp-updating
-- Variant 0 (control) : 10,00 % · plages 0 – 1000
-- Variant 1 (treatment) : 10,00 % · plages 1000 – 2000
+- Variant 0 (control) : 50,00 % · plages 0 – 1000 , 2000 – 6000
+- Variant 1 (treatment) : 50,00 % · plages 1000 – 2000 , 6000 – 10000
 
 ### 2026-10-mobile-rtc-v2
 - Variant 0 (control) : 15,00 % · plages 0 – 1000 , 3000 – 3500
@@ -908,7 +909,7 @@
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-10-clips-drag-and-drop
-- Variant 1 (treatment) : 50,00 % · plages 0 – 5000
+- Variant 1 (treatment) : 75,00 % · plages 0 – 7500
 
 ### 2026-10-clips-default-on-geo
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
@@ -916,6 +917,10 @@
 ### 2026-10-bulk-nitro-gifting-discounts
 - Variant 0 (control) : 20,00 % · plages 0 – 100 , 200 – 600 , 1000 – 1500 , 2000 – 3000
 - Variant 1 (treatment) : 20,00 % · plages 100 – 200 , 600 – 1000 , 1500 – 2000 , 3000 – 4000
+
+### 2026-10-badges-unread-state
+- Variant 0 (control) : 5,00 % · plages 0 – 500
+- Variant 1 (treatment) : 5,00 % · plages 500 – 1000
 
 ### 2026-10-badge-directory-updates
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
