@@ -1,17 +1,17 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-17T19:41:41.344Z",
+ "generatedAt": "2026-12-17T19:54:46.379Z",
  "semantics": "Couverture gist non vérifiée et observations API : deux métriques séparées, jamais une proportion réelle d’utilisateurs.",
  "sources": {
   "positions": {
-   "updatedAt": "2026-12-17T19:41:41.255Z",
+   "updatedAt": "2026-12-17T19:54:46.292Z",
    "scheduled": true
   },
   "gist": {
    "gistId": "e3e99062983e6bd0feaef833f14fd931",
    "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-   "updatedAt": "2026-12-17T17:21:08Z",
-   "revision": "9b99af1f6ead70d7d8ebceee611ac44a6cd575d9"
+   "updatedAt": "2026-12-17T19:52:47Z",
+   "revision": "cbf3fa133e2642f41d5d93c76db6c33741ab21cc"
   },
   "sampling": {
    "observedAt": "2026-11-09T15:26:39.250Z",
@@ -54,9 +54,9 @@
      }
     },
     "verified": false,
-    "updatedAt": "2026-12-17T17:21:08Z",
-    "fetchedAt": "2026-12-17T17:21:33.055Z",
-    "revision": "9b99af1f6ead70d7d8ebceee611ac44a6cd575d9",
+    "updatedAt": "2026-12-17T19:52:47Z",
+    "fetchedAt": "2026-12-17T19:53:36.084Z",
+    "revision": "cbf3fa133e2642f41d5d93c76db6c33741ab21cc",
     "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
     "sourceRanges": [
      {
@@ -72,7 +72,7 @@
     ],
     "freshness": {
      "state": "recent",
-     "ageHours": 2.3425955555555555
+     "ageHours": 0.033160833333333334
     }
    },
    "measurement": {
@@ -80,7 +80,7 @@
     "observedAt": "2026-11-09T15:26:39.250Z",
     "freshness": {
      "state": "stale",
-     "ageHours": 916.2505816666667
+     "ageHours": 916.4686469444445
     },
     "n": 6429,
     "k": 6429,
@@ -131,10 +131,10 @@
     "inPositions": 10000,
     "outPositions": 0,
     "runs": 1,
-    "points": 249717,
+    "points": 249867,
     "conflicts": 0,
     "revision": 0,
-    "updatedAt": "2026-12-17T19:41:41.255Z",
+    "updatedAt": "2026-12-17T19:54:46.292Z",
     "assumption": "contiguous_ranges",
     "agreement": {
      "consistentPositions": 10000,
@@ -178,9 +178,9 @@
      }
     },
     "verified": false,
-    "updatedAt": "2026-12-17T17:21:08Z",
-    "fetchedAt": "2026-12-17T17:21:33.055Z",
-    "revision": "9b99af1f6ead70d7d8ebceee611ac44a6cd575d9",
+    "updatedAt": "2026-12-17T19:52:47Z",
+    "fetchedAt": "2026-12-17T19:53:36.084Z",
+    "revision": "cbf3fa133e2642f41d5d93c76db6c33741ab21cc",
     "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
     "sourceRanges": [
      {
@@ -196,7 +196,7 @@
     ],
     "freshness": {
      "state": "recent",
-     "ageHours": 2.3425955555555555
+     "ageHours": 0.033160833333333334
     }
    },
    "measurement": {
@@ -204,7 +204,7 @@
     "observedAt": "2026-11-09T15:26:39.250Z",
     "freshness": {
      "state": "stale",
-     "ageHours": 916.2505816666667
+     "ageHours": 916.4686469444445
     },
     "n": 6429,
     "k": 272,
@@ -255,10 +255,10 @@
     "inPositions": 500,
     "outPositions": 9500,
     "runs": 2,
-    "points": 249567,
+    "points": 249717,
     "conflicts": 0,
     "revision": 3,
-    "updatedAt": "2026-12-17T19:41:41.255Z",
+    "updatedAt": "2026-12-17T19:54:46.292Z",
     "assumption": "contiguous_ranges",
     "agreement": {
      "consistentPositions": 500,
@@ -315,9 +315,9 @@
      }
     },
     "verified": false,
-    "updatedAt": "2026-12-17T17:21:08Z",
-    "fetchedAt": "2026-12-17T17:21:33.055Z",
-    "revision": "9b99af1f6ead70d7d8ebceee611ac44a6cd575d9",
+    "updatedAt": "2026-12-17T19:52:47Z",
+    "fetchedAt": "2026-12-17T19:53:36.084Z",
+    "revision": "cbf3fa133e2642f41d5d93c76db6c33741ab21cc",
     "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
     "sourceRanges": [
      {
@@ -333,7 +333,7 @@
     ],
     "freshness": {
      "state": "recent",
-     "ageHours": 2.3425955555555555
+     "ageHours": 0.033160833333333334
     }
    },
    "measurement": {
@@ -341,7 +341,7 @@
     "observedAt": "2026-11-09T15:26:39.250Z",
     "freshness": {
      "state": "stale",
-     "ageHours": 916.2505816666667
+     "ageHours": 916.4686469444445
     },
     "n": 6429,
     "k": 351,
@@ -395,7 +395,7 @@
     "points": 63900,
     "conflicts": 0,
     "revision": 0,
-    "updatedAt": "2026-12-17T19:41:41.255Z",
+    "updatedAt": "2026-12-17T19:54:46.292Z",
     "assumption": "contiguous_ranges",
     "agreement": {
      "consistentPositions": 9987,
@@ -439,9 +439,9 @@
      }
     },
     "verified": false,
-    "updatedAt": "2026-12-17T17:21:08Z",
-    "fetchedAt": "2026-12-17T17:21:33.055Z",
-    "revision": "9b99af1f6ead70d7d8ebceee611ac44a6cd575d9",
+    "updatedAt": "2026-12-17T19:52:47Z",
+    "fetchedAt": "2026-12-17T19:53:36.084Z",
+    "revision": "cbf3fa133e2642f41d5d93c76db6c33741ab21cc",
     "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
     "sourceRanges": [
      {
@@ -457,7 +457,7 @@
     ],
     "freshness": {
      "state": "recent",
-     "ageHours": 2.3425955555555555
+     "ageHours": 0.033160833333333334
     }
    },
    "measurement": {
@@ -465,7 +465,7 @@
     "observedAt": "2026-11-09T15:26:39.250Z",
     "freshness": {
      "state": "stale",
-     "ageHours": 916.2505816666667
+     "ageHours": 916.4686469444445
     },
     "n": 6279,
     "k": 6279,
@@ -516,10 +516,10 @@
     "inPositions": 10000,
     "outPositions": 0,
     "runs": 1,
-    "points": 248817,
+    "points": 248967,
     "conflicts": 0,
     "revision": 0,
-    "updatedAt": "2026-12-17T19:41:41.255Z",
+    "updatedAt": "2026-12-17T19:54:46.292Z",
     "assumption": "contiguous_ranges",
     "agreement": {
      "consistentPositions": 10000,
@@ -548,7 +548,7 @@
     "observedAt": "2026-11-09T15:26:39.250Z",
     "freshness": {
      "state": "stale",
-     "ageHours": 916.2505816666667
+     "ageHours": 916.4686469444445
     },
     "n": 6429,
     "k": null,
