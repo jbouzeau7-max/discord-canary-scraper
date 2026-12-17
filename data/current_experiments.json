@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-17T19-56-16-164Z_698095_3fb8qc",
-  "buildNumber": "698095",
-  "updatedAt": "2026-12-17T19:56:16.164Z",
+  "runId": "2026-12-17T20-05-29-465Z_698110_5kzlng",
+  "buildNumber": "698110",
+  "updatedAt": "2026-12-17T20:05:29.465Z",
   "count": 409,
   "experiments": [
     {
@@ -10732,10 +10732,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 50,
+        "value": 100,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "95323a2b88fd1c4457cae6647aa2022b752fd8f0b87c51a15ff811bb3f9af72a"
+      "fingerprint": "ec7c7032b2c85c3f69185d8dac8a907c6fcbcc89f52cf620210c97ed439c71d3"
     },
     {
       "id": "2026-09-invite-expiring-soon",
@@ -12565,10 +12565,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 5,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "43b80241af00b5dbf127a2d04c0865c7371f3ad25030e6b405e7fde7e14e5f45"
+      "fingerprint": "bf286dcdea274870df0f4e1a063a554457445edace751f14c7e823f36f5e81c0"
     },
     {
       "id": "2026-10-android-chat-preinflation",
@@ -12994,11 +12995,10 @@
         "value": null
       },
       "userPercentage": {
-        "status": "provided",
-        "value": 20,
-        "source": "gist_user_rollouts"
+        "status": "unknown",
+        "value": null
       },
-      "fingerprint": "2f5e2ac8f20dbdbc7ad98a6a9c360bc1e2696cee3d53799a6347f09b8b02d13a"
+      "fingerprint": "025618bc7522bdd6f871d67c210d0675a3afe4e1e0d01a6f1950232c1f094333"
     },
     {
       "id": "2026-10-camp-in-dm",
@@ -18015,10 +18015,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 3.75,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "eef919298b614af48333db0e792c47e0a051ca61641c93c003d2a6a5f3d584c6"
+      "fingerprint": "fc276de310f481df38047de5306dc7cf5560b22ccb96eabd9df318f0871a77d9"
     },
     {
       "id": "2026-11-nitro-trials-brand-refresh",
@@ -19535,10 +19536,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 25,
+        "value": 37.5,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "530a2e0e6a2198cd7e1a1bbd5a2577e66480968d31ce3d5fba0251d56b08910f"
+      "fingerprint": "3183115be848db1916201ae6460391efe8a278b668975393efed0a0fa3b41894"
     },
     {
       "id": "2026-11-shop-promotion-expiry-refetch",
@@ -20883,10 +20884,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 25,
+        "value": 100,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "e843d01c53ac220f088f55195f1ea0b50bfbd3cd1f9693544b43c269cbe70dec"
+      "fingerprint": "b41c62f989b084ae7288a6ee25db798c1bad3e17e9ad39dd9e8a14023b8ede2c"
     },
     {
       "id": "2026-12-family-center-subscription-parental-consent",
