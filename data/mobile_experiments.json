@@ -1,24 +1,24 @@
 {
   "format": 2,
-  "scrapedAt": "2026-12-16T19:11:15.042Z",
+  "scrapedAt": "2026-12-17T19:29:59.477Z",
   "sourceRepo": "https://github.com/Wumpus-Central/discord-mobile-datamining.git",
-  "sourceCommit": "723aa32a",
-  "sourceCommitFull": "723aa32a69727175214d80c6573908bc49b49236",
-  "sourceMessage": "360.4 (360204) runtime",
-  "build": "360.4 (360204)",
+  "sourceCommit": "d3c8ad8d",
+  "sourceCommitFull": "d3c8ad8d3d33444b943f39e759eccba83feb4d56",
+  "sourceMessage": "360.5 (360205) runtime",
+  "build": "360.5 (360205)",
   "experimentCount": 347,
-  "stringCount": 10015,
+  "stringCount": 10027,
   "routeCount": 1098,
   "lastDiff": {
     "experiments": {
-      "added": 1,
-      "modified": 0,
-      "removed": 0,
+      "added": 3,
+      "modified": 1,
+      "removed": 3,
       "categoryChanged": 0
     },
     "strings": {
-      "added": 9,
-      "removed": 3
+      "added": 16,
+      "removed": 4
     },
     "routes": {
       "added": 0,
@@ -70,11 +70,14 @@
     "2026-09-profile-link-fetch",
     "2026-09-voice-server-update-immediate-mobile",
     "2026-10-badge-directory-updates",
+    "2026-10-conjure-mcp-ui",
     "2026-10-fractional-nitro-pricing",
     "2026-10-maple-syrup-1",
     "2026-10-maple-syrup-2",
     "2026-10-maple-syrup-3",
     "2026-10-media-viewer-improvements",
+    "2026-10-nitro-home-badge-directory",
+    "2026-10-recurring-referral-reminder",
     "2026-10-user-profile-mobile-save-prompt",
     "2026-11-mobile-orb-redemption-thru-orders",
     "2026-11-multiquest-client",
@@ -370,7 +373,7 @@
       "variations": {
         "0": {
           "enabled": false,
-          "sortType": "t"
+          "sortType": "isArray"
         },
         "1": {
           "enabled": true,
@@ -706,8 +709,8 @@
       "type": "user",
       "system": "apex",
       "defaultConfig": {
-        "timeoutMs": "IconComponent",
-        "hidden": "IconComponent"
+        "timeoutMs": "JSON",
+        "hidden": null
       },
       "variations": {
         "1": {},
@@ -1457,7 +1460,7 @@
       "type": "user",
       "system": "apex",
       "defaultConfig": {
-        "keybindOverride": "fileBytes"
+        "keybindOverride": "isArray"
       },
       "variations": {
         "1": {},
@@ -4150,7 +4153,7 @@
       "source": "mobile_files"
     },
     {
-      "id": "2026-10-conjure-mcp-ui",
+      "id": "2026-10-composer-character-limit-overflow",
       "kind": "user",
       "type": "user",
       "system": "apex",
@@ -4158,12 +4161,14 @@
         "enabled": false
       },
       "variations": {
-        "1": {},
-        "2": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
           "enabled": true
         }
       },
-      "file": "discord_app/modules/conjure/experiments/ConjureMcpUiExperiment.tsx",
+      "file": "discord_app/modules/channel_text_area/experiments/CharacterLimitOverflowExperiment.tsx",
       "source": "mobile_files"
     },
     {
@@ -4603,22 +4608,19 @@
       "source": "mobile_files"
     },
     {
-      "id": "2026-10-nitro-home-badge-directory",
+      "id": "2026-10-open-in-favorites-guild",
       "kind": "user",
       "type": "user",
       "system": "apex",
       "defaultConfig": {
-        "enabled": false
+        "openInFavoritesGuild": false
       },
       "variations": {
-        "0": {
-          "enabled": false
-        },
         "1": {
-          "enabled": true
+          "openInFavoritesGuild": true
         }
       },
-      "file": "discord_app/modules/premium/experiments/NitroHomeBadgeDirectoryExperiment.tsx",
+      "file": "discord_app/modules/favorites/OpenInFavoritesGuildExperiment.tsx",
       "source": "mobile_files"
     },
     {
@@ -4760,27 +4762,6 @@
         "enabled": false
       },
       "file": "discord_app/modules/user_profile/experiments/ProfileReadStateExperiment.tsx",
-      "source": "mobile_files"
-    },
-    {
-      "id": "2026-10-recurring-referral-reminder",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false,
-        "bottomSheetEnabled": false,
-        "notificationEnabled": false
-      },
-      "variations": {
-        "1": {},
-        "2": {
-          "enabled": true,
-          "bottomSheetEnabled": false,
-          "notificationEnabled": true
-        }
-      },
-      "file": "discord_app/modules/premium/experiments/RecurringReferralReminderExperiment.tsx",
       "source": "mobile_files"
     },
     {
@@ -6200,6 +6181,22 @@
       "source": "mobile_files"
     },
     {
+      "id": "2026-12-game-invites-channels-list-view",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/game_invite_channels/GameInvitesListViewExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
       "id": "2026-12-media-viewer-channel-media",
       "kind": "user",
       "type": "user",
@@ -6251,14 +6248,21 @@
       "type": "user",
       "system": "apex",
       "defaultConfig": {
-        "enabled": false
+        "stylingEnabled": false,
+        "emojiPreviewEnabled": false
       },
       "variations": {
         "0": {
-          "enabled": false
+          "stylingEnabled": false,
+          "emojiPreviewEnabled": false
         },
         "1": {
-          "enabled": true
+          "stylingEnabled": true,
+          "emojiPreviewEnabled": true
+        },
+        "2": {
+          "stylingEnabled": true,
+          "emojiPreviewEnabled": false
         }
       },
       "file": "discord_app/modules/chat_input/experiments/MobileMarkdownPreviewExperiment.tsx",
@@ -6977,6 +6981,7 @@
     "1EPySE": "You can always upload a profile picture later within Settings.",
     "1ESycm": "No one's around to play with Wumpus.",
     "1EUr/W": "Double tap a message to",
+    "1EcOrf": "Item moved, from position {from} to position {to}",
     "1GlN06": "This is the last tier using this emoji.",
     "1Hz+Sl": "This will allow the developer of {application} to:",
     "1IEawz": "{incoming, number} received  •  {outgoing, number} sent",
@@ -7022,6 +7027,7 @@
     "1aV1j9": "You’ve shared all your trials. Your Orbs will roll in when a friend subscribes. [Learn more]({helpdeskArticle}).",
     "1ach9C": "This is your brand new, shiny server.",
     "1bX7Tx": "Your Nitro Plan",
+    "1cNjtx": "Profile Effects",
     "1dT9V4": "This setting has been automatically disabled because of your **Reduced Motion** setting.",
     "1eZ4aB": "The selected channel has too many webhooks. Please remove a webhook or select another channel.",
     "1fRDnT": "Resume Video",
@@ -7534,6 +7540,7 @@
     "50Nwpc": "Avatar & Decoration",
     "50TX9k": "This item cannot be added to Wishlists at this time",
     "50gfOv": "Verify Phone",
+    "51Bhiz": "Recently Added",
     "51OkwL": "Uploaded {filename}",
     "521/7W": "See your friends, pending friend requests, and blocked users",
     "52EgsM": "Convert to a Community Server to access additional administrative tools that help you moderate and grow your server. [Learn more.]({helpdeskArticle})",
@@ -9182,6 +9189,7 @@
     "FXcAFe": "extension",
     "FXixvH": "Mark as Interested",
     "FY/yLY": "server created successfully",
+    "FYFpps": "Bundles",
     "FYKGsL": "Display details on profile",
     "FYi3ry": "Join Call on PlayStation",
     "FaXGO/": "- None provided -",
@@ -10160,7 +10168,6 @@
     "M2iEy3": "Allows members to view this channel by default.",
     "M3VN2U": "Disables all sound",
     "M3iSyL": "Joins are paused for {guildName} until {time}",
-    "M5PWSf": "Unpin Channel",
     "M6Vzat": "Someone’s already using this {deviceType}",
     "M6fZXZ": "Timor Leste",
     "M6qV8j": "50MB",
@@ -11026,7 +11033,6 @@
     "RLyIjh": "Turkmenistan",
     "RMfRP9": "Rose",
     "RMmWY3": "Boost transfer success!",
-    "RMpwZu": "Pin Channel to Top",
     "RMu0/q": "Gift a {nitroTierName} membership",
     "RNDlV9": "You've recently requested a copy of your data. You can request again on {date}.",
     "RNH1jn": "Add a description",
@@ -11617,6 +11623,7 @@
     "V4y5nG": "This app doesn’t have a bot in this server.",
     "V5/GgC": "This emoji doesn't work because it's animated. Upgrade to Discord Nitro to fulfill all your animated emoji dreams",
     "V5mSpz": "This tier is currently in Draft Mode. Tap Publish to go live to all server members.",
+    "V68Fqz": "Nameplates",
     "V6D0wU": "Integrate calls with Phone app.",
     "V6L3TV": "Refer to a time dynamically in the viewer's time zone",
     "V6htN5": "Find this again in User Settings > Quests",
@@ -12054,6 +12061,7 @@
     "Xn5rX3": "3 days",
     "XnuC9g": "Enable mention raid detection",
     "XnuOvN": "Edit Settings",
+    "XoeT/z": "Relevance",
     "XoiBXs": "Couldn't load your collectibles",
     "Xp+X2U": "Always animate",
     "Xp4xMV": "Upload {minValues, number} {types} files under {maxSize}.",
@@ -12108,6 +12116,7 @@
     "Y56/oK": "Yes, I'll leave",
     "Y5BI39": "Pin Messages",
     "Y5d99L": "What are some topics you’re interested in?",
+    "Y68e5p": "Popular",
     "Y6Qfju": "{username}'s server",
     "Y6qWLc": "Send a message in {channel}",
     "Y78KGC": "Mention @everyone, @here, and All Roles",
@@ -12441,6 +12450,7 @@
     "aCg60P": "Add to My Apps",
     "aCgU0S": "Set onboarding to Regular Mode",
     "aDZSuz": "Toggle media keyboard",
+    "aDZysP": "Item Type",
     "aE3Wbw": "Documents",
     "aF96ro": "Israel",
     "aFO1I6": "Enter roles...",
@@ -12499,6 +12509,7 @@
     "aYLd8O": "$[PROTIP:](protipHook) You can search for a server by name, category, or keyword. Try any shared interest or hobby, no matter how obscure!",
     "aZej2g": "Mighty",
     "aZtRW8": "[{username}]({usernameOnClick}) started **{topic}**",
+    "aa0FYn": "Voice Channel (Locked)",
     "abMn9y": "Desert Khaki",
     "abaDI+": "Create a place for you and your friends",
     "acMr0Q": "Holiday prices and bonus rewards are waiting on your computer.",
@@ -12932,6 +12943,7 @@
     "dQ71Wa": "Verify Email",
     "dQN6qS": "Right Edge Gesture",
     "dRNTWW": "Restored this event",
+    "dRZYNE": "Avatar Decorations",
     "dSTy/w": "This form will be submitted to **{applicationName}**. Do not share passwords or other sensitive information.",
     "dSdCjG": "$[**{user}**](userHook) created the Server Guide for this server",
     "dTNNgr": "You'll need to unblock {name} before you can jump to their message.",
@@ -13100,6 +13112,7 @@
     "ebGf4m": "Remove App",
     "ebOU2b": "Premium emoji",
     "ebTK11": "$[**{user}**](userHook) updated the scheduled event $[**{target}**](targetHook)",
+    "ecTJkR": "Profile Frames",
     "ed99+i": "Accept Suggestion",
     "edPgnK": "Dark purple",
     "edQ5va": "Only Discord employees would be able to join this server.",
@@ -13951,6 +13964,7 @@
     "jtVgSh": "Weak",
     "jvd/LF": "New members joining through this link will join immediately without going through join applications.",
     "jwCLTM": "You received a gift, but...",
+    "jwH6KZ": "Clear all filters",
     "jxF9er": "You have muted this conversation",
     "jxXMEz": "Submit Data Request",
     "jyYgZ+": "Reward",
@@ -13970,7 +13984,6 @@
     "k1K15p": "You've maxed out your pending outgoing friend requests.",
     "k2Kyqz": "You're all set, we already have your report from this call.",
     "k2UNz+": "{days, plural, one {# day} other {# days}}",
-    "k2ibMz": "Be the MVP of the group chat by giving someone a 2-week trial.",
     "k4W40P": "Inbox",
     "k5IKep": "{username} is streaming",
     "k5WiPf": "Jump",
@@ -14270,6 +14283,7 @@
     "m7TNdF": "User Volume",
     "m82c+Z": "Teal",
     "m8BOpo": "Disk Usage",
+    "m8RVU2": "Price: Low to High",
     "m8aahn": "Link your Xbox account",
     "m8xsti": "Alphabetical",
     "m9O1gd": "React",
@@ -14771,6 +14785,7 @@
     "pJrJ35": "Allows members to use commands from applications, including slash commands and context menu commands.",
     "pK/WG0": "Set the privacy level to **Public**",
     "pKLV22": "You cannot launch activities in age-restricted channels.",
+    "pKZ4I8": "Stage Channel (Locked)",
     "pLUaxR": "friend request dismissed",
     "pLeQp0": "I get too many of these notifications",
     "pNMCg2": "Mute Category",
@@ -15503,7 +15518,6 @@
     "u0gUWt": "Member",
     "u0nlJv": "Friends Only",
     "u0vaDE": "in {guildName}",
-    "u1CFbS": "Share 2 weeks of Nitro",
     "u1Gxpu": "Grant Permission",
     "u1ilug": "Extra room, courtesy of Nitro",
     "u1m2hs": "({rating_count, number})",
@@ -15606,6 +15620,7 @@
     "uaKrRi": "Your account is $[all good](hook)",
     "uaRDmS": "Members can send one message every {seconds, plural, one {# second} other {# seconds}}.",
     "uaUU/g": "Oops!",
+    "uaX705": "Sort by",
     "uaiF6B": "Activity didn't load properly",
     "uc00u5": "Verify with your authenticator app",
     "udnqh6": "Please enter a valid date of birth",
@@ -16315,6 +16330,7 @@
     "zBcKoA": "{a} and {b} are currently speaking",
     "zBoHlf": "Copy Message ID",
     "zBpoc7": "Something went wrong! Please try again later.",
+    "zBwQJO": "Price: High to Low",
     "zCUVwC": "Increase saturation",
     "zDGAfl": "Scan the QR Code to add **{name}** as a friend",
     "zE/nMU": "Diamond badge",
