@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-17T01:56:19.849Z",
+  "fetchedAt": "2026-12-17T02:03:03.196Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        50
+        80
       ],
       "confidence": "low",
-      "samples": 4,
+      "samples": 1,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 4
+        "0": 1
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 4,
+      "fpSamples": 1,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 4
+        "0": 1
       }
     },
     {
@@ -4282,6 +4282,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-12-game-shop-layout-system",
+      "hash": 3412478094,
+      "type": "user",
+      "title": "2026-12-game-shop-layout-system",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-12-gift-nitro-expiration-winback",
       "hash": 3194091174,
       "type": "user",
@@ -4423,11 +4433,11 @@
     }
   ],
   "summary": {
-    "total": 412,
+    "total": 413,
     "guild": 40,
-    "user": 372,
+    "user": 373,
     "withPercentage": 8,
-    "withoutPercentage": 404,
+    "withoutPercentage": 405,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
