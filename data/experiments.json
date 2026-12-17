@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-17T11-42-20-064Z_697784_v38hec",
-  "buildNumber": "697784",
-  "scrapedAt": "2026-12-17T11:42:20.064Z",
+  "runId": "2026-12-17T15-35-17-461Z_697805_6eliib",
+  "buildNumber": "697805",
+  "scrapedAt": "2026-12-17T15:35:17.461Z",
   "totals": {
     "all": 409,
     "legacy": 24,
@@ -5673,7 +5673,17 @@
         }
       },
       "variationCount": 2,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 5,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "e4c8e67e2fb2307e8feb637a9750dc6b631f28c4a8dc67771f307fa7edd10422"
     },
     {
       "id": "2026-10-bloons-bf-deal",
@@ -5845,10 +5855,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 50,
+        "value": 75,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "e2edf086af6ec34f838ed1ce4f67d8777f64248a49eb8854b97763f0670895a7"
+      "fingerprint": "e46126630e122b5a18ca6d0dcd7ac1fd2121680af731f95f9dbcabfa9b81243d"
     },
     {
       "id": "2026-10-code-blurple",
