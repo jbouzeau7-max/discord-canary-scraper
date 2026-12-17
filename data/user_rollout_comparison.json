@@ -1,17 +1,17 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-17T01:10:22.671Z",
+ "generatedAt": "2026-12-17T01:39:41.671Z",
  "semantics": "Couverture gist non vérifiée et observations API : deux métriques séparées, jamais une proportion réelle d’utilisateurs.",
  "sources": {
   "positions": {
-   "updatedAt": "2026-12-17T01:10:22.606Z",
+   "updatedAt": "2026-12-17T01:39:41.603Z",
    "scheduled": true
   },
   "gist": {
    "gistId": "e3e99062983e6bd0feaef833f14fd931",
    "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-   "updatedAt": null,
-   "revision": null
+   "updatedAt": "2026-12-16T22:36:26Z",
+   "revision": "f7b2317ec47ba98cab86685e9400306b122c54e6"
   },
   "sampling": {
    "observedAt": "2026-11-09T15:26:39.250Z",
@@ -54,14 +54,14 @@
      }
     },
     "verified": false,
-    "updatedAt": null,
-    "fetchedAt": "2026-12-17T01:09:09.607Z",
-    "revision": null,
+    "updatedAt": "2026-12-16T22:36:26Z",
+    "fetchedAt": "2026-12-17T01:38:28.923Z",
+    "revision": "f7b2317ec47ba98cab86685e9400306b122c54e6",
     "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
     "sourceRanges": null,
     "freshness": {
-     "state": "unknown",
-     "ageHours": null
+     "state": "recent",
+     "ageHours": 3.0543530555555556
     }
    },
    "measurement": {
@@ -69,7 +69,7 @@
     "observedAt": "2026-11-09T15:26:39.250Z",
     "freshness": {
      "state": "stale",
-     "ageHours": 897.7287280555555
+     "ageHours": 898.2173391666666
     },
     "n": 6429,
     "k": 6429,
@@ -120,10 +120,10 @@
     "inPositions": 10000,
     "outPositions": 0,
     "runs": 1,
-    "points": 242967,
+    "points": 243117,
     "conflicts": 0,
     "revision": 0,
-    "updatedAt": "2026-12-17T01:10:22.606Z",
+    "updatedAt": "2026-12-17T01:39:41.603Z",
     "assumption": "contiguous_ranges",
     "agreement": null,
     "gistInBounds": true,
@@ -147,7 +147,7 @@
     "observedAt": "2026-11-09T15:26:39.250Z",
     "freshness": {
      "state": "stale",
-     "ageHours": 897.7287280555555
+     "ageHours": 898.2173391666666
     },
     "n": 6429,
     "k": null,
@@ -204,7 +204,7 @@
     "observedAt": "2026-11-09T15:26:39.250Z",
     "freshness": {
      "state": "stale",
-     "ageHours": 897.7287280555555
+     "ageHours": 898.2173391666666
     },
     "n": 6429,
     "k": null,
@@ -261,7 +261,7 @@
     "observedAt": "2026-11-09T15:26:39.250Z",
     "freshness": {
      "state": "stale",
-     "ageHours": 897.7287280555555
+     "ageHours": 898.2173391666666
     },
     "n": 6279,
     "k": null,
@@ -318,7 +318,7 @@
     "observedAt": "2026-11-09T15:26:39.250Z",
     "freshness": {
      "state": "stale",
-     "ageHours": 897.7287280555555
+     "ageHours": 898.2173391666666
     },
     "n": 6429,
     "k": null,
