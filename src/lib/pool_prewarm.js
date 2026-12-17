@@ -64,7 +64,7 @@ function manifestTargets(manifest) {
  * @param {object} [opts.manifest]   manifeste déjà chargé (tests)
  * @param {Function} [opts.fetch]
  * @param {AbortSignal} [opts.signal]
- * @param {number} [opts.concurrency]
+ * @param {number} [opts.concurrency]  défaut 32 (env PREWARM_CONCURRENCY)
  * @param {number} [opts.timeoutMs]
  * @returns {Promise<{targets:number, downloaded:number, present:number, failed:number, rejected:number, aborted:boolean, bytes:number, ms:number}>}
  */
@@ -73,7 +73,10 @@ async function prewarmPool(opts = {}) {
   const assetsDir = opts.assetsDir;
   const fetchImpl = typeof opts.fetch === 'function' ? opts.fetch : nodeFetch;
   const signal = opts.signal || null;
-  const concurrency = Math.max(1, Math.min(64, Number(opts.concurrency) || 12));
+  // 32 comme le scrape : il est interrompu dès qu'un scrape démarre, donc ne
+  // lui vole jamais de bande passante. Mesuré à 12 : 3 130 chunks sur 7 084
+  // avant le premier build d'un run → 3 900 re-téléchargés pendant le scrape.
+  const concurrency = Math.max(1, Math.min(64, Number(opts.concurrency) || Number(process.env.PREWARM_CONCURRENCY) || 32));
   const timeoutMs = Math.max(1000, Number(opts.timeoutMs) || 30000);
   const stats = { targets: 0, downloaded: 0, present: 0, failed: 0, rejected: 0, aborted: false, bytes: 0, ms: 0 };
   if (!assetsDir) throw new Error('prewarmPool: assetsDir requis');
