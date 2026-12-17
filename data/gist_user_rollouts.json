@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261217T144715_gist",
- "scrapedAt": "2026-12-17T14:47:15.104Z",
+ "runId": "20261217T151440_gist",
+ "scrapedAt": "2026-12-17T15:14:40.636Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/c1db83c17d51a787c1d73c314c8477e16bc54c20/rollouts-tag.json",
-  "updatedAt": "2026-12-17T14:34:20Z",
-  "revision": "5ab7007d7d4992471f527990263b787e2e22a837",
-  "fetchedAt": "2026-12-17T14:47:15.104Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/0e7d65efbb42be7309d4b7c2172d547aba5909fe/rollouts-tag.json",
+  "updatedAt": "2026-12-17T15:13:43Z",
+  "revision": "a7bc1dfd1d7cfd3cd399794afe80590a85479384",
+  "fetchedAt": "2026-12-17T15:14:40.636Z",
   "fallback": false,
   "rawFallback": false,
   "canonicalId": null
@@ -20,10 +20,10 @@
   "gistId": "192b2ce20539ce1021b5c8cb01b17ff0",
   "diverged": true,
   "divergingIds": [
+   "2026-12-soundboard-new-sounds-badge-mobile",
    "2026-12-phoenix-nitro-marketing",
    "2026-12-amp-up-your-profile-negative-test",
    "2026-12-eea-uk-immediate-delivery-checkbox",
-   "2026-12-soundboard-new-sounds-badge-mobile",
    "2026-12-soundboard-mobile-nux",
    "2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal",
    "2026-12-account-popout-cleanup",
@@ -37,11 +37,12 @@
    "2026-12-phoenix-app-access-desktop",
    "2026-12-mega-lettuce",
    "2026-12-desktop-channel-tabs",
+   "2026-11-return-full-quest-status-in-decision",
+   "2026-11-clips-live-ranking",
    "2026-11-gifting-post-purchase-modal",
    "2026-11-shop-pdp-similar-items",
    "2026-11-mobile-voice-message-playback-speed",
    "2026-11-profile-widget-add-animation",
-   "2026-11-clips-live-ranking",
    "2026-11-norbs-2",
    "2026-11-screen-share-dtx",
    "2026-11-copy-refresh-v2",
@@ -63,7 +64,6 @@
    "2026-11-nitro-upload-badge",
    "2026-11-phoenix-rollout",
    "2026-11-android-nitro-gift-orders",
-   "2026-11-return-full-quest-status-in-decision",
    "2026-11-quest-home-hero-shared-ad-refresh",
    "2026-11-notify-friends-on-custom-status-update",
    "2026-11-quest-home-tile-single-elements",
@@ -195,8 +195,8 @@
    "2026-07-custom-app-store-overlay",
    "2026-07-autoclipping-default-override",
    "2026-07-quest-home-default-banner-removal",
-   "2026-06-mobile-media-viewer-share",
    "2026-06-otp-orders-phase-1",
+   "2026-06-mobile-media-viewer-share",
    "2026-06-nitro-gdm-cap-increase",
    "2026-06-bounties-shop-carousel",
    "2026-05-dvp-for-attachments",
@@ -254,31 +254,27 @@
    }
   },
   "2026-11-return-full-quest-status-in-decision": {
-   "key": "3ee6781cce6a92c2",
+   "key": "95f46bfc73a52751",
    "hasData": true,
-   "sig": "0:control|1:treatment",
+   "sig": "1:treatment",
    "byVariant": {
-    "0": {
-     "pct": 1,
-     "role": "control"
-    },
     "1": {
-     "pct": 1,
+     "pct": 100,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 1
+    "pct": 100
    },
    "control": {
-    "pct": 1
+    "pct": 0
    },
    "notEligible": {
     "pct": 0
    },
    "projectedCoverage": null,
    "projected": false,
-   "variantsCount": 2
+   "variantsCount": 1
   },
   "2026-10-web-streaming-optimizations": {
    "key": "a8fbcd888ee52c64",
@@ -3071,24 +3067,24 @@
    }
   },
   "2026-06-otp-orders-phase-1": {
-   "key": "ce49f3ced13b3988",
+   "key": "4c2a2e4daa2ff542",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 5,
+     "pct": 25,
      "role": "control"
     },
     "1": {
-     "pct": 5,
+     "pct": 25,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 5
+    "pct": 25
    },
    "control": {
-    "pct": 5
+    "pct": 25
    },
    "notEligible": {
     "pct": 0
@@ -23287,24 +23283,24 @@
    "variantsCount": 1
   },
   "2026-11-clips-live-ranking": {
-   "key": "2d4905fe8bbf21ca",
+   "key": "eace1220a45aa0b1",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 5,
+     "pct": 10,
      "role": "control"
     },
     "1": {
-     "pct": 45,
+     "pct": 90,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 45
+    "pct": 90
    },
    "control": {
-    "pct": 5
+    "pct": 10
    },
    "notEligible": {
     "pct": 0
@@ -23472,24 +23468,24 @@
    "variantsCount": 2
   },
   "2026-12-soundboard-new-sounds-badge-mobile": {
-   "key": "19a2e309986d6b83",
+   "key": "0fb7b5376255f51e",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 1,
+     "pct": 10,
      "role": "control"
     },
     "1": {
-     "pct": 1,
+     "pct": 10,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 1
+    "pct": 10
    },
    "control": {
-    "pct": 1
+    "pct": 10
    },
    "notEligible": {
     "pct": 0
@@ -23638,24 +23634,6 @@
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-16T17:50:10.636Z",
-   "revision": "e3bd0330eca979dfcb7ba0382071dbd953fd2857",
-   "changes": 2,
-   "delivered": 2
-  },
-  {
-   "at": "2026-12-16T17:50:13.300Z",
-   "revision": "e3bd0330eca979dfcb7ba0382071dbd953fd2857",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-16T17:50:18.170Z",
-   "revision": "e3bd0330eca979dfcb7ba0382071dbd953fd2857",
-   "changes": 0,
-   "delivered": 0
-  },
   {
    "at": "2026-12-16T18:19:19.992Z",
    "revision": "e3bd0330eca979dfcb7ba0382071dbd953fd2857",
@@ -23935,6 +23913,24 @@
   {
    "at": "2026-12-17T14:47:15.104Z",
    "revision": "5ab7007d7d4992471f527990263b787e2e22a837",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-17T15:14:01.520Z",
+   "revision": "a7bc1dfd1d7cfd3cd399794afe80590a85479384",
+   "changes": 4,
+   "delivered": 4
+  },
+  {
+   "at": "2026-12-17T15:14:30.593Z",
+   "revision": "a7bc1dfd1d7cfd3cd399794afe80590a85479384",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-17T15:14:40.636Z",
+   "revision": "a7bc1dfd1d7cfd3cd399794afe80590a85479384",
    "changes": 0,
    "delivered": 0
   }
