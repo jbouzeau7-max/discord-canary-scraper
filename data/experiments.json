@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-17T15-35-17-461Z_697805_6eliib",
-  "buildNumber": "697805",
-  "scrapedAt": "2026-12-17T15:35:17.461Z",
+  "runId": "2026-12-17T15-39-55-511Z_697811_lnmrnq",
+  "buildNumber": "697811",
+  "scrapedAt": "2026-12-17T15:39:55.511Z",
   "totals": {
-    "all": 409,
+    "all": 410,
     "legacy": 24,
-    "apex": 385
+    "apex": 386
   },
   "experiments": [
     {
@@ -3026,10 +3026,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 5,
+        "value": 25,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "81540e57b54973d0ae51181afc7427ed92e0586b87ac160462f9d163c6a48b9e"
+      "fingerprint": "99b53ad5fb87ddd00e0a9a5174f69400f179405be715eddf880111299086dc52"
     },
     {
       "id": "2026-06-post-call-survey-assets",
@@ -7645,10 +7645,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 45,
+        "value": 90,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "98c7432d482215383b1509b0b542692b09ea7364cebeef6d99074ec6605b0635"
+      "fingerprint": "6c45d7a9a72c55ae983f0c60465b1e0b6576aa3fc2354c38dc6e8e127f8fb39c"
     },
     {
       "id": "2026-11-console-connection-coachmark",
@@ -8775,10 +8775,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 1,
+        "value": 100,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "98469273ed66adc992a6fb942b458398b06878b10b0d8f33b2d41d213f4fc542"
+      "fingerprint": "363b0d083e0bcca21ec42c10b12e5c525d79c98369acf1a040c674c6b0ca21f1"
     },
     {
       "id": "2026-11-screen-share-dtx",
@@ -9533,6 +9533,23 @@
         }
       },
       "variationCount": 2,
+      "source": "discord"
+    },
+    {
+      "id": "2026-12-game-invites-channels-list-view",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "variationCount": 1,
       "source": "discord"
     },
     {
