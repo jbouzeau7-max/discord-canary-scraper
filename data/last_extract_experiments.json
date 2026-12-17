@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-17T01-56-17-870Z_697628_8u4dol",
-  "buildNumber": "697628",
-  "updatedAt": "2026-12-17T01:56:17.870Z",
-  "count": 408,
+  "runId": "2026-12-17T01-58-47-759Z_697631_4efdbv",
+  "buildNumber": "697631",
+  "updatedAt": "2026-12-17T01:58:47.760Z",
+  "count": 409,
   "data": {
     "2021-02_staff_qc_debugging": {
       "id": "2021-02_staff_qc_debugging",
@@ -8848,6 +8848,28 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "3ff7540831b4027c079a4ea59a37e9e4e45c1ce0d998d20d3b6ea57b941d0e5d"
+    },
+    "2026-12-game-shop-layout-system": {
+      "id": "2026-12-game-shop-layout-system",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 2,
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "defaultConfig": {
+        "enabled": false
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "b8d35f5a6fe62d93411553c7f49ba211e2a12d17b1140f34eb6933c268ee66c8"
     },
     "2026-12-gift-nitro-expiration-winback": {
       "id": "2026-12-gift-nitro-expiration-winback",

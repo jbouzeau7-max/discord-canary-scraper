@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-17T01-56-17-870Z_697628_8u4dol",
-  "buildNumber": "697628",
-  "scrapedAt": "2026-12-17T01:56:17.870Z",
+  "runId": "2026-12-17T01-58-47-759Z_697631_4efdbv",
+  "buildNumber": "697631",
+  "scrapedAt": "2026-12-17T01:58:47.760Z",
   "totals": {
-    "all": 408,
+    "all": 409,
     "legacy": 24,
-    "apex": 384
+    "apex": 385
   },
   "experiments": [
     {
@@ -9507,6 +9507,26 @@
     },
     {
       "id": "2026-12-family-center-subscription-parental-consent",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "variationCount": 2,
+      "source": "discord"
+    },
+    {
+      "id": "2026-12-game-shop-layout-system",
       "type": "user",
       "kind": "user",
       "label": null,
