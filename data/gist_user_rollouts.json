@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261217T171423_gist",
- "scrapedAt": "2026-12-17T17:14:23.714Z",
+ "runId": "20261217T172133_gist",
+ "scrapedAt": "2026-12-17T17:21:33.039Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/0e7d65efbb42be7309d4b7c2172d547aba5909fe/rollouts-tag.json",
-  "updatedAt": "2026-12-17T15:13:43Z",
-  "revision": "a7bc1dfd1d7cfd3cd399794afe80590a85479384",
-  "fetchedAt": "2026-12-17T17:14:23.714Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/3c50e32bb21e5c870df9d45172b3d4e64edd0952/rollouts-tag.json",
+  "updatedAt": "2026-12-17T17:21:08Z",
+  "revision": "9b99af1f6ead70d7d8ebceee611ac44a6cd575d9",
+  "fetchedAt": "2026-12-17T17:21:33.039Z",
   "fallback": false,
   "rawFallback": false,
   "canonicalId": null
@@ -37,6 +37,8 @@
    "2026-12-phoenix-app-access-desktop",
    "2026-12-mega-lettuce",
    "2026-12-desktop-channel-tabs",
+   "2026-11-video-background-tile-brand-refresh",
+   "2026-11-nitro-trials-brand-refresh",
    "2026-11-return-full-quest-status-in-decision",
    "2026-11-clips-live-ranking",
    "2026-11-gifting-post-purchase-modal",
@@ -56,10 +58,8 @@
    "2026-11-phoenix-switch-entrypoint",
    "2026-11-waterwheels-discover",
    "2026-11-phoenix-app-access",
-   "2026-11-video-background-tile-brand-refresh",
    "2026-11-super-react-upsell-brand-refresh",
    "2026-11-server-cap-upsell-brand-refresh",
-   "2026-11-nitro-trials-brand-refresh",
    "2026-11-phoenix-public-bug-reporter",
    "2026-11-nitro-upload-badge",
    "2026-11-phoenix-rollout",
@@ -195,8 +195,8 @@
    "2026-07-custom-app-store-overlay",
    "2026-07-autoclipping-default-override",
    "2026-07-quest-home-default-banner-removal",
-   "2026-06-otp-orders-phase-1",
    "2026-06-mobile-media-viewer-share",
+   "2026-06-otp-orders-phase-1",
    "2026-06-nitro-gdm-cap-increase",
    "2026-06-bounties-shop-carousel",
    "2026-05-dvp-for-attachments",
@@ -5107,17 +5107,17 @@
    "variantsCount": 4
   },
   "2026-06-mobile-media-viewer-share": {
-   "key": "f5a38cf234dd0dac",
+   "key": "96f8c51ca6f56456",
    "hasData": true,
    "sig": "1:treatment",
    "byVariant": {
     "1": {
-     "pct": 50,
+     "pct": 70,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 50
+    "pct": 70
    },
    "control": {
     "pct": 0
@@ -22567,31 +22567,27 @@
    "variantsCount": 3
   },
   "2026-11-video-background-tile-brand-refresh": {
-   "key": "1ed6463b0a1e9293",
+   "key": "95f46bfc73a52751",
    "hasData": true,
-   "sig": "0:control|1:treatment",
+   "sig": "1:treatment",
    "byVariant": {
-    "0": {
-     "pct": 50,
-     "role": "control"
-    },
     "1": {
-     "pct": 50,
+     "pct": 100,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 50
+    "pct": 100
    },
    "control": {
-    "pct": 50
+    "pct": 0
    },
    "notEligible": {
     "pct": 0
    },
    "projectedCoverage": null,
    "projected": false,
-   "variantsCount": 2
+   "variantsCount": 1
   },
   "2026-11-super-react-upsell-brand-refresh": {
    "key": "1ed6463b0a1e9293",
@@ -22702,31 +22698,27 @@
    "variantsCount": 2
   },
   "2026-11-nitro-trials-brand-refresh": {
-   "key": "1ed6463b0a1e9293",
+   "key": "95f46bfc73a52751",
    "hasData": true,
-   "sig": "0:control|1:treatment",
+   "sig": "1:treatment",
    "byVariant": {
-    "0": {
-     "pct": 50,
-     "role": "control"
-    },
     "1": {
-     "pct": 50,
+     "pct": 100,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 50
+    "pct": 100
    },
    "control": {
-    "pct": 50
+    "pct": 0
    },
    "notEligible": {
     "pct": 0
    },
    "projectedCoverage": null,
    "projected": false,
-   "variantsCount": 2
+   "variantsCount": 1
   },
   "2026-10-android-call-wifi-lock": {
    "key": "dc6996c724bb242e",
@@ -23635,24 +23627,6 @@
  },
  "history": [
   {
-   "at": "2026-12-16T20:15:59.693Z",
-   "revision": "1c66a8c0ce34c80e8fabb7a371df59a67caf20f3",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
-   "at": "2026-12-16T20:44:52.200Z",
-   "revision": "c6e956bd4825ea03717148e9b16b1a188a2d23e6",
-   "changes": 6,
-   "delivered": 6
-  },
-  {
-   "at": "2026-12-16T20:46:23.608Z",
-   "revision": "c6e956bd4825ea03717148e9b16b1a188a2d23e6",
-   "changes": 0,
-   "delivered": 0
-  },
-  {
    "at": "2026-12-16T21:15:34.345Z",
    "revision": "c6e956bd4825ea03717148e9b16b1a188a2d23e6",
    "changes": 0,
@@ -23931,6 +23905,24 @@
   {
    "at": "2026-12-17T17:14:23.714Z",
    "revision": "a7bc1dfd1d7cfd3cd399794afe80590a85479384",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-17T17:21:24.027Z",
+   "revision": "9b99af1f6ead70d7d8ebceee611ac44a6cd575d9",
+   "changes": 3,
+   "delivered": 3
+  },
+  {
+   "at": "2026-12-17T17:21:27.875Z",
+   "revision": "9b99af1f6ead70d7d8ebceee611ac44a6cd575d9",
+   "changes": 0,
+   "delivered": 0
+  },
+  {
+   "at": "2026-12-17T17:21:33.039Z",
+   "revision": "9b99af1f6ead70d7d8ebceee611ac44a6cd575d9",
    "changes": 0,
    "delivered": 0
   }

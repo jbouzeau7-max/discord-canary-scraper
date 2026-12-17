@@ -1,10 +1,10 @@
 # Rollouts user — couverture gist (v1)
 
-> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-17 17:14 UTC
+> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-17 17:21 UTC
 
 **Sémantique** : couvertures calculées exactement à partir des plages fournies par la source (0-10000), à 0,01 point près. Totaux par rôle = UNION des plages (un bucket appartient à un rôle s'il tombe dans l'union de ses plages). Quand la structure révèle plusieurs populations aplaties (drapeau `multi_population`) ou des rôles conflictuels/inconnus, l'agrégation est indéterminée (poids des populations absents du gist) : totaux principaux indisponibles, l'union est montrée en métrique secondaire étiquetée « projetée » (non pondérée). L'absence du drapeau ne prouve PAS une population unique — le gist n'en garde pas les frontières. Cohérent avec notre décodage wire apex (mêmes plages → mêmes nombres). Ce n'est ni une estimation statistique, ni la proportion de vrais utilisateurs éligibles, ni une mesure d'accès réel. Les expériences `guild` sont exclues (mesurées à part par le décodage wire apex).
 
-**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision a7bc1dfd · MAJ 2026-12-17T15:13:43Z · 1141 expériences au catalogue (408 user dont 230 avec données, 39 guild, 694 type inconnu, 267 sans données)
+**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision 9b99af1f · MAJ 2026-12-17T17:21:08Z · 1141 expériences au catalogue (408 user dont 230 avec données, 39 guild, 694 type inconnu, 267 sans données)
 
 ⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-soundboard-new-sounds-badge-mobile, 2026-12-phoenix-nitro-marketing, 2026-12-amp-up-your-profile-negative-test, 2026-12-eea-uk-immediate-delivery-checkbox, 2026-12-soundboard-mobile-nux, 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal, 2026-12-account-popout-cleanup, 2026-12-otp-server-order-summary, 2026-12-screen-share-dtx-av-sync, 2026-12-steam-streaming-audio-device-warning…
 
@@ -29,7 +29,7 @@
 | 2026-11-waterwheels-discover | **0,50 %** | 0,50 % | 0,00 % | 99,00 % | — |
 | 2026-11-voicemod-non-sub-marketing | **94,75 %** | 5,25 % | 0,00 % | 0,00 % | — |
 | 2026-11-voicemod-3p | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
-| 2026-11-video-background-tile-brand-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
+| 2026-11-video-background-tile-brand-refresh | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-three-month-nitro-gifting-no-copy-change | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-super-react-upsell-brand-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-subscription-management-settings-brand-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
@@ -54,7 +54,7 @@
 | 2026-11-norbs-2 | **10,00 %** | 0,00 % | 0,00 % | 90,00 % | — |
 | 2026-11-norbs | **69,90 %** | 0,10 % | 0,00 % | 30,00 % | — |
 | 2026-11-nitro-upload-badge | **15,00 %** | 15,00 % | 0,00 % | 70,00 % | — |
-| 2026-11-nitro-trials-brand-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
+| 2026-11-nitro-trials-brand-refresh | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-mobile-voice-message-playback-speed | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-mobile-quest-bar-closed-state | **1,50 %** | 1,00 % | 0,00 % | 97,50 % | — |
 | 2026-11-mobile-orb-redemption-thru-orders | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -209,7 +209,7 @@
 | 2026-06-upscale-small-captured-frames | **0,50 %** | 0,50 % | 0,00 % | 99,00 % | — |
 | 2026-06-otp-orders-phase-1 | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
 | 2026-06-nitro-gdm-cap-increase | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
-| 2026-06-mobile-media-viewer-share | **50,00 %** | 0,00 % | 0,00 % | 50,00 % | — |
+| 2026-06-mobile-media-viewer-share | **70,00 %** | 0,00 % | 0,00 % | 30,00 % | — |
 | 2026-06-gift-acom-order | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
 | 2026-06-bounties-shop-carousel | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-05-mobile-request-review-no-tti | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
@@ -554,8 +554,7 @@
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-11-video-background-tile-brand-refresh
-- Variant 0 (control) : 50,00 % · plages 0 – 250 , 500 – 1250 , 2000 – 3500 , 5000 – 7500
-- Variant 1 (treatment) : 50,00 % · plages 250 – 500 , 1250 – 2000 , 3500 – 5000 , 7500 – 10000
+- Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-11-three-month-nitro-gifting-no-copy-change
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
@@ -655,8 +654,7 @@
 - Variant 1 (treatment) : 15,00 % · plages 500 – 1000 , 2000 – 3000
 
 ### 2026-11-nitro-trials-brand-refresh
-- Variant 0 (control) : 50,00 % · plages 0 – 250 , 500 – 1250 , 2000 – 3500 , 5000 – 7500
-- Variant 1 (treatment) : 50,00 % · plages 250 – 500 , 1250 – 2000 , 3500 – 5000 , 7500 – 10000
+- Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-11-mobile-voice-message-playback-speed
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
@@ -1200,7 +1198,7 @@
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-06-mobile-media-viewer-share
-- Variant 1 (treatment) : 50,00 % · plages 500 – 1000 , 1500 – 6000
+- Variant 1 (treatment) : 70,00 % · plages 500 – 1000 , 1500 – 8000
 
 ### 2026-06-gift-acom-order
 - Variant 0 (control) : 25,00 % · plages 0 – 100 , 200 – 1100 , 2000 – 3500
