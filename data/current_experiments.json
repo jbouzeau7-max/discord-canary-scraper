@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-17T22-38-34-907Z_698361_3peyp0",
-  "buildNumber": "698361",
-  "updatedAt": "2026-12-17T22:38:34.907Z",
+  "runId": "2026-12-17T22-41-09-543Z_698362_kdof8u",
+  "buildNumber": "698362",
+  "updatedAt": "2026-12-17T22:41:09.543Z",
   "count": 409,
   "experiments": [
     {
@@ -7744,10 +7744,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 10,
+        "value": 25,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "f61d8993867dfaa6e828972e18ff07353460ac27e270dd88b0ee1a4919d063df"
+      "fingerprint": "912d292d6b5d1ff626d5572d8714355ee807367ead89689dff1592aa83c50768"
     },
     {
       "id": "2026-07-clips-on-profile-viewer",
@@ -14094,10 +14094,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 15,
+        "value": 50,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "a9facee33ae859321f4fc37ffc14a1db74d97425109ab704817fb02586671448"
+      "fingerprint": "cbb0db63e2390389c9338c0ce713c75a0c4e3b88e323d3075ea3ef68a93b56b1"
     },
     {
       "id": "2026-10-e2e-latency-measurement",
@@ -20538,10 +20538,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 10,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "01e3fb2f92264147011fd00d6c14572428375f91f3e52b61a710b25e26e12a0e"
+      "fingerprint": "3131ee7233abb8a9ab1b857f9f73faaaad3cc63c4a0e9f5340c30f115368f625"
     },
     {
       "id": "2026-12-clear-fetching-offer-cache",
@@ -20982,10 +20983,11 @@
         "value": null
       },
       "userPercentage": {
-        "status": "unknown",
-        "value": null
+        "status": "provided",
+        "value": 100,
+        "source": "gist_user_rollouts"
       },
-      "fingerprint": "d5dae541dad166951b99e7a56a92680c4fb72669e58b8517afaa052cc2cecfde"
+      "fingerprint": "ad76633ef9a0256a7fb3b4a2610b4b2b58cfe3155a61f6fc5fb01e72d80c3d06"
     },
     {
       "id": "2026-12-game-shop-layout-system",
