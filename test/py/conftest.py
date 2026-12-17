@@ -69,3 +69,44 @@ def fake_message(guild_id: int, message_id: int, author_id: int, ts: int):
         created_at=datetime.fromtimestamp(ts, tz=timezone.utc),
         author=SimpleNamespace(id=author_id),
     )
+
+
+@pytest.fixture
+def library_icons(m):
+    """Simule une bibliothèque d'emojis d'application complète (toutes les icônes IC)."""
+    import re
+    source = COG_PATH.read_text(encoding="utf-8")
+    names = set(re.findall(r'"([A-Z][A-Za-z]+Icon(?:-[a-z]+)?)"', source))
+    saved = dict(m.APP_EMOJI_MAP)
+    m.APP_EMOJI_MAP.clear()
+    for i, name in enumerate(sorted(names)):
+        key = name.replace("-", "_") + "3x"
+        m.APP_EMOJI_MAP[key] = f"<:{key}:{1400000000000000000 + i}>"
+    yield m.APP_EMOJI_MAP
+    m.APP_EMOJI_MAP.clear()
+    m.APP_EMOJI_MAP.update(saved)
+
+
+@pytest.fixture
+def generated_icons(m, monkeypatch):
+    """Bibliothèque vide : seules les icônes dessinées par le bot (vlm_…) existent."""
+    saved = dict(m.APP_EMOJI_MAP)
+    m.APP_EMOJI_MAP.clear()
+    monkeypatch.setattr(m, "KNOWN_ICON_TAGS", {})
+    for i, glyph in enumerate(sorted(set(m.ICON_GLYPHS.values()))):
+        name = m.generated_icon_name(glyph)
+        m.APP_EMOJI_MAP[name] = f"<:{name}:{1500000000000000000 + i}>"
+    yield m.APP_EMOJI_MAP
+    m.APP_EMOJI_MAP.clear()
+    m.APP_EMOJI_MAP.update(saved)
+
+
+@pytest.fixture
+def no_icons(m, monkeypatch):
+    """Aucun emoji d'application, aucun emoji connu : le pire cas au démarrage."""
+    saved = dict(m.APP_EMOJI_MAP)
+    m.APP_EMOJI_MAP.clear()
+    monkeypatch.setattr(m, "KNOWN_ICON_TAGS", {})
+    yield
+    m.APP_EMOJI_MAP.clear()
+    m.APP_EMOJI_MAP.update(saved)

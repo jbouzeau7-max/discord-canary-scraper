@@ -198,10 +198,10 @@ class TestMenu:
     def test_hint_text(self, m):
         assert "pause" in m.menu_hint_text(is_paused=True, pause_count=1, menu_open=True).lower()
         full = m.menu_hint_text(is_paused=False, pause_count=m.MAX_PAUSES_PER_SESSION, menu_open=True)
-        assert "Limite" in full
+        assert "Plus de pause" in full
         one = m.menu_hint_text(is_paused=False, pause_count=m.MAX_PAUSES_PER_SESSION - 1, menu_open=True)
         assert "1 pause restante" in one
-        assert "Ouvre les options" in m.menu_hint_text(is_paused=False, pause_count=0, menu_open=False)
+        assert "dans le menu" in m.menu_hint_text(is_paused=False, pause_count=0, menu_open=False)
         for args in [(True, 0, True), (False, 0, False), (True, 0, False)]:
             assert m.menu_hint_text(is_paused=args[0], pause_count=args[1], menu_open=args[2]).startswith("-#")
 
@@ -444,7 +444,7 @@ class TestHelpers:
     def test_error_messages_exist(self, m):
         assert m.err("not_configured_guild")
 
-    def test_navigation_emojis(self, m, cog):
+    def test_navigation_emojis(self, m, cog, library_icons):
         """Ancien bug : « Précédent » affichait ✖ et « Suivant » ⋮."""
         panel = m.ConnectedListPanel(cog, 1, 2)
         row = panel.build_nav_row(page=1, max_pages=3)
@@ -523,7 +523,8 @@ class TestDatabase:
         joined = "\n".join(texts(view))
         expected = db_cog._format_duration(3 * 3600 - m.MAX_PAUSE_DURATION_SECONDS)
         assert f"**{expected}**" in joined
-        assert "En pause" in joined
+        assert "en pause" in joined
+        assert "**1** en pause" in joined
         assert view.total_children_count <= MAX_COMPONENTS
 
     async def test_connected_list_pagination(self, m, db_cog, guild_id):
@@ -532,7 +533,7 @@ class TestDatabase:
         for uid in range(100, 100 + n):
             await db_cog._apply_event(fake_message(guild_id, 6000 + uid, uid, now - 1000), uid, "connect")
         first = await db_cog.build_connected_list_view(guild_id, 100, page=0)
-        assert any(f"**{n}** sessions" in t for t in texts(first))
+        assert any(f"**{n}** en cours" in t for t in texts(first))
         last = await db_cog.build_connected_list_view(guild_id, 100, page=99)   # bornée
         assert any("page 2/2" in t for t in texts(last))
         for view in (first, last):
@@ -554,7 +555,7 @@ class TestDatabase:
         await db_cog._apply_event(fake_message(guild_id, 7002, 12, start + 3600), 12, "disconnect")
         view = await db_cog.build_history_view(guild_id, 12)
         joined = "\n".join(texts(view))
-        assert "Session terminée" in joined and "1h" in joined
+        assert "**1h**" in joined and "record" in joined
         assert "Déconnexion manuelle" in joined
         empty = await db_cog.build_history_view(guild_id, 999)
         assert isinstance(empty, m.NoticeLayout)
@@ -630,5 +631,6 @@ class TestCogWiring:
         modal = m.RobloxManageModal(cog, 1, 2) if m.RobloxManageModal.__init__.__code__.co_argcount <= 4 else None
         if modal is None:
             pytest.skip("signature différente")
-        field = next(c for c in modal.children if isinstance(c, ui.TextInput))
+        field = modal.roblox_username_input
+        assert isinstance(field, ui.TextInput)
         assert field.max_length == 20

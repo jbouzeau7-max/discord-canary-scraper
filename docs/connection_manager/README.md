@@ -1,11 +1,63 @@
-# ConnectionManagerWWTest — rév. 16
+# ConnectionManagerWWTest — rév. 17
 
 Cog discord.py (Components V2) : `cogs/ConnectionManagerWWTest.py`.
 
-## Réponses visuelles
+## Nouveautés de la révision 17
 
-Comme les réponses illustrées des assistants récents : les images arrivent
-**en haut de la réponse** et chacune s'ouvre en grand avec sa légende.
+### Des emojis personnalisés sur tous les boutons
+
+Les boutons et les menus n'affichent plus jamais d'emoji Unicode.
+
+1. L'icône vient d'abord de ta bibliothèque d'emojis d'application
+   (`RefreshIcon3x`, `PauseIcon2x`…).
+2. Si elle n'y est pas, le bot **la dessine** (même style : trait épais
+   arrondi, blanc cassé, léger contour pour le thème clair) et l'importe une
+   seule fois comme emoji d'application `vlm_…`. Au redémarrage, il la
+   réutilise.
+3. Avant la fin de la synchronisation, les emojis déjà écrits dans le
+   fichier servent. Sans aucun emoji disponible, le bouton garde simplement
+   son libellé.
+
+![Boutons avec les icônes dessinées](previews/boutons.png)
+
+Les 84 pictogrammes disponibles :
+
+![Pictogrammes](previews/icones.png)
+
+Pour revenir aux emojis Unicode : `ALLOW_UNICODE_BUTTON_EMOJIS = True`.
+
+### Components V2
+
+- **Formulaires** : un titre et une ligne d'aide sous chaque champ
+  (`ui.Label`), pour le pseudo Roblox, la couleur, la bannière et les
+  réglages admin.
+- **Signalement** : choix du sujet (`RadioGroup` : bouton/commande, temps de
+  session, compte Roblox, idée, autre) et jusqu'à 3 captures (`FileUpload`).
+  Le propriétaire reçoit les captures dans une galerie, avec l'avatar de la
+  personne qui signale.
+- **Sessions en cours** : l'avatar de chaque membre (`Section` +
+  `Thumbnail`) et le nombre de sessions en pause. 8 membres par page pour
+  rester sous la limite des 40 composants.
+- **Historique** : temps total et record en tête.
+- Sur une version de discord.py sans ces composants, les formulaires
+  reviennent automatiquement à de simples champs texte.
+
+### Textes relus
+
+Chaque phrase visible a été relue : phrases plus courtes, plus de
+tournures « assistant » (« exactement », « je reste à votre disposition »,
+« ce n'est pas un serveur comme les autres »…), plus de vouvoiement, moins
+de tirets cadratins. Un test vérifie que ces tournures ne reviennent pas.
+
+Les icônes de texte sont aussi plus sobres : une seule par section, aucune
+sur les petites lignes `-#` et les listes. Les doublons comme « ⏸ ⏸ Session
+en pause » ont disparu : les emojis à sélecteur de variante (⏸️, 🛠️) n'étaient
+pas reconnus.
+
+## Réponses visuelles (rév. 16)
+
+Les images arrivent **en haut de la réponse** et chacune s'ouvre en grand
+avec sa légende.
 
 ![Simulation dans Discord](previews/discord_simulation.png)
 
@@ -15,7 +67,7 @@ Comme les réponses illustrées des assistants récents : les images arrivent
   droite une **maquette du résultat** : la fiche après l'action (chrono
   gelé, compte lié, liste des connectés…).
 - **« Ce qui va se passer »** : galerie de 3 cartes d'étapes (720×720),
-  légendées « Étape 1 sur 3 — … ».
+  légendées « Étape 1 sur 3 · … ».
 - **Guide illustré** (`?tguide`, `?taide`, bouton « Guide ») parcourable
   avec Précédent / Suivant.
 
@@ -23,7 +75,7 @@ Comme les réponses illustrées des assistants récents : les images arrivent
 
 | Action | Réponse |
 | --- | --- |
-| Pause / Reprise, Signaler, Retirer le compte Roblox, Déconnexion forcée | Image + étapes en images + Confirmer / Annuler |
+| Pause / Reprise, Signaler, Délier le compte Roblox, Déconnexion forcée | Image + étapes en images + Confirmer / Annuler |
 | `?td` trop tôt | Jauge circulaire du temps minimum |
 | Personnaliser, Roblox, Rappels, Administration | Image d'en-tête |
 
@@ -48,7 +100,20 @@ pip install -r test/py/requirements.txt
 python -m pytest test/py -q
 ```
 
-230 tests : contrastes, zone de sécurité, débordements de texte, poids des
-images, galeries et légendes, carrousel du guide, limite des 40
-composants, base SQLite temporaire, parcours cliqués (aperçu → confirmation
-→ base) avec une fausse interaction, repli sans police et sans Pillow.
+285 tests, dont 55 nouveaux pour la révision 17 :
+
+- **Boutons** : chaque bouton et chaque option de menu de chaque panneau
+  porte une icône personnalisée, dans trois cas (bibliothèque complète,
+  icônes dessinées seules, aucun emoji). Aucun bouton n'est vide.
+- **Icônes dessinées** : PNG 128×128 transparents, noms valides, toutes
+  différentes, lisibles en petit ; import unique et idempotent ; résiste
+  aux erreurs de l'API.
+- **Textes** : pas de doublon d'icône, rien sur les lignes `-#`.
+- **Formulaires V2** et leur repli sur l'ancienne API.
+- **Signalement** : pièces jointes triées, limitées, renommées.
+- **Listes** : 8 avatars par page sous 40 composants ; résumé de l'historique.
+- **Relecture** : tournures bannies, tirets cadratins, texte en majuscules.
+
+Les tests existants couvrent toujours les contrastes, la zone de sécurité,
+les débordements de texte, la base SQLite temporaire et les parcours
+cliqués (aperçu → confirmation → base) avec une fausse interaction.

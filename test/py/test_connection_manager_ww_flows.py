@@ -111,7 +111,7 @@ class TestActionConfirm:
         assert await layout.interaction_check(stranger) is False
         name, kw = stranger.response.calls[0]
         assert name == "send_message" and kw["ephemeral"] is True
-        assert "autre personne" in text_of(kw["view"])
+        assert "pas pour toi" in text_of(kw["view"])
         assert await layout.interaction_check(FakeInteraction(10)) is True
         assert await layout.interaction_check(FakeInteraction(m.BOT_OWNER_ID)) is True
 
@@ -128,7 +128,7 @@ class TestActionConfirm:
         second = FakeInteraction(10)
         await confirm.callback(second)          # double clic
         assert len(runs) == 1
-        assert "déjà été confirmée" in text_of(second.last_view())
+        assert "déjà confirmé" in text_of(second.last_view())
         assert layout.is_finished()
 
     async def test_reusable_confirm(self, m):
@@ -148,7 +148,7 @@ class TestActionConfirm:
         await buttons(layout)[1].callback(i)
         name, kw = i.response.calls[0]
         assert name == "edit_message" and kw["attachments"] == []
-        assert "annulée" in text_of(kw["view"])
+        assert "Annulé" in text_of(kw["view"])
         assert layout.is_finished()
 
     async def test_crash_in_action_is_reported_privately(self, m):
@@ -160,7 +160,7 @@ class TestActionConfirm:
         await buttons(layout)[0].callback(i)    # ne doit pas lever
         name, kw = i.response.calls[0]
         assert name == "send_message" and kw["ephemeral"] is True
-        assert "souci" in text_of(kw["view"])
+        assert "pas marché" in text_of(kw["view"])
 
     async def test_timeout_marks_preview_expired(self, m):
         layout = self.make(m)
@@ -278,7 +278,7 @@ class TestReport:
         await cog.handle_report_preview(i)
         name, kw = i.response.calls[0]
         assert name == "send_message" and not attached(kw)
-        assert "autre signalement" in text_of(kw["view"])
+        assert "en envoyer un autre" in text_of(kw["view"])
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -323,7 +323,7 @@ class TestPauseFlow:
         assert name == "edit_original_response"
         assert attached(kw) == ["apercu_pause.png"] + [f"apercu_pause_etape{n}.png" for n in (1, 2, 3)]
         preview_view = kw["view"]
-        assert "Pause 1/2" in text_of(preview_view)
+        assert "Pause 1 sur 2" in text_of(preview_view)
         # Rien n'a changé tant que l'utilisateur n'a pas confirmé.
         paused, *_ = await db_cog.get_pause_state(guild_id, 40)
         assert not paused
@@ -345,7 +345,7 @@ class TestPauseFlow:
         await buttons(kw2["view"])[0].callback(confirm2)
         paused, _at, _secs, count = await db_cog.get_pause_state(guild_id, 40)
         assert not paused and count == 1
-        assert "repris" in text_of(confirm2.sent[-1][1]["view"])
+        assert "reparti" in text_of(confirm2.sent[-1][1]["view"])
 
     async def test_stale_preview_changes_nothing(self, m, db_cog, guild_id, monkeypatch):
         """Deux aperçus ouverts : seul le premier confirmé agit."""
@@ -385,7 +385,7 @@ class TestReminderPanel:
         panel, _ = await m.ReminderPanel.create(cog, 1, 10, True, 60)
         stranger = FakeInteraction(11)
         assert await panel.interaction_check(stranger) is False
-        assert "autre personne" in text_of(stranger.last_view())
+        assert "pas à toi" in text_of(stranger.last_view())
 
     async def test_close_removes_image(self, m, cog):
         panel, _ = await m.ReminderPanel.create(cog, 1, 10, True, 60)

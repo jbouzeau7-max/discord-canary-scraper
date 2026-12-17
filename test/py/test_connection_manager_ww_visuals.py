@@ -166,9 +166,9 @@ class TestVisualAnswer:
         assert a[0].description and "Associer" in a[0].description
         gal = v.steps_gallery()
         assert [it.description for it in gal.items] == [
-            "Étape 1 sur 3 — Donne ton pseudo",
-            "Étape 2 sur 3 — Ajoute le code au profil",
-            "Étape 3 sur 3 — Clique sur Vérifier",
+            "Étape 1 sur 3 · Donne ton pseudo",
+            "Étape 2 sur 3 · Ajoute le code au profil",
+            "Étape 3 sur 3 · Clique sur Vérifier",
         ]
         assert all(it.media.url.startswith("attachment://apercu_roblox_etape") for it in gal.items)
 

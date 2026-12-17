@@ -1,7 +1,7 @@
 """
 ConnectionManagerWW_TEST.py — Cog Discord de gestion des connexions multi-serveurs.
 VERSION DE TEST — commandes renommées, fichier renommé.
-Révision 15 : aperçus illustrés des actions + corrections (voir plus bas).
+Révision 17 : icônes personnalisées partout, formulaires V2, textes réécrits (voir plus bas).
 
 Cette version utilise les Components V2 de Discord (nécessite discord.py >= 2.6).
 
@@ -127,6 +127,23 @@ Les anciens embeds (erreurs, signalements DM) sont aussi passés en V2.
     • wipe_user_for_guild supprime AUSSI l'historique session_history
       pour ce serveur (politique explicite).
 
+── RÉVISION 17 ──
+  • Boutons et menus : uniquement des emojis personnalisés. Une icône
+    absente de ta bibliothèque est dessinée par le bot (même style, trait
+    arrondi) et importée une fois comme emoji d'application « vlm_… ».
+    Avant la synchro, les emojis déjà écrits dans ce fichier servent.
+    (Pour revenir aux emojis Unicode : ALLOW_UNICODE_BUTTON_EMOJIS = True.)
+  • Formulaires Components V2 : titre + aide sous chaque champ (Label),
+    signalement avec choix du sujet (RadioGroup) et captures (FileUpload),
+    reçues en galerie par le propriétaire. Repli automatique sur les
+    anciennes versions de discord.py.
+  • Liste des connectés avec l'avatar de chaque membre (Section +
+    Thumbnail) et le nombre de pauses ; historique avec total et record.
+  • Icônes de texte : une seule par section, plus de doublons (« ⏸ ⏸ »),
+    rien sur les petites lignes « -# » ni sur les listes.
+  • Textes relus un par un : phrases courtes, plus de tournures
+    « assistant », plus de vouvoiement, moins de tirets.
+
 ── RÉPONSES VISUELLES (révision 16) ──
 Les images arrivent en haut de la réponse, comme les réponses illustrées
 des assistants modernes ; chacune s'ouvre en grand avec sa légende :
@@ -214,13 +231,14 @@ import logging
 import math
 import os
 import re
+import unicodedata
 import secrets
 import threading
 import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
-from typing import Dict, List, NamedTuple, Optional, Tuple
+from typing import Dict, List, NamedTuple, Optional, Sequence, Tuple
 
 import aiohttp
 import aiosqlite
@@ -440,7 +458,7 @@ CID_GUIDE    = "connectionmanagerww_test:guide"
 GUIDE_TIMEOUT_SECONDS = 600
 
 # Pagination (panneaux privés)
-PAGE_SIZE_CONNECTED_LIST = 10
+PAGE_SIZE_CONNECTED_LIST = 8   # 3 composants par membre (section + texte + avatar) : reste sous 40
 PAGE_SIZE_HISTORY = 10
 
 # Motifs de fin de session (session_history.end_reason)
@@ -465,11 +483,11 @@ COLOR_PRESETS: List[Tuple[str, str, int]] = [
 
 # Réglages d'affichage : (colonne SQL, titre, description)
 PREF_TOGGLES: List[Tuple[str, str, str]] = [
-    ("show_badges",     "<:MedalIcon2x:1539102849882128384> Badges Discord",   "Retrouve ici les badges affichés sous ton pseudo."),
-    ("show_role",       "<:ShieldUserIcon3x:1539102809444716594> Rôle",             "Affiche le rôle choisi sous les statistiques du jeu."),
-    ("show_banner",     "<:ImagesIcon2x:1539102742113550336> Bannière",         "Affiche ta bannière en haut de ta fiche."),
-    ("show_server_tag", "<:TagIcon3x:1539102729090105384> Tag de serveur",   "Affiche ton tag de serveur à côté de ton pseudo."),
-    ("show_roblox",     "<:UserPlatformIcon2x:1539102736476405871> Infos Roblox",     "Les informations de ton compte Roblox, si tu l’as associé."),
+    ("show_badges",     "<:MedalIcon2x:1539102849882128384> Badges Discord",   "Les badges Discord affichés sous ton pseudo."),
+    ("show_role",       "<:ShieldUserIcon3x:1539102809444716594> Rôle",             "Ton rôle, affiché sous tes stats de jeu."),
+    ("show_banner",     "<:ImagesIcon2x:1539102742113550336> Bannière",         "L’image tout en haut de ta fiche."),
+    ("show_server_tag", "<:TagIcon3x:1539102729090105384> Tag de serveur",   "Ton tag de serveur, à côté de ton pseudo."),
+    ("show_roblox",     "<:UserPlatformIcon2x:1539102736476405871> Infos Roblox",     "Ton pseudo et ton statut Roblox, si ton compte est lié."),
 ]
 PREF_BOOL_COLUMNS = ("show_badges", "show_role", "show_banner", "show_server_tag", "show_roblox", "menu_open", "compact_mode")
 PREF_STRING_COLUMNS = ("card_order", "card_style", "custom_banner_url")
@@ -579,8 +597,21 @@ EMOJIS: Dict[str, str] = {
     "confirm": IC("CheckmarkLargeBoldIcon"), "cancel": IC("UndoIcon"), "reminder_on": IC("BellIcon"),
     "reminder_off": IC("BellSlashIcon"), "verify": IC("CircleCheckIcon"), "search": IC("MagnifyingGlassIcon"),
     "details": IC("ListBulletsIcon"), "guide": IC("BookCheckIcon"),
+    "resume": IC("PlayIcon"), "write": IC("PencilIcon"), "order": IC("ListBulletsIcon"),
+    "style": IC("FiltersHorizontalIcon"), "auto_color": IC("SubscriptionIcon"),
+    "interval": IC("TimerIcon"), "member": IC("UserIcon"), "report": IC("AnnouncementsWarningIcon"),
+    "connect": IC("DoorEnterIcon"), "disconnect": IC("DoorExitIcon"), "menu": IC("MoreVerticalIcon"),
+    "customize": IC("PaintPaletteIcon"), "history": IC("BookCheckIcon"), "roblox": IC("RobloxNeutralIcon"),
+    "connected_list": IC("GroupIcon"), "reminders": IC("BellIcon"), "time": IC("TimerIcon"),
+    "status": IC("AnalyticsIcon"), "stats": IC("GameControllerIcon"), "card": IC("IdIcon"),
+    "minimal": IC("ListBulletsIcon"), "accent": IC("SparklesIcon"), "upload": IC("ImagesIcon"),
+    "link": IC("LinkIcon"), "bug": IC("BugIcon"), "idea": IC("LightbulbIcon"), "other": IC("CircleQuestionIcon"),
+    "account": IC("UserIcon"), "show": IC("CheckmarkLargeBoldIcon"), "hide": IC("XLargeBoldIcon"),
 }
-# Emoji Unicode de secours si l'icône n'existe pas dans tes emojis d'application.
+# Emojis Unicode : gardés pour mémoire, mais DÉSACTIVÉS sur les boutons (rév. 17).
+# Une icône absente de ta bibliothèque est dessinée et importée par le bot
+# (voir ICON_GLYPHS) ; en attendant, le bouton garde simplement son libellé.
+ALLOW_UNICODE_BUTTON_EMOJIS = False
 BUTTON_FALLBACKS: Dict[str, str] = {
     "players": "🎮", "admin": "🛠️", "sessions": "👥", "config": "⚙️", "monitor": "🩺", "close": "✖️",
     "back": "⬅️", "prev": "◀️", "next": "▶️", "refresh": "🔄", "pause": "⏸️", "find": "🔎", "limits": "⏱️",
@@ -591,9 +622,19 @@ BUTTON_FALLBACKS: Dict[str, str] = {
 
 
 def E(key: str) -> Optional[object]:
-    """Emoji d'un bouton : icône de ta bibliothèque, sinon emoji Unicode de secours."""
-    resolved = emojify(EMOJIS.get(key, ""))
-    return parse_emoji(resolved or BUTTON_FALLBACKS.get(key))
+    """Emoji d'un bouton : toujours une icône personnalisée (bibliothèque, puis
+    icône dessinée par le bot). Jamais d'emoji Unicode, sauf si tu réactives
+    ALLOW_UNICODE_BUTTON_EMOJIS."""
+    raw = EMOJIS.get(key, "")
+    found = component_icon(raw) if raw else None
+    if found:
+        return parse_emoji(found)
+    if ALLOW_UNICODE_BUTTON_EMOJIS and BUTTON_FALLBACKS.get(key):
+        try:
+            return discord.PartialEmoji.from_str(BUTTON_FALLBACKS[key])
+        except Exception:
+            return None
+    return None
 
 # Table hash de badge (32 caractères hexadécimaux, tel que renvoyé par
 # l'API dans primary_guild.badge) → nom lisible dans
@@ -732,22 +773,20 @@ COMMAND_KEYWORDS: Dict[str, str] = {
 
 ERROR_MESSAGES: Dict[str, str] = {
     "not_configured_guild": (
-        "<:IMG_4044:1383130510880018502> Le système de connexion n'est pas encore activé sur ce serveur. "
-        "Si tu penses que c'est une erreur, préviens un administrateur."
+        "<:IMG_4044:1383130510880018502> Le système de connexion n'est pas activé sur ce serveur. "
+        "Si c'est une erreur, préviens un admin."
     ),
     "wrong_connect_channel": (
-        "<:IMG_4044:1383130510880018502> Cette commande doit être lancée dans le salon de connexion. "
-        "Va dans ce salon, puis réessaie."
+        "<:IMG_4044:1383130510880018502> Cette commande se lance dans le salon de connexion."
     ),
     "wrong_disconnect_channel": (
-        "<:IMG_4044:1383130510880018502> Cette commande doit être lancée dans le salon de déconnexion. "
-        "Va dans ce salon, puis réessaie."
+        "<:IMG_4044:1383130510880018502> Cette commande se lance dans le salon de déconnexion."
     ),
     "already_connected": (
-        "<a:IMG_4388:1391771466944610335> Tu as déjà une session en cours. Utilise `?td` pour la terminer."
+        "<a:IMG_4388:1391771466944610335> Tu as déjà une session en cours. Tape `?td` pour la terminer."
     ),
     "not_connected": (
-        "<a:IMG_4388:1391771466944610335> Tu n'as pas de session en cours. Utilise `?tc` pour te connecter."
+        "<a:IMG_4388:1391771466944610335> Tu n'as pas de session en cours. Tape `?tc` pour te connecter."
     ),
 }
 
@@ -833,10 +872,29 @@ def parse_emoji(raw: Optional[str]) -> Optional[object]:
     serveur) Discord.py / l'API peut échouer à résoudre le format et
     afficher le fallback texte ':name:' (ex. :IMG_2191:). PartialEmoji
     force le format correct côté API.
+
+    Rév. 17 : c'est aussi le point de passage unique des emojis de
+    composants. Un emoji Unicode (« ▶️ », « 📝 »…) est remplacé par l'icône
+    personnalisée correspondante (MESSAGE_EMOJIS) ; s'il n'en existe pas,
+    le bouton n'a pas d'emoji plutôt qu'un emoji basique.
     """
     if not raw:
         return None
     s = str(raw).strip()
+    if not s:
+        return None
+    if not s.startswith("<"):
+        custom = MESSAGE_EMOJIS.get(s)
+        found = component_icon(custom) if custom else None
+        if found:
+            s = found
+        elif not ALLOW_UNICODE_BUTTON_EMOJIS:
+            return None
+    elif _EMOJI_TAG_RE.fullmatch(s) and set(_EMOJI_TAG_RE.fullmatch(s).group(3)) == {"0"}:
+        found = component_icon(s)
+        if not found:
+            return None
+        s = found
     try:
         return discord.PartialEmoji.from_str(s)
     except Exception:
@@ -885,21 +943,119 @@ _MESSAGE_EMOJI_RE = re.compile("|".join(re.escape(k) for k in sorted(MESSAGE_EMO
 # ou posté dans un autre serveur) s'affiche « :nom: » si @everyone n'a pas la
 # permission « Utiliser des émojis externes » — alors que dans un BOUTON il
 # s'affiche toujours. Les emojis d'application n'ont pas cette limite.
-APP_EMOJI_MAP: Dict[str, str] = {}
+class _EmojiMap(dict):
+    """dict qui compte ses modifications (pour invalider l'index en minuscules)."""
+
+    version = 0
+
+    def _bump(self) -> None:
+        self.version += 1
+
+    def __setitem__(self, key, value) -> None:
+        super().__setitem__(key, value)
+        self._bump()
+
+    def __delitem__(self, key) -> None:
+        super().__delitem__(key)
+        self._bump()
+
+    def clear(self) -> None:
+        super().clear()
+        self._bump()
+
+    def update(self, *args, **kwargs) -> None:
+        super().update(*args, **kwargs)
+        self._bump()
+
+    def pop(self, *args):
+        self._bump()
+        return super().pop(*args)
+
+    def popitem(self):
+        self._bump()
+        return super().popitem()
+
+    def setdefault(self, key, default=None):
+        self._bump()
+        return super().setdefault(key, default)
+
+
+APP_EMOJI_MAP: Dict[str, str] = _EmojiMap()
 _EMOJI_TAG_RE = re.compile(r"<(a?):([\w-]{2,48}):(\d{15,22})>")
 
 
-def _find_app_emoji(name: str) -> Optional[str]:
-    """Cherche un emoji d'application : nom exact, puis « nom3x » / « nom2x » (tirets -> _)."""
+def _find_app_emoji(name: str, *, generated: bool = True, known: bool = False) -> Optional[str]:
+    """Cherche un emoji d'application : nom exact, puis « nom3x » / « nom2x » (tirets -> _).
+
+    known=True : accepte aussi les emojis écrits en dur dans ce fichier
+    (utile pour les boutons avant la fin de la synchronisation).
+    generated=True : à défaut, l'icône dessinée par le bot (« vlm_… »)."""
     base = name.replace("-", "_")
-    for cand in (name, base, base + "3x", base + "2x"):
+    cands = (name, base, base + "3x", base + "2x")
+    for cand in cands:
         if cand in APP_EMOJI_MAP:
             return APP_EMOJI_MAP[cand]
-    low = {c.lower() for c in (name, base, base + "3x", base + "2x")}
-    for k, v in APP_EMOJI_MAP.items():
-        if k.lower() in low:
-            return v
+    lower = _app_emoji_lower_index()
+    for cand in cands:
+        hit = lower.get(cand.lower())
+        if hit:
+            return hit
+    if known:
+        for cand in cands:
+            if cand in KNOWN_ICON_TAGS:
+                return KNOWN_ICON_TAGS[cand]
+    if generated:
+        glyph = glyph_for_icon(name)
+        if glyph:
+            return APP_EMOJI_MAP.get(generated_icon_name(glyph))
     return None
+
+
+_APP_EMOJI_LOWER: Dict[str, str] = {}
+_APP_EMOJI_LOWER_KEY: Tuple[int, int] = (-1, -1)
+
+
+def _app_emoji_lower_index() -> Dict[str, str]:
+    """Index nom-en-minuscules → emoji, reconstruit seulement quand APP_EMOJI_MAP change."""
+    global _APP_EMOJI_LOWER, _APP_EMOJI_LOWER_KEY
+    key = (id(APP_EMOJI_MAP), getattr(APP_EMOJI_MAP, "version", len(APP_EMOJI_MAP)))
+    if key != _APP_EMOJI_LOWER_KEY:
+        _APP_EMOJI_LOWER = {k.lower(): v for k, v in APP_EMOJI_MAP.items()}
+        _APP_EMOJI_LOWER_KEY = key
+    return _APP_EMOJI_LOWER
+
+
+def _harvest_known_tags() -> Dict[str, str]:
+    """Emojis personnalisés écrits en dur dans ce fichier (nom -> balise).
+    Ils servent aux boutons dès le démarrage, avant la synchronisation."""
+    try:
+        with open(os.path.abspath(__file__), encoding="utf-8") as fh:
+            text = fh.read()
+    except OSError:
+        return {}
+    out: Dict[str, str] = {}
+    for animated, name, eid in _EMOJI_TAG_RE.findall(text):
+        if set(eid) != {"0"}:
+            out.setdefault(name, f"<{animated}:{name}:{eid}>")
+    return out
+
+
+KNOWN_ICON_TAGS: Dict[str, str] = _harvest_known_tags()
+
+
+def component_icon(raw: Optional[str]) -> Optional[str]:
+    """Balise d'emoji personnalisé utilisable dans un bouton ou un menu, ou None.
+
+    « <:Nom:000…> » (icône IC) → ta bibliothèque, puis un emoji connu du
+    fichier, puis l'icône dessinée par le bot. Une vraie balise est gardée."""
+    if not raw:
+        return None
+    mo = _EMOJI_TAG_RE.fullmatch(str(raw).strip())
+    if mo is None:
+        return None
+    if set(mo.group(3)) != {"0"}:
+        return mo.group(0)
+    return _find_app_emoji(mo.group(2), known=True)
 
 
 def _remap_tag(mo: "re.Match[str]") -> str:
@@ -959,12 +1115,22 @@ _CONTEXT_RULES: List[Tuple[str, str]] = [
 ]
 
 
+def _starts_with_icon(text: str) -> bool:
+    """True si le texte commence déjà par un emoji (personnalisé ou Unicode), même en gras."""
+    t = str(text).lstrip().lstrip("*_~|").lstrip()
+    if not t:
+        return False
+    if t.startswith(("<:", "<a:")) or _MESSAGE_EMOJI_RE.match(t):
+        return True
+    return unicodedata.category(t[0]) == "So"
+
+
 def auto_icon(text: str, color: Optional[int] = None) -> str:
     """Ajoute en tête une icône adaptée au contexte si la phrase n'en a pas déjà une."""
     if not isinstance(text, str) or not text.strip():
         return text
     head = text.lstrip()
-    if head[:1] in ("<", "#", "-", "*", "_", "`", ">") or head[0] in MESSAGE_EMOJIS or not head[0].isalnum():
+    if head[:1] in ("<", "#", "-", "*", "_", "`", ">") or _starts_with_icon(head) or not head[0].isalnum():
         return text
     low = text.lower()
     for pattern, icon in _CONTEXT_RULES:
@@ -979,21 +1145,25 @@ _LINE_PREFIX_RE = re.compile(r"^(\s*(?:(?:#{1,3} |-# |[-*•] |> |\d+[.)] )\s*)*
 TEXT_LIMIT = 4000
 
 
-def _line_icon(body: str, heading: bool, small: bool) -> str:
+def _line_icon(body: str, heading: bool, small: bool) -> Optional[str]:
+    """Icône du sujet de la phrase, ou None si rien de précis n'est reconnu."""
     low = body.lower()
     for pattern, icon in _CONTEXT_RULES:
         if re.search(pattern, low):
             return icon
-    if heading:
-        return "AnnouncementsIcon"
-    return "CircleInformationIcon" if not small else "SparklesIcon"
+    return None
 
 
 def decorate(text):
-    """Ajoute une icône personnalisée adaptée au contexte au début de CHAQUE ligne de texte."""
+    """Ajoute une icône adaptée au sujet : titres et paragraphes seulement.
+
+    Règles (rév. 17) : pas d'icône sur les petites lignes « -# », les listes,
+    les lignes qui en ont déjà une, le code et les liens ; et sous un titre
+    déjà illustré, les paragraphes de la même section restent sobres."""
     if not isinstance(text, str) or not text.strip():
         return text
     out, in_code = [], False
+    section_has_icon = False
     for line in text.split("\n"):
         if line.strip().startswith("```"):
             in_code = not in_code
@@ -1004,12 +1174,21 @@ def decorate(text):
             continue
         prefix, body = _LINE_PREFIX_RE.match(line).groups()
         b = body.lstrip()
-        if (not b or b.startswith("<:") or b.startswith("<a:") or b[0] in MESSAGE_EMOJIS
-                or b.startswith("http") or _EMOJI_TAG_RE.match(b)):
+        small = "-#" in prefix
+        heading = "#" in prefix.replace("-#", "")
+        listed = bool(re.search(r"(?:^|\s)(?:[-*•]|\d+[.)])\s", prefix))
+        if heading:
+            section_has_icon = False
+        if (not b or small or listed or _starts_with_icon(b) or b.startswith(("http", "`", "[", ">"))
+                or _EMOJI_TAG_RE.match(b) or (section_has_icon and not heading)):
+            if heading and _starts_with_icon(b):
+                section_has_icon = True
             out.append(line)
             continue
-        icon = _line_icon(b, "#" in prefix, "-#" in prefix)
-        out.append(f"{prefix}{IC(icon)} {body}")
+        icon = _line_icon(b, heading, small)
+        if icon and heading:
+            section_has_icon = True
+        out.append(f"{prefix}{IC(icon)} {body}" if icon else line)
     return "\n".join(out)
 
 
@@ -1073,11 +1252,31 @@ class ReportDMLayout(ui.LayoutView):
         reporter_id: int,
         guild_name: str,
         channel_name: str,
+        category: Optional[str] = None,
+        images: Sequence[str] = (),
+        other_files: Sequence[str] = (),
+        missing_files: int = 0,
+        reporter_avatar: Optional[str] = None,
     ) -> None:
         super().__init__(timeout=None)
         container = ui.Container(accent_color=COLOR_REPORT)
-        container.add_item(TD("## <:AnnouncementsWarningIcon3x:1539102609783394474> Nouveau signalement"))
+        head = "## <:AnnouncementsWarningIcon3x:1539102609783394474> Nouveau signalement"
+        if category in REPORT_CATEGORY_LABELS:
+            head += f"\n-# {IC(REPORT_CATEGORY_ICONS[category])} {REPORT_CATEGORY_LABELS[category]}"
+        if reporter_avatar:
+            container.add_item(ui.Section(TD(head), accessory=ui.Thumbnail(media=reporter_avatar)))
+        else:
+            container.add_item(TD(head))
         container.add_item(TD(content))
+        if images:
+            gallery = ui.MediaGallery()
+            for name in list(images)[:10]:
+                gallery.add_item(media=f"attachment://{name}", description="Capture jointe au signalement")
+            container.add_item(gallery)
+        for name in list(other_files)[:REPORT_MAX_FILES]:
+            container.add_item(ui.File(media=f"attachment://{name}"))
+        if missing_files:
+            container.add_item(TD(f"-# {missing_files} pièce{'s' if missing_files > 1 else ''} jointe{'s' if missing_files > 1 else ''} n’a pas pu être récupérée."))
         container.add_item(ui.Separator())
         container.add_item(
             TD(
@@ -1157,7 +1356,7 @@ async def _notify_callback_error(interaction: discord.Interaction) -> None:
         await _send_private_notice(
             interaction,
             NoticeLayout(
-                "Un souci est survenu pendant cette action. Réessaie dans un moment.",
+                "Ça n’a pas marché. Réessaie dans un instant.",
                 color=COLOR_ERROR,
             ),
         )
@@ -1171,21 +1370,90 @@ async def _notify_callback_error(interaction: discord.Interaction) -> None:
 # Bouton "Signaler un problème" + Modal
 # ─────────────────────────────────────────────
 
+# ── Formulaires (modals) Components V2 ──
+# discord.py ≥ 2.6 : ui.Label (titre + aide sous chaque champ) ;
+# discord.py ≥ 2.7 : choix uniques (RadioGroup) et envoi de fichiers (FileUpload).
+# Sur une version plus ancienne, les formulaires retombent sur de simples champs texte.
+HAS_MODAL_LABEL = hasattr(ui, "Label")
+HAS_MODAL_RADIO = HAS_MODAL_LABEL and hasattr(ui, "RadioGroup") and hasattr(discord, "RadioGroupOption")
+HAS_MODAL_UPLOAD = HAS_MODAL_LABEL and hasattr(ui, "FileUpload")
+
+REPORT_MAX_FILES = 3
+REPORT_MAX_FILE_BYTES = 8 * 1024 * 1024
+# (valeur, libellé, aide) — l'ordre est celui du formulaire.
+REPORT_CATEGORIES: Tuple[Tuple[str, str, Optional[str]], ...] = (
+    ("bug", "Un bouton ou une commande", "Rien ne se passe, ou ça affiche une erreur."),
+    ("time", "Mon temps de session", "Chrono, pause ou historique faux."),
+    ("roblox", "Mon compte Roblox", "L’association ou la vérification bloque."),
+    ("idea", "Une idée", "Quelque chose à ajouter ou à changer."),
+    ("other", "Autre chose", None),
+)
+REPORT_CATEGORY_LABELS: Dict[str, str] = {v: label for v, label, _ in REPORT_CATEGORIES}
+REPORT_CATEGORY_ICONS: Dict[str, str] = {
+    "bug": "BugIcon", "time": "TimerIcon", "roblox": "RobloxNeutralIcon",
+    "idea": "LightbulbIcon", "other": "CircleQuestionIcon",
+}
+
+
+def text_field(text: str, *, description: Optional[str] = None, **kwargs) -> Tuple[ui.Item, ui.TextInput]:
+    """Champ texte de formulaire. Renvoie (élément à ajouter au modal, TextInput).
+
+    Avec ui.Label : titre + petite aide sous le titre. Sinon : TextInput
+    classique, l'aide passe dans le texte grisé du champ."""
+    if HAS_MODAL_LABEL:
+        field = ui.TextInput(**kwargs)
+        return ui.Label(text=text[:45], description=(description[:100] if description else None), component=field), field
+    if description and not kwargs.get("placeholder"):
+        kwargs["placeholder"] = description[:100]
+    field = ui.TextInput(label=text[:45], **kwargs)
+    return field, field
+
+
 class ReportProblemModal(ui.Modal):
     """Formulaire ouvert quand l'utilisateur clique sur le bouton de rapport."""
 
     def __init__(self, cog: "ConnectionManagerWWTest") -> None:
         super().__init__(title="Signaler un problème")
         self.cog = cog
+        self.category_input = None
+        self.files_input = None
 
-        self.description_input = ui.TextInput(
-            label="Que se passe-t-il ?",
+        if HAS_MODAL_RADIO:
+            self.category_input = ui.RadioGroup(
+                required=True,
+                options=[discord.RadioGroupOption(label=label, value=value, description=desc)
+                         for value, label, desc in REPORT_CATEGORIES],
+            )
+            self.add_item(ui.Label(text="C’est à propos de…", component=self.category_input))
+
+        item, self.description_input = text_field(
+            "Que se passe-t-il ?",
+            description="Ce que tu faisais, et ce qui s’est passé.",
             style=discord.TextStyle.paragraph,
-            placeholder="Donne quelques détails pour qu’on comprenne le problème.",
+            placeholder="Ex. : j’ai cliqué sur Pause et le chrono a continué.",
             required=True,
             max_length=1000,
         )
-        self.add_item(self.description_input)
+        self.add_item(item)
+
+        if HAS_MODAL_UPLOAD:
+            self.files_input = ui.FileUpload(required=False, min_values=0, max_values=REPORT_MAX_FILES)
+            self.add_item(ui.Label(
+                text="Capture d’écran",
+                description=f"Facultatif, {REPORT_MAX_FILES} fichiers max.",
+                component=self.files_input,
+            ))
+
+    @property
+    def category(self) -> Optional[str]:
+        value = getattr(self.category_input, "value", None) if self.category_input is not None else None
+        return value if value in REPORT_CATEGORY_LABELS else None
+
+    @property
+    def attachments(self) -> List[object]:
+        if self.files_input is None:
+            return []
+        return list(getattr(self.files_input, "values", None) or [])[:REPORT_MAX_FILES]
 
     async def on_submit(self, interaction: discord.Interaction) -> None:
         content = self.description_input.value
@@ -1204,18 +1472,21 @@ class ReportProblemModal(ui.Modal):
         except Exception:
             log.exception("Impossible de defer le modal de signalement.")
 
-        ok, cooldown_remaining = await self.cog.send_report_to_owner(interaction, content)
+        ok, cooldown_remaining = await self.cog.send_report_to_owner(
+            interaction, content, category=self.category, attachments=self.attachments)
         if ok:
-            msg = "<a:IMG_4363:1391536913252352071> C’est envoyé, merci pour ton retour !"
+            n_files = len(self.attachments)
+            msg = "<a:IMG_4363:1391536913252352071> Bien reçu, merci."
+            if n_files:
+                msg += f"\n-# {n_files} fichier{'s' if n_files > 1 else ''} joint{'s' if n_files > 1 else ''}."
         elif cooldown_remaining is not None:
             msg = (
-                f"<:HourglassIcon2x:1539102862779482183> Tu pourras envoyer un autre signalement dans {cooldown_remaining:.0f} s. "
-                "Merci de patienter."
+                f"<:HourglassIcon2x:1539102862779482183> Tu pourras en envoyer un autre dans {cooldown_remaining:.0f} s."
             )
         else:
             msg = (
-                "<:WarningIcon2x:1539102799152021524> Ton signalement n'a pas pu partir. Réessaie dans un moment ; "
-                "si ça ne fonctionne toujours pas, préviens un administrateur."
+                "<:WarningIcon2x:1539102799152021524> Ton signalement n'est pas parti. Réessaie dans un instant ; "
+                "si ça bloque encore, préviens un admin."
             )
         try:
             await interaction.edit_original_response(
@@ -1505,8 +1776,9 @@ class ReminderIntervalSelect(ui.Select):
     def __init__(self, cog: "ConnectionManagerWWTest", guild_id: int, user_id: int, enabled: bool, interval: int) -> None:
         options = [
             discord.SelectOption(
-                label=(f"{minutes} min" if minutes < 60 else f"{minutes // 60} h"),
+                label=(f"Toutes les {minutes} min" if minutes < 60 else f"Toutes les {minutes // 60} h"),
                 value=str(minutes),
+                emoji=E("interval"),
                 default=int(interval) == minutes,
             )
             for minutes in REMINDER_MINUTES
@@ -1556,14 +1828,13 @@ class ReminderPanel(ui.LayoutView):
         self.user_id = int(user_id)
         container = ui.Container(accent_color=COLOR_NORMAL)
         add_preview(container, preview)
-        state = "activés" if enabled else "désactivés (par défaut)"
-        frequency = f"{interval} minutes" if interval < 60 else f"{interval // 60} h"
+        frequency = f"{interval} min" if interval < 60 else f"{interval // 60} h"
+        state = f"**Activés** · toutes les **{frequency}**" if enabled else "**Désactivés**"
         container.add_item(TD(
             "# 🔔 Rappels privés\n"
-            f"-# État actuel : **{state}**\n"
-            f"-# Fréquence : **{frequency}**\n\n"
-            "Tu recevras un message privé uniquement pendant une session active. "
-            "Les rappels s'arrêtent automatiquement à la déconnexion."
+            f"-# {state}\n\n"
+            "Pendant ta session, le bot t’envoie un MP pour te rappeler qu’elle tourne. "
+            "Ça s’arrête dès que tu te déconnectes."
         ))
         container.add_item(ui.Separator())
         container.add_item(ui.ActionRow(ReminderIntervalSelect(cog, guild_id, user_id, enabled, interval)))
@@ -1588,7 +1859,7 @@ class ReminderPanel(ui.LayoutView):
 
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         if interaction.user.id not in (self.user_id, BOT_OWNER_ID):
-            await _deny_interaction(interaction, "Ces réglages appartiennent à une autre personne.")
+            await _deny_interaction(interaction, "Ces réglages ne sont pas à toi.")
             return False
         return True
 
@@ -1655,7 +1926,7 @@ class PaginatedPanelBase(ui.LayoutView):
 
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         if interaction.user.id not in (self.requester_id, BOT_OWNER_ID):
-            await _deny_interaction(interaction, "Ce panneau appartient à une autre personne.")
+            await _deny_interaction(interaction, "Ce panneau n’est pas à toi.")
             return False
         if interaction.guild is None or interaction.guild.id != self.guild_id:
             await _deny_interaction(interaction, "Ce panneau ne correspond pas à ce serveur.")
@@ -1746,7 +2017,7 @@ class PaginatedPanelBase(ui.LayoutView):
             try:
                 await interaction.followup.send(
                     view=NoticeLayout(
-                        "La page n’a pas pu être actualisée. Ferme ce panneau, puis ouvre-le à nouveau.",
+                        "La page ne s’est pas mise à jour. Ferme le panneau et rouvre-le.",
                         color=COLOR_ERROR,
                     ),
                     ephemeral=True,
@@ -1785,15 +2056,16 @@ class RobloxManageModal(ui.Modal):
     def __init__(self, cog: "ConnectionManagerWWTest", guild_id: int, requester_id: int) -> None:
         super().__init__(title="Gérer mon compte Roblox")
         self.cog, self.guild_id, self.requester_id = cog, guild_id, requester_id
-        self.roblox_username_input = ui.TextInput(
-            label="Nom d’utilisateur Roblox",
+        item, self.roblox_username_input = text_field(
+            "Nom d’utilisateur Roblox",
+            description="Le @pseudo, pas le nom d’affichage. On te donne ensuite un code.",
             style=discord.TextStyle.short,
             placeholder="Ex. : Builderman",
             required=True,
             min_length=3,
             max_length=20,   # un pseudo Roblox fait au plus 20 caractères
         )
-        self.add_item(self.roblox_username_input)
+        self.add_item(item)
 
     async def on_submit(self, interaction: discord.Interaction) -> None:
         if interaction.guild is None or interaction.guild.id != self.guild_id:
@@ -1816,11 +2088,11 @@ class RobloxManageModal(ui.Modal):
         if status == "cooldown":
             return await self._fail(interaction, "Tu pourras demander un nouveau code dans une minute.")
         if status == "invalid_username":
-            return await self._fail(interaction, "Ce nom d’utilisateur Roblox ne semble pas valide.")
+            return await self._fail(interaction, "Ce pseudo Roblox n’est pas valide.")
         if not resolved or not code or not expires:
             return await self._fail(
                 interaction,
-                "Je n’arrive pas à trouver ce compte Roblox. Réessaie un peu plus tard ; ton association actuelle n’a pas été modifiée."
+                "Je ne trouve pas ce compte Roblox. Vérifie le pseudo ou réessaie plus tard. Rien n’a changé."
             )
         await interaction.edit_original_response(
             view=RobloxVerificationPrompt(
@@ -1860,7 +2132,7 @@ class RobloxVerificationCheckButton(ui.Button):
             interaction.user.id not in (self.requester_id, BOT_OWNER_ID)
             or (interaction.guild is not None and interaction.guild.id != self.guild_id)
         ):
-            return await self.cog._ack_ephemeral(interaction, "Cette vérification ne correspond pas au compte qui a lancé la demande.")
+            return await self.cog._ack_ephemeral(interaction, "Cette vérification n’est pas la tienne.")
         try:
             await interaction.response.defer(ephemeral=True, thinking=True)
         except discord.InteractionResponded:
@@ -1870,11 +2142,11 @@ class RobloxVerificationCheckButton(ui.Button):
             (self.guild_id, self.requester_id),
         )
         if not rows:
-            return await self.cog._ack_ephemeral(interaction, "Aucune vérification n’est en cours. Relance l’association pour obtenir un nouveau code.")
+            return await self.cog._ack_ephemeral(interaction, "Aucune vérification en cours. Relance la liaison pour avoir un code.")
         row = rows[0]
         now = int(time.time())
         if now >= int(row['expires_at']) or int(row['attempts']) >= ROBLOX_VERIFY_MAX_ATTEMPTS:
-            return await self.cog._ack_ephemeral(interaction, 'Ce code est expiré ou ses essais sont épuisés. Demande un nouveau code.')
+            return await self.cog._ack_ephemeral(interaction, 'Ce code a expiré ou n’a plus d’essais. Demandes-en un nouveau.')
         try:
             session = await self.cog._get_http_session()
             async with session.get(
@@ -1882,7 +2154,7 @@ class RobloxVerificationCheckButton(ui.Button):
                 timeout=aiohttp.ClientTimeout(total=8), headers=ROBLOX_HTTP_HEADERS,
             ) as resp:
                 if resp.status != 200:
-                    return await self.cog._ack_ephemeral(interaction, "Roblox ne répond pas pour le moment. Réessaie dans quelques instants.")
+                    return await self.cog._ack_ephemeral(interaction, "Roblox ne répond pas. Réessaie dans un instant.")
                 profile = await resp.json()
             description = str(profile.get("description") or "")
             if str(row["verification_code"]) not in description:
@@ -1892,20 +2164,20 @@ class RobloxVerificationCheckButton(ui.Button):
                     (self.guild_id,self.requester_id,row['verification_code'],int(time.time()),ROBLOX_VERIFY_MAX_ATTEMPTS),
                     require_change=True,
                 )
-                notice = ('Code absent de la description publique.' if changed else
-                          'Demande remplacée, expirée ou sans essais restants.')
+                notice = ('Le code n’est pas dans ta description Roblox.' if changed else
+                          'Cette demande a expiré ou a été remplacée.')
                 return await self.cog._ack_ephemeral(interaction,notice)
             username = str(profile.get('name') or row['roblox_username'])
             display = str(profile.get('displayName') or username)
             if profile.get('id') != row['roblox_user_id'] or not await self.cog._confirm_roblox(row,username,display):
-                return await self.cog._ack_ephemeral(interaction,'La demande a changé ou expiré ; aucun compte associé.')
+                return await self.cog._ack_ephemeral(interaction,'La demande a expiré. Aucun compte n’a été lié.')
             self.cog._schedule_connection_refresh(self.guild_id, self.requester_id)
             await interaction.edit_original_response(
-                view=NoticeLayout(f"✅ Le compte **{discord.utils.escape_markdown(display)}** (`@{username}`) est bien vérifié.", color=COLOR_FIRST_CONNECTION)
+                view=NoticeLayout(f"✅ Le compte **{discord.utils.escape_markdown(display)}** (`@{username}`) est lié à ta fiche.", color=COLOR_FIRST_CONNECTION)
             )
         except Exception:
             log.exception("Erreur pendant la vérification Roblox.")
-            await self.cog._ack_ephemeral(interaction, "La vérification n’a pas abouti. Réessaie un peu plus tard.")
+            await self.cog._ack_ephemeral(interaction, "La vérification a échoué. Réessaie plus tard.")
 
 
 class RobloxVerificationPrompt(ui.LayoutView):
@@ -1914,10 +2186,10 @@ class RobloxVerificationPrompt(ui.LayoutView):
         container = ui.Container(accent_color=COLOR_NORMAL)
         container.add_item(TD(
             "# Vérifie ton compte Roblox\n"
-            "1. Ouvre ton profil Roblox.\n"
-            "2. Ajoute temporairement le code ci-dessous à ta description publique :\n\n"
-            f"## `{code}`\n\n"
-            f"-# Le code expire <t:{expires_at}:R>. Une fois ajouté à ta description, reviens ici et appuie sur **Vérifier maintenant**."
+            "1. Colle ce code dans ta description Roblox :\n"
+            f"## `{code}`\n"
+            "2. Reviens ici et appuie sur **Vérifier maintenant**.\n"
+            f"-# Le code expire <t:{expires_at}:R>. Tu pourras l’effacer de ta description ensuite."
         ))
         container.add_item(ui.ActionRow(RobloxVerificationCheckButton(cog, guild_id, requester_id)))
         self.add_item(container)
@@ -1953,15 +2225,15 @@ class RobloxManagePanel(ui.LayoutView):
             container.add_item(
                 TD(
                     "# <:IMG_6518:1436855759186034822> Ton compte Roblox\n"
-                    "-# Tu n’as pas encore associé de compte. Toute nouvelle association sera vérifiée."
+                    "-# Aucun compte lié. On vérifie qu’il est bien à toi avant de l’afficher."
                 )
             )
         else:
             container.add_item(
                 TD(
                     "# <:IMG_6518:1436855759186034822> Ton compte Roblox\n"
-                    f"-# Actuellement associé : **{discord.utils.escape_markdown(str(roblox_display_name or roblox_username))}** (`@{roblox_username}`) — "
-                    f"[profil](https://www.roblox.com/users/{roblox_id}/profile)"
+                    f"-# Lié : **{discord.utils.escape_markdown(str(roblox_display_name or roblox_username))}** (`@{roblox_username}`) · "
+                    f"[voir le profil](https://www.roblox.com/users/{roblox_id}/profile)"
                 )
             )
         container.add_item(ui.Separator())
@@ -1970,8 +2242,8 @@ class RobloxManagePanel(ui.LayoutView):
             container.add_item(
                 ui.Section(
                     TD(
-                        "**<:IMG_2186:1558955618138587217> Voir le profil public**\n"
-                        "-# Consulte le statut Roblox et la photo du compte associé."
+                        "**<:IMG_2186:1558955618138587217> Profil public**\n"
+                        "-# Statut en jeu et avatar Roblox."
                     ),
                     accessory=RobloxViewPublicButton(cog, guild_id, requester_id),
                 )
@@ -1990,7 +2262,7 @@ class RobloxManagePanel(ui.LayoutView):
 
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         if interaction.user.id not in (self.requester_id, BOT_OWNER_ID):
-            await _deny_interaction(interaction, "Ce panneau appartient à une autre personne.")
+            await _deny_interaction(interaction, "Ce panneau n’est pas à toi.")
             return False
         if interaction.guild is None or interaction.guild.id != self.guild_id:
             await _deny_interaction(interaction, "Ce panneau ne correspond pas à ce serveur.")
@@ -2035,7 +2307,7 @@ class RobloxDelButton(ui.Button):
             rid, username, display_name = await self.cog.get_roblox_profile_for_user(self.guild_id, self.requester_id)
             if rid is None:
                 return await interaction.response.edit_message(
-                    view=NoticeLayout("Aucun compte Roblox n’est associé : rien à retirer.", color=COLOR_NORMAL),
+                    view=NoticeLayout("Aucun compte Roblox n’est lié.", color=COLOR_NORMAL),
                     attachments=[],
                 )
             shown = discord.utils.escape_markdown(str(display_name or username or f"ID {rid}"))
@@ -2051,8 +2323,8 @@ class RobloxDelButton(ui.Button):
                 cog._schedule_connection_refresh(guild_id, requester_id)
                 await i.response.edit_message(
                     view=NoticeLayout(
-                        "<:IMG_5159:1409710574656295053> Association Roblox retirée. "
-                        "Ta fiche publique est en cours d'actualisation.",
+                        "<:IMG_5159:1409710574656295053> Compte Roblox délié. "
+                        "Ta fiche se met à jour.",
                         color=COLOR_ERROR,
                     ),
                     attachments=[],
@@ -2061,9 +2333,9 @@ class RobloxDelButton(ui.Button):
             view = ActionConfirmLayout(
                 owner_id=interaction.user.id,
                 preview=preview,
-                title="Retirer ton compte Roblox ?",
-                text=(f"**{shown}** ne sera plus affiché sur ta fiche.\n"
-                      "-# Ta session, tes pauses et tes réglages ne changent pas. Tu pourras réassocier ton compte plus tard."),
+                title="Délier ton compte Roblox ?",
+                text=(f"**{shown}** n’apparaîtra plus sur ta fiche.\n"
+                      "-# Ta session et tes réglages ne bougent pas. Tu pourras le relier plus tard."),
                 color=COLOR_ERROR,
                 confirm_label="Retirer l’association",
                 confirm_emoji=E("clear"),
@@ -2167,7 +2439,7 @@ class ColorPresetSelect(ui.Select):
                 label="Automatique",
                 value="auto",
                 emoji=parse_emoji("<:SubscriptionIcon2x:1539102666615955616>"),
-                description="La couleur s’adapte à ton statut et au type de connexion.",
+                description="Change selon ton statut.",
                 default=current is None,
             )
         ]
@@ -2206,21 +2478,22 @@ class HexColorModal(ui.Modal):
     def __init__(self, cog: "ConnectionManagerWWTest", guild_id: int, owner_id: int) -> None:
         super().__init__(title="Choisir une couleur")
         self.cog, self.guild_id, self.owner_id = cog, guild_id, owner_id
-        self.hex_input = ui.TextInput(
-            label="Code couleur hexadécimal",
+        item, self.hex_input = text_field(
+            "Code couleur",
+            description="Six caractères, avec ou sans #. Ex. : #5865F2 pour le bleu Discord.",
             placeholder="#5865F2",
             required=True,
             min_length=3,
             max_length=8,
         )
-        self.add_item(self.hex_input)
+        self.add_item(item)
 
     async def on_submit(self, interaction: discord.Interaction) -> None:
         color = parse_hex_color(self.hex_input.value)
         if color is None:
             await interaction.response.send_message(
                 view=NoticeLayout(
-                    "❌ Ce code couleur n’est pas valide. Exemple : `#5865F2`.",
+                    "❌ Code couleur invalide. Exemple : `#5865F2`.",
                     color=COLOR_ERROR,
                 ),
                 ephemeral=True,
@@ -2299,9 +2572,12 @@ class CancelCustomizeButton(ui.Button):
 class CardOrderSelect(ui.Select):
     def __init__(self, cog: "ConnectionManagerWWTest", guild_id: int, owner_id: int, current: str) -> None:
         options = [
-            discord.SelectOption(label="Session en premier", value="session_first", default=current == "session_first"),
-            discord.SelectOption(label="Statut en premier", value="status_first", default=current == "status_first"),
-            discord.SelectOption(label="Statistiques en premier", value="stats_first", default=current == "stats_first"),
+            discord.SelectOption(label="Session en premier", value="session_first", emoji=E("time"),
+                                 default=current == "session_first"),
+            discord.SelectOption(label="Statut en premier", value="status_first", emoji=E("status"),
+                                 default=current == "status_first"),
+            discord.SelectOption(label="Statistiques en premier", value="stats_first", emoji=E("stats"),
+                                 default=current == "stats_first"),
         ]
         super().__init__(placeholder="Ordre des informations…", options=options)
         self.cog, self.guild_id, self.owner_id = cog, guild_id, owner_id
@@ -2317,9 +2593,9 @@ class CardOrderSelect(ui.Select):
 class CardStyleSelect(ui.Select):
     def __init__(self, cog: "ConnectionManagerWWTest", guild_id: int, owner_id: int, current: str) -> None:
         options = [
-            discord.SelectOption(label="Classique", value="classic", default=current == "classic"),
-            discord.SelectOption(label="Minimal", value="minimal", default=current == "minimal"),
-            discord.SelectOption(label="Accentué", value="accent", default=current == "accent"),
+            discord.SelectOption(label="Classique", value="classic", emoji=E("card"), default=current == "classic"),
+            discord.SelectOption(label="Minimal", value="minimal", emoji=E("minimal"), default=current == "minimal"),
+            discord.SelectOption(label="Accentué", value="accent", emoji=E("accent"), default=current == "accent"),
         ]
         super().__init__(placeholder="Style de la fiche…", options=options)
         self.cog, self.guild_id, self.owner_id = cog, guild_id, owner_id
@@ -2349,8 +2625,14 @@ class CustomBannerModal(ui.Modal):
     def __init__(self, cog: "ConnectionManagerWWTest", guild_id: int, owner_id: int) -> None:
         super().__init__(title="Choisir une bannière")
         self.cog, self.guild_id, self.owner_id = cog, guild_id, owner_id
-        self.url_input = ui.TextInput(label="Lien HTTPS de l’image", placeholder="https://…", required=False, max_length=500)
-        self.add_item(self.url_input)
+        item, self.url_input = text_field(
+            "Lien de l’image",
+            description="Un lien https:// vers une image. Laisse vide pour retirer la bannière.",
+            placeholder="https://…",
+            required=False,
+            max_length=500,
+        )
+        self.add_item(item)
 
     async def on_submit(self, interaction: discord.Interaction) -> None:
         raw = self.url_input.value.strip()
@@ -2409,18 +2691,19 @@ class CustomizeLayout(ui.LayoutView):
         container.add_item(
             TD(
                 "# 🎨 Personnalisation\n"
-                "-# Tes changements s’affichent ici. Clique sur **Confirmer** pour les enregistrer ou sur **Annuler** pour garder tes réglages actuels."
+                "-# Rien n’est enregistré tant que tu n’as pas appuyé sur **Confirmer**."
             )
         )
         if prefs.custom_banner_url and prefs.show_banner:
             try:
                 container.add_item(ui.MediaGallery(discord.MediaGalleryItem(media=prefs.custom_banner_url)))
             except Exception:
-                container.add_item(TD("-# Impossible d’afficher l’aperçu avec ce lien."))
+                container.add_item(TD("-# Ce lien ne donne pas d’image."))
         compact_label = "compact" if prefs.compact_mode else "détaillé"
-        container.add_item(TD(
-            f"-# Réglages actuels : ordre `{prefs.card_order}`, style `{prefs.card_style}`, affichage `{compact_label}`."
-        ))
+        order_label = {"session_first": "session en premier", "status_first": "statut en premier",
+                       "stats_first": "stats en premier"}.get(prefs.card_order, prefs.card_order)
+        style_label = {"classic": "classique", "minimal": "minimal", "accent": "accentué"}.get(prefs.card_style, prefs.card_style)
+        container.add_item(TD(f"-# Actuellement : {order_label} · style {style_label} · affichage {compact_label}"))
         container.add_item(ui.Separator())
 
         for column, title, desc in PREF_TOGGLES:
@@ -2439,13 +2722,13 @@ class CustomizeLayout(ui.LayoutView):
         else:
             color_info = f"`#{prefs.custom_color:06X}`"
         container.add_item(
-            TD(f"**🎨 Couleur de la fiche**\n-# Couleur actuelle : {color_info}")
+            TD(f"**🎨 Couleur**\n-# Actuelle : {color_info}")
         )
         container.add_item(
             ui.ActionRow(ColorPresetSelect(cog, guild_id, owner_id, prefs.custom_color))
         )
         container.add_item(ui.Separator())
-        container.add_item(TD("**📋 Affichage de la fiche**"))
+        container.add_item(TD("**📋 Mise en page**"))
         container.add_item(ui.ActionRow(CardOrderSelect(cog, guild_id, owner_id, prefs.card_order)))
         container.add_item(ui.ActionRow(CardStyleSelect(cog, guild_id, owner_id, prefs.card_style)))
         container.add_item(ui.ActionRow(
@@ -2477,9 +2760,9 @@ def menu_hint_text(*, is_paused: bool, pause_count: int, menu_open: bool) -> str
     """Petite ligne d'aide affichée juste au-dessus des boutons d'une session active."""
     if menu_open:
         if is_paused:
-            return "-# ⏸️ En pause : le temps ne compte plus (session gelée)"
+            return "-# ⏸️ En pause, le chrono est arrêté"
         if pause_count >= MAX_PAUSES_PER_SESSION:
-            return f"-# Limite de {MAX_PAUSES_PER_SESSION} pauses atteinte pour cette session."
+            return f"-# Plus de pause possible pour cette session ({MAX_PAUSES_PER_SESSION} max)."
         remaining = MAX_PAUSES_PER_SESSION - pause_count
         plural = "s" if remaining > 1 else ""
         return (
@@ -2487,8 +2770,8 @@ def menu_hint_text(*, is_paused: bool, pause_count: int, menu_open: bool) -> str
             f"({remaining} pause{plural} restante{plural})"
         )
     if is_paused:
-        return "-# ⏸️ Session en pause — ouvre les options pour la reprendre."
-    return "-# Un problème, une absence, l'historique ou ton compte Roblox ? Ouvre les options."
+        return "-# ⏸️ Session en pause. Ouvre le menu pour reprendre."
+    return "-# Pause, historique, Roblox, signalement : tout est dans le menu."
 
 
 def build_menu_rows(
@@ -2685,12 +2968,12 @@ class ConnectionLayout(ui.LayoutView):
             ):
                 roblox_text = (
                     "**<:IMG_5159:1409710574656295053> Compte Roblox**\n"
-                    f"{name_part}{handle_part} — hors ligne ou statut privé."
+                    f"{name_part}{handle_part} · hors ligne ou statut privé."
                 )
             else:
                 roblox_text = (
                     "**<:IMG_5159:1409710574656295053> Compte Roblox**\n"
-                    f"{name_part}{handle_part} — statut indisponible pour le moment."
+                    f"{name_part}{handle_part} · statut indisponible pour l’instant."
                 )
 
             if headshot_url:
@@ -2822,12 +3105,26 @@ def _roblox_profile_url(roblox_user_id: int) -> str:
     return f"https://www.roblox.com/users/{int(roblox_user_id)}/profile"
 
 
+def _avatar_thumb_url(user: object) -> Optional[str]:
+    """URL d'avatar en 64 px (PNG si statique) pour une vignette de Section, ou None."""
+    asset = getattr(user, "display_avatar", None)
+    if asset is None:
+        return None
+    try:
+        return str(asset.replace(size=64, static_format="png").url)
+    except Exception:
+        url = getattr(asset, "url", None)
+        return str(url) if url else None
+
+
 class ActionButton(ui.Button):
     """Bouton générique : exécute un handler async(interaction)."""
 
     def __init__(self, label: str, handler, *, emoji: Optional[str] = None,
                  style: discord.ButtonStyle = discord.ButtonStyle.secondary,
-                 disabled: bool = False) -> None:
+                 disabled: bool = False, fallback_label: str = "…") -> None:
+        if not label and emoji is None:
+            label = fallback_label   # icône pas encore disponible : texte court
         super().__init__(label=label or None, emoji=emoji, style=style, disabled=disabled)
         self._handler = handler
 
@@ -2882,15 +3179,17 @@ class ActionSelect(ui.Select):
 class AdminInputModal(ui.Modal):
     """Modal générique à champs texte ; handler(interaction, [valeurs])."""
 
-    def __init__(self, title: str, fields: List[Tuple[str, str, str, bool]], handler) -> None:
+    def __init__(self, title: str, fields: List[Tuple], handler) -> None:
+        """fields : (titre, texte grisé, valeur actuelle, obligatoire[, aide])."""
         super().__init__(title=title[:45], timeout=300)
         self._handler = handler
         self._inputs: List[ui.TextInput] = []
-        for label, placeholder, default, required in fields:
-            ti = ui.TextInput(label=label[:45], placeholder=placeholder[:100], default=default or None,
-                              required=required, max_length=400)
+        for label, placeholder, default, required, *rest in fields:
+            item, ti = text_field(label, description=(rest[0] if rest else None),
+                                  placeholder=placeholder[:100], default=default or None,
+                                  required=required, max_length=400)
             self._inputs.append(ti)
-            self.add_item(ti)
+            self.add_item(item)
 
     async def on_submit(self, interaction: discord.Interaction) -> None:
         try:
@@ -2946,10 +3245,9 @@ class AdminPanel(ui.LayoutView):
         sep = lambda: c.add_item(ui.Separator(spacing=discord.SeparatorSpacing.small))
         if self.section == "home":
             c.add_item(TD(
-                "Choisis une section.\n"
-                "• **Sessions** : voir les sessions actives / en pause, forcer une déconnexion, retrouver ou actualiser une fiche.\n"
+                "• **Sessions** : qui est connecté, déconnexion forcée, fiches.\n"
                 "• **Configuration** : salons, limites, rôles, bannière.\n"
-                "• **Surveillance** : base de données, permissions, fiches orphelines, API Roblox, erreurs."))
+                "• **Surveillance** : base, permissions, fiches orphelines, Roblox, erreurs."))
             c.add_item(ui.ActionRow(
                 ActionButton("Sessions", self.go_sessions, emoji=E("sessions")),
                 ActionButton("Configuration", self.go_config, emoji=E("config")),
@@ -2961,6 +3259,7 @@ class AdminPanel(ui.LayoutView):
             sep()
             if sessions:
                 opts = [discord.SelectOption(label=str(s["name"])[:100], value=str(s["user_id"]),
+                                             emoji=E("pause") if s["paused"] else E("member"),
                                              description=("En pause" if s["paused"] else "Active")[:100])
                         for s in sessions[:25]]
                 c.add_item(ui.ActionRow(ActionSelect("Forcer la déconnexion d'un membre…", opts, self.force_disconnect)))
@@ -3071,8 +3370,8 @@ class AdminPanel(ui.LayoutView):
                 return await _deny_interaction(i, "⛔ Accès réservé à l'administration.")
             await i.response.defer()
             ok = await panel.cog._admin_force_disconnect(panel.guild_id, uid)
-            text = ("✅ Déconnexion forcée effectuée. Actualise la liste des sessions pour la voir à jour."
-                    if ok else "⚠️ Aucune session active pour ce membre : rien n’a été modifié.")
+            text = ("✅ Session fermée. Actualise la liste pour la voir à jour."
+                    if ok else "⚠️ Ce membre n’a pas de session active.")
             await i.edit_original_response(
                 view=NoticeLayout(text, color=COLOR_FIRST_CONNECTION if ok else COLOR_ERROR), attachments=[])
 
@@ -3080,8 +3379,8 @@ class AdminPanel(ui.LayoutView):
             owner_id=interaction.user.id,
             preview=preview,
             title="Forcer la déconnexion ?",
-            text=(f"La session de <@{uid}> sera terminée **immédiatement** et archivée comme « forcée ».\n"
-                  "-# Ses fiches publiques (connexion et déconnexion) seront mises à jour."),
+            text=(f"La session de <@{uid}> se ferme **tout de suite** et part dans l’historique comme « forcée ».\n"
+                  "-# Ses fiches publiques sont mises à jour."),
             color=COLOR_ERROR,
             confirm_label="Déconnecter",
             confirm_emoji=E("confirm"),
@@ -3096,7 +3395,8 @@ class AdminPanel(ui.LayoutView):
             if uid is None:
                 return await self.cog._ack_ephemeral(i, "ID ou mention invalide.")
             await i.response.send_message(view=NoticeLayout(await self.cog._admin_find_sheet(self.guild_id, uid), color=COLOR_NORMAL), ephemeral=True)
-        await interaction.response.send_modal(AdminInputModal("Retrouver une fiche", [("ID Discord ou mention", "123456789012345678", "", True)], done))
+        await interaction.response.send_modal(AdminInputModal("Retrouver une fiche", [
+            ("Membre", "123456789012345678", "", True, "Son ID Discord ou sa mention.")], done))
 
     async def ask_refresh(self, interaction):
         async def done(i: discord.Interaction, vals):
@@ -3106,7 +3406,8 @@ class AdminPanel(ui.LayoutView):
             await i.response.defer(ephemeral=True)
             msg = await self.cog._admin_refresh_sheet(self.guild_id, uid)
             await i.followup.send(view=NoticeLayout(msg, color=COLOR_NORMAL), ephemeral=True)
-        await interaction.response.send_modal(AdminInputModal("Actualiser une fiche", [("ID Discord ou mention", "123456789012345678", "", True)], done))
+        await interaction.response.send_modal(AdminInputModal("Actualiser une fiche", [
+            ("Membre", "123456789012345678", "", True, "Son ID Discord ou sa mention.")], done))
 
     # ── configuration ──
     async def _save(self, interaction, key: str, value, label: str):
@@ -3138,18 +3439,21 @@ class AdminPanel(ui.LayoutView):
             try:
                 hours, pause_min, pauses = float(vals[0].replace(",", ".")), float(vals[1].replace(",", ".")), int(vals[2])
             except ValueError:
-                return await self.cog._ack_ephemeral(i, "Valeurs invalides : nombres attendus.")
+                return await self.cog._ack_ephemeral(i, "Il faut des nombres.")
             if not (0.5 <= hours <= 72 and 1 <= pause_min <= 720 and 0 <= pauses <= 20):
                 return await self.cog._ack_ephemeral(i, "Hors limites : session 0,5–72 h, pause 1–720 min, pauses 0–20.")
             await self.cog._admin_set(0, "auto_disconnect_hours", hours)
             await self.cog._admin_set(0, "max_pause_seconds", int(pause_min * 60))
             await self.cog._admin_set(0, "max_pauses", pauses)
-            self.output = "✅ Limites mises à jour (globales).\n\n" + self.cog._config_summary(self.guild_id)
+            self.output = "✅ Limites enregistrées (pour tous les serveurs).\n\n" + self.cog._config_summary(self.guild_id)
             await self._show(i)
         await interaction.response.send_modal(AdminInputModal("Limites de session et de pause", [
-            ("Durée max d'une session (heures)", "6", f"{AUTO_DISCONNECT_HOURS:g}", True),
-            ("Durée max d'une pause (minutes)", "30", f"{MAX_PAUSE_DURATION_SECONDS // 60}", True),
-            ("Nombre max de pauses par session", "2", f"{MAX_PAUSES_PER_SESSION}", True),
+            ("Durée max d'une session (heures)", "6", f"{AUTO_DISCONNECT_HOURS:g}", True,
+             "Entre 0,5 et 72. Au-delà, la session se ferme toute seule."),
+            ("Durée max d'une pause (minutes)", "30", f"{MAX_PAUSE_DURATION_SECONDS // 60}", True,
+             "Entre 1 et 720. Ensuite, la session reprend toute seule."),
+            ("Nombre max de pauses par session", "2", f"{MAX_PAUSES_PER_SESSION}", True,
+             "Entre 0 et 20. 0 désactive le bouton Pause."),
         ], done))
 
     async def ask_banner(self, interaction):
@@ -3162,7 +3466,8 @@ class AdminPanel(ui.LayoutView):
             self.output = ("✅ Bannière mise à jour.\n\n" if url else "✅ Bannière retirée.\n\n") + self.cog._config_summary(self.guild_id)
             await self._show(i)
         await interaction.response.send_modal(AdminInputModal("Bannière du serveur", [
-            ("URL de l'image (vide = aucune)", "https://…", cur if len(cur) <= 400 else "", False)], done))
+            ("Lien de l'image", "https://…", cur if len(cur) <= 400 else "", False,
+             "Un lien https:// vers une image. Laisse vide pour ne rien afficher.")], done))
 
 
 class AdminButton(ui.Button):
@@ -3209,7 +3514,7 @@ class PlayersPanel(ui.LayoutView):
 
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         if interaction.user.id != self.requester_id and not is_bot_admin(interaction.user.id):
-            await self.cog._ack_ephemeral(interaction, "Ce panneau appartient à une autre personne.")
+            await self.cog._ack_ephemeral(interaction, "Ce panneau n’est pas à toi.")
             return False
         return True
 
@@ -3222,9 +3527,9 @@ class PlayersPanel(ui.LayoutView):
         self.page = min(self.page, self.max_pages - 1)
         c = ui.Container(accent_color=COLOR_NORMAL)
         n = len(self.players)
-        head = f"## 🎮 JOUEURS EN JEU\n**{n} joueur{'s' if n > 1 else ''} détecté{'s' if n > 1 else ''}**"
+        head = f"## 🎮 Joueurs en jeu\n**{n} joueur{'s' if n > 1 else ''} détecté{'s' if n > 1 else ''}**"
         if self.total_playing is not None:
-            head += f" · {self.total_playing} en ligne sur Roblox (comptes liés uniquement détectables)"
+            head += f" · {self.total_playing} en ligne sur Roblox (comptes liés seulement)"
         c.add_item(TD(head))
         if self.arrived or self.left:
             parts = []
@@ -3234,7 +3539,7 @@ class PlayersPanel(ui.LayoutView):
                 parts.append("➖ Départs : " + ", ".join(f"**{discord.utils.escape_markdown(x)}**" for x in self.left[:8]))
             c.add_item(TD("\n".join(parts)))
         if not self.players:
-            c.add_item(TD("🔍 Aucun joueur détecté actuellement.\nActualise la liste pour effectuer une nouvelle recherche."))
+            c.add_item(TD("🔍 Personne en jeu pour l’instant.\n-# Seuls les comptes Roblox liés sont visibles."))
         start = self.page * PLAYERS_PER_PAGE
         for p in self.players[start:start + PLAYERS_PER_PAGE]:
             c.add_item(ui.Separator(spacing=discord.SeparatorSpacing.small))
@@ -3242,7 +3547,7 @@ class PlayersPanel(ui.LayoutView):
             disp = f" (@{discord.utils.escape_markdown(str(p['username']))})" if p.get("username") and p["username"] != p["name"] else ""
             since = int(p["since_min"])
             since_txt = "à l'instant" if since < 1 else f"{since} min"
-            text = f"🟢 **{name}**{disp}\n🎮 {PLAYERS_GAME_LABEL}\n🕐 Présent depuis {since_txt}"
+            text = f"🟢 **{name}**{disp}\n🎮 {PLAYERS_GAME_LABEL}\n🕐 En jeu depuis {since_txt}"
             if p.get("avatar"):
                 c.add_item(ui.Section(TD(text), accessory=ui.Thumbnail(media=str(p["avatar"]))))
             else:
@@ -3253,8 +3558,9 @@ class PlayersPanel(ui.LayoutView):
         row = [ActionButton("Actualiser", self.refresh, emoji=E("refresh")),
                ActionButton("Retour", self.back, emoji=E("back"))]
         if self.max_pages > 1:
-            row = [ActionButton("", self.prev, emoji=E("prev"), disabled=self.page <= 0),
-                   ActionButton("", self.next, emoji=E("next"), disabled=self.page >= self.max_pages - 1)] + row
+            row = [ActionButton("", self.prev, emoji=E("prev"), disabled=self.page <= 0, fallback_label="‹"),
+                   ActionButton("", self.next, emoji=E("next"), disabled=self.page >= self.max_pages - 1,
+                                fallback_label="›")] + row
         c.add_item(ui.ActionRow(*row))
         c.add_item(TD(f"-# Page {self.page + 1}/{self.max_pages} · Mis à jour <t:{int(time.time())}:T>"))
         self.add_item(c)
@@ -3276,7 +3582,7 @@ class PlayersPanel(ui.LayoutView):
     async def refresh(self, interaction):
         now = time.monotonic()
         if now - self._last_refresh < PLAYERS_REFRESH_COOLDOWN:
-            return await self.cog._ack_ephemeral(interaction, "Patiente quelques secondes avant d'actualiser.")
+            return await self.cog._ack_ephemeral(interaction, "Attends quelques secondes avant d’actualiser.")
         self._last_refresh = now
         await interaction.response.defer()
         before = {int(p["roblox_id"]): str(p["name"]) for p in self.players}
@@ -3391,7 +3697,7 @@ def _preview_defaults() -> Dict[str, ActionPreviewSpec]:
     return {
         "connect": S(
             "connect", "Connexion",
-            "Ta session démarre : ta fiche apparaît dans le salon de connexion et le chrono se lance.",
+            "Ta fiche apparaît dans le salon et le chrono démarre.",
             "login", COLOR_FIRST_CONNECTION,
             ("Tape ?tc dans le salon", "Ta fiche est publiée", "Le chrono démarre"),
             (f"Session max {AUTO_DISCONNECT_HOURS:g} h", f"{MAX_PAUSES_PER_SESSION} pauses possibles"),
@@ -3399,7 +3705,7 @@ def _preview_defaults() -> Dict[str, ActionPreviewSpec]:
         ),
         "disconnect": S(
             "disconnect", "Déconnexion",
-            "Ta session se termine : le temps effectif (sans les pauses) est archivé dans ton historique.",
+            "Le chrono s’arrête et ton temps, sans les pauses, part dans ton historique.",
             "logout", COLOR_ERROR,
             ("Tape ?td dans le salon", "Ta fiche est clôturée", "Le temps est archivé"),
             (f"Minimum {min_session} min", "Historique mis à jour"),
@@ -3407,7 +3713,7 @@ def _preview_defaults() -> Dict[str, ActionPreviewSpec]:
         ),
         "pause": S(
             "pause", "Mettre en pause",
-            "Le chrono de ta session s'arrête : le temps passé en pause ne compte pas.",
+            "Le chrono s’arrête. Le temps de pause ne compte pas.",
             "pause", 0xF0B232,
             ("Tu confirmes", "Le chrono est gelé", "Tu reprends quand tu veux"),
             (f"Pause max {pause_min} min", "Reprise automatique"),
@@ -3415,7 +3721,7 @@ def _preview_defaults() -> Dict[str, ActionPreviewSpec]:
         ),
         "resume": S(
             "resume", "Reprendre la session",
-            "Le chrono repart exactement là où il s'était arrêté.",
+            "Le chrono repart là où il s’était arrêté.",
             "play", COLOR_FIRST_CONNECTION,
             ("Tu confirmes", "La pause se termine", "Le chrono repart"),
             ("Aucune pause consommée",),
@@ -3423,7 +3729,7 @@ def _preview_defaults() -> Dict[str, ActionPreviewSpec]:
         ),
         "menu": S(
             "menu", "Menu des options",
-            "Toutes les actions de ta fiche, rangées derrière un seul bouton.",
+            "Toutes les actions de ta fiche, derrière un seul bouton.",
             "dots", 0x5865F2,
             ("Ouvre le menu", "Choisis une action", "Referme-le d'un clic"),
             ("Pause", "Personnalisation", "Historique"),
@@ -3431,7 +3737,7 @@ def _preview_defaults() -> Dict[str, ActionPreviewSpec]:
         ),
         "customize": S(
             "customize", "Personnaliser ma fiche",
-            "Couleur, ordre des infos, style, bannière : tout s'affiche en aperçu avant d'être enregistré.",
+            "Choisis ta couleur, ton style et ta bannière.",
             "palette", COLOR_PREMIUM,
             ("Choisis tes réglages", "Vérifie l'aperçu", "Confirme ou annule"),
             ("Aperçu avant d'enregistrer",),
@@ -3439,7 +3745,7 @@ def _preview_defaults() -> Dict[str, ActionPreviewSpec]:
         ),
         "connected_list": S(
             "connected_list", "Sessions en cours",
-            "La liste privée des membres connectés sur ce serveur, avec leur temps effectif.",
+            "Qui est connecté sur le serveur, et depuis combien de temps.",
             "users", COLOR_NORMAL,
             ("Ouvre la liste", "Parcours les pages", "Actualise à tout moment"),
             ("Visible par toi seul", f"{PAGE_SIZE_CONNECTED_LIST} par page"),
@@ -3447,7 +3753,7 @@ def _preview_defaults() -> Dict[str, ActionPreviewSpec]:
         ),
         "history": S(
             "history", "Mon historique",
-            "Tes dernières sessions terminées : durée effective, pauses et motif de fin.",
+            "Tes sessions passées : durée, pauses et fin.",
             "history", 0x1ABC9C,
             ("Ouvre ton historique", "Parcours tes sessions", "Compare tes durées"),
             ("Visible par toi seul", f"{PAGE_SIZE_HISTORY} par page"),
@@ -3455,7 +3761,7 @@ def _preview_defaults() -> Dict[str, ActionPreviewSpec]:
         ),
         "roblox": S(
             "roblox", "Associer mon compte Roblox",
-            "Ton compte Roblox s'affiche sur ta fiche une fois que tu as prouvé qu'il t'appartient.",
+            "Ton compte Roblox s’affiche sur ta fiche, après une vérification rapide.",
             "link", 0xE03E3E,
             ("Donne ton pseudo", "Ajoute le code au profil", "Clique sur Vérifier"),
             (f"Code valable {ROBLOX_VERIFY_TTL_SECONDS // 60} min", f"{ROBLOX_VERIFY_MAX_ATTEMPTS} essais"),
@@ -3463,15 +3769,15 @@ def _preview_defaults() -> Dict[str, ActionPreviewSpec]:
         ),
         "roblox_unlink": S(
             "roblox_unlink", "Retirer mon compte Roblox",
-            "Ton compte Roblox ne sera plus affiché sur ta fiche. Tu pourras le réassocier plus tard.",
+            "Ton compte Roblox disparaît de ta fiche. Tu pourras le relier plus tard.",
             "unlink", COLOR_ERROR,
-            ("Tu confirmes", "L'association est retirée", "Ta fiche est actualisée"),
+            ("Tu confirmes", "Le compte est délié", "Ta fiche est actualisée"),
             ("Session non modifiée", "Réversible"),
             step_glyphs=("cursor", "unlink", "card"),
         ),
         "reminders": S(
             "reminders", "Rappels privés",
-            "Reçois un message privé à intervalle régulier tant que ta session est ouverte.",
+            "Un MP de temps en temps, tant que ta session est ouverte.",
             "bell", 0xF1C40F,
             ("Choisis une fréquence", "Active les rappels", "Ils s'arrêtent à la déconnexion"),
             ("Désactivés par défaut", "De 15 min à 4 h"),
@@ -3479,15 +3785,15 @@ def _preview_defaults() -> Dict[str, ActionPreviewSpec]:
         ),
         "report": S(
             "report", "Signaler un problème",
-            "Ton message est envoyé en privé à l'équipe du bot, avec le serveur et le salon concernés.",
+            "Ton message part en privé à l’équipe du bot.",
             "flag", COLOR_REPORT,
             ("Décris le problème", "Envoie le formulaire", "L'équipe est prévenue"),
-            (f"1 signalement / {REPORT_COOLDOWN_SECONDS} s", "Reste confidentiel"),
+            (f"1 signalement / {REPORT_COOLDOWN_SECONDS} s", "Message privé"),
             step_glyphs=("pencil", "send", "shield_check"),
         ),
         "players": S(
             "players", "Joueurs en jeu",
-            "Les membres ayant associé leur compte Roblox et actuellement en jeu sur Valmoria.",
+            "Les membres en jeu sur Valmoria, avec un compte Roblox lié.",
             "gamepad", 0x00B0F4,
             ("Ouvre la liste", "Vois qui est en jeu", "Actualise en direct"),
             (f"{PLAYERS_MAX_SHOWN} joueurs max", "Comptes vérifiés"),
@@ -3495,7 +3801,7 @@ def _preview_defaults() -> Dict[str, ActionPreviewSpec]:
         ),
         "admin": S(
             "admin", "Administration",
-            "Gère les sessions, la configuration du serveur et la santé du bot.",
+            "Sessions, réglages du serveur et état du bot.",
             "shield", COLOR_ADMIN,
             ("Sessions", "Configuration", "Surveillance"),
             ("Réservé à l'équipe",),
@@ -3503,7 +3809,7 @@ def _preview_defaults() -> Dict[str, ActionPreviewSpec]:
         ),
         "force_disconnect": S(
             "force_disconnect", "Déconnexion forcée",
-            "La session du membre est terminée immédiatement et archivée comme forcée.",
+            "La session du membre se ferme tout de suite, notée « forcée ».",
             "logout", COLOR_ERROR,
             ("Tu confirmes", "La session est close", "Les fiches sont actualisées"),
             ("Action d'administration", "Irréversible"),
@@ -3511,7 +3817,7 @@ def _preview_defaults() -> Dict[str, ActionPreviewSpec]:
         ),
         "guide": S(
             "guide", "Guide illustré",
-            "Choisis une action dans la liste pour voir exactement ce qu'elle fait.",
+            "Choisis une action pour voir ce qu’elle fait.",
             "book", 0x5865F2,
             ("Choisis une action", "Regarde l'aperçu", "Lance-la en confiance"),
             ("Visible par toi seul",),
@@ -3526,7 +3832,7 @@ GUIDE_ENTRIES: Tuple[Tuple[str, str, str], ...] = (
     ("disconnect", "Se déconnecter (?td)", "Terminer ta session et archiver ton temps."),
     ("pause", "Mettre en pause", "Geler le chrono pendant une absence."),
     ("resume", "Reprendre", "Relancer le chrono après une pause."),
-    ("menu", "Menu des options", "Déplier toutes les actions de la fiche."),
+    ("menu", "Menu des options", "Afficher toutes les actions de la fiche."),
     ("customize", "Personnaliser", "Couleur, style, ordre, bannière."),
     ("connected_list", "Connectés", "Voir qui a une session ouverte."),
     ("history", "Historique", "Revoir tes sessions terminées."),
@@ -3968,9 +4274,14 @@ class ActionPreviewRenderer:
             d.ellipse((*P(44, 56), *P(56, 68)), fill=0)
             d.rectangle((*P(47, 64), *P(53, 78)), fill=0)
         elif name == "refresh":
-            arc(50, 50, 34, 40, 320)
-            end = (50 + 34 * math.cos(math.radians(320)), 50 + 34 * math.sin(math.radians(320)))
-            arrow_head(end, (-math.sin(math.radians(320)), math.cos(math.radians(320))), 18)
+            # Arc dans le sens horaire + pointe pleine (lisible même à 20 px).
+            arc(50, 52, 32, 70, 330)
+            t = math.radians(330)
+            ex, ey = 50 + 32 * math.cos(t), 52 + 32 * math.sin(t)
+            tx, ty = -math.sin(t), math.cos(t)          # sens de rotation
+            nx, ny = math.cos(t), math.sin(t)           # normale (vers l'extérieur)
+            tip = (ex + tx * 16, ey + ty * 16)
+            d.polygon([P(*tip), P(ex + nx * 14, ey + ny * 14), P(ex - nx * 14, ey - ny * 14)], fill=255)
         elif name == "list":
             for y in (24, 50, 76):
                 circle(18, y, 7, fill=True)
@@ -4008,6 +4319,237 @@ class ActionPreviewRenderer:
             line([(22, 50), (78, 50)])
         elif name == "chevron_down":
             line([(26, 38), (50, 62), (74, 38)])
+        elif name == "chevron_left":
+            line([(62, 20), (34, 50), (62, 80)])
+        elif name == "chevron_right":
+            line([(38, 20), (66, 50), (38, 80)])
+        elif name == "arrow_left":
+            line([(82, 50), (22, 50)])
+            arrow_head((20, 50), (-1, 0), 24)
+        elif name == "arrow_right":
+            line([(18, 50), (78, 50)])
+            arrow_head((80, 50), (1, 0), 24)
+        elif name == "undo":
+            arc(58, 54, 24, -90, 90)
+            line([(58, 30), (24, 30)])
+            arrow_head((22, 30), (-1, 0), 18)
+            line([(58, 78), (34, 78)])
+        elif name == "bell_slash":
+            d.pieslice((*P(22, 14), *P(78, 70)), 180, 360, fill=255)
+            d.rectangle((*P(22, 42), *P(78, 70)), fill=255)
+            d.polygon([P(22, 66), P(78, 66), P(88, 76), P(12, 76)], fill=255)
+            circle(50, 84, 9, fill=True)
+            circle(50, 12, 5, fill=True)
+            d.line([P(10, 10), P(90, 90)], fill=0, width=round(w * 2.4))
+            line([(12, 12), (88, 88)])
+        elif name in ("check_circle", "x_circle", "minus_circle", "plus_circle",
+                      "alert_circle", "info", "question", "deny"):
+            circle(50, 50, 40)
+            if name == "check_circle":
+                line([(32, 52), (45, 65), (69, 38)])
+            elif name == "x_circle":
+                line([(36, 36), (64, 64)])
+                line([(64, 36), (36, 64)])
+            elif name == "minus_circle":
+                line([(32, 50), (68, 50)])
+            elif name == "plus_circle":
+                line([(50, 32), (50, 68)])
+                line([(32, 50), (68, 50)])
+            elif name == "alert_circle":
+                line([(50, 28), (50, 54)])
+                circle(50, 70, 5.5, fill=True)
+            elif name == "info":
+                circle(50, 30, 5.5, fill=True)
+                line([(50, 45), (50, 71)])
+            elif name == "question":
+                arc(50, 38, 13, 180, 380)
+                x1 = 50 + 13 * math.cos(math.radians(20))
+                y1 = 38 + 13 * math.sin(math.radians(20))
+                line([(x1, y1), (50, 52), (50, 57)])
+                circle(50, 71, 5.5, fill=True)
+            else:  # deny
+                line([(22, 22), (78, 78)])
+        elif name == "clipboard":
+            rrect(18, 16, 82, 92, 10)
+            rrect(34, 8, 66, 26, 6, fill=True)
+            for y in (46, 62, 78):
+                line([(34, y), (66, y)], width=max(2, round(w * 0.8)))
+        elif name == "crown":
+            d.polygon([P(12, 74), P(10, 28), P(32, 50), P(50, 18), P(68, 50), P(90, 28), P(88, 74)], fill=255)
+            rrect(12, 80, 88, 90, 4, fill=True)
+        elif name == "fire":
+            d.ellipse((*P(20, 40), *P(80, 94)), fill=255)
+            d.polygon([P(21, 64), P(44, 6), P(58, 34), P(66, 22), P(79, 64)], fill=255)
+            d.ellipse((*P(38, 62), *P(62, 88)), fill=0)
+        elif name == "bolt":
+            d.polygon([P(60, 6), P(18, 56), P(46, 56), P(38, 94), P(82, 40), P(54, 40)], fill=255)
+        elif name == "gift":
+            rrect(10, 38, 90, 56, 5, fill=True)
+            rrect(17, 58, 83, 92, 6, fill=True)
+            d.rectangle((*P(45, 36), *P(55, 94)), fill=0)
+            d.rectangle((*P(10, 55), *P(90, 59)), fill=0)
+            circle(38, 26, 10)
+            circle(62, 26, 10)
+        elif name == "globe":
+            circle(50, 50, 40)
+            d.ellipse((*P(32, 10), *P(68, 90)), outline=255, width=w)
+            line([(12, 50), (88, 50)])
+        elif name == "hashtag":
+            line([(40, 12), (32, 88)])
+            line([(68, 12), (60, 88)])
+            line([(16, 35), (86, 35)])
+            line([(14, 65), (84, 65)])
+        elif name in ("image", "image_broken"):
+            rrect(8, 14, 92, 86, 14)
+            circle(34, 38, 8, fill=True)
+            d.polygon([P(16, 80), P(40, 52), P(56, 68), P(68, 56), P(86, 80)], fill=255)
+            if name == "image_broken":
+                d.line([P(60, 4), P(46, 36), P(62, 58), P(46, 96)], fill=0, width=round(w * 1.4), joint="curve")
+        elif name == "bulb":
+            circle(50, 38, 28, fill=True)
+            d.polygon([P(32, 56), P(68, 56), P(62, 72), P(38, 72)], fill=255)
+            rrect(38, 76, 62, 84, 3, fill=True)
+            rrect(42, 87, 58, 94, 3, fill=True)
+        elif name == "unlock":
+            arc(36, 30, 18, 180, 360)
+            line([(18, 30), (18, 46)])
+            d.rounded_rectangle((*P(28, 44), *P(88, 90)), radius=10 * u, fill=255)
+            d.ellipse((*P(52, 56), *P(64, 68)), fill=0)
+            d.rectangle((*P(55, 64), *P(61, 78)), fill=0)
+        elif name == "search":
+            circle(42, 42, 26)
+            line([(62, 62), (84, 84)], width=round(w * 1.25))
+        elif name == "phone":
+            rrect(26, 8, 74, 92, 14)
+            line([(42, 78), (58, 78)])
+        elif name == "pin":
+            circle(50, 38, 28, fill=True)
+            d.polygon([P(26, 52), P(74, 52), P(50, 94)], fill=255)
+            d.ellipse((*P(40, 28), *P(60, 48)), fill=0)
+        elif name == "roblox":
+            ang = math.radians(16)
+            pts = []
+            for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                x, y = sx * 37, sy * 37
+                pts.append(P(50 + x * math.cos(ang) - y * math.sin(ang), 50 + x * math.sin(ang) + y * math.cos(ang)))
+            d.polygon(pts, fill=255)
+            hole = []
+            for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                x, y = sx * 10, sy * 10
+                hole.append(P(50 + x * math.cos(ang) - y * math.sin(ang), 50 + x * math.sin(ang) + y * math.cos(ang)))
+            d.polygon(hole, fill=0)
+        elif name == "robot":
+            rrect(16, 30, 84, 84, 16, fill=True)
+            d.ellipse((*P(30, 46), *P(44, 60)), fill=0)
+            d.ellipse((*P(56, 46), *P(70, 60)), fill=0)
+            d.rectangle((*P(38, 70), *P(62, 74)), fill=0)
+            line([(50, 30), (50, 16)])
+            circle(50, 12, 6, fill=True)
+        elif name == "screen":
+            rrect(8, 14, 92, 70, 9)
+            line([(50, 72), (50, 86)])
+            line([(32, 86), (68, 86)])
+        elif name == "database":
+            d.ellipse((*P(16, 8), *P(84, 32)), outline=255, width=w)
+            line([(16, 20), (16, 80)])
+            line([(84, 20), (84, 80)])
+            d.arc((*P(16, 38), *P(84, 62)), 0, 180, fill=255, width=w)
+            d.arc((*P(16, 68), *P(84, 92)), 0, 180, fill=255, width=w)
+        elif name == "gear":
+            for k in range(8):
+                a = math.radians(k * 45 + 22.5)
+                line([(50 + 26 * math.cos(a), 50 + 26 * math.sin(a)),
+                      (50 + 38 * math.cos(a), 50 + 38 * math.sin(a))], width=round(w * 1.55))
+            circle(50, 50, 30, fill=True)
+            d.ellipse((*P(38, 38), *P(62, 62)), fill=0)
+        elif name == "sparkles":
+            def star4(cx, cy, r, k=0.26):
+                d.polygon([P(cx, cy - r), P(cx + r * k, cy - r * k), P(cx + r, cy), P(cx + r * k, cy + r * k),
+                           P(cx, cy + r), P(cx - r * k, cy + r * k), P(cx - r, cy), P(cx - r * k, cy - r * k)], fill=255)
+            star4(42, 56, 38)
+            star4(78, 20, 16)
+        elif name == "gauge":
+            arc(50, 62, 38, 180, 360)
+            line([(50, 62), (70, 38)])
+            circle(50, 62, 8, fill=True)
+            for a in (200, 240, 300, 340):
+                r0, r1 = 26, 32
+                line([(50 + r0 * math.cos(math.radians(a)), 62 + r0 * math.sin(math.radians(a))),
+                      (50 + r1 * math.cos(math.radians(a)), 62 + r1 * math.sin(math.radians(a)))],
+                     width=max(2, round(w * 0.6)))
+        elif name == "star":
+            pts = []
+            for k in range(10):
+                r = 44 if k % 2 == 0 else 19
+                a = math.radians(-90 + k * 36)
+                pts.append(P(50 + r * math.cos(a), 53 + r * math.sin(a)))
+            d.polygon(pts, fill=255)
+        elif name == "ticket":
+            rrect(6, 24, 94, 76, 9, fill=True)
+            d.ellipse((*P(-4, 40), *P(16, 60)), fill=0)
+            d.ellipse((*P(84, 40), *P(104, 60)), fill=0)
+            for y in (30, 44, 58):
+                d.rectangle((*P(62, y), *P(66, y + 8)), fill=0)
+        elif name == "timer":
+            circle(50, 56, 34)
+            line([(50, 56), (50, 38)])
+            line([(38, 8), (62, 8)])
+            line([(50, 10), (50, 22)])
+            line([(80, 24), (86, 18)])
+        elif name == "trash":
+            line([(14, 24), (86, 24)])
+            line([(38, 22), (40, 12), (60, 12), (62, 22)])
+            d.polygon([P(22, 30), P(78, 30), P(72, 90), P(28, 90)], outline=255, width=w)
+            line([(42, 44), (42, 76)], width=max(2, round(w * 0.8)))
+            line([(58, 44), (58, 76)], width=max(2, round(w * 0.8)))
+        elif name == "trophy":
+            d.pieslice((*P(26, 4), *P(74, 64)), 0, 180, fill=255)
+            d.rectangle((*P(26, 10), *P(74, 36)), fill=255)
+            arc(24, 30, 13, 90, 270)
+            arc(76, 30, 13, -90, 90)
+            d.rectangle((*P(45, 60), *P(55, 78)), fill=255)
+            rrect(28, 78, 72, 90, 4, fill=True)
+        elif name == "warning":
+            d.polygon([P(50, 8), P(94, 86), P(6, 86)], fill=255)
+            d.line([P(50, 36), P(50, 60)], fill=0, width=w)
+            d.ellipse((*P(45, 67), *P(55, 77)), fill=0)
+        elif name == "wrench":
+            line([(24, 80), (58, 46)], width=round(w * 1.7))
+            circle(66, 36, 22, fill=True)
+            d.polygon([P(66, 34), P(80, 10), P(96, 26), P(72, 42)], fill=0)
+            circle(24, 80, 6)
+        elif name == "megaphone":
+            d.polygon([P(12, 38), P(34, 38), P(78, 14), P(78, 86), P(34, 62), P(12, 62)], fill=255)
+            line([(36, 62), (44, 86)])
+            arc(78, 50, 14, -60, 60)
+        elif name == "bug":
+            d.ellipse((*P(30, 32), *P(70, 92)), fill=255)
+            circle(50, 26, 12, fill=True)
+            d.line([P(50, 40), P(50, 90)], fill=0, width=max(2, round(w * 0.5)))
+            for y, dx in ((50, 22), (66, 24), (82, 20)):
+                line([(32, y), (32 - dx, y - 6)], width=max(2, round(w * 0.75)))
+                line([(68, y), (68 + dx, y - 6)], width=max(2, round(w * 0.75)))
+        elif name == "calendar":
+            rrect(10, 18, 90, 90, 12)
+            line([(10, 40), (90, 40)])
+            line([(32, 8), (32, 26)])
+            line([(68, 8), (68, 26)])
+            for cx in (32, 50, 68):
+                for cy in (56, 74):
+                    circle(cx, cy, 4.5, fill=True)
+        elif name == "medal":
+            d.polygon([P(28, 6), P(46, 6), P(56, 40), P(40, 40)], fill=255)
+            d.polygon([P(72, 6), P(54, 6), P(44, 40), P(60, 40)], fill=255)
+            circle(50, 64, 28, fill=True)
+            d.ellipse((*P(38, 52), *P(62, 76)), fill=0)
+            circle(50, 64, 7, fill=True)
+        elif name == "tag":
+            d.polygon([P(10, 14), P(52, 14), P(90, 52), P(52, 90), P(10, 52)], fill=255)
+            d.ellipse((*P(24, 28), *P(38, 42)), fill=0)
+        elif name == "server":
+            for y0 in (12, 40, 68):
+                rrect(12, y0, 88, y0 + 22, 6)
+                circle(28, y0 + 11, 4, fill=True)
         else:  # "check" et repli
             line([(20, 52), (42, 74), (82, 28)])
 
@@ -4458,7 +5000,7 @@ def _scene_reminders(c, P, spec, x0, y0, x1, y1):
         _avatar(c, P, x0 + 44, y + 44, 22, BLURPLE)
         c.text(x0 + 78, y + 30, "Valmoria", "bold", 18, P.text, anchor="lm")
         _pill(c, P, x0 + 86 + c.tw("Valmoria", "bold", 18), y + 16, "Message privé", P.accent, size=12, h=26)
-        for i, ln in enumerate(c.wrap("Rappel : ta session est ouverte depuis 2 h. Pense à te déconnecter avec ?td.",
+        for i, ln in enumerate(c.wrap("Ta session tourne depuis 2 h. Tape ?td quand tu as fini.",
                                       "regular", 16, x1 - x0 - 100, 3)):
             c.text(x0 + 78, y + 58 + i * 24, ln, "regular", 16, P.text2, anchor="lt")
         c.ellipse(x1 - 26, y + 26, 13, fill=P.accent)
@@ -4713,11 +5255,11 @@ class VisualAnswer:
 
     @property
     def hero_caption(self) -> str:
-        return f"{self.spec.title} — {self.spec.subtitle}"[:1000]
+        return f"{self.spec.title} · {self.spec.subtitle}"[:1000]
 
     def step_caption(self, index: int) -> str:
         label = self.spec.steps[index] if index < len(self.spec.steps) else ""
-        return f"Étape {index + 1} sur {len(self.steps)} — {label}"[:1000]
+        return f"Étape {index + 1} sur {len(self.steps)} · {label}"[:1000]
 
     def files(self) -> List[discord.File]:
         out = [discord.File(io.BytesIO(self.hero), filename=self.hero_name, description=self.hero_caption[:1000])]
@@ -4791,6 +5333,86 @@ def add_preview(container: ui.Container, preview: Preview, part: str = "all") ->
             container.add_item(gallery)
 
 
+# ═════════════════════════════════════════════════════════════════════════
+#  ICÔNES DE BOUTONS DESSINÉES PAR LE BOT (rév. 17)
+# ═════════════════════════════════════════════════════════════════════════
+# Si une icône IC("…") manque dans ta bibliothèque d'emojis d'application,
+# le bot dessine un pictogramme dans le même esprit (trait épais arrondi,
+# blanc cassé, léger contour sombre pour rester lisible en thème clair) et
+# l'importe une seule fois sous le nom « vlm_<pictogramme> ».
+# Résultat : plus aucun bouton n'affiche d'emoji Unicode.
+GENERATED_ICON_PREFIX = "vlm_"
+GENERATED_ICON_SIZE = 128
+GENERATED_ICON_COLOR = (242, 243, 245)
+
+# Nom d'icône (sans « 3x » / « 2x ») → pictogramme dessiné par glyph_mask().
+ICON_GLYPHS: Dict[str, str] = {
+    "AnalyticsIcon": "chart", "AnnouncementsIcon": "megaphone", "AnnouncementsWarningIcon": "megaphone",
+    "ArrowSmallLeftIcon": "arrow_left", "ArrowSmallRightIcon": "arrow_right",
+    "BellIcon": "bell", "BellSlashIcon": "bell_slash", "BookCheckIcon": "book", "BugIcon": "bug",
+    "CalendarIcon": "calendar", "ChatIcon": "chat", "ChatCheckIcon": "chat",
+    "CheckmarkLargeBoldIcon": "check", "ChevronLargeLeftIcon": "chevron_left",
+    "ChevronLargeRightIcon": "chevron_right", "CircleCheckIcon": "check_circle",
+    "CircleErrorIcon": "alert_circle", "CircleInformationIcon": "info", "CircleMinusIcon": "minus_circle",
+    "CirclePlusIcon": "plus_circle", "CircleQuestionIcon": "question", "CircleXIcon": "x_circle",
+    "ClipboardListIcon": "clipboard", "ClockIcon": "clock", "ClockWarningIcon": "clock",
+    "ConnectionFineIcon": "chart", "ConnectionUnknownIcon": "question", "CrownIcon": "crown",
+    "DenyIcon": "deny", "DoorExitIcon": "logout", "DoorEnterIcon": "login", "FireIcon": "fire",
+    "FiltersHorizontalIcon": "sliders", "FlashIcon": "bolt", "GameControllerIcon": "gamepad",
+    "GiftIcon": "gift", "GlobeEarthIcon": "globe", "GroupIcon": "users", "HashmarkIcon": "hashtag",
+    "HourglassIcon": "hourglass", "IdIcon": "card", "ImageBrokenIcon": "image_broken",
+    "ImagesIcon": "image", "KeyIcon": "key", "LightbulbIcon": "bulb", "LinkIcon": "link",
+    "LinkBrokenIcon": "unlink", "ListBulletsIcon": "list", "LockIcon": "lock",
+    "LockUnlockedIcon": "unlock", "MagnifyingGlassIcon": "search", "MedalIcon": "medal",
+    "MobilePhoneIcon": "phone", "MoreVerticalIcon": "dots", "PaintPaletteIcon": "palette",
+    "PauseIcon": "pause", "PencilIcon": "pencil", "PinIcon": "pin", "PlayIcon": "play",
+    "PlusLargeIcon": "plus", "RefreshIcon": "refresh", "RetryIcon": "refresh",
+    "RobloxNeutralIcon": "roblox", "RobotIcon": "robot", "ScreenIcon": "screen",
+    "SendMessageIcon": "send", "ServerGridIcon": "database", "ServerIcon": "server",
+    "SettingsIcon": "gear", "ShieldIcon": "shield", "ShieldLockIcon": "shield",
+    "ShieldUserIcon": "shield_check", "SparklesIcon": "sparkles", "SpeedometerIcon": "gauge",
+    "StaffBadgeIcon": "shield_check", "StarIcon": "star", "SubscriptionIcon": "sparkles",
+    "TagIcon": "tag", "TicketIcon": "ticket", "TimerIcon": "timer", "TrashIcon": "trash",
+    "TrophyIcon": "trophy", "UndoIcon": "undo", "UserIcon": "user", "UserPlatformIcon": "user",
+    "WarningIcon": "warning", "WrenchIcon": "wrench", "XLargeBoldIcon": "x", "EyeIcon": "eye",
+    "FlagIcon": "flag", "ArchiveIcon": "archive",
+}
+
+
+def _icon_base(name: str) -> str:
+    """« RefreshIcon3x » / « CircleXIcon-secondary » → « RefreshIcon » / « CircleXIcon »."""
+    base = str(name).split("-")[0]
+    return re.sub(r"[23]x$", "", base)
+
+
+def glyph_for_icon(name: str) -> Optional[str]:
+    """Pictogramme de secours d'une icône, ou None si aucun n'est prévu."""
+    return ICON_GLYPHS.get(name) or ICON_GLYPHS.get(_icon_base(name))
+
+
+def generated_icon_name(glyph: str) -> str:
+    return f"{GENERATED_ICON_PREFIX}{glyph}"
+
+
+def render_emoji_icon_sync(glyph: str) -> Optional[bytes]:
+    """PNG 128×128 transparent d'un pictogramme, prêt à importer comme emoji."""
+    if not PIL_AVAILABLE:
+        return None
+    size, pad = GENERATED_ICON_SIZE, 10
+    full = Image.new("L", (size, size), 0)
+    full.paste(ActionPreviewRenderer.glyph_mask(glyph, size - 2 * pad), (pad, pad))
+    edge = full.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(0.8))
+    shade = Image.new("RGBA", (size, size), (14, 15, 18, 0))
+    shade.putalpha(edge.point(lambda v: int(v * 0.6)))
+    face = Image.new("RGBA", (size, size), (*GENERATED_ICON_COLOR, 0))
+    face.putalpha(full)
+    out = Image.alpha_composite(Image.new("RGBA", (size, size), (0, 0, 0, 0)), shade)
+    out = Image.alpha_composite(out, face)
+    buf = io.BytesIO()
+    out.save(buf, "PNG", optimize=True)
+    return buf.getvalue()
+
+
 
 # ─────────────────────────────────────────────
 # Composants d'aperçu : confirmation illustrée + guide illustré (nouveau)
@@ -4845,7 +5467,7 @@ class ActionConfirmLayout(ui.LayoutView):
         confirm_emoji=None,
         confirm_style: discord.ButtonStyle = discord.ButtonStyle.success,
         cancel_label: str = "Annuler",
-        cancel_text: str = "↩️ Action annulée : rien n’a changé.",
+        cancel_text: str = "↩️ Annulé. Rien n’a changé.",
         single_use: bool = True,
         timeout_seconds: float = 180,
     ) -> None:
@@ -4870,19 +5492,19 @@ class ActionConfirmLayout(ui.LayoutView):
             _ConfirmActionButton(self, confirm_label, confirm_emoji or E("confirm"), confirm_style),
             _CancelActionButton(self, cancel_label),
         ))
-        container.add_item(TD("-# Aperçu visible par toi seul · expire dans quelques minutes"))
+        container.add_item(TD("-# Visible par toi seul · expire dans quelques minutes"))
         self.add_item(container)
 
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         if interaction.user.id not in (self.owner_id, BOT_OWNER_ID):
-            await _deny_interaction(interaction, "Cet aperçu appartient à une autre personne.")
+            await _deny_interaction(interaction, "Ce message n’est pas pour toi.")
             return False
         return True
 
     async def _on_confirm_click(self, interaction: discord.Interaction) -> None:
         if self._single_use:
             if self._used:
-                return await _deny_interaction(interaction, "Cette action a déjà été confirmée.")
+                return await _deny_interaction(interaction, "C’est déjà confirmé.")
             self._used = True
         try:
             await self._on_confirm(interaction)
@@ -4907,7 +5529,7 @@ class ActionConfirmLayout(ui.LayoutView):
             return
         try:
             await self.origin_interaction.edit_original_response(
-                view=NoticeLayout("⏳ Cet aperçu a expiré : rien n’a changé.", color=COLOR_NORMAL),
+                view=NoticeLayout("⏳ Ce message a expiré. Rien n’a changé.", color=COLOR_NORMAL),
                 attachments=[],
             )
         except Exception:
@@ -4944,10 +5566,11 @@ class GuideSelect(ui.Select):
 
     def __init__(self, panel: "GuidePanel", current: str) -> None:
         options = [
-            discord.SelectOption(label=label[:100], value=key, description=desc[:100], default=(key == current))
+            discord.SelectOption(label=label[:100], value=key, description=desc[:100], emoji=E(key),
+                                 default=(key == current))
             for key, label, desc in GUIDE_ENTRIES
         ]
-        super().__init__(placeholder="Choisis une action pour voir son aperçu…", options=options,
+        super().__init__(placeholder="Choisis une action…", options=options,
                          min_values=1, max_values=1)
         self.panel = panel
 
@@ -5119,9 +5742,48 @@ class AdminFeaturesMixin:
                     continue
             APP_EMOJI_MAP[name] = str(emoji)
         log.info("Emojis d'application prêts : %d (dont %d importés).", len(APP_EMOJI_MAP), created)
-        missing = sorted({m.group(1) for m in re.finditer(r'IC\("([\w-]+)"\)', source) if _find_app_emoji(m.group(1)) is None})
-        if missing:
-            log.warning("Icônes absentes de tes emojis d'application (ignorées) : %s", ", ".join(missing))
+        await self._sync_generated_icons(source)
+
+    async def _sync_generated_icons(self, source: str) -> None:
+        """Dessine et importe (une seule fois) les icônes absentes de ta bibliothèque.
+
+        Chaque icône IC("…") du fichier qui n'existe pas parmi tes emojis
+        d'application est remplacée par un pictogramme « vlm_… » au même
+        style. Les icônes déjà importées sont réutilisées au redémarrage."""
+        names = set(re.findall(r'"([A-Z][A-Za-z]+Icon(?:-[a-z]+)?)"', source))
+        names |= {_EMOJI_TAG_RE.fullmatch(v).group(2) for v in EMOJIS.values() if _EMOJI_TAG_RE.fullmatch(v)}
+        names |= {icon for _, icon in _CONTEXT_RULES}
+        glyphs: Dict[str, str] = {}
+        unmapped: List[str] = []
+        for name in sorted(names):
+            if _find_app_emoji(name, generated=False) is not None:
+                continue
+            glyph = glyph_for_icon(name)
+            if glyph is None:
+                unmapped.append(name)
+            else:
+                glyphs.setdefault(glyph, name)
+        made = 0
+        for glyph in sorted(glyphs):
+            ename = generated_icon_name(glyph)
+            if ename in APP_EMOJI_MAP or self._closing:
+                continue
+            data = await asyncio.to_thread(render_emoji_icon_sync, glyph)
+            if not data:
+                log.info("Pillow absent : icônes de secours non générées.")
+                break
+            try:
+                emoji = await self.bot.create_application_emoji(name=ename, image=data)
+            except Exception as exc:
+                log.warning("Import de l'icône %s impossible : %r", ename, exc)
+                continue
+            APP_EMOJI_MAP[ename] = str(emoji)
+            made += 1
+            await asyncio.sleep(0.25)   # import en douceur (limites de l'API)
+        if made:
+            log.info("Icônes dessinées et importées : %d.", made)
+        if unmapped:
+            log.warning("Icônes sans équivalent dessiné (ignorées) : %s", ", ".join(unmapped))
 
     # ── initialisation / persistance des réglages ──
     async def _admin_init(self) -> None:
@@ -5224,7 +5886,7 @@ class AdminFeaturesMixin:
         title = "⏸️ **Membres en pause**" if paused_only else "👥 **Sessions actives**"
         if not sessions:
             return f"{title}\nAucun résultat. ({total} session(s) active(s) au total)"
-        lines = [f"{title} — {len(sessions)}/{total}"]
+        lines = [f"{title} · {len(sessions)}/{total}"]
         for s in sessions[:30]:
             flag = "⏸️" if s["paused"] else "🟢"
             lines.append(f"{flag} <@{s['user_id']}> · {self._format_duration(int(s['elapsed']))} · {s['pauses']} pause(s)")
@@ -5383,7 +6045,7 @@ class AdminFeaturesMixin:
         if ROBLOX_API_ISSUES:
             lines.append("\n**Derniers incidents**")
             for ts, ep, det in list(ROBLOX_API_ISSUES)[-5:]:
-                lines.append(f"• <t:{ts}:R> {ep} — {det}")
+                lines.append(f"• <t:{ts}:R> {ep} · {det}")
         return "\n".join(lines)
 
     async def _check_recent_errors(self, guild_id: int) -> str:
@@ -8195,10 +8857,13 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         self,
         interaction: discord.Interaction,
         content: str,
+        *,
+        category: Optional[str] = None,
+        attachments: Sequence[object] = (),
     ) -> Tuple[bool, Optional[float]]:
         """
         Envoie le contenu du formulaire de signalement en DM au propriétaire
-        du bot.
+        du bot, avec sa catégorie et les captures jointes (formulaire V2).
 
         Renvoie (succès, secondes_restantes_de_cooldown) :
           - (True, None) : envoyé avec succès.
@@ -8207,12 +8872,10 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
           - (False, None) : échec technique (DM fermés, erreur réseau...).
 
         ── ANTI-ABUS ──
-        Avant cette vérification, n'importe qui pouvait soumettre ce
-        formulaire en boucle et spammer le propriétaire du bot de DM sans
-        la moindre limite (voir REPORT_COOLDOWN_SECONDS). Le cooldown est
-        posé AVANT l'envoi effectif (comme pour le bouton pause) pour
-        qu'un double-clic très rapide ne puisse jamais passer les deux
-        fois.
+        Le cooldown est posé AVANT l'envoi effectif pour qu'un double-clic
+        très rapide ne puisse jamais passer les deux fois. Les pièces
+        jointes sont limitées en nombre (REPORT_MAX_FILES) et en taille
+        (REPORT_MAX_FILE_BYTES).
         """
         reporter_id = interaction.user.id
         now_mono = time.monotonic()
@@ -8231,6 +8894,8 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
             reporter = interaction.user
             guild_name = interaction.guild.name if interaction.guild else "DM"
             channel_name = getattr(interaction.channel, "name", "inconnu")
+            files, images, others, missing = await self._collect_report_files(attachments)
+            avatar = getattr(getattr(reporter, "display_avatar", None), "url", None)
 
             report_layout = ReportDMLayout(
                 content=self._truncate(content, 1500),
@@ -8238,8 +8903,13 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
                 reporter_id=reporter.id,
                 guild_name=str(guild_name),
                 channel_name=str(channel_name),
+                category=category,
+                images=images,
+                other_files=others,
+                missing_files=missing,
+                reporter_avatar=str(avatar) if avatar else None,
             )
-            await owner.send(view=report_layout, allowed_mentions=discord.AllowedMentions.none())
+            await owner.send(view=report_layout, files=files, allowed_mentions=discord.AllowedMentions.none())
             return True, None
         except Exception:
             log.exception("Impossible d'envoyer le rapport en DM au propriétaire.")
@@ -8248,6 +8918,35 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
             if self._report_last_sent.get(reporter_id) == now_mono:
                 self._report_last_sent.pop(reporter_id, None)
             return False, None
+
+    @staticmethod
+    async def _collect_report_files(attachments: Sequence[object]):
+        """Télécharge les pièces jointes du formulaire (taille et nombre limités).
+
+        Renvoie (fichiers, noms d'images, noms d'autres fichiers, nb ignorés).
+        Les fichiers sont renommés (piece_1.png…) : noms sûrs pour attachment://."""
+        files: List[discord.File] = []
+        images: List[str] = []
+        others: List[str] = []
+        missing = 0
+        for index, att in enumerate(list(attachments)[:REPORT_MAX_FILES], start=1):
+            size = int(getattr(att, "size", 0) or 0)
+            raw_name = str(getattr(att, "filename", "") or "")
+            ext = raw_name.rsplit(".", 1)[-1].lower() if "." in raw_name else "bin"
+            ext = re.sub(r"[^a-z0-9]", "", ext)[:8] or "bin"
+            if size > REPORT_MAX_FILE_BYTES or not hasattr(att, "to_file"):
+                missing += 1
+                continue
+            name = f"piece_{index}.{ext}"
+            try:
+                files.append(await att.to_file(filename=name))
+            except Exception as exc:
+                log.warning("Pièce jointe de signalement ignorée (%r).", exc)
+                missing += 1
+                continue
+            ctype = str(getattr(att, "content_type", "") or "")
+            (images if ctype.startswith("image/") or ext in ("png", "jpg", "jpeg", "gif", "webp") else others).append(name)
+        return files, images, others, missing
 
     # ─────────────────────────────────────────
     # Roblox — présence du joueur (inchangé)
@@ -8636,7 +9335,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         """
         stats = await self.get_roblox_game_stats()
         if not stats:
-            return "-# 🎮 Statistiques du jeu momentanément indisponibles"
+            return "-# 🎮 Stats du jeu indisponibles pour l’instant"
 
         playing     = stats.get("playing")
         visits      = stats.get("visits")
@@ -8663,15 +9362,11 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         """
         game_name = ROBLOX_GAME_CONFIG.get("game_name", "Valmoria RolePlay FR")
         return (
-            f"  <:Valmoria:1456847040511213748> Bienvenue sur **{game_name} V.2** ! Ici, chaque action que tu entreprends a un "
-            "vrai impact sur la ville et sur ses habitants : tu ne fais pas que jouer, tu vis un "
-            "<:IMG_0271:1524942508180901970> **RP immersif au cœur** d'une métropole dynamique, crédible et toujours en mouvement. "
-            "<:IMG_0269:1524940008006488165> **Construis-toi** un avenir grâce à **une économie travaillée**, des **échanges** bien vivants "
-            "entre joueurs et des opportunités qui n'**attendent que toi**. Tu rejoins surtout une "
-            "<:IMG_0272:1524942509929660497> **communauté active et sérieuse**, où le respect et le roleplay restent au cœur de "
-            "<:IMG_6084:1434204465417945249> l'expérience, avec des **mises à jour**, **événements RP** et **nouveautés régulières** qui "
-            "viennent sans cesse relancer le gameplay. *Valmoria V.2*, ce n'est pas un serveur "
-            "comme les autres : **c'est ici que ton RP prend vie.**"
+            f"  <:Valmoria:1456847040511213748> Bienvenue sur **{game_name} V.2**. En ville, ce que tu fais a des "
+            "conséquences. <:IMG_0271:1524942508180901970> **Du vrai RP**, "
+            "<:IMG_0269:1524940008006488165> **une économie tenue par les joueurs**, "
+            "<:IMG_0272:1524942509929660497> **une communauté qui respecte le jeu**, et "
+            "<:IMG_6084:1434204465417945249> **des events et des mises à jour** régulièrement. Bon jeu !"
         )
 
     # ─────────────────────────────────────────
@@ -8878,8 +9573,8 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
 
         status_line = f"\nStatut actif : `{status}`" if status else ""
         pause_line = (
-            "\n<:IMG_5159:1409710574656295053> **Session actuellement en pause** — "
-            "le temps ne compte plus tant que la pause n'est pas levée.\n"
+            "\n<:IMG_5159:1409710574656295053> **Session en pause.** "
+            "Le chrono reprendra à la fin de la pause.\n"
             if is_paused else ""
         )
 
@@ -8900,11 +9595,11 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
             elapsed = max(0, raw_elapsed - total_pause)
             dur       = self._format_duration(elapsed)
             since_line = (
-                f"\n<:IMG_0273:1524944190323298377> Connecté depuis **{dur}** "
-                f"— <t:{int(connected_at)}:R>\n"
+                f"\n<:IMG_0273:1524944190323298377> En ligne depuis **{dur}** "
+                f"· <t:{int(connected_at)}:R>\n"
             )
         else:
-            since_line = "\n<:IMG_5159:1409710574656295053> Connecté depuis : `inconnu`\n"
+            since_line = "\n<:IMG_5159:1409710574656295053> En ligne depuis : `inconnu`\n"
 
         # Message allégé : les lignes "?mesco" / "?panel" ont été retirées
         # à la demande ; le reste des phrases et emojis d'origine est
@@ -8926,15 +9621,15 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         ordered_details = "".join(ordered_lines[key] for key in orders.get(prefs.card_order, orders["session_first"]))
         game_link = _game_markdown_link()
         if prefs.card_style == "minimal":
-            intro = f"<a:IMG_2771:1378532183009919067> **Connexion active** — {game_link}"
+            intro = f"<a:IMG_2771:1378532183009919067> **Connexion active** · {game_link}"
             outro = ""
         elif prefs.card_style == "accent":
-            intro = f"<a:IMG_2771:1378532183009919067> **Bienvenue dans le système de Connexion** — {game_link} <a:IMG_4931:1402870223991734343>"
-            outro = "\n*Merci d'utiliser le système de connexion.*"
+            intro = f"<a:IMG_2771:1378532183009919067> **Te voilà connecté** · {game_link} <a:IMG_4931:1402870223991734343>"
+            outro = ""
         else:
-            intro = f"<a:IMG_2771:1378532183009919067> Tu viens d'être **connecté** au système de Connexion <:IMG_6084:1434204465417945249> {game_link} <a:IMG_4931:1402870223991734343>"
-            outro = "\n*Je reste à votre disposition en cas de besoin.*"
-        support_line = "" if prefs.compact_mode else "\n\n<:IMG_6104:1429938366279061726> Si tu rencontres un problème, envoie un message privé à <@1109570292117938256> ou contacte le <@1375158855176294441>."
+            intro = f"<a:IMG_2771:1378532183009919067> Tu es **connecté** à <:IMG_6084:1434204465417945249> {game_link} <a:IMG_4931:1402870223991734343>"
+            outro = ""
+        support_line = "" if prefs.compact_mode else "\n\n<:IMG_6104:1429938366279061726> Un souci ? Écris en MP à <@1109570292117938256> ou au <@1375158855176294441>."
         body = f"{intro}{presentation_block if not prefs.compact_mode else ''}\n\n{ordered_details}{support_line}{outro}"
 
         owner_emoji = "<:OWNER:1433982475058675805>" if self._is_guild_owner(guild_id, user_id) else ""
@@ -9076,20 +9771,20 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
                     f"({self._format_duration(int(session_snapshot.get('total_pause_seconds') or 0))})"
                 )
             time_info = (
-                f"Ta session a commencé <t:{int(connected_at)}:R> "
-                f"(le <t:{int(connected_at)}:F>) — temps comptabilisé : **{duration_str}**{pause_note}"
+                f"Temps compté : **{duration_str}**{pause_note}\n"
+                f"-# Session ouverte le <t:{int(connected_at)}:F>"
             )
         elif connected_at:
             duration_str = self._format_duration(max(0, disc_ts - int(connected_at)))
             time_info = (
-                f"Ta session a commencé <t:{int(connected_at)}:R> "
-                f"(le <t:{int(connected_at)}:F>) — temps comptabilisé : **{duration_str}**"
+                f"Temps compté : **{duration_str}**\n"
+                f"-# Session ouverte le <t:{int(connected_at)}:F>"
             )
         else:
             time_info = "Je n’ai pas pu retrouver l’heure de début de ta session."
 
         auto_note = (
-            "\n<a:IMG_4388:1391771466944610335> *Ta session s’est arrêtée automatiquement : la durée maximale a été atteinte.*"
+            "\n<a:IMG_4388:1391771466944610335> *Ta session s’est fermée toute seule : durée max atteinte.*"
             if auto else ""
         )
 
@@ -9100,8 +9795,8 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
             f"<:IMG_6084:1434204465417945249> {_game_markdown_link()} <a:IMG_4931:1402870223991734343>\n\n"
             f"<a:IMG_4386:1391769936745201754> {time_info}"
             f"{auto_note}\n\n"
-            "<:IMG_6104:1429938366279061726> Besoin d’aide ? Envoie un message privé à "
-            "<@1109570292117938256> ou contacte le <@1375158855176294441>.\n"
+            "<:IMG_6104:1429938366279061726> Un souci ? Écris en MP à "
+            "<@1109570292117938256> ou au <@1375158855176294441>.\n"
             f"{status_line}"
             f"{count_line}"
             "\n*À bientôt sur Valmoria !*"
@@ -9153,8 +9848,8 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
             "disconnect",
             kicker="TEMPS MINIMUM",
             title="Encore un peu de patience",
-            subtitle=(f"Une session doit durer au moins {total // 60} min de temps effectif "
-                      "(pauses non comprises) avant la déconnexion."),
+            subtitle=(f"Il faut au moins {total // 60} min de session "
+                      "(hors pauses) avant de te déconnecter."),
             progress=done / total,
             progress_label=f"Temps effectif : {self._format_duration(done)} sur {self._format_duration(total)}",
             progress_right=f"Encore {self._format_duration(remaining_seconds)}",
@@ -9247,7 +9942,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         # MÊME serveur est sérialisé, pour éviter une double-connexion.
         await self._startup[guild_id].wait()
         if guild_id not in self._ready_guilds:
-            return await self._send_error_layout(ctx.channel, 'Historique indisponible : session non modifiée. Les commandes simples seront réexaminées à la reprise.')
+            return await self._send_error_layout(ctx.channel, 'Je n’arrive pas à lire l’historique du salon. Ta session n’a pas bougé, réessaie dans un instant.')
         lock = await self._get_user_lock(guild_id, user_id)
         async with lock:
             is_new = await self.is_first_connection(guild_id, user_id)
@@ -9256,7 +9951,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
             if result == 'relecture':
                 return
             if result != 'connexion':
-                return await self._send_error_layout(ctx.channel, err('already_connected') if result == 'deja_connecte' else 'Session incohérente ou commande périmée : aucune modification.')
+                return await self._send_error_layout(ctx.channel, err('already_connected') if result == 'deja_connecte' else 'Cette commande ne correspond plus à ta session. Rien n’a changé.')
 
             # Association Roblox uniquement après preuve de propriété.
             # Un administrateur ne peut pas vérifier le compte d'un autre membre.
@@ -9264,7 +9959,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
                 if user_id != ctx.author.id:
                     await self._send_error_layout(
                         ctx.channel,
-                        "Le propriétaire du compte doit lancer lui-même la vérification Roblox depuis sa session.",
+                        "Seul le titulaire de la session peut lancer la vérification Roblox.",
                     )
                 else:
                     resolved, code, expires, verify_status = await self.create_roblox_verification(
@@ -9278,21 +9973,21 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
                             )
                             await self._send_notice_layout(
                                 ctx.channel,
-                                "🔐 Une vérification de propriété Roblox t'a été envoyée en message privé. "
-                                "L'association sera enregistrée après confirmation du code dans ta description publique.",
+                                "🔐 Je t’ai envoyé un code en MP. "
+                                "Ton compte Roblox sera lié une fois le code vérifié.",
                                 title="Vérification Roblox",
                             )
                         except discord.Forbidden:
                             await self._send_error_layout(
                                 ctx.channel,
-                                "Je n’ai pas pu t’envoyer le code en message privé. Ouvre le menu **Roblox** de ta fiche pour relancer la vérification.",
+                                "Je n’arrive pas à t’envoyer de MP. Passe par le bouton **Roblox** de ta fiche.",
                             )
                     elif verify_status == "cooldown":
                         await self._send_error_layout(ctx.channel, "Attends une minute avant de demander un nouveau code Roblox.")
                     else:
                         await self._send_error_layout(
                             ctx.channel,
-                            "Je n’ai pas trouvé ce compte Roblox. Ta connexion est bien enregistrée, mais aucun compte Roblox n’a été associé.",
+                            "Je ne trouve pas ce compte Roblox. Ta connexion compte quand même, mais aucun compte n’a été lié.",
                         )
 
             # OPTIMISATION VITESSE : la récupération du salon Discord ne
@@ -9348,7 +10043,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
 
         await self._startup[guild_id].wait()
         if guild_id not in self._ready_guilds:
-            return await self._send_error_layout(ctx.channel, 'Historique indisponible : session non modifiée. Les commandes simples seront réexaminées à la reprise.')
+            return await self._send_error_layout(ctx.channel, 'Je n’arrive pas à lire l’historique du salon. Ta session n’a pas bougé, réessaie dans un instant.')
         lock = await self._get_user_lock(guild_id, user_id)
         async with lock:
             now_ts = int(ctx.message.created_at.timestamp())
@@ -9360,11 +10055,11 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
                 remaining = max(0, int(session_snapshot['remaining']))
                 return await self._send_error_layout(
                     ctx.channel,
-                    'Temps effectif insuffisant. Temps restant : **' + self._format_duration(remaining) + '**.',
+                    'Pas encore assez de temps. Il reste **' + self._format_duration(remaining) + '**.',
                     preview=await self._too_short_preview(remaining),
                 )
             if result != 'deconnexion':
-                return await self._send_error_layout(ctx.channel, err('not_connected') if result == 'deconnexion_sans_session' else 'Session incohérente ou commande périmée : aucune modification.')
+                return await self._send_error_layout(ctx.channel, err('not_connected') if result == 'deconnexion_sans_session' else 'Cette commande ne correspond plus à ta session. Rien n’a changé.')
             connected_at = session_snapshot['started_at']
             conn_msg_id = session_snapshot['connection_msg_id']
 
@@ -9430,12 +10125,12 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         la mettre en pause / la reprendre.
         """
         if interaction.guild is None or interaction.message is None:
-            return await self._ack_ephemeral(interaction, "Tu ne peux pas faire ça depuis cet endroit.")
+            return await self._ack_ephemeral(interaction, "Ça ne marche que sur le serveur.")
         guild_id = interaction.guild.id
         if not self._is_allowed_guild(guild_id):
             return await self._ack_ephemeral(interaction, "Le système de connexion n'est pas activé sur ce serveur.")
         if guild_id not in self._ready_guilds:
-            return await self._ack_ephemeral(interaction, "Reprise de l’historique en cours. Réessaie après la synchronisation.")
+            return await self._ack_ephemeral(interaction, "Le bot rattrape l’historique. Réessaie dans un instant.")
 
         # Acquittement immédiat (limite Discord de 3 s) : l'aperçu est une image.
         try:
@@ -9449,11 +10144,11 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         if owner_user_id is None:
             return await self._ack_ephemeral(
                 interaction,
-                "Je ne retrouve plus la session liée à ce message. Elle a peut-être déjà été terminée.",
+                "Cette session n’existe plus. Elle est sans doute déjà terminée.",
             )
         if interaction.user.id not in (owner_user_id, BOT_OWNER_ID):
             return await self._ack_ephemeral(
-                interaction, "Seule la personne connectée avec cette session peut la mettre en pause."
+                interaction, "Seule la personne de cette fiche peut la mettre en pause."
             )
 
         is_paused, paused_at, _paused_seconds, pause_count = await self.get_pause_state(guild_id, owner_user_id)
@@ -9461,8 +10156,8 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         if not is_paused and pause_count >= MAX_PAUSES_PER_SESSION:
             return await self._ack_ephemeral(
                 interaction,
-                f"Tu as déjà utilisé tes {MAX_PAUSES_PER_SESSION} pauses pour cette session. "
-                "Reconnecte-toi (déconnexion puis reconnexion) pour en obtenir de nouvelles.",
+                f"Tu as déjà utilisé tes {MAX_PAUSES_PER_SESSION} pauses. "
+                "Déconnecte-toi puis reconnecte-toi pour en avoir de nouvelles.",
             )
 
         if not is_paused:
@@ -9475,9 +10170,9 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
             )
             title = "⏸️ Mettre ta session en pause ?"
             text = (
-                "Ton chrono va s’arrêter jusqu’à ce que tu reprennes "
-                f"(au plus **{self._format_duration(MAX_PAUSE_DURATION_SECONDS)}** : ensuite la reprise est automatique).\n"
-                f"-# Pause {pause_count + 1}/{MAX_PAUSES_PER_SESSION} pour cette session."
+                "Le chrono s’arrête jusqu’à ce que tu reprennes, "
+                f"**{self._format_duration(MAX_PAUSE_DURATION_SECONDS)}** maximum. Après, il repart tout seul.\n"
+                f"-# Pause {pause_count + 1} sur {MAX_PAUSES_PER_SESSION}."
             )
             label, emoji, style, color = "Mettre en pause", E("pause"), discord.ButtonStyle.primary, 0xF0B232
         else:
@@ -9487,9 +10182,9 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
                 chips=(f"En pause depuis {self._format_duration(paused_for)}", "Aucune pause consommée"),
             )
             title = "▶️ Reprendre ta session ?"
-            text = ("Ton chrono va repartir là où il s’était arrêté.\n"
-                    "-# Le temps passé en pause n’est pas compté dans ta session.")
-            label, emoji, style, color = "Reprendre", parse_emoji("▶️"), discord.ButtonStyle.success, COLOR_FIRST_CONNECTION
+            text = ("Le chrono repart là où il s’était arrêté.\n"
+                    "-# Le temps de pause n’est pas compté.")
+            label, emoji, style, color = "Reprendre", E("resume"), discord.ButtonStyle.success, COLOR_FIRST_CONNECTION
 
         source_message = interaction.message
         expected_paused = is_paused
@@ -9527,7 +10222,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         if now_mono - last_click < PAUSE_TOGGLE_COOLDOWN_SECONDS:
             remaining = PAUSE_TOGGLE_COOLDOWN_SECONDS - (now_mono - last_click)
             return await interaction.response.edit_message(
-                view=NoticeLayout(f"Attends encore {remaining:.1f} s, puis reclique sur le bouton de pause de ta fiche.",
+                view=NoticeLayout(f"Attends encore {remaining:.1f} s avant de recliquer.",
                                   color=COLOR_ERROR),
                 attachments=[],
             )
@@ -9548,13 +10243,13 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         async with lock:
             if (not await self.is_connected(guild_id, owner_user_id) or
                     await self.get_connection_msg_id(guild_id, owner_user_id) != source_message.id):
-                return await _finish("Cette session est déjà terminée : rien n’a changé.", COLOR_ERROR)
+                return await _finish("Cette session est déjà terminée.", COLOR_ERROR)
             now_ts = int(time.time())
             is_paused, paused_at, paused_seconds, pause_count = await self.get_pause_state(guild_id, owner_user_id)
             if is_paused != expected_paused:
                 return await _finish(
-                    "L’état de la pause a changé entre-temps : rien n’a été modifié. "
-                    "Reclique sur le bouton de ta fiche pour voir l’état actuel.", COLOR_ERROR)
+                    "La pause a changé entre-temps. "
+                    "Rien n’a été modifié.", COLOR_ERROR)
             if is_paused:
                 # Reprise : on ajoute la durée de la pause terminée (plafonnée).
                 extra = min(MAX_PAUSE_DURATION_SECONDS, max(0, now_ts - (paused_at or now_ts)))
@@ -9562,7 +10257,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
                     guild_id, owner_user_id, paused=False, paused_at=None, paused_seconds=paused_seconds + extra,
                 )
                 result_text, result_color = (
-                    f"▶️ Ta session a repris. Pause comptée : **{self._format_duration(extra)}** (non décomptée de ta session).",
+                    f"▶️ C’est reparti. Ta pause a duré **{self._format_duration(extra)}**, elle ne compte pas.",
                     COLOR_FIRST_CONNECTION,
                 )
             else:
@@ -9574,8 +10269,8 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
                     paused_seconds=paused_seconds, pause_count=pause_count + 1,
                 )
                 result_text, result_color = (
-                    "⏸️ Ta session est en pause : le chrono est gelé. "
-                    f"Reprise automatique <t:{now_ts + MAX_PAUSE_DURATION_SECONDS}:R> si tu oublies.",
+                    "⏸️ Session en pause. "
+                    f"Le chrono repart tout seul <t:{now_ts + MAX_PAUSE_DURATION_SECONDS}:R> si tu oublies.",
                     0xF0B232,
                 )
             connected_at = await self.get_connection_time(guild_id, owner_user_id)
@@ -9584,7 +10279,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
             )
         updated = await self._edit_layout_safe(source_message, new_layout, files=new_layout._pending_files)
         if not updated:
-            result_text += "\n-# La fiche publique sera actualisée automatiquement dans quelques minutes."
+            result_text += "\n-# Ta fiche publique se mettra à jour dans quelques minutes."
         await _finish(result_text, result_color)
 
     # ─────────────────────────────────────────
@@ -9602,7 +10297,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         réponse éphémère d'erreur et renvoie None si une vérification échoue.
         """
         if interaction.guild is None or interaction.message is None:
-            await self._ack_ephemeral(interaction, "Tu ne peux pas faire ça depuis cet endroit.")
+            await self._ack_ephemeral(interaction, "Ça ne marche que sur le serveur.")
             return None
 
         guild_id = interaction.guild.id
@@ -9614,7 +10309,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         if owner_user_id is None:
             await self._ack_ephemeral(
                 interaction,
-                "Je ne retrouve plus la session liée à ce message. Elle a peut-être déjà été terminée.",
+                "Cette session n’existe plus. Elle est sans doute déjà terminée.",
             )
             return None
 
@@ -9653,7 +10348,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
             log.exception("Impossible de defer l'interaction du bouton options.")
 
         if interaction.guild is None or interaction.message is None:
-            return await self._followup_ephemeral(interaction, "Tu ne peux pas faire ça depuis cet endroit.")
+            return await self._followup_ephemeral(interaction, "Ça ne marche que sur le serveur.")
 
         guild_id = interaction.guild.id
         if not self._is_allowed_guild(guild_id):
@@ -9676,7 +10371,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         if now_mono - last_click < MENU_TOGGLE_COOLDOWN_SECONDS:
             return await self._followup_ephemeral(
                 interaction,
-                "<:IMG_6084:1434204465417945249> Une seconde : attends un peu avant de rouvrir ou refermer le menu."
+                "<:IMG_6084:1434204465417945249> Pas si vite, attends une seconde."
             )
         self._menu_toggle_last_click[key] = now_mono
 
@@ -9719,7 +10414,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         except Exception:
             log.exception("Impossible de décoder le layout du message pour l'édition du menu.")
             return await self._followup_ephemeral(
-                interaction, "Le menu n’a pas pu être actualisé. Réessaie dans quelques secondes."
+                interaction, "Le menu ne s’est pas mis à jour. Réessaie dans quelques secondes."
             )
 
         # Seules les lignes de boutons (et la petite ligne d'aide) changent :
@@ -9743,7 +10438,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         except Exception:
             log.exception("Erreur lors de la reconstruction des boutons du menu.")
             return await self._followup_ephemeral(
-                interaction, "Le menu n’a pas pu être actualisé. Réessaie dans quelques secondes."
+                interaction, "Le menu ne s’est pas mis à jour. Réessaie dans quelques secondes."
             )
 
         try:
@@ -9754,7 +10449,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         except Exception:
             log.exception("Impossible d'éditer le message après ouverture/fermeture du menu.")
             await self._followup_ephemeral(
-                interaction, "Le menu n’a pas pu être actualisé. Réessaie dans quelques secondes."
+                interaction, "Le menu ne s’est pas mis à jour. Réessaie dans quelques secondes."
             )
 
     @staticmethod
@@ -9815,7 +10510,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         """
         if interaction.user.id not in (owner_id, BOT_OWNER_ID):
             return await self._ack_ephemeral(
-                interaction, "Tu ne peux pas utiliser le panneau ouvert par quelqu’un d’autre."
+                interaction, "Ce panneau n’est pas à toi."
             )
 
         if not await self.is_connected(guild_id, owner_id):
@@ -9857,13 +10552,13 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
             pass
         except Exception:
             log.exception("Impossible de mettre à jour l'aperçu de personnalisation.")
-            await self._ack_ephemeral(interaction, "Tes changements sont pris en compte, mais l’aperçu n’a pas réussi à se rafraîchir.")
+            await self._ack_ephemeral(interaction, "C’est noté, mais l’aperçu ne s’est pas mis à jour.")
 
     async def handle_customize_finish(
         self, interaction: discord.Interaction, guild_id: int, owner_id: int, *, confirm: bool
     ) -> None:
         if interaction.user.id not in (owner_id, BOT_OWNER_ID):
-            return await self._ack_ephemeral(interaction, "Tu ne peux pas utiliser le panneau ouvert par quelqu’un d’autre.")
+            return await self._ack_ephemeral(interaction, "Ce panneau n’est pas à toi.")
         draft_key = (int(guild_id), int(owner_id))
         # Ne retire le brouillon qu'après confirmation persistée : si SQLite
         # échoue, l'utilisateur ne perd pas ses réglages en attente.
@@ -9881,13 +10576,13 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
             # Le brouillon est conservé : un nouvel essai reste possible.
             return await self._ack_ephemeral(
                 interaction,
-                "Je n’ai pas pu enregistrer tes réglages (ta session est peut-être terminée). "
-                "Rien n’a été perdu : réessaie dans un instant.",
+                "Tes réglages ne sont pas enregistrés (ta session est peut-être terminée). "
+                "Réessaie dans un instant.",
             )
         self._customize_drafts.pop(draft_key, None)
         text = (
-            "✅ C’est enregistré ! Ta fiche publique va être mise à jour."
-            if confirm else "↩️ Aucun changement enregistré. Tes anciens réglages sont conservés."
+            "✅ Enregistré. Ta fiche se met à jour."
+            if confirm else "↩️ Annulé. Tes réglages n’ont pas changé."
         )
         try:
             await interaction.response.edit_message(
@@ -9913,7 +10608,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         pas des données personnelles d'un autre utilisateur.
         """
         if interaction.guild is None:
-            return await self._ack_ephemeral(interaction, "Tu ne peux pas faire ça depuis cet endroit.")
+            return await self._ack_ephemeral(interaction, "Ça ne marche que sur le serveur.")
         guild_id = interaction.guild.id
         if not self._is_allowed_guild(guild_id):
             return await self._ack_ephemeral(interaction, "Le système de connexion n'est pas activé sur ce serveur.")
@@ -9949,6 +10644,10 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
             "SELECT COUNT(*) AS n FROM connections WHERE guild_id=? AND connected=1", (guild_id,)
         )
         total = int(total_rows[0]["n"]) if total_rows else 0
+        paused_rows = await self._read(
+            "SELECT COUNT(*) AS n FROM connections WHERE guild_id=? AND connected=1 AND paused=1", (guild_id,)
+        )
+        paused_total = int(paused_rows[0]["n"]) if paused_rows else 0
         max_pages = max(0, (total + PAGE_SIZE_CONNECTED_LIST - 1) // PAGE_SIZE_CONNECTED_LIST)
         page = min(page, max(0, max_pages - 1)) if max_pages else 0
         rows = await self._read(
@@ -9964,7 +10663,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
 
         if total == 0:
             return NoticeLayout(
-                "<:IMG_2186:1558955618138587217> Personne n’a de session active sur ce serveur pour l’instant.",
+                "<:IMG_2186:1558955618138587217> Personne n’est connecté pour l’instant.",
                 color=COLOR_NORMAL,
             )
 
@@ -9972,12 +10671,17 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         view.page = page
         now_ts = int(time.time())
         guild = self.bot.get_guild(guild_id)
-        plural = "s" if total > 1 else ""
 
         container = ui.Container(accent_color=COLOR_NORMAL)
+        active_total = max(0, total - paused_total)
+        summary = f"**{active_total}** en cours"
+        if paused_total:
+            summary += f" · **{paused_total}** en pause"
+        if max_pages > 1:
+            summary += f" · page {page + 1}/{max_pages}"
         container.add_item(TD(
             "# <:IMG_2186:1558955618138587217> Sessions en cours\n"
-            f"-# **{total}** session{plural} active{plural} sur ce serveur — page {page + 1}/{max_pages}"
+            f"-# {summary}"
         ))
         container.add_item(ui.Separator())
         for row in rows:
@@ -10000,8 +10704,13 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
                 since = f"<t:{int(connected_at)}:R>"
             else:
                 dur, since = "inconnu", "`inconnu`"
-            pause_indicator = " <:IMG_5159:1409710574656295053> En pause" if is_paused else ""
-            container.add_item(TD(f"**{name}** — **{dur}**{pause_indicator}\n-# Connecté depuis {since}"))
+            pause_indicator = " · <:IMG_5159:1409710574656295053> en pause" if is_paused else ""
+            line = TD(f"**{name}**{pause_indicator}\n**{dur}** de temps effectif\n-# Session ouverte {since}")
+            avatar = _avatar_thumb_url(user)
+            if avatar:
+                container.add_item(ui.Section(line, accessory=ui.Thumbnail(media=avatar, description=str(name)[:256])))
+            else:
+                container.add_item(line)
 
         container.add_item(ui.Separator())
         container.add_item(view.build_nav_row(page=page, max_pages=max_pages))
@@ -10019,7 +10728,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         du propriétaire de la fiche — l'historique est PERSONNEL).
         """
         if interaction.guild is None:
-            return await self._ack_ephemeral(interaction, "Tu ne peux pas faire ça depuis cet endroit.")
+            return await self._ack_ephemeral(interaction, "Ça ne marche que sur le serveur.")
         guild_id = interaction.guild.id
         if not self._is_allowed_guild(guild_id):
             return await self._ack_ephemeral(interaction, "Le système de connexion n'est pas activé sur ce serveur.")
@@ -10066,26 +10775,35 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
 
         if total == 0:
             return NoticeLayout(
-                "<:IMG_2191:1558955626355232948> Aucune session n’est encore enregistrée ici. "
-                "L’historique détaillé est disponible à partir de l’activation de cette "
-                "fonctionnalité ; les anciennes sessions ne peuvent pas être récupérées.",
+                "<:IMG_2191:1558955626355232948> Pas encore de session dans ton historique.\n"
+                "-# Seules les sessions terminées depuis l’arrivée de l’historique y apparaissent.",
                 color=COLOR_NORMAL,
             )
 
         view = HistoryPanel(self, guild_id, requester_id)
         view.page = page
         plural = "s" if total > 1 else ""
+        stats = await self._read(
+            "SELECT COALESCE(SUM(duration_effective_seconds), 0) AS total_s, "
+            "COALESCE(MAX(duration_effective_seconds), 0) AS best_s "
+            "FROM session_history WHERE guild_id=? AND user_id=?",
+            (guild_id, requester_id),
+        )
+        total_s = int(stats[0]["total_s"] or 0) if stats else 0
+        best_s = int(stats[0]["best_s"] or 0) if stats else 0
         container = ui.Container(accent_color=COLOR_NORMAL)
+        pages = f" · page {page + 1}/{max_pages}" if max_pages > 1 else ""
         container.add_item(TD(
             "# <:IMG_2191:1558955626355232948> Mes dernières sessions\n"
-            f"-# **{total}** session{plural} enregistrée{plural} — page {page + 1}/{max_pages}"
+            f"-# **{total}** session{plural}{pages}\n"
+            f"**{self._format_duration(total_s)}** au total · record : **{self._format_duration(best_s)}**"
         ))
         container.add_item(ui.Separator())
         reason_labels = {
             END_REASON_MANUAL: "Déconnexion manuelle",
-            END_REASON_AUTO: "Déconnexion automatique (durée maximale atteinte)",
-            END_REASON_FORCED: "Déconnexion forcée",
-            END_REASON_GUILD_LEFT: "Fin de session après le départ du serveur",
+            END_REASON_AUTO: "Fermée toute seule (durée max)",
+            END_REASON_FORCED: "Fermée par le staff",
+            END_REASON_GUILD_LEFT: "Départ du serveur",
         }
         for row in rows:
             started_at, ended_at = row["started_at"], row["ended_at"]
@@ -10096,11 +10814,11 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
                 f" ({pause_count} pause{'s' if pause_count > 1 else ''}, "
                 f"{self._format_duration(row['total_pause_seconds'])} cumulé)" if pause_count else ""
             )
-            start_str = f"<t:{int(started_at)}:F>" if started_at is not None else "`inconnu`"
-            end_str = f"<t:{int(ended_at)}:F>" if ended_at is not None else "`inconnu`"
+            start_str = f"<t:{int(started_at)}:f>" if started_at is not None else "`inconnu`"
+            end_str = f"<t:{int(ended_at)}:f>" if ended_at is not None else "`inconnu`"
             container.add_item(TD(
-                f"**Session terminée** — {dur}{pause_note}\n"
-                f"-# Début : {start_str} — Fin : {end_str} — {reason_label}"
+                f"**{dur}**{pause_note}\n"
+                f"-# {start_str} → {end_str} · {reason_label}"
             ))
         container.add_item(ui.Separator())
         container.add_item(view.build_nav_row(page=page, max_pages=max_pages))
@@ -10114,7 +10832,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
     async def handle_open_roblox_manage(self, interaction: discord.Interaction) -> None:
         """Panneau PRIVÉ « Compte Roblox » (associer / modifier / retirer / consulter)."""
         if interaction.guild is None:
-            return await self._ack_ephemeral(interaction, "Tu ne peux pas faire ça depuis cet endroit.")
+            return await self._ack_ephemeral(interaction, "Ça ne marche que sur le serveur.")
         guild_id = interaction.guild.id
         if not self._is_allowed_guild(guild_id):
             return await self._ack_ephemeral(interaction, "Le système de connexion n'est pas activé sur ce serveur.")
@@ -10141,7 +10859,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         fonctions que la fiche publique (get_roblox_presence / get_roblox_headshot_url).
         """
         if interaction.guild is None:
-            return await self._ack_ephemeral(interaction, "Tu ne peux pas faire ça depuis cet endroit.")
+            return await self._ack_ephemeral(interaction, "Ça ne marche que sur le serveur.")
         guild_id = interaction.guild.id
         if not self._is_allowed_guild(guild_id):
             return await self._ack_ephemeral(interaction, "Le système de connexion n'est pas activé sur ce serveur.")
@@ -10162,7 +10880,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         )
         if roblox_id is None:
             return await self._followup_ephemeral(
-                interaction, "Tu n’as pas encore associé de compte Roblox."
+                interaction, "Aucun compte Roblox lié."
             )
 
         presence, headshot_url = await asyncio.gather(
@@ -10183,8 +10901,8 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
 
         info_text = (
             f"<:IMG_6518:1436855759186034822> Compte Roblox lié : "
-            f"**{discord.utils.escape_markdown(str(roblox_display_name or roblox_username))}** (`@{roblox_username}`) — {status_text}.\n"
-            f"-# Compte vérifié grâce au code ajouté à la description publique."
+            f"**{discord.utils.escape_markdown(str(roblox_display_name or roblox_username))}** (`@{roblox_username}`) · {status_text}.\n"
+            "-# Compte vérifié."
         )
         try:
             if headshot_url:
@@ -10202,7 +10920,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
         except Exception:
             log.exception("Impossible d'afficher les infos Roblox.")
             await self._followup_ephemeral(
-                interaction, "Les informations Roblox ne sont pas disponibles pour l’instant."
+                interaction, "Roblox ne répond pas pour l’instant."
             )
 
     @staticmethod
@@ -10226,7 +10944,7 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
             if remaining > 0:
                 return await self._ack_ephemeral(
                     interaction,
-                    f"Tu pourras envoyer un autre signalement dans {remaining:.0f} s. Merci de patienter.",
+                    f"Tu pourras en envoyer un autre dans {remaining:.0f} s.",
                 )
         await self._defer_private(interaction)
         preview = await build_visual("report", steps=True)
@@ -10239,12 +10957,12 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
             owner_id=interaction.user.id,
             preview=preview,
             title="🚩 Signaler un problème",
-            text=("À l’étape suivante, un formulaire s’ouvre pour décrire le problème.\n"
-                  "-# Ton message est envoyé **en privé** à l’équipe du bot, avec le nom du serveur "
-                  "et du salon. Rien n’est publié dans le salon."),
+            text=("Un formulaire s’ouvre pour décrire le problème"
+                  + (", avec une capture si tu veux.\n" if HAS_MODAL_UPLOAD else ".\n")
+                  + "-# Seule l’équipe du bot le lit. Rien n’est publié dans le salon."),
             color=COLOR_REPORT,
-            confirm_label="Écrire mon signalement",
-            confirm_emoji=parse_emoji("📝"),
+            confirm_label="Ouvrir le formulaire",
+            confirm_emoji=E("write"),
             confirm_style=discord.ButtonStyle.danger,
             on_confirm=_open_form,
             single_use=False,   # l'utilisateur peut rouvrir le formulaire s'il l'a fermé
@@ -11071,11 +11789,10 @@ class ConnectionManagerWWTest(AdminFeaturesMixin, commands.Cog):
                 elapsed = await self.get_effective_elapsed_seconds(guild_id, user_id, connected_at, now_ts)
                 is_paused = bool(row["paused"])
                 text = (
-                    "🔔 **Petit rappel**\n"
-                    f"Ta session est toujours en cours depuis **{self._format_duration(elapsed)}**.\n"
-                    f"Tu t’es connecté le <t:{connected_at}:F>.\n"
-                    + ("⏸️ Ta session est en pause pour le moment.\n" if is_paused else "")
-                    + "Quand tu as terminé, utilise `?td` dans le salon de déconnexion."
+                    f"## 🔔 Ta session tourne depuis {self._format_duration(elapsed)}\n"
+                    + ("⏸️ Elle est en pause en ce moment.\n" if is_paused else "")
+                    + "Quand tu as fini, tape `?td` dans le salon de déconnexion.\n"
+                    f"-# Ouverte le <t:{connected_at}:F>"
                 )
                 user = self.bot.get_user(user_id)
                 if user is None:
