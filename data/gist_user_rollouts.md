@@ -1,14 +1,14 @@
 # Rollouts user — couverture gist (v1)
 
-> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-17 22:09 UTC
+> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-17 22:35 UTC
 
 **Sémantique** : couvertures calculées exactement à partir des plages fournies par la source (0-10000), à 0,01 point près. Totaux par rôle = UNION des plages (un bucket appartient à un rôle s'il tombe dans l'union de ses plages). Quand la structure révèle plusieurs populations aplaties (drapeau `multi_population`) ou des rôles conflictuels/inconnus, l'agrégation est indéterminée (poids des populations absents du gist) : totaux principaux indisponibles, l'union est montrée en métrique secondaire étiquetée « projetée » (non pondérée). L'absence du drapeau ne prouve PAS une population unique — le gist n'en garde pas les frontières. Cohérent avec notre décodage wire apex (mêmes plages → mêmes nombres). Ce n'est ni une estimation statistique, ni la proportion de vrais utilisateurs éligibles, ni une mesure d'accès réel. Les expériences `guild` sont exclues (mesurées à part par le décodage wire apex).
 
-**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision cbf3fa13 · MAJ 2026-12-17T19:52:47Z · 1143 expériences au catalogue (410 user dont 231 avec données, 39 guild, 694 type inconnu, 268 sans données)
+**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision ae38f63f · MAJ 2026-12-17T22:09:05Z · 1145 expériences au catalogue (412 user dont 233 avec données, 39 guild, 694 type inconnu, 268 sans données)
 
-⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-eea-uk-immediate-delivery-checkbox, 2026-12-soundboard-new-sounds-badge-mobile, 2026-12-phoenix-nitro-marketing, 2026-12-amp-up-your-profile-negative-test, 2026-12-soundboard-mobile-nux, 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal, 2026-12-account-popout-cleanup, 2026-12-otp-server-order-summary, 2026-12-screen-share-dtx-av-sync, 2026-12-steam-streaming-audio-device-warning…
+⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-game-invites-channels-list-view, 2026-12-call-live-reporting-v1, 2026-12-eea-uk-immediate-delivery-checkbox, 2026-12-soundboard-new-sounds-badge-mobile, 2026-12-phoenix-nitro-marketing, 2026-12-amp-up-your-profile-negative-test, 2026-12-soundboard-mobile-nux, 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal, 2026-12-account-popout-cleanup, 2026-12-otp-server-order-summary…
 
-## Expériences user avec données (231)
+## Expériences user avec données (233)
 
 | Expérience | Treatment | Control | Non éligible | Espace non décrit | Particularités |
 |---|---:|---:|---:|---:|---|
@@ -20,9 +20,11 @@
 | 2026-12-phoenix-nitro-marketing | **95,00 %** | 5,00 % | 0,00 % | 0,00 % | — |
 | 2026-12-otp-server-order-summary | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-12-gift-nitro-expiration-winback | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
+| 2026-12-game-invites-channels-list-view | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-12-eea-uk-immediate-delivery-checkbox | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-12-desktop-channel-tabs | **20,00 %** | 10,00 % | 0,00 % | 70,00 % | — |
 | 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
+| 2026-12-call-live-reporting-v1 | **10,00 %** | 0,00 % | 0,00 % | 90,00 % | — |
 | 2026-12-amp-up-your-profile-negative-test | **1,00 %** | 1,00 % | 0,00 % | 98,00 % | — |
 | 2026-12-account-popout-cleanup | **50,00 %** | 25,00 % | 0,00 % | 25,00 % | — |
 | 2026-11-wishlist-countdown | **66,66 %** | 33,33 % | 0,00 % | 0,01 % | — |
@@ -114,7 +116,7 @@
 | 2026-10-embedded-app-storage-access | **15,00 %** | 15,00 % | 0,00 % | 70,00 % | — |
 | 2026-10-embedded-app-shim-v2 | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-embedded-app-frame-policy | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
-| 2026-10-dm-gift-back-button | **15,00 %** | 15,00 % | 0,00 % | 70,00 % | — |
+| 2026-10-dm-gift-back-button | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-desktop-tti-perf | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-desktop-general-perf | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-desktop-game-perf | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
@@ -204,7 +206,7 @@
 | 2026-07-custom-typing-indicator | **90,00 %** | 10,00 % | 0,00 % | 0,00 % | — |
 | 2026-07-custom-app-store-overlay | **5,00 %** | 5,00 % | 0,00 % | 90,00 % | — |
 | 2026-07-clips-on-profile-viewer | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
-| 2026-07-clips-on-profile-setter | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
+| 2026-07-clips-on-profile-setter | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
 | 2026-07-autoclipping-default-override | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-06-web-translate-dom-guard | **0,00 %** | 1,00 % | 0,00 % | 99,00 % | — |
 | 2026-06-upscale-small-captured-frames | **0,50 %** | 0,50 % | 0,00 % | 99,00 % | — |
@@ -517,6 +519,9 @@
 - Variant 0 (control) : 50,00 % · plages 0 – 100 , 200 – 600 , 1000 – 1500 , 2000 – 3500 , 5000 – 7500
 - Variant 1 (treatment) : 50,00 % · plages 100 – 200 , 600 – 1000 , 1500 – 2000 , 3500 – 5000 , 7500 – 10000
 
+### 2026-12-game-invites-channels-list-view
+- Variant 1 (treatment) : 100,00 % · plages 0 – 10000
+
 ### 2026-12-eea-uk-immediate-delivery-checkbox
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
@@ -527,6 +532,9 @@
 
 ### 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
+
+### 2026-12-call-live-reporting-v1
+- Variant 1 (treatment) : 10,00 % · plages 0 – 1000
 
 ### 2026-12-amp-up-your-profile-negative-test
 - Variant 0 (control) : 1,00 % · plages 0 – 100
@@ -877,8 +885,8 @@
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-10-dm-gift-back-button
-- Variant 0 (control) : 15,00 % · plages 0 – 1500
-- Variant 1 (treatment) : 15,00 % · plages 5000 – 6500
+- Variant 0 (control) : 50,00 % · plages 0 – 5000
+- Variant 1 (treatment) : 50,00 % · plages 5000 – 10000
 
 ### 2026-10-desktop-tti-perf
 - Variant 0 (control) : 50,00 % · plages 0 – 500 , 1000 – 2000 , 3000 – 4000 , 5000 – 7500
@@ -1183,8 +1191,8 @@
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-07-clips-on-profile-setter
-- Variant 0 (control) : 10,00 % · plages 0 – 100 , 200 – 1100
-- Variant 1 (treatment) : 10,00 % · plages 100 – 200 , 1100 – 2000
+- Variant 0 (control) : 25,00 % · plages 0 – 100 , 200 – 1100 , 2000 – 3500
+- Variant 1 (treatment) : 25,00 % · plages 100 – 200 , 1100 – 2000 , 3500 – 5000
 
 ### 2026-07-autoclipping-default-override
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000

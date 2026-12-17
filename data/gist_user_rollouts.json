@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261217T220929_gist",
- "scrapedAt": "2026-12-17T22:09:29.565Z",
+ "runId": "20261217T223535_gist",
+ "scrapedAt": "2026-12-17T22:35:35.457Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/9e189f0b81097f71b9d9fd76c0380bd6f8754ff7/rollouts-tag.json",
-  "updatedAt": "2026-12-17T19:52:47Z",
-  "revision": "cbf3fa133e2642f41d5d93c76db6c33741ab21cc",
-  "fetchedAt": "2026-12-17T22:09:29.565Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/2df3444a730f7796de04070a20b8352bdf8df327/rollouts-tag.json",
+  "updatedAt": "2026-12-17T22:09:05Z",
+  "revision": "ae38f63f943187de92fe726fe20edd8e5b89a78f",
+  "fetchedAt": "2026-12-17T22:35:35.457Z",
   "fallback": false,
   "rawFallback": false,
   "canonicalId": null
@@ -20,6 +20,8 @@
   "gistId": "192b2ce20539ce1021b5c8cb01b17ff0",
   "diverged": true,
   "divergingIds": [
+   "2026-12-game-invites-channels-list-view",
+   "2026-12-call-live-reporting-v1",
    "2026-12-eea-uk-immediate-delivery-checkbox",
    "2026-12-soundboard-new-sounds-badge-mobile",
    "2026-12-phoenix-nitro-marketing",
@@ -86,13 +88,13 @@
    "2026-11-premium-group-continuation-40",
    "2026-11-soundboard-upsells-brand-refresh",
    "2026-11-mobile-did-background-app-native",
+   "2026-10-dm-gift-back-button",
    "2026-10-bulk-nitro-gifting-discounts",
    "2026-10-add-server-join-first",
    "2026-10-clips-drag-and-drop",
    "2026-10-mobile-timestamp-updating",
    "2026-10-badges-unread-state",
    "2026-10-profile-read-state",
-   "2026-10-dm-gift-back-button",
    "2026-10-recurring-referral-reminder",
    "2026-10-game-profiles-server-preview",
    "2026-10-nitro-home-badge-directory",
@@ -212,9 +214,9 @@
   ]
  },
  "stats": {
-  "total": 1143,
-  "user": 410,
-  "userData": 231,
+  "total": 1145,
+  "user": 412,
+  "userData": 233,
   "guild": 39,
   "unclassified": 694,
   "noData": 268
@@ -2862,24 +2864,24 @@
    "variantsCount": 1
   },
   "2026-07-clips-on-profile-setter": {
-   "key": "0fb7b5376255f51e",
+   "key": "3e512a40b2210ef9",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 10,
+     "pct": 25,
      "role": "control"
     },
     "1": {
-     "pct": 10,
+     "pct": 25,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 10
+    "pct": 25
    },
    "control": {
-    "pct": 10
+    "pct": 25
    },
    "notEligible": {
     "pct": 0
@@ -23416,24 +23418,24 @@
    "variantsCount": 2
   },
   "2026-10-dm-gift-back-button": {
-   "key": "4b5dc00449026796",
+   "key": "a624203af7186263",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 15,
+     "pct": 50,
      "role": "control"
     },
     "1": {
-     "pct": 15,
+     "pct": 50,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 15
+    "pct": 50
    },
    "control": {
-    "pct": 15
+    "pct": 50
    },
    "notEligible": {
     "pct": 0
@@ -23657,22 +23659,62 @@
    "projectedCoverage": null,
    "projected": false,
    "variantsCount": 2
+  },
+  "2026-12-game-invites-channels-list-view": {
+   "key": "95f46bfc73a52751",
+   "hasData": true,
+   "sig": "1:treatment",
+   "byVariant": {
+    "1": {
+     "pct": 100,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 100
+   },
+   "control": {
+    "pct": 0
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 1
+  },
+  "2026-12-call-live-reporting-v1": {
+   "key": "7969daec1f1ff520",
+   "hasData": true,
+   "sig": "1:treatment",
+   "byVariant": {
+    "1": {
+     "pct": 10,
+     "role": "treatment"
+    }
+   },
+   "treatment": {
+    "pct": 10
+   },
+   "control": {
+    "pct": 0
+   },
+   "notEligible": {
+    "pct": 0
+   },
+   "projectedCoverage": null,
+   "projected": false,
+   "variantsCount": 1
   }
  },
  "lastRun": {
-  "changes": 0,
-  "delivered": 0,
+  "changes": 4,
+  "delivered": 4,
   "firstRun": false,
   "semanticsMigrated": 0,
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-17T02:37:01.909Z",
-   "revision": "f7b2317ec47ba98cab86685e9400306b122c54e6",
-   "changes": 0,
-   "delivered": 0
-  },
   {
    "at": "2026-12-17T03:06:29.188Z",
    "revision": null,
@@ -23966,6 +24008,12 @@
    "revision": "cbf3fa133e2642f41d5d93c76db6c33741ab21cc",
    "changes": 0,
    "delivered": 0
+  },
+  {
+   "at": "2026-12-17T22:35:35.457Z",
+   "revision": "ae38f63f943187de92fe726fe20edd8e5b89a78f",
+   "changes": 4,
+   "delivered": 4
   }
  ]
 }

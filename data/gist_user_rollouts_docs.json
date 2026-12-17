@@ -1,16 +1,16 @@
 {
- "generatedAt": "2026-12-17T19:53:36.084Z",
+ "generatedAt": "2026-12-17T22:35:35.466Z",
  "semantics": "couverture de l'espace de buckets (gist agnonotdev) — ni une proportion d'utilisateurs, ni une mesure d'accès réel ; multi-populations = couverture projetée non pondérée",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "updatedAt": "2026-12-17T19:52:47Z",
-  "revision": "cbf3fa133e2642f41d5d93c76db6c33741ab21cc"
+  "updatedAt": "2026-12-17T22:09:05Z",
+  "revision": "ae38f63f943187de92fe726fe20edd8e5b89a78f"
  },
  "stats": {
-  "total": 1143,
-  "user": 410,
-  "userData": 231,
+  "total": 1145,
+  "user": 412,
+  "userData": 233,
   "guild": 39,
   "unclassified": 694,
   "noData": 268
@@ -227,6 +227,27 @@
    }
   },
   {
+   "id": "2026-12-game-invites-channels-list-view",
+   "title": "2026-12-game-invites-channels-list-view",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 100,
+   "projectedTreatmentPct": null,
+   "controlPct": 0,
+   "notEligiblePct": 0,
+   "unassignedPct": 0,
+   "byVariant": {
+    "1": {
+     "pct": 100,
+     "role": "treatment"
+    }
+   }
+  },
+  {
    "id": "2026-12-eea-uk-immediate-delivery-checkbox",
    "title": "2026-12-eea-uk-immediate-delivery-checkbox",
    "type": "user",
@@ -293,6 +314,27 @@
    "byVariant": {
     "1": {
      "pct": 100,
+     "role": "treatment"
+    }
+   }
+  },
+  {
+   "id": "2026-12-call-live-reporting-v1",
+   "title": "2026-12-call-live-reporting-v1",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 10,
+   "projectedTreatmentPct": null,
+   "controlPct": 0,
+   "notEligiblePct": 0,
+   "unassignedPct": 90,
+   "byVariant": {
+    "1": {
+     "pct": 10,
      "role": "treatment"
     }
    }
@@ -2751,18 +2793,18 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 15,
+   "treatmentPct": 50,
    "projectedTreatmentPct": null,
-   "controlPct": 15,
+   "controlPct": 50,
    "notEligiblePct": 0,
-   "unassignedPct": 70,
+   "unassignedPct": 0,
    "byVariant": {
     "0": {
-     "pct": 15,
+     "pct": 50,
      "role": "control"
     },
     "1": {
-     "pct": 15,
+     "pct": 50,
      "role": "treatment"
     }
    }
@@ -5811,18 +5853,18 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 10,
+   "treatmentPct": 25,
    "projectedTreatmentPct": null,
-   "controlPct": 10,
+   "controlPct": 25,
    "notEligiblePct": 0,
-   "unassignedPct": 80,
+   "unassignedPct": 50,
    "byVariant": {
     "0": {
-     "pct": 10,
+     "pct": 25,
      "role": "control"
     },
     "1": {
-     "pct": 10,
+     "pct": 25,
      "role": "treatment"
     }
    }
