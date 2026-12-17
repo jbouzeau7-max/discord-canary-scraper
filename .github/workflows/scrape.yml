@@ -56,7 +56,11 @@ jobs:
           # Chaque scrape (10 min) et chaque commit (3 min) a sa propre limite :
           # un blocage ne peut pas monopoliser le runner jusqu'au timeout.
           SCRAPE_WATCH_MS: "3480000"
-          SCRAPE_WATCH_TICK_MS: "500"
+          # Sonde de version.canary.json (~70 octets) toutes les 250 ms : un
+          # nouveau build est vu en 125 ms en moyenne au lieu de 250 ms.
+          SCRAPE_WATCH_TICK_MS: "250"
+          # HTML /app (filet de sécurité, ~67 Ko) toutes les 8 sondes = 2 s.
+          SCRAPE_WATCH_HTML_EVERY: "8"
           # Mode ONCE : build vu par le déclencheur ; si l'edge CDN du runner
           # sert encore l'ancien build, on attend (≤25 s) au lieu d'un FAST SKIP.
           EXPECTED_BUILD: ${{ github.event.client_payload.build }}

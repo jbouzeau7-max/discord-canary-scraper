@@ -22,14 +22,16 @@ const CANARY_MAX_RETRY_AFTER_MS = envNumber('CANARY_MAX_RETRY_AFTER_MS', 120000,
  * @throws {Error} if BUILD_NUMBER is missing or invalid, or if no JS assets found
  */
 async function fetchBuild(opts = {}) {
-  const html = await fetchAppHtml(HTML_ATTEMPTS, opts.fetch || fetch);
-  console.log('HTML length:', html.length);
+  const attempts = Number.isInteger(opts.attempts) && opts.attempts > 0 ? opts.attempts : HTML_ATTEMPTS;
+  const html = await fetchAppHtml(attempts, opts.fetch || fetch);
+  const log = opts.quiet ? () => {} : console.log;
+  log('HTML length:', html.length);
 
   const env = parseGlobalEnv(html);
   const { js, css } = extractAssetUrls(html);
   const assets = prioritizeAssets(js);
 
-  console.log(
+  log(
     'BUILD_NUMBER:',
     env.BUILD_NUMBER,
     '| js:',

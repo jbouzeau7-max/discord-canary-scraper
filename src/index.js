@@ -339,7 +339,7 @@ async function main() {
     ) {
       const waitMs = Number(process.env.EXPECTED_HASH_WAIT_MS);
       build = await awaitExpectedVersionHash(build, expectedHash, {
-        maxWaitMs: Number.isFinite(waitMs) && waitMs >= 0 ? waitMs : 8000,
+        maxWaitMs: Number.isFinite(waitMs) && waitMs >= 0 ? waitMs : 12000,
       });
     }
   }

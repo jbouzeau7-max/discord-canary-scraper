@@ -91,10 +91,12 @@ test('awaitExpectedVersionHash : erreurs réseau tolérées, échéance respect�
     ...clk,
     delayMs: 400,
     maxWaitMs: 2000,
+    hedge: 1,
     fetchBuild: async () => { probes++; throw new Error('ECONNRESET'); },
   }));
   assert.equal(out, build);
-  assert.ok(probes >= 3 && probes <= 5, String(probes));
+  // tour immédiat + un tour toutes les 400 ms dans une fenêtre de 2 s
+  assert.ok(probes >= 4 && probes <= 6, String(probes));
   assert.ok(clk.now() - start <= 2000, String(clk.now() - start));
 });
 
@@ -104,6 +106,7 @@ test('awaitExpectedVersionHash : Retry-After trop long → abandon immédiat', a
   const build = { buildNumber: '100', versionHash: 'old0000aaaa' };
   const out = await quiet(() => awaitExpectedVersionHash(build, 'new1111', {
     ...clk,
+    hedge: 1,
     fetchBuild: async () => { probes++; throw Object.assign(new Error('429'), { retryAfterTooLong: true }); },
   }));
   assert.equal(out, build);
@@ -119,6 +122,65 @@ test('awaitExpectedVersionHash : un build plus ANCIEN servi par un edge n’est 
     fetchBuild: async () => ({ buildNumber: '99', versionHash: 'older00dddd' }),
   }));
   assert.equal(out, build);
+});
+
+test('awaitExpectedVersionHash : requêtes parallèles, un seul serveur à jour suffit', async () => {
+  const clk = fakeClock();
+  let calls = 0;
+  // Déploiement progressif : 1 réponse sur 3 vient d'un serveur déjà à jour.
+  const fetchBuild = async () => {
+    calls++;
+    return calls % 3 === 0
+      ? { buildNumber: '101', versionHash: 'new1111bbbb', assets: ['a'], cssAssets: [] }
+      : { buildNumber: '100', versionHash: 'old0000aaaa' };
+  };
+  const out = await quiet(() => awaitExpectedVersionHash(
+    { buildNumber: '100', versionHash: 'old0000aaaa' },
+    'new1111',
+    { ...clk, fetchBuild, hedge: 3 },
+  ));
+  assert.equal(out.buildNumber, '101');
+  assert.equal(calls, 3, 'trouvé dès le premier tour, sans attendre');
+});
+
+test('awaitExpectedVersionHash : premier tour immédiat, puis cadence courte', async () => {
+  const clk = fakeClock();
+  const start = clk.now();
+  const seen = [];
+  const out = await quiet(() => awaitExpectedVersionHash(
+    { buildNumber: '100', versionHash: 'old0000aaaa' },
+    'new1111',
+    {
+      ...clk,
+      hedge: 2,
+      fetchBuild: async () => {
+        seen.push(clk.now() - start);
+        return seen.length >= 5 ? { buildNumber: '101', versionHash: 'new1111' } : { buildNumber: '100', versionHash: 'old0000aaaa' };
+      },
+    },
+  ));
+  assert.equal(out.buildNumber, '101');
+  assert.deepEqual(seen, [0, 0, 200, 200, 400, 400]);
+});
+
+test('awaitExpectedVersionHash : une réponse en erreur n’empêche pas les autres de gagner', async () => {
+  const clk = fakeClock();
+  let n = 0;
+  const out = await quiet(() => awaitExpectedVersionHash(
+    { buildNumber: '100', versionHash: 'old0000aaaa' },
+    'new1111',
+    {
+      ...clk,
+      hedge: 3,
+      fetchBuild: async () => {
+        n++;
+        if (n === 1) throw new Error('ECONNRESET');
+        if (n === 2) return null;
+        return { buildNumber: '101', versionHash: 'new1111cccc' };
+      },
+    },
+  ));
+  assert.equal(out.buildNumber, '101');
 });
 
 // ---------------------------------------------------------------- pré-chauffage
