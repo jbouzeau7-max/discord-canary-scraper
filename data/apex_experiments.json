@@ -6146,20 +6146,29 @@
     "name": "2026-12-steam-friend-matching-desktop",
     "defaultConfig": {
       "enabled": false,
+      "entrypoint": "tile",
       "rowStyle": "default"
     },
     "variations": {
       "0": {
         "enabled": false,
+        "entrypoint": "tile",
         "rowStyle": "default"
       },
       "1": {
         "enabled": true,
+        "entrypoint": "tile",
         "rowStyle": "default"
       },
       "2": {
         "enabled": true,
+        "entrypoint": "tile",
         "rowStyle": "stacked"
+      },
+      "3": {
+        "enabled": true,
+        "entrypoint": "inline_card",
+        "rowStyle": "default"
       }
     },
     "label": null

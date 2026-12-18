@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-18T05-12-36-968Z_698653_pp0iky",
-  "buildNumber": "698653",
-  "updatedAt": "2026-12-18T05:12:36.968Z",
+  "runId": "2026-12-18T05-15-13-776Z_698655_fkqwdj",
+  "buildNumber": "698655",
+  "updatedAt": "2026-12-18T05:15:13.776Z",
   "count": 411,
   "experiments": [
     {
@@ -21567,25 +21567,34 @@
       "description": null,
       "defaultConfig": {
         "enabled": false,
+        "entrypoint": "tile",
         "rowStyle": "default"
       },
       "variations": {
         "0": {
           "enabled": false,
+          "entrypoint": "tile",
           "rowStyle": "default"
         },
         "1": {
           "enabled": true,
+          "entrypoint": "tile",
           "rowStyle": "default"
         },
         "2": {
           "enabled": true,
+          "entrypoint": "tile",
           "rowStyle": "stacked"
+        },
+        "3": {
+          "enabled": true,
+          "entrypoint": "inline_card",
+          "rowStyle": "default"
         }
       },
       "treatments": null,
       "variationSource": "variations",
-      "variationCount": 3,
+      "variationCount": 4,
       "raw": {
         "id": "2026-12-steam-friend-matching-desktop",
         "type": "user",
@@ -21594,23 +21603,32 @@
         "system": "apex",
         "defaultConfig": {
           "enabled": false,
+          "entrypoint": "tile",
           "rowStyle": "default"
         },
         "variations": {
           "0": {
             "enabled": false,
+            "entrypoint": "tile",
             "rowStyle": "default"
           },
           "1": {
             "enabled": true,
+            "entrypoint": "tile",
             "rowStyle": "default"
           },
           "2": {
             "enabled": true,
+            "entrypoint": "tile",
             "rowStyle": "stacked"
+          },
+          "3": {
+            "enabled": true,
+            "entrypoint": "inline_card",
+            "rowStyle": "default"
           }
         },
-        "variationCount": 3,
+        "variationCount": 4,
         "source": "discord"
       },
       "guildPercentage": {
@@ -21621,7 +21639,7 @@
         "status": "unknown",
         "value": null
       },
-      "fingerprint": "e1189541cf96d1dc25b1a1dbd24da0984eb9f449ad2cf1cbe55f35f768b7dafe"
+      "fingerprint": "d9d4447a70c0ac6179dd2572ec419fbf8ff2c309cd57d04a5ce91a902dccde2b"
     },
     {
       "id": "2026-12-steam-streaming-audio-device-warning",
