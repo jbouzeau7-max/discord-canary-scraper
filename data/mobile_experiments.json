@@ -1,24 +1,24 @@
 {
   "format": 2,
-  "scrapedAt": "2026-12-17T19:29:59.477Z",
+  "scrapedAt": "2026-12-18T23:21:48.420Z",
   "sourceRepo": "https://github.com/Wumpus-Central/discord-mobile-datamining.git",
-  "sourceCommit": "d3c8ad8d",
-  "sourceCommitFull": "d3c8ad8d3d33444b943f39e759eccba83feb4d56",
-  "sourceMessage": "360.5 (360205) runtime",
-  "build": "360.5 (360205)",
-  "experimentCount": 347,
-  "stringCount": 10027,
+  "sourceCommit": "9be21291",
+  "sourceCommitFull": "9be21291d1d5d451ba38b75f563b5019d322c1d5",
+  "sourceMessage": "360.7 (360207) runtime",
+  "build": "360.7 (360207)",
+  "experimentCount": 351,
+  "stringCount": 10025,
   "routeCount": 1098,
   "lastDiff": {
     "experiments": {
-      "added": 3,
-      "modified": 1,
-      "removed": 3,
+      "added": 4,
+      "modified": 0,
+      "removed": 0,
       "categoryChanged": 0
     },
     "strings": {
-      "added": 16,
-      "removed": 4
+      "added": 3,
+      "removed": 5
     },
     "routes": {
       "added": 0,
@@ -373,7 +373,7 @@
       "variations": {
         "0": {
           "enabled": false,
-          "sortType": "isArray"
+          "sortType": "Array"
         },
         "1": {
           "enabled": true,
@@ -5354,6 +5354,22 @@
       "source": "mobile_files"
     },
     {
+      "id": "2026-11-labs-test-long-copy",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/discord_labs/labs/TestLabs.tsx",
+      "source": "mobile_files"
+    },
+    {
       "id": "2026-11-mobile-did-background-app-native",
       "kind": "user",
       "type": "user",
@@ -6197,6 +6213,22 @@
       "source": "mobile_files"
     },
     {
+      "id": "2026-12-labs-test",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/discord_labs/labs/TestLabs.tsx",
+      "source": "mobile_files"
+    },
+    {
       "id": "2026-12-media-viewer-channel-media",
       "kind": "user",
       "type": "user",
@@ -6266,6 +6298,25 @@
         }
       },
       "file": "discord_app/modules/chat_input/experiments/MobileMarkdownPreviewExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
+      "id": "2026-12-mobile-share-sheet-attachment-editing",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/share/native/MobileShareSheetAttachmentEditingExperiment.tsx",
       "source": "mobile_files"
     },
     {
@@ -6373,6 +6424,25 @@
         }
       },
       "file": "discord_app/modules/soundboard/native/SoundboardNewSoundsBadgeMobileExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
+      "id": "2026-12-steam-friend-matching",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/nuf/native/SteamFriendMatchingExperiment.tsx",
       "source": "mobile_files"
     },
     {
@@ -8775,7 +8845,6 @@
     "D/jjoa": "Events in series",
     "D/l7Yt": "Switch to Nitro Classic Yearly",
     "D/wRWb": "Link Twitch to get subscriber roles and emoji.",
-    "D0XzaS": "Personalize your home screen with an app icon that speaks to you. Available now with Nitro.",
     "D0noUt": "{count, plural, one {Uploading 1 File} other {Uploading # Files}}",
     "D0tS02": "Reminder removed.",
     "D13pbc": "Your message",
@@ -9030,7 +9099,6 @@
     "Ed4XQB": "Removing your phone number will disable SMS backup",
     "Ed6hF1": "$[**{user}**](userHook) updated server profile settings",
     "Ef35xs": "Must have at most $[](platformQuantityHook)",
-    "EfA4Cq": "New: Custom App Icons",
     "Eg3/c9": "You must claim and verify your account before you can send messages in this server.",
     "EgCl+Q": "Connect your {applicationName} and Discord accounts to apply {skuName} to your in-game account.",
     "EgGpkx": "Notifications Muted",
@@ -9419,6 +9487,7 @@
     "H03AqF": "Failed to start recording",
     "H0Hhzx": "Tokelau",
     "H0MSjG": "Mostly Negative",
+    "H0Ql7N": "Friend request has been sent.",
     "H0SG/g": "You do not have access to this age-restricted server",
     "H0vjGc": "Refresh Quests",
     "H1VXaa": "**Disabled** the welcome notification messages",
@@ -9684,7 +9753,6 @@
     "If89rE": "Get space from them without letting them know",
     "IfTbc1": "You will no longer be able to use it on Discord.",
     "IfYQVC": "{years, plural, one {# Year} other {# Years}}",
-    "IgchKK": "Personalize your home screen with an app icon that speaks to you. Now available with your Nitro membership.",
     "Igwax6": "{fontName} font, {effectName} effect, {colors}",
     "IhEQqy": "Music & Audio",
     "IhF5d+": "Prompt members to reply to Server Subscription congratulation messages with a sticker",
@@ -10801,7 +10869,6 @@
     "PsQmzU": "Enter Your Password",
     "PsWbcp": "No, keep them on",
     "Psh5OO": "No permissions with the name **{query}**",
-    "Pt547C": "Check it out",
     "PtobXW": "Failed to Launch Activity",
     "PuJGuM": "SERVER",
     "PuLLzP": "Invite Sent",
@@ -12102,6 +12169,7 @@
     "XyWoKV": "Soo... you ignored this person",
     "Xz2njA": "Timeout member",
     "XzBNbS": "{months, number}mo",
+    "Y++oNe": "You own teams!",
     "Y+TsEV": "Connect your accounts or apps to get Linked Roles in this server. [Learn more]({helpdeskArticleUrl}).",
     "Y+VmvU": "Send alert",
     "Y+ucR7": "Manage paid memberships from any of your servers.",
@@ -12536,6 +12604,7 @@
     "akd6Sx": "Your {deviceType} isn’t responding",
     "al+5qH": "video",
     "al5EXL": "Server Shop",
+    "alpAUm": "In order to delete or disable your account you must first transfer ownership of all developer teams that you own. Manage your teams in the [Developer Portal]({devPortalLink}).",
     "amGM7K": "Everything members can do, and:",
     "amZ5vn": "Allows members to deafen other members in these voice channels, which means they won’t be able to speak or hear others.",
     "amjnaI": "{days, number} {days, plural, one {day} other {days}} ago",
@@ -13722,7 +13791,6 @@
     "iQzQs3": "Share Activity Logs",
     "iS/eFN": "Unable to Mark as Not Sensitive",
     "iSbJTZ": "Number of dice to roll (1-{max})",
-    "iSrIIZ": "Not Now",
     "iT+b+2": "Verified {count} {count, plural, one {month} other {months}} ago",
     "iTS3Xe": "{count} ›",
     "iTcuma": "Collapse",
