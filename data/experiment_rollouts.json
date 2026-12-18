@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T22:17:36.846Z",
+  "fetchedAt": "2026-12-18T22:24:20.122Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -7,7 +7,7 @@
     },
     "fingerprintSampling": {
       "samples": 50,
-      "uniqueHashes": 4,
+      "uniqueHashes": 2,
       "matched": 1
     }
   },
@@ -329,56 +329,6 @@
       "fpEnrolled": 50,
       "fpTreatmentDist": {
         "4": 50
-      }
-    },
-    {
-      "hash": 4055210228,
-      "id": null,
-      "type": "user",
-      "title": "hash_4055210228",
-      "percentage": 0,
-      "status": "not_started",
-      "ci95": [
-        0,
-        7.41
-      ],
-      "confidence": "high",
-      "samples": 50,
-      "enrolled": 0,
-      "treatmentDistribution": {
-        "0": 50
-      },
-      "source": "fingerprint_sampling",
-      "note": "No local experiment ID match for this hash",
-      "fpSamples": 50,
-      "fpEnrolled": 0,
-      "fpTreatmentDist": {
-        "0": 50
-      }
-    },
-    {
-      "hash": 704914099,
-      "id": null,
-      "type": "user",
-      "title": "hash_704914099",
-      "percentage": 0,
-      "status": "insufficient_data",
-      "ci95": [
-        0,
-        57.14
-      ],
-      "confidence": "low",
-      "samples": 3,
-      "enrolled": 0,
-      "treatmentDistribution": {
-        "0": 3
-      },
-      "source": "fingerprint_sampling",
-      "note": "No local experiment ID match for this hash",
-      "fpSamples": 3,
-      "fpEnrolled": 0,
-      "fpTreatmentDist": {
-        "0": 3
       }
     },
     {
@@ -3732,16 +3682,6 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
-      "id": "2026-11-mana-global-banner",
-      "hash": 2408741419,
-      "type": "user",
-      "title": "2026-11-mana-global-banner",
-      "percentage": null,
-      "status": "no_rollout_data",
-      "source": "client_bundle",
-      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
-    },
-    {
       "id": "2026-11-media-picture-in-picture",
       "hash": 2424085337,
       "type": "user",
@@ -4332,6 +4272,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-12-mana-global-banner-promotion",
+      "hash": 789497171,
+      "type": "user",
+      "title": "2026-12-mana-global-banner-promotion",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-12-mega-lettuce",
       "hash": 152710317,
       "type": "user",
@@ -4453,15 +4403,15 @@
     }
   ],
   "summary": {
-    "total": 415,
+    "total": 413,
     "guild": 39,
-    "user": 376,
-    "withPercentage": 8,
+    "user": 374,
+    "withPercentage": 6,
     "withoutPercentage": 407,
     "fullRollout": 6,
     "partial": 0,
-    "notStarted": 1,
-    "insufficientData": 1,
-    "fpSampled": 4
+    "notStarted": 0,
+    "insufficientData": 0,
+    "fpSampled": 2
   }
 }
