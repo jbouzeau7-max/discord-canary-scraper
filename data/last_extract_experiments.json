@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-18T22-13-42-583Z_699261_o4au5h",
-  "buildNumber": "699261",
-  "updatedAt": "2026-12-18T22:13:42.583Z",
+  "runId": "2026-12-18T22-21-17-366Z_699266_fniyoy",
+  "buildNumber": "699266",
+  "updatedAt": "2026-12-18T22:21:17.366Z",
   "count": 411,
   "data": {
     "2021-02_staff_qc_debugging": {
@@ -7478,28 +7478,6 @@
       "userPercentage": null,
       "fp": "bed053296773807c30169833dc12f2dd2ec810e6017fc525b65a5918860c7391"
     },
-    "2026-11-mana-global-banner": {
-      "id": "2026-11-mana-global-banner",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "variationCount": 2,
-      "variations": {
-        "0": {
-          "enabled": false
-        },
-        "1": {
-          "enabled": true
-        }
-      },
-      "defaultConfig": {
-        "enabled": false
-      },
-      "system": "apex",
-      "guildPercentage": null,
-      "userPercentage": null,
-      "fp": "1dd1c89ddccbd64b3d7281f135d412cde2fb8a6e0a01c5b26c43d5f68bbe4994"
-    },
     "2026-11-media-picture-in-picture": {
       "id": "2026-11-media-picture-in-picture",
       "type": "user",
@@ -8903,6 +8881,35 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "0c0c70a683a9fdd34264d8ed615770bdd4a3f41cfc9428e353fdabc704c92846"
+    },
+    "2026-12-mana-global-banner-promotion": {
+      "id": "2026-12-mana-global-banner-promotion",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 3,
+      "variations": {
+        "0": {
+          "enabled": false,
+          "primaryActionVariant": "expressive"
+        },
+        "1": {
+          "enabled": true,
+          "primaryActionVariant": "overlay-primary"
+        },
+        "2": {
+          "enabled": true,
+          "primaryActionVariant": "expressive"
+        }
+      },
+      "defaultConfig": {
+        "enabled": false,
+        "primaryActionVariant": "expressive"
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "b2d585e162107cbab9594de9bff36fad337e72389f76252d2886e8a44f06f6ae"
     },
     "2026-12-mega-lettuce": {
       "id": "2026-12-mega-lettuce",

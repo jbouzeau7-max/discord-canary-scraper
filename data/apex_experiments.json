@@ -4985,22 +4985,6 @@
   },
   {
     "kind": "user",
-    "name": "2026-11-mana-global-banner",
-    "defaultConfig": {
-      "enabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false
-      },
-      "1": {
-        "enabled": true
-      }
-    },
-    "label": null
-  },
-  {
-    "kind": "user",
     "name": "2026-11-media-picture-in-picture",
     "defaultConfig": {
       "available": false
@@ -6047,6 +6031,29 @@
     "name": "2026-12-labs-test",
     "defaultConfig": null,
     "variations": null,
+    "label": null
+  },
+  {
+    "kind": "user",
+    "name": "2026-12-mana-global-banner-promotion",
+    "defaultConfig": {
+      "enabled": false,
+      "primaryActionVariant": "expressive"
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "primaryActionVariant": "expressive"
+      },
+      "1": {
+        "enabled": true,
+        "primaryActionVariant": "overlay-primary"
+      },
+      "2": {
+        "enabled": true,
+        "primaryActionVariant": "expressive"
+      }
+    },
     "label": null
   },
   {

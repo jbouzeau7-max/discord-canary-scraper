@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-18T22-13-42-583Z_699261_o4au5h",
-  "buildNumber": "699261",
-  "updatedAt": "2026-12-18T22:13:42.583Z",
+  "runId": "2026-12-18T22-21-17-366Z_699266_fniyoy",
+  "buildNumber": "699266",
+  "updatedAt": "2026-12-18T22:21:17.366Z",
   "count": 411,
   "experiments": [
     {
@@ -17782,59 +17782,6 @@
       "fingerprint": "7223ff8cfb987bdae5826d755a0b8221af67887d6a4b05d1a9dd04904117cbab"
     },
     {
-      "id": "2026-11-mana-global-banner",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "label": null,
-      "title": null,
-      "description": null,
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "0": {
-          "enabled": false
-        },
-        "1": {
-          "enabled": true
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 2,
-      "raw": {
-        "id": "2026-11-mana-global-banner",
-        "type": "user",
-        "kind": "user",
-        "label": null,
-        "system": "apex",
-        "defaultConfig": {
-          "enabled": false
-        },
-        "variations": {
-          "0": {
-            "enabled": false
-          },
-          "1": {
-            "enabled": true
-          }
-        },
-        "variationCount": 2,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 25,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "802c2cdfc54db86a657e58bc93d71f401b490d2f9bfe4a5c668eff063cc4bd75"
-    },
-    {
       "id": "2026-11-media-picture-in-picture",
       "kind": "user",
       "type": "user",
@@ -21145,6 +21092,72 @@
         "value": null
       },
       "fingerprint": "0c0c70a683a9fdd34264d8ed615770bdd4a3f41cfc9428e353fdabc704c92846"
+    },
+    {
+      "id": "2026-12-mana-global-banner-promotion",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "enabled": false,
+        "primaryActionVariant": "expressive"
+      },
+      "variations": {
+        "0": {
+          "enabled": false,
+          "primaryActionVariant": "expressive"
+        },
+        "1": {
+          "enabled": true,
+          "primaryActionVariant": "overlay-primary"
+        },
+        "2": {
+          "enabled": true,
+          "primaryActionVariant": "expressive"
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 3,
+      "raw": {
+        "id": "2026-12-mana-global-banner-promotion",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "enabled": false,
+          "primaryActionVariant": "expressive"
+        },
+        "variations": {
+          "0": {
+            "enabled": false,
+            "primaryActionVariant": "expressive"
+          },
+          "1": {
+            "enabled": true,
+            "primaryActionVariant": "overlay-primary"
+          },
+          "2": {
+            "enabled": true,
+            "primaryActionVariant": "expressive"
+          }
+        },
+        "variationCount": 3,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "b2d585e162107cbab9594de9bff36fad337e72389f76252d2886e8a44f06f6ae"
     },
     {
       "id": "2026-12-mega-lettuce",

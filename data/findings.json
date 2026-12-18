@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-18T22-13-42-583Z_699261_o4au5h",
-  "buildNumber": "699261",
-  "scrapedAt": "2026-12-18T22:13:42.583Z",
+  "runId": "2026-12-18T22-21-17-366Z_699266_fniyoy",
+  "buildNumber": "699266",
+  "scrapedAt": "2026-12-18T22:21:17.366Z",
   "totals": {
     "all": 411
   },
@@ -7973,36 +7973,6 @@
       "fingerprint": "7223ff8cfb987bdae5826d755a0b8221af67887d6a4b05d1a9dd04904117cbab"
     },
     {
-      "id": "2026-11-mana-global-banner",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "0": {
-          "enabled": false
-        },
-        "1": {
-          "enabled": true
-        }
-      },
-      "variationCount": 2,
-      "source": "discord",
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 25,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "802c2cdfc54db86a657e58bc93d71f401b490d2f9bfe4a5c668eff063cc4bd75"
-    },
-    {
       "id": "2026-11-media-picture-in-picture",
       "type": "user",
       "kind": "user",
@@ -9606,6 +9576,33 @@
       "defaultConfig": null,
       "variations": null,
       "variationCount": 0,
+      "source": "discord"
+    },
+    {
+      "id": "2026-12-mana-global-banner-promotion",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false,
+        "primaryActionVariant": "expressive"
+      },
+      "variations": {
+        "0": {
+          "enabled": false,
+          "primaryActionVariant": "expressive"
+        },
+        "1": {
+          "enabled": true,
+          "primaryActionVariant": "overlay-primary"
+        },
+        "2": {
+          "enabled": true,
+          "primaryActionVariant": "expressive"
+        }
+      },
+      "variationCount": 3,
       "source": "discord"
     },
     {
