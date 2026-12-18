@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-18T18-02-06-196Z_698959_ro3hyt",
-  "buildNumber": "698959",
+  "runId": "2026-12-18T18-06-21-489Z_698960_005fm0",
+  "buildNumber": "698960",
   "extractVersion": 3,
-  "updatedAt": "2026-12-18T18:02:06.196Z",
+  "updatedAt": "2026-12-18T18:06:21.489Z",
   "count": 1128,
   "data": {
     "DEV_LANDING": "/build",
@@ -1012,10 +1012,12 @@
     "AVATAR_DECORATION_PRESETS": "/avatar-decoration-presets/:param.:param",
     "GUILD_MEMBER_BANNER": "/guilds/:param/users/:param/banners/:param.:param",
     "UPDATE_VOICE_STATE": "/guilds/:param/voice-states/:param",
-    "LABS": "/users/@me/labs",
-    "AVAILABLE_LAB_IDS": "/users/@me/labs/available",
-    "LAB": "/users/@me/labs/:param",
     "HOME": "/home/web_user",
+    "PROFILE_READ_STATE": "/users/@me/profile-read-states/:param",
+    "SUMMARIES": "/guilds/:param/discoverable-content/summaries",
+    "SUMMARY": "/guilds/:param/discoverable-content/summaries/:param",
+    "REMOVE_SUMMARY": "/guilds/:param/discoverable-content/summaries/:param/remove",
+    "DISCOVERABLE_CONTENT": "/guilds/:param/discoverable-content",
     "APP": "/app",
     "ACTIVITY": "/activity",
     "ACTIVITIES_HAPPENING_NOW": "/activities/happening-now",
@@ -1127,11 +1129,9 @@
     "POWERUP_STORE": "/channels/:param/boosts",
     "CONFERENCE_MODE_VOICE": "/conference-mode/voice/:param/:param",
     "QUEST_PREVIEW_TOOL_2": "/quest-home?tab=preview_tool&quest_id=:param",
-    "PROFILE_READ_STATE": "/users/@me/profile-read-states/:param",
-    "SUMMARIES": "/guilds/:param/discoverable-content/summaries",
-    "SUMMARY": "/guilds/:param/discoverable-content/summaries/:param",
-    "REMOVE_SUMMARY": "/guilds/:param/discoverable-content/summaries/:param/remove",
-    "DISCOVERABLE_CONTENT": "/guilds/:param/discoverable-content",
-    "JSNLOG_URL": "/openvidu/elk/openvidu-browser-logs"
+    "JSNLOG_URL": "/openvidu/elk/openvidu-browser-logs",
+    "LABS": "/users/@me/labs",
+    "AVAILABLE_LAB_IDS": "/users/@me/labs/available",
+    "LAB": "/users/@me/labs/:param"
   }
 }
