@@ -4834,6 +4834,19 @@
   },
   {
     "kind": "user",
+    "name": "2026-11-discord-labs",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "1": {
+        "enabled": true
+      }
+    },
+    "label": null
+  },
+  {
+    "kind": "user",
     "name": "2026-11-eclair",
     "defaultConfig": {
       "enabled": false
@@ -6011,6 +6024,13 @@
         "enabled": true
       }
     },
+    "label": null
+  },
+  {
+    "kind": "user",
+    "name": "2026-12-labs-test",
+    "defaultConfig": null,
+    "variations": null,
     "label": null
   },
   {

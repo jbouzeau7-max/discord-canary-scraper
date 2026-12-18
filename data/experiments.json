@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-18T02-20-56-238Z_698572_u9hqbl",
-  "buildNumber": "698572",
-  "scrapedAt": "2026-12-18T02:20:56.238Z",
+  "runId": "2026-12-18T02-58-08-270Z_698591_x61jwn",
+  "buildNumber": "698591",
+  "scrapedAt": "2026-12-18T02:58:08.270Z",
   "totals": {
-    "all": 409,
+    "all": 411,
     "legacy": 24,
-    "apex": 385
+    "apex": 387
   },
   "experiments": [
     {
@@ -7791,6 +7791,23 @@
       "source": "discord"
     },
     {
+      "id": "2026-11-discord-labs",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "variationCount": 1,
+      "source": "discord"
+    },
+    {
       "id": "2026-11-eclair",
       "type": "user",
       "kind": "user",
@@ -9617,6 +9634,17 @@
         }
       },
       "variationCount": 1,
+      "source": "discord"
+    },
+    {
+      "id": "2026-12-labs-test",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": null,
+      "variations": null,
+      "variationCount": 0,
       "source": "discord"
     },
     {

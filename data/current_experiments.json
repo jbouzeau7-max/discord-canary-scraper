@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-18T02-20-56-238Z_698572_u9hqbl",
-  "buildNumber": "698572",
-  "updatedAt": "2026-12-18T02:20:56.238Z",
-  "count": 409,
+  "runId": "2026-12-18T02-58-08-270Z_698591_x61jwn",
+  "buildNumber": "698591",
+  "updatedAt": "2026-12-18T02:58:08.270Z",
+  "count": 411,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -17401,6 +17401,52 @@
       "fingerprint": "3e1216e91817221c2b655d0cd977ec92001924b4fbffb6552c6bec6c685fd213"
     },
     {
+      "id": "2026-11-discord-labs",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 1,
+      "raw": {
+        "id": "2026-11-discord-labs",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "enabled": false
+        },
+        "variations": {
+          "1": {
+            "enabled": true
+          }
+        },
+        "variationCount": 1,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "0c4aea3671bfe1c8a4b7fe961bb1afb492c47d385ca11d5a5a3c7c1a78f41f79"
+    },
+    {
       "id": "2026-11-eclair",
       "kind": "user",
       "type": "user",
@@ -21139,6 +21185,40 @@
         "value": null
       },
       "fingerprint": "e14994d7f0ec7bd1c39185d2c37d31c098c5a360e7d9206c42b932af69249b96"
+    },
+    {
+      "id": "2026-12-labs-test",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": null,
+      "variations": null,
+      "treatments": null,
+      "variationSource": null,
+      "variationCount": 0,
+      "raw": {
+        "id": "2026-12-labs-test",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": null,
+        "variations": null,
+        "variationCount": 0,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "0c0c70a683a9fdd34264d8ed615770bdd4a3f41cfc9428e353fdabc704c92846"
     },
     {
       "id": "2026-12-mega-lettuce",

@@ -1123,5 +1123,8 @@
   "GAME_ORGANIZATION_LINK": "/game-organizations/:param",
   "QUESTS_IN_PLATFORM_CHECK": "/quests/:param/in-platform/check",
   "CONJURE_MODEL_SETTINGS": "/conjure/model-settings",
-  "CONJURE_APP": "/conjure/app/:param"
+  "CONJURE_APP": "/conjure/app/:param",
+  "LABS": "/users/@me/labs",
+  "AVAILABLE_LAB_IDS": "/users/@me/labs/available",
+  "LAB": "/users/@me/labs/:param"
 }
