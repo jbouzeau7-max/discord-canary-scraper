@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-18T00-48-34-350Z_698506_xmy9te",
-  "buildNumber": "698506",
-  "scrapedAt": "2026-12-18T00:48:34.350Z",
+  "runId": "2026-12-18T01-13-46-028Z_698525_no8l19",
+  "buildNumber": "698525",
+  "scrapedAt": "2026-12-18T01:13:46.028Z",
   "totals": {
     "all": 409,
     "legacy": 24,
@@ -9762,23 +9762,30 @@
       "source": "discord"
     },
     {
-      "id": "2026-12-steam-friend-matching",
+      "id": "2026-12-steam-friend-matching-desktop",
       "type": "user",
       "kind": "user",
       "label": null,
       "system": "apex",
       "defaultConfig": {
-        "enabled": false
+        "enabled": false,
+        "rowStyle": "default"
       },
       "variations": {
         "0": {
-          "enabled": false
+          "enabled": false,
+          "rowStyle": "default"
         },
         "1": {
-          "enabled": true
+          "enabled": true,
+          "rowStyle": "default"
+        },
+        "2": {
+          "enabled": true,
+          "rowStyle": "stacked"
         }
       },
-      "variationCount": 2,
+      "variationCount": 3,
       "source": "discord"
     },
     {

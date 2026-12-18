@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-18T00-48-34-350Z_698506_xmy9te",
-  "buildNumber": "698506",
-  "updatedAt": "2026-12-18T00:48:34.350Z",
+  "runId": "2026-12-18T01-13-46-028Z_698525_no8l19",
+  "buildNumber": "698525",
+  "updatedAt": "2026-12-18T01:13:46.028Z",
   "count": 409,
   "data": {
     "2021-02_staff_qc_debugging": {
@@ -9053,27 +9053,34 @@
       "userPercentage": null,
       "fp": "11e70631d6dd5cc50610ab5f7f0b360237d8cdd6b388d56a594898f883b1770a"
     },
-    "2026-12-steam-friend-matching": {
-      "id": "2026-12-steam-friend-matching",
+    "2026-12-steam-friend-matching-desktop": {
+      "id": "2026-12-steam-friend-matching-desktop",
       "type": "user",
       "kind": "user",
       "label": null,
-      "variationCount": 2,
+      "variationCount": 3,
       "variations": {
         "0": {
-          "enabled": false
+          "enabled": false,
+          "rowStyle": "default"
         },
         "1": {
-          "enabled": true
+          "enabled": true,
+          "rowStyle": "default"
+        },
+        "2": {
+          "enabled": true,
+          "rowStyle": "stacked"
         }
       },
       "defaultConfig": {
-        "enabled": false
+        "enabled": false,
+        "rowStyle": "default"
       },
       "system": "apex",
       "guildPercentage": null,
       "userPercentage": null,
-      "fp": "baa401bc9e762adea482d30c6589eeef0ea15059e9d154b264ae7e561c7c017a"
+      "fp": "e1189541cf96d1dc25b1a1dbd24da0984eb9f449ad2cf1cbe55f35f768b7dafe"
     },
     "2026-12-steam-streaming-audio-device-warning": {
       "id": "2026-12-steam-streaming-audio-device-warning",

@@ -6123,16 +6123,23 @@
   },
   {
     "kind": "user",
-    "name": "2026-12-steam-friend-matching",
+    "name": "2026-12-steam-friend-matching-desktop",
     "defaultConfig": {
-      "enabled": false
+      "enabled": false,
+      "rowStyle": "default"
     },
     "variations": {
       "0": {
-        "enabled": false
+        "enabled": false,
+        "rowStyle": "default"
       },
       "1": {
-        "enabled": true
+        "enabled": true,
+        "rowStyle": "default"
+      },
+      "2": {
+        "enabled": true,
+        "rowStyle": "stacked"
       }
     },
     "label": null
