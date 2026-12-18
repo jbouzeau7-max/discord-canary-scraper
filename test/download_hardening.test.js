@@ -208,10 +208,10 @@ test('downloadList : cache modifié mais checksum ancien re-téléchargé', asyn
   });
   assert.equal(calls, 1);
   assert.deepEqual(await fs.readFile(file), JS);
-  assert.equal(
-    (await fs.readFile(file + '.sha256', 'utf8')).trim(),
-    crypto.createHash('sha256').update(JS).digest('hex'),
-  );
+  // Empreinte « <sha256> <taille> ».
+  const [digest, size] = (await fs.readFile(file + '.sha256', 'utf8')).trim().split(/\s+/);
+  assert.equal(digest, crypto.createHash('sha256').update(JS).digest('hex'));
+  assert.equal(Number(size), JS.length);
 });
 
 test('downloadList : ratio de succès insuffisant → erreur bloquante', async () => {
