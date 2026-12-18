@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T22:31:03.746Z",
+  "fetchedAt": "2026-12-18T22:37:52.080Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        50
+        66.67
       ],
       "confidence": "low",
-      "samples": 4,
+      "samples": 2,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 4
+        "0": 2
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 4,
+      "fpSamples": 2,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 4
+        "0": 2
       }
     },
     {
@@ -2472,16 +2472,6 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
-      "id": "2026-09-mobile-request-to-stream",
-      "hash": 1658838297,
-      "type": "guild",
-      "title": "2026-09-mobile-request-to-stream",
-      "percentage": null,
-      "status": "no_rollout_data",
-      "source": "client_bundle",
-      "note": "No rollout data found in the Discord API."
-    },
-    {
       "id": "2026-09-multi-sku-embed-rendering",
       "hash": 3733834381,
       "type": "user",
@@ -4453,11 +4443,11 @@
     }
   ],
   "summary": {
-    "total": 415,
-    "guild": 39,
+    "total": 414,
+    "guild": 38,
     "user": 376,
     "withPercentage": 8,
-    "withoutPercentage": 407,
+    "withoutPercentage": 406,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
