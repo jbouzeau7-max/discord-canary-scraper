@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-18T16-50-17-789Z_698858_zctwpl",
-  "buildNumber": "698858",
-  "updatedAt": "2026-12-18T16:50:17.789Z",
-  "count": 411,
+  "runId": "2026-12-18T17-00-39-987Z_698872_8sa576",
+  "buildNumber": "698872",
+  "updatedAt": "2026-12-18T17:00:39.987Z",
+  "count": 412,
   "data": {
     "2021-02_staff_qc_debugging": {
       "id": "2021-02_staff_qc_debugging",
@@ -8542,6 +8542,28 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "88d12a5f57855535752431f64872958d6f227068faae2c5176b54b3b9c0830aa"
+    },
+    "2026-12-3p-reward-countdown": {
+      "id": "2026-12-3p-reward-countdown",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 2,
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "defaultConfig": {
+        "enabled": false
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "054e4b0ffe061ed9aefca7de73bed268a691dae5a841fbbcc3f9d539bd0d6852"
     },
     "2026-12-account-popout-cleanup": {
       "id": "2026-12-account-popout-cleanup",

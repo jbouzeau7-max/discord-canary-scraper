@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-18T16-50-17-789Z_698858_zctwpl",
-  "buildNumber": "698858",
-  "scrapedAt": "2026-12-18T16:50:17.789Z",
+  "runId": "2026-12-18T17-00-39-987Z_698872_8sa576",
+  "buildNumber": "698872",
+  "scrapedAt": "2026-12-18T17:00:39.987Z",
   "totals": {
-    "all": 411
+    "all": 412
   },
   "experiments": [
     {
@@ -9212,6 +9212,26 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "44a3f6c5bb71bd8eba9bf5b53fc235e841aed451fc1880870662fe393880bcfa"
+    },
+    {
+      "id": "2026-12-3p-reward-countdown",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "variationCount": 2,
+      "source": "discord"
     },
     {
       "id": "2026-12-account-popout-cleanup",
