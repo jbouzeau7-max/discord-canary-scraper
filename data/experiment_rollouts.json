@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T02:57:27.884Z",
+  "fetchedAt": "2026-12-18T03:04:12.615Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -3642,6 +3642,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-11-discord-labs",
+      "hash": 2676982614,
+      "type": "user",
+      "title": "2026-11-discord-labs",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-11-eclair",
       "hash": 2846278775,
       "type": "user",
@@ -4312,6 +4322,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-12-labs-test",
+      "hash": 2877422080,
+      "type": "user",
+      "title": "2026-12-labs-test",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-12-mega-lettuce",
       "hash": 152710317,
       "type": "user",
@@ -4433,11 +4453,11 @@
     }
   ],
   "summary": {
-    "total": 413,
+    "total": 415,
     "guild": 40,
-    "user": 373,
+    "user": 375,
     "withPercentage": 8,
-    "withoutPercentage": 405,
+    "withoutPercentage": 407,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
