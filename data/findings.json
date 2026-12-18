@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-18T22-26-24-323Z_699271_cid642",
-  "buildNumber": "699271",
-  "scrapedAt": "2026-12-18T22:26:24.323Z",
+  "runId": "2026-12-18T22-32-47-294Z_699278_1223su",
+  "buildNumber": "699278",
+  "scrapedAt": "2026-12-18T22:32:47.294Z",
   "totals": {
-    "all": 411
+    "all": 410
   },
   "experiments": [
     {
@@ -4828,26 +4828,6 @@
         }
       },
       "variationCount": 1,
-      "source": "discord"
-    },
-    {
-      "id": "2026-09-mobile-request-to-stream",
-      "type": "guild",
-      "kind": "guild",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "0": {
-          "enabled": false
-        },
-        "1": {
-          "enabled": true
-        }
-      },
-      "variationCount": 2,
       "source": "discord"
     },
     {
