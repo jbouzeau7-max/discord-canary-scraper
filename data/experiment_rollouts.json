@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T16:55:46.818Z",
+  "fetchedAt": "2026-12-18T17:02:30.356Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        57.14
+        50
       ],
       "confidence": "low",
-      "samples": 3,
+      "samples": 4,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 3
+        "0": 4
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 3,
+      "fpSamples": 4,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 3
+        "0": 4
       }
     },
     {
@@ -4152,6 +4152,16 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
+      "id": "2026-12-3p-reward-countdown",
+      "hash": 3670224048,
+      "type": "user",
+      "title": "2026-12-3p-reward-countdown",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-12-account-popout-cleanup",
       "hash": 1131662375,
       "type": "user",
@@ -4453,11 +4463,11 @@
     }
   ],
   "summary": {
-    "total": 415,
+    "total": 416,
     "guild": 40,
-    "user": 375,
+    "user": 376,
     "withPercentage": 8,
-    "withoutPercentage": 407,
+    "withoutPercentage": 408,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
