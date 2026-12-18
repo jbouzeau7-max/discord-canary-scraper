@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-18T21-45-18-323Z_699237_fdokc2",
-  "buildNumber": "699237",
-  "updatedAt": "2026-12-18T21:45:18.323Z",
-  "count": 81,
+  "runId": "2026-12-18T21-52-06-367Z_699240_jcib30",
+  "buildNumber": "699240",
+  "updatedAt": "2026-12-18T21:52:06.367Z",
+  "count": 82,
   "experiments": [
     {
       "id": "2026-06-av1-encode-linux",
@@ -570,6 +570,13 @@
       "label": null,
       "removedAt": "2026-12-18T01:13:46.048Z",
       "lastBuild": "698525"
+    },
+    {
+      "id": "2026-06_guild_rooms",
+      "kind": "guild",
+      "label": "Guild Rooms",
+      "removedAt": "2026-12-18T21:52:06.398Z",
+      "lastBuild": "699240"
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-18T21-45-18-323Z_699237_fdokc2",
-  "buildNumber": "699237",
-  "updatedAt": "2026-12-18T21:45:18.323Z",
-  "count": 412,
+  "runId": "2026-12-18T21-52-06-367Z_699240_jcib30",
+  "buildNumber": "699240",
+  "updatedAt": "2026-12-18T21:52:06.367Z",
+  "count": 411,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -6416,132 +6416,6 @@
         "value": null
       },
       "fingerprint": "fb1e9ea6cdda1bcf2e9e24a27df6f768b0395856615f3c013d0d0dbfc21ea8a5"
-    },
-    {
-      "id": "2026-06_guild_rooms",
-      "kind": "guild",
-      "type": "guild",
-      "system": "legacy",
-      "label": "Guild Rooms",
-      "title": "Guild Rooms",
-      "description": null,
-      "defaultConfig": {
-        "enabled": false,
-        "interactionsEnabled": false,
-        "multipleRoomsEnabled": false,
-        "posturesEnabled": false
-      },
-      "variations": {
-        "1": {
-          "id": 1,
-          "label": "Enable Guild Rooms in this guild",
-          "enabled": true,
-          "interactionsEnabled": true,
-          "multipleRoomsEnabled": false,
-          "posturesEnabled": true
-        },
-        "2": {
-          "id": 2,
-          "label": "Enable Guild Rooms without Interactions",
-          "enabled": true,
-          "interactionsEnabled": false,
-          "multipleRoomsEnabled": false,
-          "posturesEnabled": true
-        },
-        "3": {
-          "id": 3,
-          "label": "Enable Guild Rooms with Room Variants",
-          "enabled": true,
-          "interactionsEnabled": true,
-          "multipleRoomsEnabled": true,
-          "posturesEnabled": true
-        },
-        "4": {
-          "id": 4,
-          "label": "Enable Guild Rooms without Postures",
-          "enabled": true,
-          "interactionsEnabled": true,
-          "multipleRoomsEnabled": false,
-          "posturesEnabled": false
-        },
-        "5": {
-          "id": 5,
-          "label": "Enable Guild Rooms with Room 2 Default and Selector",
-          "enabled": true,
-          "interactionsEnabled": true,
-          "multipleRoomsEnabled": true,
-          "posturesEnabled": true
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 5,
-      "raw": {
-        "id": "2026-06_guild_rooms",
-        "type": "guild",
-        "kind": "guild",
-        "label": "Guild Rooms",
-        "system": "legacy",
-        "defaultConfig": {
-          "enabled": false,
-          "interactionsEnabled": false,
-          "multipleRoomsEnabled": false,
-          "posturesEnabled": false
-        },
-        "variations": {
-          "1": {
-            "id": 1,
-            "label": "Enable Guild Rooms in this guild",
-            "enabled": true,
-            "interactionsEnabled": true,
-            "multipleRoomsEnabled": false,
-            "posturesEnabled": true
-          },
-          "2": {
-            "id": 2,
-            "label": "Enable Guild Rooms without Interactions",
-            "enabled": true,
-            "interactionsEnabled": false,
-            "multipleRoomsEnabled": false,
-            "posturesEnabled": true
-          },
-          "3": {
-            "id": 3,
-            "label": "Enable Guild Rooms with Room Variants",
-            "enabled": true,
-            "interactionsEnabled": true,
-            "multipleRoomsEnabled": true,
-            "posturesEnabled": true
-          },
-          "4": {
-            "id": 4,
-            "label": "Enable Guild Rooms without Postures",
-            "enabled": true,
-            "interactionsEnabled": true,
-            "multipleRoomsEnabled": false,
-            "posturesEnabled": false
-          },
-          "5": {
-            "id": 5,
-            "label": "Enable Guild Rooms with Room 2 Default and Selector",
-            "enabled": true,
-            "interactionsEnabled": true,
-            "multipleRoomsEnabled": true,
-            "posturesEnabled": true
-          }
-        },
-        "variationCount": 5,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "fingerprint": "8954f67af1e53a535d1a27c66d9c186d404cc4bbd4dfc9c58756aa5785560a2f"
     },
     {
       "id": "2026-06-age-verification-incode",
