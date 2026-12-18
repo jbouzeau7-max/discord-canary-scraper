@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T21:46:04.803Z",
+  "fetchedAt": "2026-12-18T21:57:21.998Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        50
+        80
       ],
       "confidence": "low",
-      "samples": 4,
+      "samples": 1,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 4
+        "0": 1
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 4,
+      "fpSamples": 1,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 4
+        "0": 1
       }
     },
     {
@@ -1570,16 +1570,6 @@
       "status": "no_rollout_data",
       "source": "client_bundle",
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
-    },
-    {
-      "id": "2026-06_guild_rooms",
-      "hash": 3030912869,
-      "type": "guild",
-      "title": "Guild Rooms",
-      "percentage": null,
-      "status": "no_rollout_data",
-      "source": "client_bundle",
-      "note": "No rollout data found in the Discord API."
     },
     {
       "id": "2026-06-age-verification-incode",
@@ -4463,11 +4453,11 @@
     }
   ],
   "summary": {
-    "total": 416,
-    "guild": 40,
+    "total": 415,
+    "guild": 39,
     "user": 376,
     "withPercentage": 8,
-    "withoutPercentage": 408,
+    "withoutPercentage": 407,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
