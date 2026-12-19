@@ -31,6 +31,7 @@ Variables d'environnement utiles :
 | `npm run status` | Statut Discord (discordstatus.com) |
 | `npm run ai-news` | Veille IA : nouveaux modèles, fonctionnalités et retraits (OpenAI, Anthropic, Google, Meta, Mistral…) |
 | `npm run ai-news:preview` | Aperçu de ce que la veille IA posterait pour les 7 derniers jours (aucun envoi) |
+| `npm run emojis` | Récupère tous les emojis Discord (SVG + index) du dernier build Canary dans `discord-emojis/` |
 | `npm run phoenix` | Builds du client natif Phoenix (Rust/GPUI) : manifestes, mesures du binaire, carte Components V2 |
 | `npm test` | Tests unitaires |
 | `npm run lint` | ESLint |
@@ -43,6 +44,7 @@ Variables d'environnement utiles :
 - `src/lib/download.js` — téléchargement robuste
 - `src/lib/extract.js` — expériences / routes / strings
 - `src/lib/notify.js` + `webhook*.js` — notifications Discord
+- `discord-emojis/` — tous les emojis Unicode de Discord extraits du dernier build Canary : un SVG par emoji, `index.json` (noms, catégories, teints) et `GALERIE.md` (aperçu) ; régénérés par `scripts/fetch_discord_emojis.js`
 - `assets/webhook-avatars/` — photos de profil des webhooks (une image par système, servies via raw.githubusercontent ; régénérées par `scripts/gen_avatars.js`)
 - `src/lib/state.js` / `atomic.js` — persistance
 - `scripts/` — triggers Python, commit-state, utilitaires
