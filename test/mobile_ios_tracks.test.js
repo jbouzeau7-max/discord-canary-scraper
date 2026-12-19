@@ -44,10 +44,10 @@ test('fallback TestFlight est sélectionné seulement s’il est plus récent qu
   assert.equal(beta.version, '354.1');
   assert.equal(beta.build, '123999');
   assert.equal(beta.source, 'testflight_fallback');
-  assert.match(beta.note, /fallback/);
+  assert.match(beta.note, /secours/);
   assert.equal(beta.available, true);
   const components = mobile.buildReleaseComponents({ type: 'new', channel: beta });
-  assert.match(JSON.stringify(components), /TestFlight fallback/);
+  assert.match(JSON.stringify(components), /TestFlight \(secours\)/);
 });
 
 test('fallback iOS à la version stable ou en arrière est rejeté', () => {
@@ -90,7 +90,7 @@ test('composants de notification TestFlight conservent les liens Store et TestFl
   const beta = mobile.classifyIosChannels('353.0', store, [{ version: '354.0', build: '123456' }])[1];
   const components = mobile.buildReleaseComponents({ type: 'updated', channel: beta, previous: { version: '353.0' } });
   const text = JSON.stringify(components);
-  assert.match(text, /Join TestFlight/);
+  assert.match(text, /Rejoindre TestFlight/);
   assert.match(text, /testflight\.apple\.com/);
   assert.match(text, /App Store/);
   assert.match(text, /353\.0 → 354\.0/);

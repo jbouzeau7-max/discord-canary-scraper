@@ -72,6 +72,24 @@ test('buildQuestComponentsV2: titre cliquable + timestamps Discord', () => {
   assert.ok(buttons.components.some((b) => b.label === 'Ouvrir la quête'));
 });
 
+test('buildQuestComponentsV2: début et fin sur deux lignes, sans compte à rebours figé', () => {
+  const q = normalizeQuest(RAW, new Map());
+  const texts = buildQuestComponentsV2(q).components[0].components
+    .filter((b) => b.type === 10).map((b) => b.content).join('\n');
+  const start = Math.floor(Date.parse(RAW.starts_at) / 1000);
+  const end = Math.floor(Date.parse(RAW.expires_at) / 1000);
+  assert.ok(texts.includes('**Début** · <t:' + start + ':F> (<t:' + start + ':R>)'));
+  assert.ok(texts.includes('**Fin** · <t:' + end + ':F> (<t:' + end + ':R>)'));
+  assert.match(texts, /\*\*Durée\*\* · 14 jours/);
+  assert.doesNotMatch(texts, /expire dans|→/, 'le relatif <t:R> remplace le compte à rebours');
+});
+
+test('buildQuestComponentsV2: ID application libellé sous le jeu', () => {
+  const q = normalizeQuest(RAW, new Map());
+  const texts = JSON.stringify(buildQuestComponentsV2({ ...q, applicationName: q.gameTitle }));
+  assert.match(texts, /\*\*ID application\*\* · `42`/);
+});
+
 test('buildQuestEmbed: url + timestamps + fallback plateformes', () => {
   const q = normalizeQuest(RAW, new Map());
   const embed = buildQuestEmbed(q);

@@ -639,7 +639,10 @@ function fitContainer(components) {
   return list;
 }
 
-const DETAIL_COLOR = 0x2b2d31;
+// Bloc de détails sans barre d'accent : il reste en retrait derrière la carte
+// principale dans les deux thèmes. Avant : #2b2d31, invisible en thème sombre
+// mais barre gris foncé en thème clair.
+const DETAIL_COLOR = null;
 const PRIMARY_ORDER = ['win/x64', 'win/arm64', 'osx/arm64', 'osx/x64', 'linux/x64', 'linux/arm64'];
 const PLATFORM_ORDER = ['win', 'osx', 'linux'];
 const OSX_ARCH_LABEL = Object.freeze({ x64: 'Intel', arm64: 'Apple Silicon' });

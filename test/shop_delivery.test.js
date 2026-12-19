@@ -105,6 +105,18 @@ test('a single item does not pay an inter-message delay', async t => {
 
 test('message identifies price and type in French', () => {
   const text = JSON.stringify(buildItemComponents({ name: 'Rose', type: 'Badge', priceLabel: '5 EUR' }));
-  assert.match(text, /Prix : 5 EUR/);
-  assert.match(text, /Type : Badge/);
+  assert.match(text, /\*\*Prix\*\* · 5 EUR/);
+  assert.match(text, /\*\*Type\*\* · Badge/);
+});
+
+test('carte boutique : gabarit commun (surtitre, titre H2, bouton, source en français)', () => {
+  const parts = buildItemComponents({ name: 'Rose', type: 'Badge', priceLabel: '5 EUR', image: 'https://cdn.example/rose.png' });
+  assert.equal(parts[0].content, '-# BOUTIQUE DISCORD · NOUVEL ARTICLE');
+  assert.equal(parts[1].content, '## [Rose](https://discord.com/shop)');
+  const row = parts.find((c) => c.type === 1);
+  assert.equal(row.components[0].label, 'Ouvrir la boutique');
+  assert.equal(row.components[0].url, 'https://discord.com/shop');
+  assert.ok(parts.findIndex((c) => c.type === 12) < parts.indexOf(row), 'image avant le bouton');
+  assert.match(parts[parts.length - 1].content, /^-# Données : \[itemshop\.gg\]/);
+  assert.doesNotMatch(JSON.stringify(parts), /Data from/);
 });

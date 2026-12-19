@@ -35,6 +35,18 @@ const QUESTS_MENTION = (process.env.QUESTS_MENTION || '').trim() || null;
 
 const CDN = 'https://cdn.discordapp.com/';
 const IS_COMPONENTS_V2 = 1 << 15; // 32768
+// Barre d'accent par défaut : or, comme l'avatar « Quêtes ». Avant : noir (0),
+// invisible sur le thème sombre dès qu'une quête n'avait pas de couleur.
+const QUEST_ACCENT = 0xf0b232;
+
+/** Couleur d'accent : celle de la quête si elle reste visible, sinon l'or. */
+function questAccent(primaryColor) {
+  const hex = String(primaryColor || '').trim().replace(/^#/, '');
+  if (!/^[0-9a-fA-F]{6}$/.test(hex)) return QUEST_ACCENT;
+  const n = parseInt(hex, 16);
+  // Quasi noire (#000, #2b2d31…) : la barre disparaît sur le fond sombre.
+  return Math.max((n >> 16) & 255, (n >> 8) & 255, n & 255) < 60 ? QUEST_ACCENT : n;
+}
 
 function assetUrl(questId, filename) {
   if (!filename) return null;
@@ -649,23 +661,19 @@ function buildQuestComponentsV2(quest) {
   const startTs = discordTimestamp(quest.startsAt);
   const endTs = discordTimestamp(quest.expiresAt);
   const status = questStatus(quest);
-  const countdown = formatCountdown(quest.expiresAt);
   const span = quest.totalSpan || formatSpan(quest.startsAt, quest.expiresAt);
 
-  let duree = '—';
-  if (startTs && endTs) duree = startTs + ' → ' + endTs;
-  else if (start && end) duree = start + ' → ' + end;
-  else if (startTs) duree = 'À partir du ' + startTs;
-  else if (start) duree = 'À partir du ' + start;
-  else if (endTs) duree = 'Jusqu’au ' + endTs;
-  else if (end) duree = 'Jusqu’au ' + end;
-  if (span) duree += ' · _' + span + '_';
-  if (countdown && status.key !== 'expired' && status.key !== 'upcoming') {
-    duree += '\n⏱ ' + countdown;
-  } else if (status.key === 'upcoming' && quest.startsAt) {
-    const untilStart = formatCountdown(quest.startsAt);
-    if (untilStart) duree += '\n⏱ démarre ' + untilStart.replace(/^expire /, '');
-  }
+  // Début et fin sur deux lignes : la ligne « début → fin » débordait sur
+  // trois lignes. Plus de compte à rebours figé (« expire dans 13 j 23 h ») :
+  // <t:…:R> affiche déjà le temps restant, et Discord le tient à jour.
+  const when = [];
+  if ((startTs || start) && (endTs || end)) {
+    when.push('**Début** · ' + (startTs || start));
+    when.push('**Fin** · ' + (endTs || end));
+  } else if (startTs || start) when.push('À partir du ' + (startTs || start));
+  else if (endTs || end) when.push('Jusqu’au ' + (endTs || end));
+  else when.push('—');
+  if (span) when.push('**Durée** · ' + span);
 
   const header = [
     '## Nouvelle quête',
@@ -701,14 +709,13 @@ function buildQuestComponentsV2(quest) {
   blocks.push({ type: 14, divider: true, spacing: 1 });
 
   const info = [
-    '**Durée**',
-    duree,
+    ...when,
     '',
     '**Plateformes** · ' + (quest.platforms || 'Multiplateforme'),
     '**Pays** · ' + (quest.regionFlags || '🌍'),
   ];
   if (quest.publisher) info.push('**Éditeur** · ' + String(quest.publisher).slice(0, 120));
-  if (quest.features) info.push('**Features** · ' + quest.features);
+  if (quest.features) info.push('**Fonctionnalités** · ' + quest.features);
   if (quest.marketingLines && quest.marketingLines.length) {
     info.push('');
     info.push('**Infos**');
@@ -723,7 +730,8 @@ function buildQuestComponentsV2(quest) {
     if (appLabel && appLabel !== gameLabel) {
       line += '\n**Application** · ' + String(appLabel).slice(0, 120);
     } else if (quest.applicationId) {
-      line += '\n`' + quest.applicationId + '`';
+      // Avant : l'ID seul, sans libellé, sous le nom du jeu.
+      line += '\n**ID application** · `' + quest.applicationId + '`';
     }
     blocks.push({ type: 14, divider: true, spacing: 1 });
     blocks.push(sectionWithThumb(line, logo, String(gameLabel).slice(0, 100)));
@@ -871,11 +879,7 @@ function buildQuestComponentsV2(quest) {
     components: [
       {
         type: 17,
-        accent_color: (() => {
-          const hex = String(quest.primaryColor || '').replace(/^#/, '');
-          if (/^[0-9a-fA-F]{6}$/.test(hex)) return parseInt(hex, 16);
-          return 0;
-        })(),
+        accent_color: questAccent(quest.primaryColor),
         components: blocks,
       },
     ],

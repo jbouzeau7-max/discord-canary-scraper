@@ -622,6 +622,13 @@ test('buildCard produit un en-tête coloré, un bloc de détails et des boutons'
   assert.equal(card[2].type, 1);
 });
 
+test('carte : le bloc de détails n’a pas de barre d’accent (sobre dans les deux thèmes)', () => {
+  const containers = builds.buildCard(sampleEvent()).filter((c) => c.type === 17);
+  assert.ok(containers.length >= 2);
+  assert.equal(containers[0].accent_color, builds.CHANNEL_STYLE.canary.color);
+  for (const block of containers.slice(1)) assert.equal('accent_color' in block, false);
+});
+
 test('buildCard garde chaque conteneur sous la limite de dix composants', () => {
   const card = builds.buildCard(sampleEvent());
   for (const block of card.filter((c) => c.type === 17)) {

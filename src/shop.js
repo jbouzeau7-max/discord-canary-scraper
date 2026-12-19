@@ -10,6 +10,7 @@ const {
   textDisplay,
   mediaGalleryFromUrls,
   chunkIntoMessages,
+  linkButton,
 } = require('./lib/components_v2');
 const { writeJsonAtomic } = require('./lib/atomic');
 const {
@@ -24,7 +25,8 @@ const SHOP_API_URL = 'https://itemshop.gg/api/v1/shop/discord';
 const SHOP_STATE = path.join(DATA, 'shop_itemshop.json');
 const SHOP_URL = 'https://discord.com/shop';
 const DEFAULT_ATTRIBUTION_URL = 'https://itemshop.gg/discord';
-const SHOP_COLOR = 0x5865f2;
+// Fuchsia : la couleur de l'avatar « Boutique » (avant : le bleu générique).
+const SHOP_COLOR = 0xeb459e;
 const MAX_NOTIFY_PER_RUN = 20;
 const ANNOUNCED_KEEP_DAYS = 90;
 const API_MAX_BYTES = 8 * 1024 * 1024;
@@ -243,19 +245,28 @@ async function fetchShopSnapshot({ fetchImpl = fetch, etag = null, sleepImpl = s
   throw new Error('itemshop.gg API: retry budget exhausted');
 }
 
+/**
+ * Carte d'un nouvel article, au gabarit des autres cartes (statut, actus) :
+ * surtitre discret, titre cliquable, détails « **Libellé** · valeur », image,
+ * bouton, puis la source en pied de carte.
+ */
 function buildItemComponents(item, sourceUrl = DEFAULT_ATTRIBUTION_URL) {
   const components = [
-    textDisplay('Boutique Discord • Nouvel article'),
-    textDisplay(`### [${escapeMdTitle(item.name)}](${SHOP_URL})`),
+    textDisplay('-# BOUTIQUE DISCORD · NOUVEL ARTICLE'),
+    textDisplay(`## [${escapeMdTitle(item.name)}](${SHOP_URL})`),
   ];
-  const summary = [item.type && `Type : ${escapeMdTitle(item.type)}`, item.priceLabel && `Prix : ${escapeMdTitle(item.priceLabel)}`].filter(Boolean).join(' · ');
-  if (summary) components.push(textDisplay('-# ' + summary));
+  const details = [
+    item.type && `**Type** · ${escapeMdTitle(item.type)}`,
+    item.priceLabel && `**Prix** · ${escapeMdTitle(item.priceLabel)}`,
+  ].filter(Boolean);
+  if (details.length) components.push(textDisplay(details.join('\n')));
   if (item.image) {
     const gallery = mediaGalleryFromUrls([item.image]);
     if (gallery) components.push(gallery);
   }
+  components.push({ type: 1, components: [linkButton('Ouvrir la boutique', SHOP_URL)] });
   const source = attributionUrl(sourceUrl) || DEFAULT_ATTRIBUTION_URL;
-  components.push(textDisplay(`-# Data from [itemshop.gg](${source})`));
+  components.push(textDisplay(`-# Données : [itemshop.gg](${source})`));
   return components;
 }
 

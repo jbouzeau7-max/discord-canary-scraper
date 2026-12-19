@@ -148,7 +148,7 @@ test('classifyIosChannels : OTA égale à la stable → pas de bêta', () => {
 test('classifyIosChannels : OTA plus ancienne → pas de bêta', () => {
   const out = mobile.classifyIosChannels('346.0', {}, [{ version: '345.0' }]);
   assert.equal(out[1].version, null);
-  assert.match(out[1].note, /not ahead/i);
+  assert.match(out[1].note, /pas en avance/i);
 });
 
 test('classifyIosChannels : première OTA en avance gagne', () => {
@@ -163,7 +163,7 @@ test('classifyIosChannels : repli TestFlight utilisé sans OTA en avance', () =>
   const out = mobile.classifyIosChannels('346.0', {}, [], { version: '347.0', build: '7' });
   assert.equal(out[1].version, '347.0');
   assert.equal(out[1].build, '7');
-  assert.match(out[1].note, /fallback/i);
+  assert.match(out[1].note, /secours/i);
 });
 
 test('classifyIosChannels : repli avec source personnalisée conservée', () => {
@@ -177,7 +177,7 @@ test('classifyIosChannels : repli avec source personnalisée conservée', () => 
 test('classifyIosChannels : repli ignoré quand stable absente', () => {
   const out = mobile.classifyIosChannels(null, {}, [], { version: '347.0' });
   assert.equal(out[1].version, null);
-  assert.match(out[1].note, /No App Store version/i);
+  assert.match(out[1].note, /Aucune version App Store/i);
 });
 
 test('classifyIosChannels : otaVersions non tableau toléré', () => {
@@ -233,7 +233,7 @@ test('classifyAndroidChannels : aucune source → stable indisponible', () => {
   const out = mobile.classifyAndroidChannels(null, [], null, null);
   assert.equal(out[0].version, null);
   assert.equal(out[0].available, false);
-  assert.match(out[0].note, /No public Android version/i);
+  assert.match(out[0].note, /Aucune source publique de version Android/i);
 });
 
 test('classifyAndroidChannels : bêta décodée du track 1', () => {
@@ -266,12 +266,12 @@ test('classifyAndroidChannels : label Aptoide utilisé sans track décodé', () 
   const out = mobile.classifyAndroidChannels('346.0', [], { version: '347.0', source: 'aptoide', date: '2026-09-22' }, null);
   assert.equal(out[1].version, '347.0');
   assert.equal(out[1].source, 'aptoide');
-  assert.match(out[1].note, /Track-labeled/);
+  assert.match(out[1].note, /Canal indiqué par/);
 });
 
 test('classifyAndroidChannels : label Aptoide sans date → note simple', () => {
   const out = mobile.classifyAndroidChannels('346.0', [], { version: '347.0', source: 'aptoide' }, null);
-  assert.equal(out[1].note, 'Track-labeled version');
+  assert.equal(out[1].note, 'Canal indiqué par la source');
 });
 
 test('classifyAndroidChannels : label Aptoide enrichi par le build OTA', () => {
@@ -302,13 +302,13 @@ test('classifyAndroidChannels : une seule OTA en avance → bêta indéterminée
     { version: '347.0', build: '34730800000000' },
   ], null, null);
   assert.equal(out[1].version, null);
-  assert.match(out[1].note, /track indéterminé/);
+  assert.match(out[1].note, /canal indéterminé/);
 });
 
 test('classifyAndroidChannels : pas d’OTA en avance → note explicite', () => {
   const out = mobile.classifyAndroidChannels('346.0', [], null, null);
   assert.equal(out[1].version, null);
-  assert.match(out[1].note, /No OTA version ahead/);
+  assert.match(out[1].note, /Aucune version OTA en avance/);
 });
 
 test('classifyAndroidChannels : alpha inférée quand bêta prend une OTA', () => {
@@ -323,7 +323,7 @@ test('classifyAndroidChannels : alpha inférée quand bêta prend une OTA', () =
 test('classifyAndroidChannels : aucune alpha trouvée', () => {
   const out = mobile.classifyAndroidChannels('346.0', [], null, null);
   assert.equal(out[2].version, null);
-  assert.match(out[2].note, /No alpha version/);
+  assert.match(out[2].note, /Aucune version alpha/);
 });
 
 test('classifyAndroidChannels : OTA non tableau toléré', () => {
@@ -869,21 +869,21 @@ test('buildReleaseComponents : titre App Store pour iOS stable', () => {
   const comps = mobile.buildReleaseComponents({
     type: 'new', channel: ch('ios', 'stable', '346.0'), previous: null,
   });
-  assert.match(textOf(comps), /New App Store Release/);
+  assert.match(textOf(comps), /Nouvelle version App Store/);
 });
 
 test('buildReleaseComponents : titre TestFlight pour iOS bêta', () => {
   const comps = mobile.buildReleaseComponents({
     type: 'new', channel: ch('ios', 'beta', '347.0'), previous: null,
   });
-  assert.match(textOf(comps), /New TestFlight Release/);
+  assert.match(textOf(comps), /Nouvelle version TestFlight/);
 });
 
 test('buildReleaseComponents : titre Android par track', () => {
   const comps = mobile.buildReleaseComponents({
     type: 'new', channel: ch('android', 'alpha', '348.0'), previous: null,
   });
-  assert.match(textOf(comps), /New Android Alpha Release/);
+  assert.match(textOf(comps), /Nouvelle version Android Alpha/);
 });
 
 test('buildReleaseComponents : nouveauté affichée sans flèche', () => {
@@ -891,7 +891,7 @@ test('buildReleaseComponents : nouveauté affichée sans flèche', () => {
     type: 'new', channel: ch('ios', 'stable', '346.0'), previous: null,
   });
   const body = textOf(comps);
-  assert.match(body, /First seen/);
+  assert.match(body, /Première détection/);
   assert.match(body, /### 346\.0/);
   assert.doesNotMatch(body, /### .* → /);
 });
@@ -903,7 +903,7 @@ test('buildReleaseComponents : mise à jour affiche la flèche', () => {
     previous: { version: '346.0' },
   });
   assert.match(textOf(comps), /### 346\.0 → 347\.0/);
-  assert.match(textOf(comps), /Major update/);
+  assert.match(textOf(comps), /Mise à jour majeure/);
 });
 
 test('buildReleaseComponents : bump mineur étiqueté', () => {
@@ -912,7 +912,7 @@ test('buildReleaseComponents : bump mineur étiqueté', () => {
     channel: ch('android', 'stable', '347.2'),
     previous: { version: '347.1' },
   });
-  assert.match(textOf(comps), /Minor update/);
+  assert.match(textOf(comps), /Mise à jour mineure/);
 });
 
 test('buildReleaseComponents : rebuild affiche l’ancien build', () => {
@@ -922,8 +922,8 @@ test('buildReleaseComponents : rebuild affiche l’ancien build', () => {
     previous: { version: '347.0', build: '34710800000000' },
   });
   const body = textOf(comps);
-  assert.match(body, /New build/);
-  assert.match(body, /Previous build/);
+  assert.match(body, /Nouveau build/);
+  assert.match(body, /Build précédent/);
   assert.match(body, /34710800000000/);
 });
 
@@ -933,7 +933,7 @@ test('buildReleaseComponents : build Android décodé avec son track', () => {
     channel: ch('android', 'beta', '347.0', { build: '34710100000000' }),
     previous: null,
   });
-  assert.match(textOf(comps), /track 1 \(beta\)/);
+  assert.match(textOf(comps), /canal 1 \(beta\)/);
 });
 
 test('buildReleaseComponents : versions intermédiaires listées', () => {
@@ -944,7 +944,7 @@ test('buildReleaseComponents : versions intermédiaires listées', () => {
     skipped: ['347.0', '347.1'],
   });
   const body = textOf(comps);
-  assert.match(body, /Also released since last check/);
+  assert.match(body, /Aussi publiées depuis le dernier contrôle/);
   assert.match(body, /347\.0/);
 });
 
@@ -980,7 +980,7 @@ test('buildReleaseComponents : notes de version en citation', () => {
     previous: null,
   });
   const body = textOf(comps);
-  assert.match(body, /What's New/);
+  assert.match(body, /Nouveautés/);
   assert.match(body, /> Ligne 1/);
 });
 
@@ -1015,7 +1015,7 @@ test('buildReleaseComponents : boutons iOS bêta incluent TestFlight', () => {
   const comps = mobile.buildReleaseComponents({
     type: 'new', channel: ch('ios', 'beta', '347.0'), previous: null,
   });
-  assert.match(textOf(comps.find((c) => c.type === 1)), /Join TestFlight/);
+  assert.match(textOf(comps.find((c) => c.type === 1)), /Rejoindre TestFlight/);
 });
 
 test('buildReleaseComponents : boutons Android alpha incluent APKMirror et Aptoide', () => {
@@ -1031,7 +1031,7 @@ test('buildReleaseComponents : pied de page avec source lisible', () => {
   const comps = mobile.buildReleaseComponents({
     type: 'new', channel: ch('android', 'stable', '347.0', { source: 'play_html' }), previous: null,
   });
-  assert.match(textOf(comps), /source: Google Play/);
+  assert.match(textOf(comps), /source : Google Play/);
 });
 
 test('buildReleaseComponents : note tronquée dans le pied de page', () => {
@@ -1057,7 +1057,7 @@ test('buildSummaryComponents : compte les versions et regroupe par plateforme', 
     { type: 'updated', channel: ch('android', 'beta', '348.0'), previous: { version: '347.0' } },
   ]);
   const body = textOf(comps);
-  assert.match(body, /2 new versions/);
+  assert.match(body, /2 nouvelles versions/);
   assert.match(body, /iOS/);
   assert.match(body, /Android/);
 });
@@ -1066,7 +1066,7 @@ test('buildSummaryComponents : singulier pour une seule version', () => {
   const comps = mobile.buildSummaryComponents([
     { type: 'new', channel: ch('ios', 'stable', '347.0'), previous: null },
   ]);
-  assert.match(textOf(comps), /1 new version\b/);
+  assert.match(textOf(comps), /1 nouvelle version\b/);
 });
 
 test('buildSummaryComponents : flèche quand version précédente connue', () => {
@@ -1080,7 +1080,7 @@ test('buildSummaryComponents : mention (new) sans précédent', () => {
   const comps = mobile.buildSummaryComponents([
     { type: 'new', channel: ch('ios', 'stable', '347.0'), previous: null },
   ]);
-  assert.match(textOf(comps), /\(new\)/);
+  assert.match(textOf(comps), /\(nouvelle\)/);
 });
 
 test('sortChanges : iOS avant Android puis stable → alpha', () => {
@@ -1140,7 +1140,7 @@ test('deliverChanges : plusieurs releases → résumé puis chaque release', asy
   ];
   const out = await mobile.deliverChanges(changes, async (comps) => { payloads.push(comps); });
   assert.equal(payloads.length, 3);
-  assert.match(JSON.stringify(payloads[0]), /2 new versions/);
+  assert.match(JSON.stringify(payloads[0]), /2 nouvelles versions/);
   assert.equal(out.sent.length, 2);
 });
 
@@ -1152,7 +1152,7 @@ test('deliverChanges : ordre d’envoi stable puis beta', async () => {
   ];
   await mobile.deliverChanges(changes, async (comps) => {
     const body = JSON.stringify(comps);
-    order.push(body.includes('App Store Release') ? 'stable' : body.includes('TestFlight') ? 'beta' : 'summary');
+    order.push(body.includes('version App Store') ? 'stable' : body.includes('TestFlight') ? 'beta' : 'summary');
   });
   assert.deepEqual(order, ['summary', 'stable', 'beta']);
 });
