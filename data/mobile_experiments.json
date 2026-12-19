@@ -1,29 +1,29 @@
 {
   "format": 2,
-  "scrapedAt": "2026-12-18T23:21:48.420Z",
+  "scrapedAt": "2026-12-19T08:01:50.505Z",
   "sourceRepo": "https://github.com/Wumpus-Central/discord-mobile-datamining.git",
-  "sourceCommit": "9be21291",
-  "sourceCommitFull": "9be21291d1d5d451ba38b75f563b5019d322c1d5",
-  "sourceMessage": "360.7 (360207) runtime",
-  "build": "360.7 (360207)",
-  "experimentCount": 351,
-  "stringCount": 10025,
-  "routeCount": 1098,
+  "sourceCommit": "6d9a2a86",
+  "sourceCommitFull": "6d9a2a8655862002c6694e453dc7c22efb304205",
+  "sourceMessage": "360.8 (360208) runtime",
+  "build": "360.8 (360208)",
+  "experimentCount": 348,
+  "stringCount": 10027,
+  "routeCount": 1092,
   "lastDiff": {
     "experiments": {
-      "added": 4,
-      "modified": 0,
-      "removed": 0,
+      "added": 0,
+      "modified": 1,
+      "removed": 3,
       "categoryChanged": 0
     },
     "strings": {
       "added": 3,
-      "removed": 5
+      "removed": 1
     },
     "routes": {
       "added": 0,
       "modified": 0,
-      "removed": 0
+      "removed": 6
     }
   },
   "notifyOk": true,
@@ -47,6 +47,7 @@
     "2026-06-av1-encode-linux",
     "2026-06-bounties-shop-carousel",
     "2026-06-server-theme-apex-shadow",
+    "2026-06_guild_rooms",
     "2026-07-clips-game-events-on-player",
     "2026-07-custom-typing-indicator",
     "2026-07-desktop-channel-tabs",
@@ -65,6 +66,7 @@
     "2026-09-gifting-badge-coachmark-audience",
     "2026-09-mobile-nitro-upsell-in-shop-feed",
     "2026-09-mobile-nitro-upsell-in-shop-pdp",
+    "2026-09-mobile-request-to-stream",
     "2026-09-mobile-roadblock-offer-cta",
     "2026-09-profile-frame-layer-preload-mobile",
     "2026-09-profile-link-fetch",
@@ -76,6 +78,7 @@
     "2026-10-maple-syrup-2",
     "2026-10-maple-syrup-3",
     "2026-10-media-viewer-improvements",
+    "2026-10-nitro-gift-acom",
     "2026-10-nitro-home-badge-directory",
     "2026-10-recurring-referral-reminder",
     "2026-10-user-profile-mobile-save-prompt",
@@ -373,7 +376,7 @@
       "variations": {
         "0": {
           "enabled": false,
-          "sortType": "Array"
+          "sortType": "isArray"
         },
         "1": {
           "enabled": true,
@@ -710,7 +713,7 @@
       "system": "apex",
       "defaultConfig": {
         "timeoutMs": "JSON",
-        "hidden": null
+        "hidden": "+95"
       },
       "variations": {
         "1": {},
@@ -2132,73 +2135,6 @@
       "source": "mobile_files"
     },
     {
-      "id": "2026-06_guild_rooms",
-      "kind": "guild",
-      "type": "guild",
-      "system": "legacy",
-      "label": "Guild Rooms",
-      "defaultConfig": {
-        "enabled": false,
-        "interactionsEnabled": false,
-        "multipleRoomsEnabled": false,
-        "posturesEnabled": false
-      },
-      "treatments": [
-        {
-          "id": 1,
-          "label": "Enable Guild Rooms in this guild",
-          "config": {
-            "enabled": true,
-            "interactionsEnabled": true,
-            "multipleRoomsEnabled": false,
-            "posturesEnabled": true
-          }
-        },
-        {
-          "id": 2,
-          "label": "Enable Guild Rooms without Interactions",
-          "config": {
-            "enabled": true,
-            "interactionsEnabled": false,
-            "multipleRoomsEnabled": false,
-            "posturesEnabled": true
-          }
-        },
-        {
-          "id": 3,
-          "label": "Enable Guild Rooms with Room Variants",
-          "config": {
-            "enabled": true,
-            "interactionsEnabled": true,
-            "multipleRoomsEnabled": true,
-            "posturesEnabled": true
-          }
-        },
-        {
-          "id": 4,
-          "label": "Enable Guild Rooms without Postures",
-          "config": {
-            "enabled": true,
-            "interactionsEnabled": true,
-            "multipleRoomsEnabled": false,
-            "posturesEnabled": false
-          }
-        },
-        {
-          "id": 5,
-          "label": "Enable Guild Rooms with Room 2 Default and Selector",
-          "config": {
-            "enabled": true,
-            "interactionsEnabled": true,
-            "multipleRoomsEnabled": true,
-            "posturesEnabled": true
-          }
-        }
-      ],
-      "file": "discord_app/modules/guild_rooms/GuildRoomsExperiment.tsx",
-      "source": "mobile_files"
-    },
-    {
       "id": "2026-06-age-verification-incode",
       "kind": "user",
       "type": "user",
@@ -3557,25 +3493,6 @@
       "source": "mobile_files"
     },
     {
-      "id": "2026-09-mobile-request-to-stream",
-      "kind": "guild",
-      "type": "guild",
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "0": {
-          "enabled": false
-        },
-        "1": {
-          "enabled": true
-        }
-      },
-      "file": "discord_app/modules/request_to_stream/MobileRequestToStreamExperiment.tsx",
-      "source": "mobile_files"
-    },
-    {
       "id": "2026-09-new-orb-reward-visuals",
       "kind": "user",
       "type": "user",
@@ -4589,22 +4506,6 @@
         }
       },
       "file": "discord_app/modules/markup_v2/NativeMarkdownExperiment.tsx",
-      "source": "mobile_files"
-    },
-    {
-      "id": "2026-10-nitro-gift-acom",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "file": "discord_app/modules/billing/native/ACOMExperiments.tsx",
       "source": "mobile_files"
     },
     {
@@ -6432,14 +6333,21 @@
       "type": "user",
       "system": "apex",
       "defaultConfig": {
-        "enabled": false
+        "enabled": false,
+        "selectionStyle": "individual"
       },
       "variations": {
         "0": {
-          "enabled": false
+          "enabled": false,
+          "selectionStyle": "individual"
         },
         "1": {
-          "enabled": true
+          "enabled": true,
+          "selectionStyle": "individual"
+        },
+        "2": {
+          "enabled": true,
+          "selectionStyle": "batch"
         }
       },
       "file": "discord_app/modules/nuf/native/SteamFriendMatchingExperiment.tsx",
@@ -9709,6 +9617,7 @@
     "IM4Cje": "Send activity invites",
     "IM4J4e": "({count})",
     "IMKkcn": "Heads up, removing your Passkey means your account will no longer require Multi-Factor Authentication to sign in. If you have not reached out to Discord support for help with removing your Passkey and someone reached out to you instead, back out and report them. Discord support will never contact you first in a direct message.",
+    "IMO6EL": "{count, number} {count, plural, one {Orb} other {Orbs}} thrown",
     "IMbjxo": "Pin this post?",
     "IMffmm": "You did it! Put it on!",
     "IMqgs9": "First in List",
@@ -12116,6 +12025,7 @@
     "Xj87Yf": "Loading server template",
     "XjXqzh": "Source",
     "XkIWkk": "You sure?",
+    "XkUoBb": "Thread created",
     "Xkfav5": "Dismiss alert",
     "XklUm/": "$[**{user}**](userHook) banned $[**{target}**](targetHook)",
     "Xl6W+F": "Allows members to create polls.",
@@ -15822,7 +15732,6 @@
     "vTgCWx": "View Reward",
     "vUrsZ9": "Audience — {audienceSize}",
     "vW8iUF": "You must verify your identity by phone before you can speak in this server.",
-    "vWNFkx": "Cannot create post",
     "vXZ+Fo": "This will remove all embeds on this message for everyone.",
     "vY91C9": "What do you want to do in this community?",
     "vY9GgG": "Why?",
@@ -16400,6 +16309,7 @@
     "zBpoc7": "Something went wrong! Please try again later.",
     "zBwQJO": "Price: High to Low",
     "zCUVwC": "Increase saturation",
+    "zDAG2N": "Post created",
     "zDGAfl": "Scan the QR Code to add **{name}** as a friend",
     "zE/nMU": "Diamond badge",
     "zFKbrF": "24 Hours",
@@ -17114,12 +17024,6 @@
     "GUILD_ROLE_SUBSCRIPTION_LISTING_TRIAL": "/guilds/:param/role-subscriptions/subscription-listings/:param/trial",
     "GUILD_ROLE_SUBSCRIPTION_TRIALS": "/guilds/:param/role-subscriptions/trials",
     "GUILD_ROLE_SUBSCRIPTION_TRIAL_ELIGIBILITY": "/guilds/:param/role-subscriptions/subscription-listings/:param/trial/:param/eligibility",
-    "GUILD_ROOM": "/guilds/:param/rooms/:param",
-    "GUILD_ROOM_CONNECT": "/guilds/:param/rooms/:param/connect",
-    "GUILD_ROOM_OBJECT_CREATE": "/guilds/:param/rooms/:param/objects",
-    "GUILD_ROOM_OBJECT_DELETE": "/guilds/:param/rooms/:param/objects/:param",
-    "GUILD_ROOM_OBJECT_UPDATE": "/guilds/:param/rooms/:param/objects/:param/update",
-    "GUILD_ROOM_UPDATE": "/guilds/:param/rooms/:param/update",
     "GUILD_SOUNDBOARD_SOUND": "/guilds/:param/soundboard-sounds/:param",
     "GUILD_SOUNDBOARD_SOUNDS": "/guilds/:param/soundboard-sounds",
     "GUILD_SPACE": "/guilds/:param/space",
