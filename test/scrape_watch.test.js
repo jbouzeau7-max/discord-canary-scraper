@@ -100,3 +100,114 @@ describe('scrape_watch', () => {
     assert.ok(scrapes >= 2);
   });
 });
+
+// ── Panne GitHub : l'état non poussé ne doit plus être perdu (2026-12-18) ────
+describe('scrape_watch — push en attente (GitHub injoignable)', () => {
+  const { commitState, COMMIT_RETRYABLE_CODE } = require('../src/scrape_watch');
+  // Sonde Canary muette : aucun nouveau scrape, seul le push en attente compte.
+  const noRemote = async () => res('{}', false);
+
+  test('code 75 : le watcher continue, retente dès que GitHub répond, et finit OK', async () => {
+    const commits = [];
+    let probes = 0;
+    const result = await main({
+      fetchImpl: noRemote,
+      scrape: async () => { commitState(); return 0; },
+      commit: async (opts) => { commits.push(opts); return commits.length === 1 ? COMMIT_RETRYABLE_CODE : 0; },
+      probeRemote: async () => { probes++; return true; },
+      commitRetryMs: 20,
+      watchMs: 400,
+      tickMs: 25,
+    });
+    assert.equal(result.ok, true, JSON.stringify(result));
+    assert.equal(commits.length, 2, JSON.stringify(commits));
+    assert.ok(probes >= 1);
+    assert.equal(commits[1].pushOnly, false);
+  });
+
+  test('GitHub muet pendant la boucle : aucun essai inutile, push final en fin de fenêtre', async () => {
+    const commits = [];
+    const result = await main({
+      fetchImpl: noRemote,
+      scrape: async () => { commitState(); return 0; },
+      commit: async (opts) => { commits.push(opts); return commits.length === 1 ? COMMIT_RETRYABLE_CODE : 0; },
+      probeRemote: async () => false,
+      commitRetryMs: 20,
+      watchMs: 300,
+      tickMs: 25,
+    });
+    assert.equal(result.ok, true, JSON.stringify(result));
+    assert.equal(commits.length, 2, 'sonde négative → pas de commit-state voué à l’échec');
+    assert.ok(commits[1].budgetS > commits[0].budgetS, 'le push final a un budget réseau plus long');
+  });
+
+  test('GitHub injoignable jusqu’au bout : job en échec (patch de récupération uploadé)', async () => {
+    const result = await main({
+      fetchImpl: noRemote,
+      scrape: async () => { commitState(); return 0; },
+      commit: async () => COMMIT_RETRYABLE_CODE,
+      probeRemote: async () => false,
+      commitRetryMs: 20,
+      watchMs: 150,
+      tickMs: 25,
+    });
+    assert.equal(result.ok, false);
+    assert.equal(result.reason, 'state-push-pending');
+  });
+
+  test('les scrapes continuent pendant la panne (aucune notification retardée)', async () => {
+    let scrapes = 0;
+    let n = 0;
+    const result = await main({
+      // Nouveau hash à chaque sonde → un scrape par tick possible.
+      fetchImpl: async () => res(JSON.stringify({ hash: (0x1000000 + n++).toString(16) })),
+      scrape: async () => { scrapes++; commitState(); return 0; },
+      commit: async () => COMMIT_RETRYABLE_CODE,
+      probeRemote: async () => false,
+      commitRetryMs: 20,
+      watchMs: 600,
+      tickMs: 25,
+    });
+    assert.equal(result.reason, 'state-push-pending');
+    assert.ok(scrapes >= 3, `scrapes bloqués par la panne (${scrapes})`);
+  });
+
+  test('échec non réseau (conflit) : arrêt du runner comme avant', async () => {
+    let n = 0;
+    const result = await main({
+      fetchImpl: async () => res(JSON.stringify({ hash: (0x2000000 + n++).toString(16) })),
+      scrape: async () => { commitState(); return 0; },
+      commit: async () => 1,
+      probeRemote: async () => true,
+      commitRetryMs: 20,
+      watchMs: 2000,
+      tickMs: 25,
+    });
+    assert.equal(result.ok, false);
+    assert.equal(result.reason, 'commit-failed');
+    assert.equal(result.code, 1);
+  });
+
+  test('scrape en échec avec un push en attente : flush des commits existants seulement', async () => {
+    const commits = [];
+    let scrapes = 0;
+    let n = 0;
+    const result = await main({
+      fetchImpl: async () => res(JSON.stringify({ hash: (0x3000000 + n++).toString(16) })),
+      scrape: async () => {
+        scrapes++;
+        if (scrapes >= 2) return 1; // publication à moitié promue
+        commitState();
+        return 0;
+      },
+      commit: async (opts) => { commits.push(opts); return commits.length === 1 ? COMMIT_RETRYABLE_CODE : 0; },
+      probeRemote: async () => false,
+      commitRetryMs: 60000,
+      watchMs: 2000,
+      tickMs: 25,
+    });
+    assert.equal(result.reason, 'remote-scrape-failed');
+    assert.equal(commits.length, 2);
+    assert.equal(commits[1].pushOnly, true, 'jamais de commit de l’état à moitié promu');
+  });
+});

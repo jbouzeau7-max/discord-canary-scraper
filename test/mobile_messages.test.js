@@ -24,7 +24,7 @@ test('release components: section with thumbnail, timestamps, buttons, footer', 
   assert.strictEqual(comps[0].type, 9);
   assert.strictEqual(comps[0].accessory.type, 11);
   assert.match(comps[0].components[0].content, /346\.0 → 347\.0/);
-  assert.match(comps[0].components[0].content, /Major update/);
+  assert.match(comps[0].components[0].content, /Mise à jour majeure/);
   const text = JSON.stringify(comps);
   assert.match(text, /<t:\d+:R>/);
   assert.ok(comps.some((c) => c.type === 1 && c.components.length >= 1));
@@ -34,8 +34,8 @@ test('release components: section with thumbnail, timestamps, buttons, footer', 
 test('release components without artwork fall back to text header', () => {
   const comps = m.buildReleaseComponents({ type: 'new', channel: { platform: 'android', channel: 'beta', version: '348.1', build: '34810100463173', checkedAt: '2026-10-29T12:00:00Z' } });
   assert.strictEqual(comps[0].type, 10);
-  assert.match(comps[0].content, /First seen/);
-  assert.match(JSON.stringify(comps), /track 1 \(beta\)/);
+  assert.match(comps[0].content, /Première détection/);
+  assert.match(JSON.stringify(comps), /canal 1 \(beta\)/);
 });
 
 test('summary groups by platform and sortChanges orders ios first', () => {
@@ -45,7 +45,7 @@ test('summary groups by platform and sortChanges orders ios first', () => {
   ]);
   assert.strictEqual(changes[0].channel.platform, 'ios');
   const s = JSON.stringify(m.buildSummaryComponents(changes));
-  assert.match(s, /2 new versions/);
+  assert.match(s, /2 nouvelles versions/);
   assert.match(s, /iOS/);
   assert.match(s, /Android/);
 });

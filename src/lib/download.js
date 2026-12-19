@@ -108,13 +108,27 @@ function integrityPath(filePath) {
   return filePath + '.sha256';
 }
 
+/** Contenu du sidecar : « <sha256> <taille> » (la taille permet une reprise sans relecture). */
+function integrityRecord(digest, size) {
+  return `${digest} ${size}\n`;
+}
+
+/** { digest, size } ; size = null pour un ancien sidecar (empreinte seule). */
+function parseIntegrity(text) {
+  const [digest = '', size] = String(text || '').trim().split(/\s+/);
+  if (!/^[a-f0-9]{64}$/i.test(digest)) return null;
+  const n = size !== undefined && /^\d+$/.test(size) ? Number(size) : null;
+  return { digest: digest.toLowerCase(), size: n };
+}
+
 async function hasValidIntegrity(filePath) {
   try {
     const [body, expected] = await Promise.all([
       fs.readFile(filePath),
       fs.readFile(integrityPath(filePath), 'utf8'),
     ]);
-    return expected.trim() === sha256(body);
+    const rec = parseIntegrity(expected);
+    return Boolean(rec) && (rec.size === null || rec.size === body.length) && rec.digest === sha256(body);
   } catch {
     return false;
   }
@@ -123,7 +137,7 @@ async function hasValidIntegrity(filePath) {
 async function writeIntegrity(filePath, body) {
   const sidecar = integrityPath(filePath);
   const tmp = sidecar + '.part.' + process.pid + '.' + Math.random().toString(36).slice(2, 8);
-  await fs.writeFile(tmp, sha256(body) + '\n');
+  await fs.writeFile(tmp, integrityRecord(sha256(body), body.length));
   await fs.move(tmp, sidecar, { overwrite: true });
 }
 
@@ -172,26 +186,32 @@ const IMMUTABLE_RE = /(?:^|[.-])[a-f0-9]{16,}\.(?:js|css)$/i;
 const poolDirFor = (assetsDir) => path.resolve(assetsDir) + '.pool';
 const isImmutableName = (name) => IMMUTABLE_RE.test(name) && !/^web\./i.test(name) && !name.includes('.part');
 
+const isPoolEntry = (f) =>
+  isImmutableName(f) || (f.endsWith('.sha256') && isImmutableName(f.slice(0, -'.sha256'.length)));
+
 async function clearAssetsDir(assetsDir) {
   await fs.ensureDir(assetsDir);
   let pooled = 0;
   if (ASSET_POOL) {
     const pool = poolDirFor(assetsDir);
     try {
-      await fs.emptyDir(pool);
-      const names = await fs.readdir(assetsDir);
+      // Échange de dossiers : l'ancien assets/ DEVIENT le pool (un renommage)
+      // au lieu de ~7 000 renommages fichier par fichier (~0,4 s mesurés en
+      // production, juste avant le téléchargement du bundle web). L'ancien pool
+      // ne contient plus que les chunks non repris au build précédent.
+      await fs.remove(pool);
+      await fs.promises.rename(path.resolve(assetsDir), pool);
+      await fs.ensureDir(assetsDir);
+      // Le pool ne garde que les chunks immuables et leurs empreintes
+      // (web.*.js, .part… supprimés) — une seule lecture de dossier.
+      const names = await fs.promises.readdir(pool);
       await Promise.all(
-        names.filter(isImmutableName).map(async (f) => {
-          try {
-            const source = path.join(assetsDir, f);
-            const target = path.join(pool, f);
-            await fs.rename(source, target);
-            const sidecar = integrityPath(source);
-            if (await fs.pathExists(sidecar)) {
-              await fs.rename(sidecar, integrityPath(target));
-            }
-            pooled++;
-          } catch {}
+        names.map((f) => {
+          if (isPoolEntry(f)) {
+            if (!f.endsWith('.sha256')) pooled++;
+            return null;
+          }
+          return fs.remove(path.join(pool, f)).catch(() => {});
         }),
       );
     } catch (e) {
@@ -205,26 +225,34 @@ async function clearAssetsDir(assetsDir) {
 /** Dossier rempli en arrière-plan par le watcher (pool_prewarm.js). */
 const prewarmDirFor = (assetsDir) => path.resolve(assetsDir) + '.prewarm';
 
-/** Déplace `name` depuis `dir` vers `fp` si son intégrité est prouvée. */
+/**
+ * Déplace `name` (et son empreinte) depuis `dir` vers `fp`.
+ *
+ * Pas de relecture ni de re-hachage : chaque fichier du pool / du
+ * pré-chauffage a été validé à l'écriture (taille, pas de page HTML, sha256 du
+ * manifeste) puis rendu visible par un renommage atomique, et le nom Discord
+ * est lui-même un hash du contenu. L'empreinte (.sha256) doit exister : c'est
+ * elle qui prouve que l'écriture est allée au bout (un fichier sans empreinte,
+ * écriture interrompue, est retiré). Relire et re-hacher ~150 Mo à chaque
+ * build coûtait ~1,2 s sur le chemin critique de la notification (mesuré :
+ * 7 040 chunks repris en 1 495 ms → 258 ms).
+ */
 async function takeFromDir(dir, name, fp) {
   const src = path.join(dir, name);
   const sidecar = integrityPath(src);
   try {
-    const st = await fs.stat(src);
-    if (st.size <= 64 || st.size > MAX_ASSET_BYTES) return false;
-    const body = await fs.readFile(src);
-    const expected = await fs.readFile(sidecar, 'utf8');
-    if (expected.trim() !== sha256(body) || looksLikeHtml(body)) {
-      await fs.remove(src).catch(() => {});
-      await fs.remove(sidecar).catch(() => {});
-      return false;
-    }
-    await fs.promises.rename(src, fp);
     await fs.promises.rename(sidecar, integrityPath(fp));
+  } catch (e) {
+    // Absent de ce dossier (cas fréquent) : un seul appel système. Un fichier
+    // orphelin sans empreinte est inutilisable : retiré.
+    if (e && e.code === 'ENOENT') await fs.promises.unlink(src).catch(() => {});
+    return false;
+  }
+  try {
+    await fs.promises.rename(src, fp);
     return true;
   } catch {
-    await fs.remove(src).catch(() => {});
-    await fs.remove(sidecar).catch(() => {});
+    await fs.promises.unlink(integrityPath(fp)).catch(() => {});
     return false;
   }
 }
@@ -238,7 +266,6 @@ async function takeFromDir(dir, name, fp) {
 async function takeFromPool(assetsDir, name, fp) {
   if (!ASSET_POOL || !isImmutableName(name)) return false;
   for (const dir of [poolDirFor(assetsDir), prewarmDirFor(assetsDir)]) {
-    if (!(await fs.pathExists(path.join(dir, name)))) continue;
     if (await takeFromDir(dir, name, fp)) return true;
   }
   return false;
@@ -514,6 +541,8 @@ module.exports = {
   looksLikeHtml,
   sha256,
   integrityPath,
+  integrityRecord,
+  parseIntegrity,
   MAX_ASSET_BYTES,
   getDownloadStats,
   resetDownloadStats,

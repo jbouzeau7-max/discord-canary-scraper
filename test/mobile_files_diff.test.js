@@ -184,7 +184,7 @@ test('mobile versions: intermediate versions are listed (no silent skip)', () =>
   const ios = changes.find((c) => c.channel.platform === 'ios');
   assert.deepEqual(ios.skipped, ['353.1']);
   const comps = JSON.stringify(mv.buildReleaseComponents(alpha));
-  assert.match(comps, /Also released since last check/);
+  assert.match(comps, /Aussi publiées depuis le dernier contrôle/);
 });
 
 test('mobile versions: same version with a new build is announced once', () => {

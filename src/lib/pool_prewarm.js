@@ -32,6 +32,7 @@ const {
   looksLikeHtml,
   sha256,
   integrityPath,
+  integrityRecord,
   MAX_ASSET_BYTES,
 } = require('./download');
 
@@ -138,7 +139,7 @@ async function prewarmPool(opts = {}) {
     const fp = path.join(outDir, name);
     const tag = '.part.' + process.pid + '.' + Math.random().toString(36).slice(2, 8);
     try {
-      await fs.writeFile(integrityPath(fp) + tag, digest + '\n');
+      await fs.writeFile(integrityPath(fp) + tag, integrityRecord(digest, body.length));
       await fs.move(integrityPath(fp) + tag, integrityPath(fp), { overwrite: true });
       await fs.writeFile(fp + tag, body);
       await fs.move(fp + tag, fp, { overwrite: true });

@@ -152,3 +152,46 @@ test('runTracker : un commit n’écrase jamais une notification en cours (verro
   await Promise.all([userDone, guildDone]);
   assert.ok(events.indexOf('guild:end') < events.indexOf('commit:start'));
 });
+
+// ── Panne GitHub (2026-12-18) : commit en échec réseau ≠ échec fatal ─────────
+test('main : commit en échec réseau (75) → push final en fin de job, aucun échec si GitHub revient', async () => {
+  const { queueCommit, COMMIT_RETRYABLE_CODE } = require('../src/rollouts_fast.js');
+  const h = harness({ guildSigs: ['g1'], gistRevs: ['r1'] });
+  const calls = [];
+  const fakeCommit = async (files, msg, opts) => {
+    calls.push({ msg, budgetS: opts && opts.budgetS });
+    // Les deux trackers (guild + user) committent au 1er tick : GitHub en panne.
+    return { code: calls.length <= 2 ? COMMIT_RETRYABLE_CODE : 0 };
+  };
+  h.deps.maxTicks = 1;
+  h.deps.commit = fakeCommit;
+  h.deps.runTracker = async () => { await queueCommit(ALL_FILES, 'data: test', fakeCommit); return true; };
+  const r = await main(h.deps);
+  assert.equal(r.commitFailures, 0, JSON.stringify(calls));
+  assert.equal(calls.length, 3, JSON.stringify(calls));
+  assert.equal(calls[2].budgetS, 150, 'push final avec un budget réseau long');
+});
+
+test('main : GitHub injoignable jusqu’au bout → échec compté (job rouge, état à reprendre)', async () => {
+  const { queueCommit, COMMIT_RETRYABLE_CODE } = require('../src/rollouts_fast.js');
+  const h = harness({ guildSigs: ['g1'], gistRevs: ['r1'] });
+  const fakeCommit = async () => ({ code: COMMIT_RETRYABLE_CODE });
+  h.deps.maxTicks = 1;
+  h.deps.commit = fakeCommit;
+  h.deps.runTracker = async () => { await queueCommit(ALL_FILES, 'data: test', fakeCommit); return true; };
+  const r = await main(h.deps);
+  assert.equal(r.commitFailures, 1);
+});
+
+test('main : un conflit (exit 1) reste un échec immédiat, sans push final', async () => {
+  const { queueCommit } = require('../src/rollouts_fast.js');
+  const h = harness({ guildSigs: ['g1'], gistRevs: ['r1'] });
+  const calls = [];
+  const fakeCommit = async () => { calls.push(1); return { code: 1 }; };
+  h.deps.maxTicks = 1;
+  h.deps.commit = fakeCommit;
+  h.deps.runTracker = async () => { await queueCommit(ALL_FILES, 'data: test', fakeCommit); return true; };
+  const r = await main(h.deps);
+  assert.ok(r.commitFailures >= 1);
+  assert.equal(calls.length, 2, 'un commit par tracker (guild + user), pas de push final');
+});

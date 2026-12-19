@@ -877,7 +877,7 @@ function classifyIosChannels(storeVersion, iosStoreData, otaVersions, fallbackBe
         source: 'discord_ota_manifest',
         storeUrl: TESTFLIGHT_URL,
         available: true,
-        note: 'OTA ahead of App Store (TestFlight)',
+        note: 'OTA en avance sur l’App Store (TestFlight)',
       });
     } else if (selectIosBetaFallback(storeVersion, ota, fallbackBeta)) {
       const beta = fallbackBeta;
@@ -892,7 +892,7 @@ function classifyIosChannels(storeVersion, iosStoreData, otaVersions, fallbackBe
         source: beta.source || 'testflight_fallback',
         storeUrl: TESTFLIGHT_URL,
         available: true,
-        note: 'Saved TestFlight version ahead of App Store (fallback)',
+        note: 'Version TestFlight enregistrée, en avance sur l’App Store (secours)',
       });
     } else {
       channels.push({
@@ -900,7 +900,7 @@ function classifyIosChannels(storeVersion, iosStoreData, otaVersions, fallbackBe
         channel: 'beta',
         version: null,
         available: false,
-        note: 'OTA not ahead of App Store',
+        note: 'OTA pas en avance sur l’App Store',
         storeUrl: TESTFLIGHT_URL,
       });
     }
@@ -910,7 +910,7 @@ function classifyIosChannels(storeVersion, iosStoreData, otaVersions, fallbackBe
       channel: 'beta',
       version: null,
       available: false,
-      note: 'No App Store version available',
+      note: 'Aucune version App Store disponible',
       storeUrl: TESTFLIGHT_URL,
     });
   }
@@ -984,7 +984,7 @@ function classifyAndroidChannels(storeVersion, otaVersions, externalBeta, extern
       channel: 'stable',
       version: null,
       available: false,
-      note: 'No public Android version source',
+      note: 'Aucune source publique de version Android',
       storeUrl: PLAY_STORE_URL,
     });
   }
@@ -1039,7 +1039,7 @@ function classifyAndroidChannels(storeVersion, otaVersions, externalBeta, extern
       source: externalBeta.source || 'aptoide',
       storeUrl: PLAY_STORE_URL,
       available: true,
-      note: externalBeta.date ? `Track-labeled on ${externalBeta.source}` : 'Track-labeled version',
+      note: externalBeta.date ? `Canal indiqué par ${externalBeta.source}` : 'Canal indiqué par la source',
     });
   } else if (ahead.length >= 2) {
     // 2+ versions en avance sans track décodé → la 2e est probablement la bêta
@@ -1053,8 +1053,8 @@ function classifyAndroidChannels(storeVersion, otaVersions, externalBeta, extern
       note: betaBehindStable
         ? `Version bêta enregistrée (${externalBeta.version}) antérieure à la stable — ignorée`
         : ahead.length
-          ? 'Une seule version OTA en avance — track indéterminé'
-          : 'No OTA version ahead of stable',
+          ? 'Une seule version OTA en avance — canal indéterminé'
+          : 'Aucune version OTA en avance sur la stable',
       storeUrl: PLAY_STORE_URL,
     });
   }
@@ -1074,7 +1074,7 @@ function classifyAndroidChannels(storeVersion, otaVersions, externalBeta, extern
       source: externalAlpha.source || 'apkmirror',
       storeUrl: PLAY_STORE_URL,
       available: true,
-      note: externalAlpha.date ? `Track-labeled on ${externalAlpha.source}` : 'Track-labeled version',
+      note: externalAlpha.date ? `Canal indiqué par ${externalAlpha.source}` : 'Canal indiqué par la source',
     });
   } else {
     const selectedBetaVersion =
@@ -1090,7 +1090,7 @@ function classifyAndroidChannels(storeVersion, otaVersions, externalBeta, extern
         available: false,
         note: alphaBehindStable
           ? `Version alpha enregistrée (${externalAlpha.version}) antérieure à la stable — ignorée`
-          : 'No alpha version found (OTA + mirrors)',
+          : 'Aucune version alpha trouvée (OTA + miroirs)',
         storeUrl: PLAY_STORE_URL,
       });
     }
@@ -1557,9 +1557,11 @@ function platformLabel(c) {
   return c.platform === 'ios' ? 'iOS' : 'Android';
 }
 
+// Messages en français, comme le reste des cartes (statut, actus, quêtes…).
+// Les noms propres (App Store, TestFlight, Stable/Beta/Alpha) restent tels quels.
 function releaseTitle(c) {
-  if (c.platform === 'ios') return c.channel === 'beta' ? 'New TestFlight Release' : 'New App Store Release';
-  return `New Android ${trackName(c)} Release`;
+  if (c.platform === 'ios') return c.channel === 'beta' ? 'Nouvelle version TestFlight' : 'Nouvelle version App Store';
+  return `Nouvelle version Android ${trackName(c)}`;
 }
 
 function trackName(c) {
@@ -1626,8 +1628,8 @@ const SOURCE_LABELS = {
   apkpure: 'APKPure',
   play_html: 'Google Play',
   store: 'Store',
-  datamining_commits: 'Android datamining commits',
-  testflight_fallback: 'TestFlight fallback',
+  datamining_commits: 'commits de datamining Android',
+  testflight_fallback: 'TestFlight (secours)',
 };
 
 /** Boutons de liens d'une release (max 5 par ActionRow). */
@@ -1635,7 +1637,7 @@ function releaseButtons(c) {
   const buttons = [];
   if (c.platform === 'ios') {
     buttons.push(linkButton('App Store', c.channel === 'stable' && c.storeUrl ? c.storeUrl : `https://apps.apple.com/app/id${IOS_APP_ID}`));
-    if (c.channel === 'beta') buttons.push(linkButton('Join TestFlight', TESTFLIGHT_URL));
+    if (c.channel === 'beta') buttons.push(linkButton('Rejoindre TestFlight', TESTFLIGHT_URL));
   } else {
     buttons.push(linkButton('Google Play', PLAY_STORE_URL));
     if (c.channel === 'beta' || c.channel === 'alpha') {
@@ -1649,21 +1651,23 @@ function releaseButtons(c) {
 /**
  * Construit les composants Components V2 d'un message de release :
  *
- *   ┌ ## 🍎 New App Store Release                     [icône]
- *   │ 🟢 **Discord iOS** · Stable · Minor update
+ *   ┌ ## Nouvelle version App Store                   [icône]
+ *   │ **Discord iOS** · Stable · Mise à jour mineure
  *   │ ### 346.0 → 347.0
  *   ├──────────
- *   │ **Build** · **Commit** · **Size** · **Requires** · **Released** · **Detected**
+ *   │ **Build** · **Commit** · **Taille** · **Requiert** · **Publiée** · **Détectée**
  *   ├──────────
- *   │ **What's New** (citation)
- *   │ [App Store] [Join TestFlight]
+ *   │ **Nouveautés** (citation)
+ *   │ [App Store] [Rejoindre TestFlight]
  *   └ -# Datamining · Mobile · source
+ *
+ * (Les emojis du code sont retirés à l'envoi : règle « aucun emoji ».)
  */
 function buildReleaseComponents(ch) {
   const c = ch.channel;
   const prevVersion = ch.previous && ch.previous.version ? ch.previous.version : null;
   const isNew = ch.type === 'new' || !prevVersion;
-  const kind = isNew ? 'First seen' : ch.type === 'rebuild' ? 'New build' : bumpKind(prevVersion, c.version) === 'major' ? 'Major update' : 'Minor update';
+  const kind = isNew ? 'Première détection' : ch.type === 'rebuild' ? 'Nouveau build' : bumpKind(prevVersion, c.version) === 'major' ? 'Mise à jour majeure' : 'Mise à jour mineure';
 
   const header = [
     `## ${PLATFORM_EMOJI[c.platform] || '📱'} ${releaseTitle(c)}`,
@@ -1686,22 +1690,22 @@ function buildReleaseComponents(ch) {
   const lines = [];
   if (c.build) {
     const decoded = c.platform === 'android' ? decodeAndroidBuild(c.build) : null;
-    lines.push(`**Build** · \`${c.build}\`${decoded ? ` · track ${decoded.track} (${decoded.trackName})` : ''}`);
+    lines.push(`**Build** · \`${c.build}\`${decoded ? ` · canal ${decoded.track} (${decoded.trackName})` : ''}`);
   }
   if (ch.type === 'rebuild' && ch.previous && ch.previous.build) {
-    lines.push(`**Previous build** · \`${ch.previous.build}\``);
+    lines.push(`**Build précédent** · \`${ch.previous.build}\``);
   }
   if (Array.isArray(ch.skipped) && ch.skipped.length) {
-    lines.push(`**Also released since last check** · ${ch.skipped.slice(0, 15).map((v) => `\`${v}\``).join(', ')}${ch.skipped.length > 15 ? ` +${ch.skipped.length - 15}` : ''}`);
+    lines.push(`**Aussi publiées depuis le dernier contrôle** · ${ch.skipped.slice(0, 15).map((v) => `\`${v}\``).join(', ')}${ch.skipped.length > 15 ? ` +${ch.skipped.length - 15}` : ''}`);
   }
-  if (c.releaseName) lines.push(`**Release** · \`${String(c.releaseName).slice(0, 60)}\``);
+  if (c.releaseName) lines.push(`**Nom de version** · \`${String(c.releaseName).slice(0, 60)}\``);
   if (c.commit) lines.push(`**Commit** · \`${String(c.commit).slice(0, 12)}\``);
-  if (c.size) lines.push(`**Size** · ${c.size}`);
-  if (c.requires) lines.push(`**Requires** · ${c.requires}`);
+  if (c.size) lines.push(`**Taille** · ${c.size}`);
+  if (c.requires) lines.push(`**Requiert** · ${c.requires}`);
   const released = c.releaseDate ? discordTime(c.releaseDate) : null;
-  if (released) lines.push(`**Released** · ${released}`);
+  if (released) lines.push(`**Publiée** · ${released}`);
   const detected = discordTime(c.checkedAt || new Date().toISOString());
-  if (detected) lines.push(`**Detected** · ${detected}`);
+  if (detected) lines.push(`**Détectée** · ${detected}`);
   if (lines.length) {
     comps.push(separator(true, 1));
     comps.push(textDisplay(lines.join('\n')));
@@ -1713,7 +1717,7 @@ function buildReleaseComponents(ch) {
       .map((l) => `> ${l}`)
       .join('\n');
     comps.push(separator(true, 1));
-    comps.push(textDisplay(`**What's New**\n${notes}`));
+    comps.push(textDisplay(`**Nouveautés**\n${notes}`));
   }
 
   const buttons = releaseButtons(c);
@@ -1721,7 +1725,7 @@ function buildReleaseComponents(ch) {
 
   const src = SOURCE_LABELS[c.source] || c.source || null;
   const footer = ['Datamining', 'Mobile', `${platformLabel(c)} ${trackName(c)}`];
-  if (src) footer.push(`source: ${src}`);
+  if (src) footer.push(`source : ${src}`);
   if (c.note) footer.push(String(c.note).slice(0, 80));
   comps.push(textDisplay(`-# ${footer.join(' · ')}`));
   return comps;
@@ -1736,11 +1740,12 @@ function buildSummaryComponents(changes) {
   for (const ch of changes) {
     const c = ch.channel;
     const prev = ch.previous && ch.previous.version ? ch.previous.version : null;
-    const arrow = prev ? `${prev} → **${c.version}**` : `**${c.version}** (new)`;
+    const arrow = prev ? `${prev} → **${c.version}**` : `**${c.version}** (nouvelle)`;
     const line = `${CHANNEL_EMOJI[c.channel] || '⚪'} **${trackName(c)}** · ${arrow}${c.build ? ` · \`${c.build}\`` : ''}`;
     (byPlatform[c.platform] || (byPlatform[c.platform] = [])).push(line);
   }
-  const comps = [textDisplay(`## 📱 Discord Mobile · ${changes.length} new version${changes.length > 1 ? 's' : ''}`)];
+  const n = changes.length;
+  const comps = [textDisplay(`## 📱 Discord Mobile · ${n} nouvelle${n > 1 ? 's' : ''} version${n > 1 ? 's' : ''}`)];
   for (const plat of Object.keys(byPlatform)) {
     const lines = byPlatform[plat];
     if (!lines.length) continue;

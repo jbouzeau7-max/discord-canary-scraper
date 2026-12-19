@@ -219,7 +219,7 @@ test('runShopTracker notifies only unseen IDs and persists successful sends', as
   const state = await fs.readJson(statePath);
   assert.equal(result.notified, 1);
   assert.ok(state.announced['sku-2']);
-  assert.match(JSON.stringify(notification), /Data from/);
+  assert.match(JSON.stringify(notification), /Données : \[itemshop\.gg\]/);
   await fs.remove(dir);
 });
 

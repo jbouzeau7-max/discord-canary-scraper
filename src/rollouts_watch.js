@@ -42,6 +42,9 @@ const STATE_FILES = ['data/user_rollouts.json', 'data/user_rollouts.md'];
 
 /** Rafraîchit l'état depuis origin (reprises / dispatch manuels). */
 function gitRefreshState() {
+  // Commit local en attente de push (panne GitHub) : origin/main est plus
+  // ancien que l'état local — l'y ramener ferait renvoyer la dernière passe.
+  if (pushPending) return;
   try {
     const dirty = execFileSync('git', ['status', '--porcelain', '--', ...STATE_FILES], {
       encoding: 'utf8',
@@ -54,15 +57,28 @@ function gitRefreshState() {
   }
 }
 
-/** Commit + push de l'état (soft-fail : rejoué au prochain passage si KO). */
-function commitState() {
+// commit-state.sh : 75 = GitHub injoignable, état commité localement.
+const COMMIT_RETRYABLE_CODE = 75;
+let pushPending = false;
+
+/**
+ * Commit + push de l'état. Échec réseau : le commit local est repoussé au
+ * passage suivant (commit-state.sh est idempotent) puis en fin de watch.
+ * Retourne le code de sortie de commit-state.sh.
+ */
+function commitState({ budgetS = 20, exec = execFileSync } = {}) {
   try {
-    execFileSync('bash', ['scripts/commit-state.sh', 'rollouts watch: state', ...STATE_FILES], {
-      env: { ...process.env, COMMIT_SOFT_FAIL: '1' },
+    exec('bash', ['scripts/commit-state.sh', 'rollouts watch: state', ...STATE_FILES], {
+      env: { ...process.env, COMMIT_NETWORK_BUDGET_S: String(budgetS) },
       stdio: 'inherit',
     });
+    pushPending = false;
+    return 0;
   } catch (e) {
-    console.warn('commit-state fail (rejoué au prochain passage):', String((e && e.message) || e).slice(0, 80));
+    const code = e && typeof e.status === 'number' ? e.status : 1;
+    pushPending = code === COMMIT_RETRYABLE_CODE || pushPending;
+    console.warn(`commit-state fail (exit ${code}, rejoué au prochain passage):`, String((e && e.message) || e).slice(0, 80));
+    return code;
   }
 }
 
@@ -97,6 +113,10 @@ async function main() {
     if (remaining <= 0) break;
     await sleep(Math.min(PASS_MS, remaining));
   }
+  if (pushPending) {
+    console.log('commit-state: push final de l’état en attente');
+    if (commitState({ budgetS: 150 }) !== 0) process.exitCode = 1;
+  }
   console.log('Watcher terminé —', passes, 'passes');
   // exitCode laissé tel quel : 2 si le dernier passage a eu un webhook KO.
 }
@@ -107,4 +127,4 @@ if (require.main === module)
     process.exit(1);
   });
 
-module.exports = { main, detectionPass, gitRefreshState, commitState };
+module.exports = { main, detectionPass, gitRefreshState, commitState, COMMIT_RETRYABLE_CODE };

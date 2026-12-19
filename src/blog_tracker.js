@@ -178,25 +178,17 @@ function truncate(s, n) {
   return t.slice(0, n - 1) + '…';
 }
 
-function formatDateEn(iso) {
+/**
+ * Date affichée par Discord dans la langue et le fuseau du lecteur
+ * (« 19 décembre 2026 14:39 · il y a 5 minutes »), comme les autres cartes.
+ * Avant : « 19 December 2026 at 14:39 UTC », en anglais et figé en UTC.
+ */
+function discordDate(iso) {
   if (!iso) return null;
-  try {
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return String(iso).slice(0, 40);
-    const date = d.toLocaleDateString('en-GB', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-    });
-    const time = d.toLocaleTimeString('en-GB', {
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false,
-    });
-    return `${date} at ${time} UTC`;
-  } catch {
-    return String(iso).slice(0, 40);
-  }
+  const t = new Date(iso).getTime();
+  if (!Number.isFinite(t)) return null;
+  const unix = Math.floor(t / 1000);
+  return `<t:${unix}:f> · <t:${unix}:R>`;
 }
 
 function escapeMdTitle(t) {
@@ -732,28 +724,28 @@ function changeText(entry) {
   const lines = [];
   for (const c of entry._changes || []) {
     if (c.kind === 'title') {
-      lines.push(`**Title** · ~~${truncate(c.before, 100)}~~ → **${truncate(c.after, 100)}**`);
+      lines.push(`**Titre** · ~~${truncate(c.before, 100)}~~ → **${truncate(c.after, 100)}**`);
     } else if (c.kind === 'body') {
-      lines.push('**Body** · modified');
+      lines.push('**Contenu** · modifié');
       if (c.before && c.after && c.before !== c.after) {
         const w = firstDivergence(c.before, c.after);
-        lines.push(`-# First change around character ${w.pos + 1}`);
-        lines.push('**Before**');
+        lines.push(`-# Premier changement vers le caractère ${w.pos + 1}`);
+        lines.push('**Avant**');
         lines.push(codeBlock(w.before));
-        lines.push('**After**');
+        lines.push('**Après**');
         lines.push(codeBlock(w.after));
       } else {
-        lines.push('> Modified beyond the captured excerpt');
+        lines.push('> Modifié au-delà de l’extrait enregistré');
       }
     } else if (c.kind === 'description') {
       const w = firstDivergence(c.before, c.after, 80);
-      lines.push('**Summary** · changed', '**Before**', codeBlock(w.before), '**After**', codeBlock(w.after));
+      lines.push('**Résumé** · modifié', '**Avant**', codeBlock(w.before), '**Après**', codeBlock(w.after));
     } else if (c.kind === 'link') {
-      lines.push('**Link** · changed');
+      lines.push('**Lien** · modifié');
     } else if (c.kind === 'thumb') {
-      lines.push('**Image** · changed');
+      lines.push('**Image** · modifiée');
     } else {
-      lines.push(`**${c.label || c.kind}** · changed`);
+      lines.push(`**${c.label || c.kind}** · modifié`);
     }
   }
   return lines.length ? textDisplay(lines.join('\n')) : null;
@@ -768,10 +760,10 @@ function buildBlogComps(entry, action) {
   const comps = [];
   const headline =
     action === 'added'
-      ? '## New Blog Post'
+      ? '## Nouvel article de blog'
       : action === 'updated'
-        ? '## Blog Post Updated'
-        : '## Blog Post Removed';
+        ? '## Article de blog modifié'
+        : '## Article de blog supprimé';
   comps.push(textDisplay(headline));
 
   const gallery = mediaGalleryFromUrls(
@@ -789,14 +781,14 @@ function buildBlogComps(entry, action) {
   } else {
     const preview = truncate((entry.bodyPreview || entry.description || '').trim(), 280);
     if (preview) comps.push(textDisplay(preview));
-    const pub = formatDateEn(entry.pubDate);
-    if (pub) comps.push(textDisplay(`-# Published ${pub}`));
+    const pub = discordDate(entry.pubDate);
+    if (pub) comps.push(textDisplay(`-# Publié ${pub}`));
   }
 
   if (entry.link && action !== 'removed') {
-    comps.push(actionRow([linkButton('Read article', entry.link)]));
+    comps.push(actionRow([linkButton('Lire l’article', entry.link)]));
   }
-  comps.push(textDisplay('-# Datamining · Blog Discord' + (action === 'updated' ? ' · updated' : '')));
+  comps.push(textDisplay('-# Datamining · Blog Discord' + (action === 'updated' ? ' · mis à jour' : '')));
   return comps;
 }
 
@@ -804,10 +796,10 @@ function buildHelpComps(entry, action, center) {
   const comps = [];
   const headline =
     action === 'added'
-      ? '## New Help Center Article'
+      ? '## Nouvel article du centre d’aide'
       : action === 'updated'
-        ? '## Help Center Article Updated'
-        : '## Help Center Article Removed';
+        ? '## Article du centre d’aide modifié'
+        : '## Article du centre d’aide supprimé';
   comps.push(textDisplay(headline));
 
   const gallery = mediaGalleryFromUrls(
@@ -826,17 +818,17 @@ function buildHelpComps(entry, action, center) {
     const info = [];
     if (entry.sectionName) info.push(`**Section** · ${truncate(entry.sectionName, 80)}`);
     else if (entry.sectionId) info.push(`**Section** · \`${entry.sectionId}\``);
-    const upd = formatDateEn(entry.updatedAt);
-    if (upd) info.push(`**Updated** · ${upd}`);
+    const upd = discordDate(entry.updatedAt);
+    if (upd) info.push(`**Mis à jour** · ${upd}`);
     if (info.length) comps.push(textDisplay(info.join('\n')));
     const preview = truncate((entry.bodyPreview || '').trim(), 280);
     if (preview) comps.push(textDisplay(preview));
   }
 
   if (entry.link && action !== 'removed') {
-    comps.push(actionRow([linkButton('Open article', entry.link)]));
+    comps.push(actionRow([linkButton('Ouvrir l’article', entry.link)]));
   }
-  comps.push(textDisplay(`-# Datamining · Help Center · ${center.label}`));
+  comps.push(textDisplay(`-# Datamining · Centre d’aide · ${center.label}`));
   return comps;
 }
 
@@ -846,17 +838,17 @@ function buildHealthComps(statuses) {
       `**${s.label}** · ${
         s.ok
           ? 'OK'
-          : (s.rateLimited ? 'FAILED (rate limited) — ' : 'FAILED — ') +
-            truncate(s.error || 'unknown error', 90)
+          : (s.rateLimited ? 'ÉCHEC (limite de requêtes) — ' : 'ÉCHEC — ') +
+            truncate(s.error || 'erreur inconnue', 90)
       }`,
   );
   const comps = [
-    textDisplay('## Blog Tracker Error'),
+    textDisplay('## Erreur du suivi Blog'),
     textDisplay(lines.join('\n')),
   ];
-  const row = actionRow(RUN_URL ? [linkButton('Actions run', RUN_URL)] : []);
+  const row = actionRow(RUN_URL ? [linkButton('Voir le run', RUN_URL)] : []);
   if (row) comps.push(row);
-  comps.push(textDisplay('-# Datamining · Blog Tracker'));
+  comps.push(textDisplay('-# Datamining · Suivi Blog'));
   return comps;
 }
 
@@ -1144,4 +1136,15 @@ if (require.main === module) {
   });
 }
 
-module.exports = { main, changeText, applyNotifyResult, parseRssItems, firstImage, metaImage };
+module.exports = {
+  main,
+  changeText,
+  applyNotifyResult,
+  parseRssItems,
+  firstImage,
+  metaImage,
+  buildBlogComps,
+  buildHelpComps,
+  buildHealthComps,
+  discordDate,
+};

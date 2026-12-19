@@ -226,6 +226,16 @@ async function _sendWebhook(url, body, options, key) {
   }
   const payload = typeof data === 'string' ? data : JSON.stringify(data);
   const label = opts.label || '';
+  // Aperçu du design (scripts/preview_webhooks.js) : journal JSONL des
+  // payloads réellement envoyés. Désactivé par défaut ; URL masquée.
+  if (process.env.WEBHOOK_CAPTURE_FILE) {
+    try {
+      require('fs').appendFileSync(
+        process.env.WEBHOOK_CAPTURE_FILE,
+        JSON.stringify({ url: maskWebhook(url), label, body: data }) + '\n',
+      );
+    } catch { /* capture best effort : jamais bloquante */ }
+  }
   let last = { ok: false, status: 0, text: '', attempts: 0 };
   let rateLimited = 0;
   let tries = 0; // requêtes réellement émises (429 compris)

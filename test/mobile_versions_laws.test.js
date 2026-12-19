@@ -429,7 +429,7 @@ test('E bis. cartes de release : cas limites ciblés', async (t) => {
     const rel = randomRelease({ channel: { releaseNotes: 'x'.repeat(20000) } });
     const comps = buildReleaseComponents(rel);
     checkComponents(comps, 'notes');
-    const notes = comps.filter((c) => c.type === 10).map((c) => c.content).find((s) => s.includes("What's New"));
+    const notes = comps.filter((c) => c.type === 10).map((c) => c.content).find((s) => s.includes('Nouveautés'));
     assert.ok(notes && notes.length <= 4000);
   });
 
@@ -449,7 +449,7 @@ test('E bis. cartes de release : cas limites ciblés', async (t) => {
   await t.test('build Android décodé et affiché', () => {
     const rel = randomRelease({ channel: { platform: 'android', build: '35000800463173' } });
     const text = buildReleaseComponents(rel).filter((c) => c.type === 10).map((c) => c.content).join('\n');
-    assert.match(text, /track 0 \(stable\)/);
+    assert.match(text, /canal 0 \(stable\)/);
     assert.deepEqual(decodeAndroidBuild('35000800463173'), { version: '350.8', track: 0, trackName: 'stable' });
   });
 

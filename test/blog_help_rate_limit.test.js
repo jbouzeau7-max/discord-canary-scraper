@@ -134,7 +134,7 @@ test('429 sur apps: Retry-After respecté, source récupérée, état avancé, p
 
   assert.equal(appsAttempts, 2, 'le 429 doit être réessayé une fois');
   assert.ok(h.delays.includes(2000), `pause Retry-After attendue, reçue: ${h.delays.slice(0, 12)}`);
-  assert.ok(!h.posts.some((p) => p.includes('Blog Tracker Error')), 'aucune alerte santé');
+  assert.ok(!h.posts.some((p) => p.includes('Erreur du suivi Blog')), 'aucune alerte santé');
   assert.equal(h.saved.help.apps.length, 2, 'catalogue apps rafraîchi');
   assert.equal(h.saved.help.support.length, 1, 'support intact');
   assert.equal(h.saved.help.creator.length, 1, 'creator intact');
@@ -169,7 +169,7 @@ test('Retry-After hors budget: échec immédiat et explicite, état préservé',
   assert.equal(creatorAttempts, 1, 'aucun martèlement quand le Retry-After dépasse le budget');
   assert.ok(!h.delays.includes(3600000), 'le job ne doit pas dormir une heure');
   assert.deepEqual(h.saved.help.creator, prev.help.creator, 'état creator préservé tel quel');
-  assert.ok(h.posts.some((p) => p.includes('rate limited')), 'alerte santé explicite sur le rate limit');
+  assert.ok(h.posts.some((p) => p.includes('limite de requêtes')), 'alerte santé explicite sur le rate limit');
   assert.ok(h.posts.some((p) => p.includes('Creator Support')));
   assert.ok(h.saved.lastErrorNotifiedAt, 'alerte enregistrée pour la déduplication');
   // Les autres sources ne sont pas pénalisées.

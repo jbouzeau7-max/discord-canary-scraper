@@ -28,7 +28,7 @@ test('invalid catalogues preserve state; rejected health alerts remain retryable
   mock('../src/lib/webhook', { withComponentsUrl: x => x, sendWebhook: async (_, payload) => {
     const message = JSON.stringify(payload.components);
     posts.push(message);
-    return message.includes('Blog Tracker Error') ? { ok: false, status: 503 } : { ok: true };
+    return message.includes('Erreur du suivi Blog') ? { ok: false, status: 503 } : { ok: true };
   } });
   mock('../src/lib/utils', { ...require('../src/lib/utils'), sleep: async () => {} });
   mock('node-fetch', async url => {

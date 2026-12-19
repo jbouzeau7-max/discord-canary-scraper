@@ -16,6 +16,15 @@
  *   SCRAPE_WATCH_TICK_MS     intervalle de sonde (défaut 2000)
  *   SCRAPE_WATCH_HTML_EVERY  sonde HTML tous les N ticks (défaut 5)
  *   SCRAPE_WATCH_COMMIT=0    désactive le commit (tests/local)
+ *   SCRAPE_WATCH_COMMIT_BUDGET_S        budget réseau d'un commit en boucle (20 s)
+ *   SCRAPE_WATCH_COMMIT_FINAL_BUDGET_S  budget du push final en fin de fenêtre (150 s)
+ *   SCRAPE_WATCH_COMMIT_RETRY_MS        délai avant de retenter un push en attente (30 s)
+ *
+ * GitHub injoignable (commit-state.sh → 75) : l'état reste commité localement,
+ * les scrapes continuent (aucune notification retardée), le push est retenté
+ * dès que `git ls-remote` répond, et un push final borne la fin de fenêtre.
+ * Avant : le premier échec réseau arrêtait le runner et l'état non poussé était
+ * perdu → le runner suivant renvoyait les mêmes notifications.
  */
 'use strict';
 const path = require('path');
@@ -36,6 +45,12 @@ const HTML_EVERY = envNumber('SCRAPE_WATCH_HTML_EVERY', 5, { min: 1, int: true }
 const SCRAPE_TIMEOUT_MS = envNumber('SCRAPE_WATCH_RUN_TIMEOUT_MS', 10 * 60 * 1000, { min: 10000 });
 const PROBE_TIMEOUT_MS = envNumber('SCRAPE_WATCH_PROBE_TIMEOUT_MS', 4000, { min: 500 });
 const RETRYABLE_SCRAPE_CODES = new Set([2]);
+// commit-state.sh : 75 = GitHub injoignable, état commité localement (réessai sûr).
+const COMMIT_RETRYABLE_CODE = 75;
+const COMMIT_LOOP_BUDGET_S = envNumber('SCRAPE_WATCH_COMMIT_BUDGET_S', 20, { min: 0, int: true });
+const COMMIT_FINAL_BUDGET_S = envNumber('SCRAPE_WATCH_COMMIT_FINAL_BUDGET_S', 150, { min: 0, int: true });
+const COMMIT_RETRY_MS = envNumber('SCRAPE_WATCH_COMMIT_RETRY_MS', 30000, { min: 10 });
+const COMMIT_RETRY_MAX_MS = 5 * 60 * 1000;
 const ASSETS_DIR = path.join(ROOT, 'assets');
 const CHUNK_MANIFEST = path.join(ROOT, 'data', 'chunk_manifest.json');
 
@@ -96,7 +111,7 @@ function isRetryableScrapeCode(code) {
   return RETRYABLE_SCRAPE_CODES.has(Number(code));
 }
 
-function runChild(cmd, args, timeoutMs, extraEnv = null) {
+function runChild(cmd, args, timeoutMs, extraEnv = null, { killGroup = false, quiet = false } = {}) {
   return new Promise((resolve) => {
     let done = false;
     const finish = (c) => {
@@ -108,14 +123,22 @@ function runChild(cmd, args, timeoutMs, extraEnv = null) {
     let child;
     try {
       const env = extraEnv ? { ...process.env, ...extraEnv } : process.env;
-      child = spawn(cmd, args, { cwd: ROOT, env, stdio: 'inherit' });
+      // killGroup : groupe de processus dédié → le SIGKILL du délai emporte
+      // aussi les git/git-remote-https enfants (vu en production : orphelins
+      // encore connectés à GitHub après le kill du bash).
+      child = spawn(cmd, args, { cwd: ROOT, env, stdio: quiet ? 'ignore' : 'inherit', detached: killGroup });
     } catch {
       return finish(1);
     }
     const t = setTimeout(() => {
       try {
-        child.kill('SIGKILL');
-      } catch {}
+        if (killGroup && child.pid) process.kill(-child.pid, 'SIGKILL');
+        else child.kill('SIGKILL');
+      } catch {
+        try {
+          child.kill('SIGKILL');
+        } catch {}
+      }
       finish(124);
     }, timeoutMs);
     child.on('error', () => {
@@ -147,17 +170,110 @@ async function haltPrewarm() {
 }
 
 let commitChain = Promise.resolve();
-let commitFailureCode = 0;
-function commitState() {
-  if (process.env.SCRAPE_WATCH_COMMIT === '0') return commitChain;
-  commitChain = commitChain.then(() =>
-    runChild('bash', ['scripts/commit-state.sh', 'scrape: state', 'data/'], 3 * 60 * 1000).then((c) => {
-      commitFailureCode = c === 0 ? 0 : c;
-      if (c !== 0) console.warn('[watch] commit-state code', c, '(rejoué au prochain scrape)');
-      return c;
-    }),
-  );
+let commitFailureCode = 0; // échec NON réseau (conflit, kill…) : arrêt du runner
+let commitPending = false; // push en attente (GitHub injoignable), état commité localement
+let commitInFlight = 0;
+let commitRetryAt = 0;
+let commitRetryBaseMs = COMMIT_RETRY_MS;
+let commitRetryDelay = COMMIT_RETRY_MS;
+let remoteProbe = null;
+
+function defaultCommitRunner({ budgetS, pushOnly }) {
+  const env = { COMMIT_NETWORK_BUDGET_S: String(budgetS) };
+  if (pushOnly) env.COMMIT_STATE_PUSH_ONLY = '1';
+  // Le délai du kill laisse commit-state.sh finir seul (budget + rebase/push) :
+  // il n'est plus qu'un filet de sécurité.
+  return runChild('bash', ['scripts/commit-state.sh', 'scrape: state', 'data/'], (budgetS + 90) * 1000, env, {
+    killGroup: true,
+  });
+}
+let commitRunner = null; // injection (tests) ; null → commit-state.sh
+
+/** Sonde légère de GitHub (lecture seule, ne touche ni index ni working tree). */
+function defaultProbeRemote() {
+  return runChild('git', ['ls-remote', '--exit-code', '-q', 'origin', 'refs/heads/main'], 10000, null, {
+    killGroup: true,
+    quiet: true,
+  }).then((c) => c === 0);
+}
+let remoteProber = defaultProbeRemote;
+
+function resetCommitState({ commit = null, probeRemote = null, retryMs = COMMIT_RETRY_MS } = {}) {
+  commitFailureCode = 0;
+  commitPending = false;
+  commitInFlight = 0;
+  commitRetryAt = 0;
+  commitRetryBaseMs = retryMs;
+  commitRetryDelay = retryMs;
+  remoteProbe = null;
+  commitRunner = commit;
+  remoteProber = probeRemote || defaultProbeRemote;
+}
+
+function noteCommitResult(code) {
+  if (code === 0) {
+    if (commitPending) console.log('[watch] commit-state: état en attente poussé');
+    commitPending = false;
+    commitRetryDelay = commitRetryBaseMs;
+    return code;
+  }
+  if (code === COMMIT_RETRYABLE_CODE) {
+    commitPending = true;
+    commitRetryAt = Date.now() + commitRetryDelay;
+    console.warn(
+      `[watch] commit-state: GitHub injoignable — état gardé localement, nouvel essai dans ${Math.round(commitRetryDelay / 1000)}s`,
+    );
+    commitRetryDelay = Math.min(commitRetryDelay * 2, COMMIT_RETRY_MAX_MS);
+    return code;
+  }
+  commitFailureCode = code;
+  console.warn('[watch] commit-state code', code, '(arrêt du runner : état à reprendre via le patch)');
+  return code;
+}
+
+function commitState({ budgetS = COMMIT_LOOP_BUDGET_S, pushOnly = false } = {}) {
+  if (!commitRunner && process.env.SCRAPE_WATCH_COMMIT === '0') return commitChain;
+  const runner = commitRunner || defaultCommitRunner;
+  commitInFlight++;
+  commitChain = commitChain
+    .then(() => runner({ budgetS, pushOnly }))
+    .catch(() => 1)
+    .then((c) => {
+      commitInFlight--;
+      return noteCommitResult(typeof c === 'number' ? c : 1);
+    });
   return commitChain;
+}
+
+/**
+ * Push en attente : sonde GitHub HORS de la chaîne de commit (un scrape n'attend
+ * jamais un essai voué à l'échec), puis relance commit-state si GitHub répond.
+ */
+function maybeRetryCommit() {
+  if (!commitPending || commitFailureCode || commitInFlight || remoteProbe) return null;
+  if (Date.now() < commitRetryAt) return null;
+  remoteProbe = Promise.resolve()
+    .then(() => remoteProber())
+    .catch(() => false)
+    .then((ok) => {
+      remoteProbe = null;
+      if (ok && commitPending && !commitInFlight) return commitState();
+      if (!ok) {
+        commitRetryAt = Date.now() + commitRetryDelay;
+        commitRetryDelay = Math.min(commitRetryDelay * 2, COMMIT_RETRY_MAX_MS);
+      }
+      return null;
+    });
+  return remoteProbe;
+}
+
+/** Fin de fenêtre ou arrêt : dernier essai, avec un budget réseau plus long. */
+async function flushPendingCommit({ pushOnly = false } = {}) {
+  if (remoteProbe) await remoteProbe;
+  await commitChain;
+  if (!commitPending || commitFailureCode) return;
+  console.log(`[watch] push final de l'état en attente (budget ${COMMIT_FINAL_BUDGET_S}s${pushOnly ? ', commits existants seulement' : ''})`);
+  await commitState({ budgetS: COMMIT_FINAL_BUDGET_S, pushOnly });
 }
 
 /**
@@ -201,13 +317,17 @@ async function main({
   watchMs = WATCH_MS,
   tickMs = TICK_MS,
   prewarm: prewarmStart = null,
+  commit = null,
+  probeRemote = null,
+  commitRetryMs = COMMIT_RETRY_MS,
 } = {}) {
   const t0 = Date.now();
+  resetCommitState({ commit, probeRemote, retryMs: commitRetryMs });
   console.log(`[watch] start tick=${tickMs}ms html/${HTML_EVERY} ticks watch=${Math.round(watchMs / 1000)}s`);
   // passe initiale : couvre le trou entre deux jobs (FAST SKIP si rien de neuf)
   const startupCode = await scrape('startup');
   if (startupCode !== 0 && !isRetryableScrapeCode(startupCode)) {
-    await commitChain;
+    await flushPendingCommit({ pushOnly: true });
     return { ok: false, reason: 'startup-scrape-failed', code: startupCode };
   }
   if (startupCode !== 0) {
@@ -224,6 +344,7 @@ async function main({
   while (Date.now() - t0 < watchMs) {
     const started = Date.now();
     tick++;
+    maybeRetryCommit();
     const withHtml = tick % HTML_EVERY === 0;
     const [hash, html] = await Promise.all([
       probeVersionHash(fetchImpl),
@@ -264,7 +385,9 @@ async function main({
         if (code !== 0) {
           if (!isRetryableScrapeCode(code)) {
             await haltPrewarm();
-            await commitChain;
+            // Les builds DÉJÀ notifiés (commits locaux en attente) partent quand
+            // même ; l'état à moitié promu de ce scrape, lui, n'est jamais commité.
+            await flushPendingCommit({ pushOnly: true });
             return { ok: false, reason: 'remote-scrape-failed', code };
           }
           // Pas de `continue` : la pause du tick s'applique aussi après un
@@ -278,10 +401,14 @@ async function main({
     if (wait > 0) await sleep(wait);
   }
   await haltPrewarm();
-  await commitChain;
+  await flushPendingCommit();
   console.log('[watch] fin du budget temps');
   if (commitFailureCode !== 0) {
     return { ok: false, reason: 'state-commit-failed', code: commitFailureCode };
+  }
+  if (commitPending) {
+    // Job en échec → l'étape « Preserve unpushed state » uploade le patch.
+    return { ok: false, reason: 'state-push-pending', code: COMMIT_RETRYABLE_CODE };
   }
   return { ok: true };
 }
@@ -297,4 +424,16 @@ if (require.main === module) {
     });
 }
 
-module.exports = { main, scrapeOnce, beginPrewarm, haltPrewarm, shouldScrape, isRetryableScrapeCode, probeVersionHash, probeHtml, VERSION_URL };
+module.exports = {
+  main,
+  scrapeOnce,
+  commitState,
+  beginPrewarm,
+  haltPrewarm,
+  shouldScrape,
+  isRetryableScrapeCode,
+  probeVersionHash,
+  probeHtml,
+  VERSION_URL,
+  COMMIT_RETRYABLE_CODE,
+};

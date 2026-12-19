@@ -34,20 +34,33 @@ jobs:
         with:
           python-version: '3.12'
 
+      # Noms lus par scripts/x_watch.py (l'ancien X_WEBHOOK_URL reste accepté).
+      # Sans webhook : arrêt propre AVANT d'installer twikit (aucun échec rouge).
       - name: X watch
         id: xwatch
         env:
-          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
-          X_WEBHOOK_URL: ${{ secrets.X_WEBHOOK_URL }}
+          X_WATCH_WEBHOOK_URL: ${{ secrets.X_WATCH_WEBHOOK_URL || secrets.X_WEBHOOK_URL }}
+          TWITTER_WEBHOOK_URL: ${{ secrets.TWITTER_WEBHOOK_URL }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TWIKIT_COOKIES_JSON: ${{ secrets.TWIKIT_COOKIES_JSON }}
+          TWIKIT_AUTH_INFO_1: ${{ secrets.TWIKIT_AUTH_INFO_1 }}
+          TWIKIT_AUTH_INFO_2: ${{ secrets.TWIKIT_AUTH_INFO_2 }}
+          TWIKIT_PASSWORD: ${{ secrets.TWIKIT_PASSWORD }}
         run: |
-          if [ -f scripts/x_watch.py ]; then
-            python3 scripts/x_watch.py
-          else
-            echo "scripts/x_watch.py not present yet"
+          if [ -z "${X_WATCH_WEBHOOK_URL}${TWITTER_WEBHOOK_URL}${DISCORD_WEBHOOK_URL}" ]; then
+            echo "::notice::X watch inactif — ajouter le secret X_WATCH_WEBHOOK_URL (webhook du salon) pour l'activer"
+            exit 0
           fi
+          python3 -m pip install --quiet --disable-pip-version-check twikit
+          python3 scripts/x_watch.py
 
+      # Le fichier n'existe qu'après un premier run configuré : sans lui, rien
+      # à sauvegarder (avant : commit-state échouait → 100 % de runs rouges).
       - name: Save seen
-        if: always() && steps.xwatch.outcome != 'cancelled'
+        if: always() && (steps.xwatch.outcome == 'success' || steps.xwatch.outcome == 'failure')
         run: |
+          if [ ! -e data/seen_x_posts.json ] && ! git ls-files --error-unmatch data/seen_x_posts.json >/dev/null 2>&1; then
+            echo "x-watch: aucun état à sauvegarder"
+            exit 0
+          fi
           bash scripts/commit-state.sh "x-watch: seen" data/seen_x_posts.json

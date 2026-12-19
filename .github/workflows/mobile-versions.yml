@@ -18,14 +18,17 @@ permissions:
 env:
   COMMIT_STATE_CONFLICT: local
 
-concurrency:
-  group: mobile-scrape
-  cancel-in-progress: false
-
+# Deux jobs parallèles, chacun sa file : la détection des versions mobiles
+# (≈15 s) ne fait plus la queue derrière l'échantillonnage des rollouts
+# (≈6 min : 50 empreintes espacées de 5 s). Avant, une nouvelle version iOS /
+# Android attendait jusqu'à ~7 min que le run précédent libère la file.
 jobs:
   mobile:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 25
+    concurrency:
+      group: mobile-scrape
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v7
         with:
@@ -62,12 +65,12 @@ jobs:
       # livrées (pas de doublon) et garde l'ancienne version de celles qui ont
       # échoué (redétectées au run suivant). Sans écriture, rien n'est commité.
       - name: Commit versions state
-        if: always() && steps.versions.outcome != 'cancelled'
+        if: always() && (steps.versions.outcome == 'success' || steps.versions.outcome == 'failure')
         run: bash scripts/commit-state.sh "mobile versions" data/mobile_versions.json data/external_versions.json
 
       - name: Mobile experiments, strings, routes from client files
         id: files
-        if: always() && steps.versions.outcome != 'cancelled'
+        if: always() && (steps.versions.outcome == 'success' || steps.versions.outcome == 'failure')
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           # Optionnel : par défaut le dépôt public Wumpus-Central/discord-mobile-datamining.
@@ -82,9 +85,30 @@ jobs:
         run: |
           bash scripts/commit-state.sh "mobile files: experiments, strings, routes state" data/mobile_experiments.json data/known_mobile_experiment_ids.json
 
+      - name: Fail if a collector failed
+        if: always() && (steps.versions.outcome == 'failure' || steps.files.outcome == 'failure')
+        run: |
+          echo "versions=${{ steps.versions.outcome }} files=${{ steps.files.outcome }}"
+          exit 1
+
+  # Rollouts d'expériences (API Discord /experiments + échantillonnage
+  # d'empreintes) : lit data/experiments.json du scrape Canary, indépendant
+  # des étapes mobiles. Un run en attente est remplacé par le plus récent.
+  experiment-rollouts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: experiment-rollouts
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - uses: ./.github/actions/setup
+
       - name: Experiment rollouts
         id: rollouts
-        if: always() && steps.versions.outcome != 'cancelled'
         env:
           EXP_FP_SAMPLES: '50'
           EXP_FP_DELAY_MS: '5000'
@@ -93,9 +117,3 @@ jobs:
       - name: Commit experiment rollouts state
         if: always() && steps.rollouts.outcome == 'success'
         run: bash scripts/commit-state.sh "experiment rollouts" data/experiment_rollouts.json
-
-      - name: Fail if a collector failed
-        if: always() && (steps.versions.outcome == 'failure' || steps.files.outcome == 'failure' || steps.rollouts.outcome == 'failure')
-        run: |
-          echo "versions=${{ steps.versions.outcome }} files=${{ steps.files.outcome }} rollouts=${{ steps.rollouts.outcome }}"
-          exit 1

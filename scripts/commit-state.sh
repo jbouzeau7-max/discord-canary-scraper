@@ -9,7 +9,20 @@
 #   potentiellement perime qui ecraserait des fichiers ajoutes a distance
 # - JSON : ignore les changements purement metadonnees (scrapedAt, updatedAt...)
 #
+# - réseau : chaque fetch/push est borné dans le temps (connexion figée), et une
+#   coupure GitHub est réessayée pendant COMMIT_NETWORK_BUDGET_S avant d'abandonner
+# - idempotent : un commit local resté non poussé (essai précédent en échec
+#   réseau) est repoussé au prochain appel, même sans nouveau changement
+#
+# Codes de sortie : 0 OK · 75 GitHub injoignable (état commité localement,
+#   réessayer plus tard est sûr) · 1 autre échec (conflit, chemin invalide…).
+#
 # Env : COMMIT_MAX_ATTEMPTS (8).
+#      COMMIT_NETWORK_BUDGET_S (300) : durée totale des réessais réseau.
+#      COMMIT_GIT_TIMEOUT_S (30) : durée max d'un fetch/push (curl attend 300 s
+#        par défaut une connexion figée — vu en production le 2026-12-18).
+#      COMMIT_STATE_PUSH_ONLY=1 : ne committe rien, pousse seulement les
+#        commits locaux en attente (flush après un échec réseau).
 #      COMMIT_STATE_CONFLICT=local : conflit sur un JSON du périmètre → contenu local.
 #      COMMIT_STATE_LOCAL_PATHS : liste (retours ligne, virgules ou espaces) de
 #        snapshots générés explicitement déclarés par l'appelant, y compris non
@@ -74,6 +87,62 @@ CONFLICT_MODE="${COMMIT_STATE_CONFLICT:-fail}"
 LOCAL_ALLOWED="${COMMIT_STATE_LOCAL_PATHS:-}"
 BRANCH="${COMMIT_BRANCH:-main}"
 RECOVERY_PATCH="${COMMIT_RECOVERY_PATCH:-${RUNNER_TEMP:-${TMPDIR:-/tmp}}/commit-state-recovery.patch}"
+UPSTREAM_REF="refs/remotes/origin/$BRANCH"
+PUSH_ONLY="${COMMIT_STATE_PUSH_ONLY:-0}"
+EXIT_NETWORK=75
+
+# Réseau : les coupures GitHub observées en production durent de quelques
+# secondes à quelques minutes. Le message Discord est déjà parti quand ce
+# script tourne : abandonner après 6 s (ancien comportement) faisait perdre
+# l'état → le run suivant renvoyait les mêmes messages (doublons).
+non_negative_int() {
+  case "$1" in
+    ''|*[!0-9]*) printf '%s' "$2" ;;
+    *) printf '%s' "$1" ;;
+  esac
+}
+NET_BUDGET="$(non_negative_int "${COMMIT_NETWORK_BUDGET_S:-}" 300)"
+NET_OP_TIMEOUT="$(non_negative_int "${COMMIT_GIT_TIMEOUT_S:-}" 30)"
+[ "$NET_OP_TIMEOUT" -ge 2 ] || NET_OP_TIMEOUT=2
+NET_DEADLINE=0
+
+# Démarre le budget réseau (dans le shell principal : une affectation faite
+# dans $(...) serait perdue avec le sous-shell).
+start_net_budget() {
+  [ "$NET_DEADLINE" -ne 0 ] || NET_DEADLINE=$(( $(date +%s) + NET_BUDGET ))
+}
+
+net_remaining() {
+  printf '%s' $(( NET_DEADLINE - $(date +%s) ))
+}
+
+# fetch/push bornés : une connexion figée (vu en production : git bloqué
+# 3 min jusqu'au SIGKILL du watcher, sans patch de récupération) devient une
+# erreur ordinaire, réessayée dans le budget. lowSpeed* coupe un transfert
+# qui stagne sous 1 Ko/s pendant 20 s, `timeout` borne la connexion.
+net_git() {
+  local remaining floor limit="$NET_OP_TIMEOUT"
+  remaining="$(net_remaining)"
+  # Ne pas dépasser le budget restant, mais laisser au moins 10 s au dernier
+  # essai (sans jamais dépasser COMMIT_GIT_TIMEOUT_S).
+  floor=$(( remaining > 10 ? remaining : 10 ))
+  [ "$floor" -ge "$limit" ] || limit="$floor"
+  if command -v timeout >/dev/null 2>&1; then
+    timeout -k 5 "$limit" git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=20 "$@"
+  else
+    git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=20 "$@"
+  fi
+}
+
+# Nombre de commits locaux absents d'origin (dernier état connu de la branche
+# distante). 0 si la référence distante est inconnue (clone sans suivi).
+unpushed_count() {
+  if ! git rev-parse -q --verify "$UPSTREAM_REF^{commit}" >/dev/null 2>&1; then
+    printf '0'
+    return 0
+  fi
+  git rev-list --count "$UPSTREAM_REF..HEAD" 2>/dev/null || printf '0'
+}
 
 
 # Le chemin appartient-il au périmètre demandé (fichier exact ou sous-dossier) ?
@@ -243,23 +312,35 @@ sys.exit(0 if kept else 1)
 PY
 }
 
-stage "$@"
-if git diff --cached --quiet; then
-  echo "commit-state: aucun changement"
-  exit 0
+NEW_COMMIT=0
+nothing_msg=""
+if [ "$PUSH_ONLY" = "1" ]; then
+  nothing_msg="commit-state: rien à pousser"
+else
+  stage "$@"
+  if git diff --cached --quiet; then
+    nothing_msg="commit-state: aucun changement"
+  elif ! prune_timestamp_only; then
+    nothing_msg="commit-state: uniquement des timestamps — pas de commit"
+  elif git diff --cached --quiet; then
+    nothing_msg="commit-state: aucun changement utile"
+  fi
 fi
 
-if ! prune_timestamp_only; then
-  echo "commit-state: uniquement des timestamps — pas de commit"
-  exit 0
+if [ -z "$nothing_msg" ]; then
+  git commit -q -m "$MSG"
+  NEW_COMMIT=1
+else
+  # Rien de neuf, mais un essai précédent (coupure réseau) a pu laisser un
+  # commit local non poussé : sans cette reprise, l'appel suivant répondait
+  # « aucun changement » et l'état restait perdu à la fin du job.
+  pending_commits="$(unpushed_count)"
+  if [ "$pending_commits" -eq 0 ]; then
+    echo "$nothing_msg"
+    exit 0
+  fi
+  echo "commit-state: $pending_commits commit(s) local(aux) en attente de push — nouvel essai"
 fi
-
-if git diff --cached --quiet; then
-  echo "commit-state: aucun changement utile"
-  exit 0
-fi
-
-git commit -q -m "$MSG"
 LOCAL_COMMIT="$(git rev-parse HEAD)"
 
 # `git rebase --autostash` réapplique les modifications locales hors périmètre
@@ -288,8 +369,15 @@ save_recovery_patch() {
   local tmp="${RECOVERY_PATCH}.tmp.$$"
   local worktree_patch="${RECOVERY_PATCH}.worktree"
   local worktree_tmp="${worktree_patch}.tmp.$$"
+  # Tous les commits locaux non poussés (plusieurs essais en échec réseau
+  # peuvent s'accumuler), sinon le seul commit courant.
+  local -a range=(-1 "$commit")
+  if git rev-parse -q --verify "$UPSTREAM_REF^{commit}" >/dev/null 2>&1 \
+    && [ "$(git rev-list --count "$UPSTREAM_REF..$commit" 2>/dev/null || echo 0)" -gt 1 ]; then
+    range=("$UPSTREAM_REF..$commit")
+  fi
   mkdir -p "$(dirname "$RECOVERY_PATCH")"
-  if git format-patch -1 --stdout "$commit" > "$tmp"; then
+  if git format-patch --stdout "${range[@]}" > "$tmp"; then
     mv -f -- "$tmp" "$RECOVERY_PATCH"
     echo "commit-state: patch local sauvegardé pour récupération: $RECOVERY_PATCH"
   else
@@ -312,51 +400,71 @@ save_recovery_patch() {
 # Certains producteurs font une dernière écriture atomique après le premier
 # git add/commit. Reprend jusqu'à trois fois les changements du périmètre
 # demandé avant le rebase afin de ne pas laisser l'état data/ unstaged.
-for _settle_attempt in 1 2 3; do
-  stage "$@"
-  if git diff --cached --quiet; then
-    break
-  fi
-  if ! prune_timestamp_only || git diff --cached --quiet; then
-    break
-  fi
-  git commit -q --amend --no-edit
-  LOCAL_COMMIT="$(git rev-parse HEAD)"
-done
+if [ "$PUSH_ONLY" != "1" ]; then
+  for _settle_attempt in 1 2 3; do
+    stage "$@"
+    if git diff --cached --quiet; then
+      break
+    fi
+    if ! prune_timestamp_only || git diff --cached --quiet; then
+      break
+    fi
+    if [ "$NEW_COMMIT" = "1" ]; then
+      git commit -q --amend --no-edit
+    else
+      # Jamais d'amend sur le commit d'un appel précédent (autre message).
+      git commit -q -m "$MSG"
+      NEW_COMMIT=1
+    fi
+    LOCAL_COMMIT="$(git rev-parse HEAD)"
+  done
 
-pending_target_changes="$(git diff --name-only -- "$@")"
-if [ -n "$pending_target_changes" ]; then
-  save_recovery_patch "$LOCAL_COMMIT" || true
-  echo "::error::commit-state: changements non indexés persistants dans les chemins demandés"
-  printf '%s\n' "$pending_target_changes"
-  exit 1
+  pending_target_changes="$(git diff --name-only -- "$@")"
+  if [ -n "$pending_target_changes" ]; then
+    save_recovery_patch "$LOCAL_COMMIT" || true
+    echo "::error::commit-state: changements non indexés persistants dans les chemins demandés"
+    printf '%s\n' "$pending_target_changes"
+    exit 1
+  fi
 fi
 
-# Le fetch peut échouer transitoirement (réseau du runner) : sans ce retry,
-# `set -e` tuait le script avant même de sauvegarder le patch de récupération.
+# Le fetch peut échouer transitoirement (réseau du runner, panne GitHub) :
+# réessais avec backoff exponentiel (2, 4, 8, 16 puis 30 s) tant que le budget
+# réseau n'est pas épuisé. Sans retry, `set -e` tuait le script avant même de
+# sauvegarder le patch de récupération.
 fetch_remote() {
-  local attempt
-  for attempt in 1 2 3; do
-    if git fetch -q origin "$BRANCH"; then
+  local attempt=0 delay remaining
+  while :; do
+    attempt=$(( attempt + 1 ))
+    if net_git fetch -q origin "$BRANCH"; then
+      [ "$attempt" -eq 1 ] || echo "commit-state: fetch rétabli (essai $attempt)"
       return 0
     fi
-    sleep $(( attempt * 2 ))
+    remaining="$(net_remaining)"
+    if [ "$remaining" -le 0 ]; then
+      return 1
+    fi
+    delay=30
+    [ "$attempt" -gt 4 ] || delay=$(( 1 << attempt ))
+    [ "$delay" -le "$remaining" ] || delay="$remaining"
+    echo "commit-state: GitHub injoignable (essai $attempt) — nouvel essai dans ${delay}s (budget restant ${remaining}s)"
+    sleep "$delay"
   done
-  return 1
 }
 
+start_net_budget
 for i in $(seq 1 "$MAX"); do
   if ! fetch_remote; then
     save_recovery_patch "$LOCAL_COMMIT" || true
-    echo "::error::commit-state: fetch de origin/$BRANCH impossible (réseau ?); aucun push effectué"
+    echo "::error::commit-state: fetch de origin/$BRANCH impossible pendant ${NET_BUDGET}s (réseau ?); aucun push effectué"
     echo "commit-state: état local conservé dans le patch de récupération: $RECOVERY_PATCH"
-    exit 1
+    exit "$EXIT_NETWORK"
   fi
   REMOTE_HEAD="$(git rev-parse --verify FETCH_HEAD)"
   if rebase_output="$(git rebase --autostash "$REMOTE_HEAD" 2>&1)"; then
     recover_autostash
     LOCAL_COMMIT="$(git rev-parse HEAD)"
-    if git push -q origin "HEAD:$BRANCH"; then
+    if net_git push -q origin "HEAD:$BRANCH"; then
       echo "commit-state: push OK (tentative $i) — $MSG"
       exit 0
     fi
@@ -367,7 +475,7 @@ for i in $(seq 1 "$MAX"); do
       if GIT_EDITOR=true git -c core.editor=true rebase --continue; then
         recover_autostash
         LOCAL_COMMIT="$(git rev-parse HEAD)"
-        if git push -q origin "HEAD:$BRANCH"; then
+        if net_git push -q origin "HEAD:$BRANCH"; then
           echo "::warning::commit-state: conflit d'état résolu en faveur du run courant — $MSG"
           exit 0
         fi
@@ -396,4 +504,5 @@ done
 
 save_recovery_patch "$LOCAL_COMMIT" || true
 echo "::error::commit-state: push impossible apres $MAX tentatives — $MSG"
-exit 1
+# L'état reste commité localement : un nouvel essai plus tard est sûr.
+exit "$EXIT_NETWORK"

@@ -35,6 +35,7 @@ jobs:
       - uses: ./.github/actions/setup
 
       - name: Détecter les nouveaux builds
+        id: phoenix
         env:
           PHOENIX_WEBHOOK_URL: ${{ secrets.PHOENIX_WEBHOOK_URL }}
           BUILD_WEBHOOK_URL: ${{ secrets.BUILD_WEBHOOK_URL }}
@@ -48,6 +49,6 @@ jobs:
         run: node src/phoenix_builds.js
 
       - name: Enregistrer l'état
-        if: always()
+        if: always() && (steps.phoenix.outcome == 'success' || steps.phoenix.outcome == 'failure')
         run: |
           bash scripts/commit-state.sh "phoenix: builds" data/phoenix_builds.json

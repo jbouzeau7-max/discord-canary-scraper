@@ -73,6 +73,22 @@ const INCIDENT_STATUS = Object.freeze({
   verifying: 'Vérification',
 });
 
+// « Maintenance » est féminin : libellés accordés (INCIDENT_STATUS est au
+// masculin, « incident »). Avant : « MAINTENANCE · TERMINÉ ».
+const MAINTENANCE_STATUS = Object.freeze({
+  scheduled: 'Planifiée',
+  in_progress: 'En cours',
+  verifying: 'En vérification',
+  completed: 'Terminée',
+});
+
+const MAINTENANCE_BODY = Object.freeze({
+  scheduled: 'Maintenance planifiée par Discord.',
+  in_progress: 'La maintenance est en cours.',
+  verifying: 'Discord vérifie la fin de la maintenance.',
+  completed: 'La maintenance est terminée.',
+});
+
 const IMPACT = Object.freeze({
   none: { label: 'Aucun impact', color: 0x57f287, rank: 0 },
   minor: { label: 'Impact mineur', color: 0xfee75c, rank: 1 },
@@ -432,7 +448,11 @@ function incidentCard(event) {
   meta.push(impact.label);
   return baseCard({
     color: event.kind === 'incident-resolved' ? INDICATORS.none.color : impact.color,
-    eyebrow: 'STATUT DISCORD · ' + (event.kind === 'incident-resolved' ? 'INCIDENT RÉSOLU' : 'INCIDENT EN COURS') + ' · ' + statusLabel.toUpperCase(),
+    // « INCIDENT RÉSOLU » seul : avant, « INCIDENT RÉSOLU · RÉSOLU » et
+    // « INCIDENT EN COURS · EN COURS D’INVESTIGATION » se répétaient.
+    eyebrow: event.kind === 'incident-resolved'
+      ? 'STATUT DISCORD · INCIDENT RÉSOLU'
+      : 'STATUT DISCORD · INCIDENT · ' + statusLabel.toUpperCase(),
     title: inc.name,
     body: update ? update.body : statusLabel,
     extra,
@@ -450,15 +470,15 @@ function componentCard(event) {
     eyebrow: 'STATUT DISCORD · COMPOSANT',
     title: c.name + ' — ' + to.label,
     body: goingDown ? 'Le composant vient de changer d’état sur discordstatus.com.' : 'Le composant est revenu à la normale.',
-    extra: [textDisplay('### État') , textDisplay('**' + componentStatusOf(event.from).label + '** → **' + to.label + '**')],
-    meta: ['Mis à jour <t:' + Math.floor(Date.now() / 1000) + ':R>', 'discordstatus.com'],
+    extra: [textDisplay('### État'), textDisplay('**' + componentStatusOf(event.from).label + '** → **' + to.label + '**')],
+    meta: ['Mis à jour <t:' + Math.floor(Date.now() / 1000) + ':R>', 'via discordstatus.com'],
     buttons: [linkButton('Ouvrir discordstatus.com', 'https://discordstatus.com')],
   });
 }
 
 function maintenanceCard(event) {
   const m = event.maintenance;
-  const status = INCIDENT_STATUS[m.status] || m.status;
+  const status = MAINTENANCE_STATUS[m.status] || INCIDENT_STATUS[m.status] || m.status;
   const extra = [];
   if (Number.isFinite(m.scheduledFor) && m.scheduledFor) {
     extra.push(textDisplay('### Fenêtre'));
@@ -471,9 +491,11 @@ function maintenanceCard(event) {
     color: INDICATORS.maintenance.color,
     eyebrow: 'STATUT DISCORD · MAINTENANCE · ' + status.toUpperCase(),
     title: m.name,
-    body: event.kind === 'maintenance-new' ? 'Maintenance planifiée par Discord.' : 'Maintenance : ' + status + '.',
+    body: event.kind === 'maintenance-new'
+      ? MAINTENANCE_BODY.scheduled
+      : MAINTENANCE_BODY[m.status] || 'Statut de la maintenance : ' + String(status).toLowerCase() + '.',
     extra,
-    meta: ['Mis à jour <t:' + Math.floor(Date.now() / 1000) + ':R>', 'discordstatus.com'],
+    meta: ['Mis à jour <t:' + Math.floor(Date.now() / 1000) + ':R>', 'via discordstatus.com'],
     buttons,
   });
 }
@@ -631,6 +653,7 @@ module.exports = {
   INDICATORS,
   COMPONENT_STATUS,
   INCIDENT_STATUS,
+  MAINTENANCE_STATUS,
   IMPACT,
   SUMMARY_URL,
   STATE_FILE,

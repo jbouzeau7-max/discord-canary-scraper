@@ -180,12 +180,23 @@ function gitRefresh(files) {
   }
 }
 
+// commit-state.sh : 75 = GitHub injoignable, état commité localement (réessai sûr).
+const COMMIT_RETRYABLE_CODE = 75;
+// Budget réseau court en boucle (la sonde suivante n'attend pas une panne
+// GitHub), long pour le push final de fin de job.
+const COMMIT_LOOP_BUDGET_S = 20;
+const COMMIT_FINAL_BUDGET_S = 150;
+
 /** Commit + push ASYNCHRONE : ne bloque plus la boucle de sonde (~2-5 s). */
-function commit(files, msg) {
+function commit(files, msg, { budgetS = COMMIT_LOOP_BUDGET_S } = {}) {
   return new Promise((resolve) => {
     let child;
     try {
-      child = spawnAsync('bash', ['scripts/commit-state.sh', msg, ...files], { cwd: ROOT, env: { ...process.env, COMMIT_SOFT_FAIL: '1' }, stdio: 'inherit' });
+      child = spawnAsync('bash', ['scripts/commit-state.sh', msg, ...files], {
+        cwd: ROOT,
+        env: { ...process.env, COMMIT_NETWORK_BUDGET_S: String(budgetS) },
+        stdio: 'inherit',
+      });
     } catch (e) {
       console.warn('commit-state fail:', String((e && e.message) || e).slice(0, 80));
       return resolve({ code: 1 });
@@ -225,6 +236,9 @@ let commitChain = Promise.resolve();
 let committing = null;
 let activeMain = 0;
 let commitFailures = 0;
+// Push en attente après une panne GitHub : le commit suivant (ou le push final)
+// repousse aussi ce commit local — commit-state.sh est idempotent.
+let commitPushPending = false;
 const idleWaiters = [];
 function mainStart() {
   activeMain++;
@@ -236,7 +250,7 @@ function mainEnd() {
 function whenMainIdle() {
   return activeMain ? new Promise((r) => idleWaiters.push(r)) : Promise.resolve();
 }
-function queueCommit(files, msg, impl = commit) {
+function queueCommit(files, msg, impl = commit, opts = undefined) {
   commitChain = commitChain
     .then(async () => {
       let release;
@@ -246,10 +260,17 @@ function queueCommit(files, msg, impl = commit) {
       committing = new Promise((r) => { release = r; });
       await whenMainIdle();
       try {
-        const result = await impl(files, msg);
-        if (result && typeof result === 'object' && result.code !== 0) {
+        const result = await impl(files, msg, opts);
+        const code = result && typeof result === 'object' ? result.code : 0;
+        if (code === 0) {
+          if (commitPushPending) console.log('commit-state: état en attente poussé');
+          commitPushPending = false;
+        } else if (code === COMMIT_RETRYABLE_CODE) {
+          commitPushPending = true;
+          console.warn(`commit-state: GitHub injoignable — état gardé localement, repoussé au prochain commit — ${msg}`);
+        } else {
           commitFailures++;
-          console.warn(`commit-state: échec (exit ${result.code}) — ${msg}`);
+          console.warn(`commit-state: échec (exit ${code}) — ${msg}`);
         }
       } finally {
         committing = null;
@@ -328,6 +349,7 @@ async function readGistId() {
 
 async function main(deps = {}) {
   commitFailures = 0;
+  commitPushPending = false;
   const now = deps.now || (() => Date.now());
   const wait = deps.sleep || sleep;
   const run = deps.runTracker || ((name, opts) => runTracker(name, opts));
@@ -405,6 +427,13 @@ async function main(deps = {}) {
   // Laisse finir les étapes annexes + commits en arrière-plan.
   if (pending.size) await Promise.allSettled([...pending]);
   await commitChain;
+  if (commitPushPending) {
+    // Dernier essai avant la fin du runner éphémère : sans lui, l'état d'une
+    // notification déjà envoyée était perdu → doublon au job suivant.
+    console.log(`commit-state: push final de l'état en attente (budget ${COMMIT_FINAL_BUDGET_S}s)`);
+    await queueCommit(ALL_FILES, 'rollouts: état en attente', deps.commit, { budgetS: COMMIT_FINAL_BUDGET_S });
+    if (commitPushPending) commitFailures++;
+  }
   console.log(`Rollouts FAST terminé — ${ticks} ticks, ${log.length} passes, ${failures} échec(s)`);
   return { ticks, log, failures, commitFailures };
 }
@@ -424,6 +453,7 @@ module.exports = {
   runTracker,
   queueCommit,
   spawnStep,
+  COMMIT_RETRYABLE_CODE,
   TRACKERS,
   ALL_FILES,
 };

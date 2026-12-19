@@ -192,7 +192,11 @@ function buttonsOf(payload) { const row = blocks(payload).find((b) => b.type ===
   ['container type', { id: 'b' }, (p) => assert.equal(p.components[0].type, 17)],
   ['accent hex', { id: 'c', primaryColor: '#12aBcF' }, (p) => assert.equal(p.components[0].accent_color, 0x12abcf)],
   ['accent sans dièse', { id: 'd', primaryColor: 'abcdef' }, (p) => assert.equal(p.components[0].accent_color, 0xabcdef)],
-  ['accent invalide fallback', { id: 'e', primaryColor: 'red' }, (p) => assert.equal(p.components[0].accent_color, 0)],
+  ['accent invalide → or des quêtes', { id: 'e', primaryColor: 'red' }, (p) => assert.equal(p.components[0].accent_color, 0xf0b232)],
+  ['accent absent → or (jamais noir)', { id: 'e2' }, (p) => assert.equal(p.components[0].accent_color, 0xf0b232)],
+  ['accent noir → or (invisible sur fond sombre)', { id: 'e3', primaryColor: '#000000' }, (p) => assert.equal(p.components[0].accent_color, 0xf0b232)],
+  ['accent fond Discord → or', { id: 'e4', primaryColor: '#2b2d31' }, (p) => assert.equal(p.components[0].accent_color, 0xf0b232)],
+  ['accent bleu pur conservé', { id: 'e5', primaryColor: '#0000ff' }, (p) => assert.equal(p.components[0].accent_color, 0x0000ff)],
   ['bouton quête seul', { id: 'f', questUrl: 'https://canary.discord.com/quests/f' }, (p) => assert.equal(buttonsOf(p).length, 1)],
   ['aucun bouton sans URL', { id: 'g', questUrl: null }, (p) => assert.equal(buttonsOf(p).length, 0)],
   ['URL vidéo bouton', { id: 'h', questUrl: null, videoUrl: 'https://cdn.discordapp.com/x.mp4', videoLabel: 'Voir' }, (p) => assert.equal(buttonsOf(p)[0].url, 'https://cdn.discordapp.com/x.mp4')],
@@ -248,5 +252,5 @@ function buttonsOf(payload) { const row = blocks(payload).find((b) => b.type ===
   [500, /1f48e\.png$/], [501, /1f48e\.png$/], [-1, /1f7e3\.png$/],
 ].forEach(([qty, pattern], i) => add('orbImageUrl seuil #' + (i + 1) + ' quantité=' + qty, () => assert.match(orbImageUrl(qty), pattern)));
 
-assert.equal(cases.length, 143, 'La matrice doit contenir exactement 183 tests');
+assert.equal(cases.length, 147, 'La matrice doit contenir exactement 147 tests');
 for (const { name, fn } of cases) test(name, fn);

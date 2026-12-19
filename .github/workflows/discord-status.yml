@@ -35,6 +35,7 @@ jobs:
       - uses: ./.github/actions/setup
 
       - name: Watch discordstatus.com
+        id: status
         env:
           DISCORD_STATUS_WEBHOOK_URL: ${{ secrets.DISCORD_STATUS_WEBHOOK_URL }}
           STATUS_WEBHOOK_URL: ${{ secrets.STATUS_WEBHOOK_URL }}
@@ -45,6 +46,6 @@ jobs:
         run: node src/discord_status.js
 
       - name: Save status state
-        if: always()
+        if: always() && (steps.status.outcome == 'success' || steps.status.outcome == 'failure')
         run: |
           bash scripts/commit-state.sh "status: état discord" data/discord_status.json

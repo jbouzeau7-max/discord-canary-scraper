@@ -279,15 +279,15 @@ test('prewarmPool : télécharge, vérifie et rend les chunks réutilisables par
   assert.deepEqual(await fs.readFile(fp), files[names[10]]);
   assert.equal(await fs.pathExists(path.join(pre, names[10])), false, 'déplacé, pas copié');
 
-  // Fichier pré-chauffé corrompu sur disque → refusé et supprimé.
-  await fs.writeFile(path.join(pre, names[11]), Buffer.from('corrupted'.repeat(20)));
+  // Fichier pré-chauffé sans empreinte (écriture interrompue) → refusé et supprimé.
+  await fs.remove(path.join(pre, names[11] + '.sha256'));
   assert.equal(await download.takeFromPool(assetsDir, names[11], path.join(assetsDir, names[11])), false);
   assert.equal(await fs.pathExists(path.join(pre, names[11])), false);
 
   // Deuxième passe : tout ce qui est valide est déjà là.
   const again = fakeFetch(files, { override });
   const s2 = await prewarmPool({ assetsDir, manifest, fetch: again.impl });
-  assert.equal(s2.downloaded, 1, 'seul le fichier corrompu supprimé est retéléchargé');
+  assert.equal(s2.downloaded, 1, 'seul le fichier sans empreinte supprimé est retéléchargé');
   assert.equal(again.calls.length, 4);
 });
 
@@ -308,9 +308,52 @@ test('prewarmPool : sidecar .sha256 toujours présent quand le fichier est visib
   await prewarmPool({ assetsDir, manifest, fetch: impl, concurrency: 3 });
   assert.deepEqual(violations, []);
   for (const f of (await fs.readdir(pre)).filter((x) => x.endsWith('.js'))) {
-    const digest = (await fs.readFile(path.join(pre, f + '.sha256'), 'utf8')).trim();
-    assert.equal(digest, sha(await fs.readFile(path.join(pre, f))));
+    // Format « <sha256> <taille> » : la taille permet la reprise sans relecture.
+    const [digest, size] = (await fs.readFile(path.join(pre, f + '.sha256'), 'utf8')).trim().split(/\s+/);
+    const body = await fs.readFile(path.join(pre, f));
+    assert.equal(digest, sha(body));
+    assert.equal(Number(size), body.length);
   }
+});
+
+test('takeFromPool : reprise sans relecture ; sans empreinte → refusé et retiré ; absent → false', async () => {
+  const assetsDir = path.join(await fs.mkdtemp(path.join(os.tmpdir(), 'pool-take-')), 'assets');
+  const { files } = makeCorpus(3);
+  const names = Object.keys(files);
+  const pool = download.poolDirFor(assetsDir);
+  await fs.ensureDir(assetsDir);
+  await fs.ensureDir(pool);
+  const take = (name) => download.takeFromPool(assetsDir, name, path.join(assetsDir, name));
+
+  await fs.writeFile(path.join(pool, names[0]), files[names[0]]);
+  await fs.writeFile(path.join(pool, names[0] + '.sha256'), download.integrityRecord(sha(files[names[0]]), files[names[0]].length));
+  assert.equal(await take(names[0]), true, 'fichier avec empreinte repris');
+  assert.deepEqual(await fs.readFile(path.join(assetsDir, names[0])), files[names[0]]);
+  assert.equal(await fs.pathExists(path.join(assetsDir, names[0] + '.sha256')), true, 'empreinte déplacée avec le fichier');
+  assert.equal(await fs.pathExists(path.join(pool, names[0])), false, 'déplacé, pas copié');
+
+  await fs.writeFile(path.join(pool, names[1]), files[names[1]]);
+  assert.equal(await take(names[1]), false, 'sans empreinte → refusé');
+  assert.equal(await fs.pathExists(path.join(pool, names[1])), false, 'et retiré du pool');
+
+  assert.equal(await take(names[2]), false, 'absent du pool et du pré-chauffage');
+});
+
+test('clearAssetsDir : échange de dossiers, le pool ne garde que les chunks immuables et leurs empreintes', async () => {
+  const assetsDir = path.join(await fs.mkdtemp(path.join(os.tmpdir(), 'pool-swap-')), 'assets');
+  const pool = download.poolDirFor(assetsDir);
+  await fs.ensureDir(assetsDir);
+  await fs.ensureDir(pool);
+  await fs.writeFile(path.join(pool, 'dddddddddddddddd.js'), 'stale chunk of the build before'); // non repris
+  const keep = 'aaaaaaaaaaaaaaaa.js';
+  await fs.writeFile(path.join(assetsDir, keep), 'x'.repeat(100));
+  await fs.writeFile(path.join(assetsDir, keep + '.sha256'), download.integrityRecord(sha(Buffer.from('x'.repeat(100))), 100));
+  await fs.writeFile(path.join(assetsDir, 'web.bbbbbbbbbbbbbbbb.js'), 'web bundle');
+  await fs.writeFile(path.join(assetsDir, keep + '.part.1.abc'), 'partial');
+  await fs.ensureDir(path.join(assetsDir, 'nested'));
+  await download.clearAssetsDir(assetsDir);
+  assert.deepEqual(await fs.readdir(assetsDir), []);
+  assert.deepEqual((await fs.readdir(pool)).sort(), [keep, keep + '.sha256']);
 });
 
 test('prewarmPool : manifeste illisible → aucune requête, pas d’erreur', async () => {
