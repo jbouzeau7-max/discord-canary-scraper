@@ -1,0 +1,77 @@
+name: Veille IA
+
+on:
+  schedule:
+    # Filet de sécurité : le watcher se relance lui-même (relais en fin de
+    # run). Le cron ne sert qu'à le redémarrer s'il s'est arrêté.
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [trigger-ai-news]
+
+permissions:
+  contents: write
+
+# Un seul watcher à la fois : le run suivant attend la fin du précédent au
+# lieu de sonder en parallèle (sinon deux runs pourraient poster la même
+# annonce).
+concurrency:
+  group: ai-news
+  cancel-in-progress: false
+
+env:
+  COMMIT_STATE_CONFLICT: local
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - uses: ./.github/actions/setup
+
+      # Veille continue : toutes les sources (blogs officiels OpenAI,
+      # Anthropic, Claude, Google DeepMind, Google, Mistral, Meta, catalogue
+      # OpenRouter, presse) sondées en parallèle pendant 55 min : blogs
+      # officiels toutes les 10 s, presse toutes les 30 s, catalogue des
+      # modèles toutes les minutes. Une annonce part sur Discord ~5 s après
+      # son apparition dans la source en moyenne. L'état est poussé juste
+      # après chaque envoi.
+      - name: Watch AI news
+        id: ai
+        env:
+          AI_NEWS_WEBHOOK_URL: ${{ secrets.AI_NEWS_WEBHOOK_URL || secrets.AI_WEBHOOK_URL }}
+          AI_NEWS_PING_ROLE_ID: ${{ vars.AI_NEWS_PING_ROLE_ID }}
+          ORBIT_BOT_NAME: Datamining
+          AI_NEWS_WATCH_MS: '3300000'
+          AI_NEWS_TICK_MS: '10000'
+          AI_NEWS_COMMIT: '1'
+        run: node src/ai_news.js
+
+      # Auto-relais : le run suivant démarre dès la fin de celui-ci (le cron
+      # */5 a souvent 5 à 20 min de retard). Seulement après une veille
+      # complète : sans webhook configuré, le script s'arrête tout de suite
+      # et ne relance rien (pas de boucle de runs).
+      - name: Relay to next watcher
+        if: success() && steps.ai.outputs.relay == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in 1 2 3; do
+            gh api "repos/${{ github.repository }}/dispatches" -f event_type=trigger-ai-news && exit 0
+            sleep $((i * 2))
+          done
+          echo "::warning::relais non envoyé — le cron relancera la veille"
+
+      # Le fichier n'existe qu'après un premier run avec webhook configuré.
+      - name: Save AI news state
+        if: always() && (steps.ai.outcome == 'success' || steps.ai.outcome == 'failure')
+        run: |
+          if [ ! -e data/ai_news.json ] && ! git ls-files --error-unmatch data/ai_news.json >/dev/null 2>&1; then
+            echo "veille IA : aucun état à sauvegarder"
+            exit 0
+          fi
+          bash scripts/commit-state.sh "ai-news: état" data/ai_news.json

@@ -39,6 +39,7 @@ const LABELS = Object.freeze({
   mobile: 'Mobile',
   quests: 'Quêtes',
   shop: 'Boutique',
+  ai: 'Veille IA',
 });
 
 // Chaque système possède son propre PNG public, versionné dans

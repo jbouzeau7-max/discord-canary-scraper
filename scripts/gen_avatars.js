@@ -5,7 +5,7 @@
  * (512 × 512), une par identité de src/lib/webhook_identity.js, plus une
  * planche de contrôle (preview.png, non utilisée par Discord).
  *
- * Style unique pour les 36 identités : fond dégradé vif propre à chaque
+ * Style unique pour les 37 identités : fond dégradé vif propre à chaque
  * rubrique, reflet doux en haut à gauche, anneaux décoratifs discrets, et une
  * grande icône blanche pleine avec ombre portée. L'icône reste dans le
  * cercle central : Discord affiche les avatars rognés en rond.
@@ -63,6 +63,7 @@ const AVATARS = {
   mobile: ['device-mobile-camera', '#93C5FD', '#1D4ED8'],
   quests: ['treasure-chest', '#FDE68A', '#B45309'],
   shop: ['shopping-bag', '#FDA4AF', '#881337'],
+  ai: ['robot', '#5EEAD4', '#115E59'],
 };
 
 function iconsDir() {

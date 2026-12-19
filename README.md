@@ -1,6 +1,6 @@
 # discord-canary-scraper
 
-Datamining du client Discord Canary : builds, expériences, strings, routes, rollouts, quêtes, boutique, blog, versions mobiles, veille X.
+Datamining du client Discord Canary : builds, expériences, strings, routes, rollouts, quêtes, boutique, blog, versions mobiles, veille X, veille IA.
 
 Les nouveautés sont postées sur Discord via webhooks.
 
@@ -16,6 +16,7 @@ Variables d'environnement utiles :
 - `WEBHOOK_URL` / `DISCORD_WEBHOOK_URL` — notifications Discord
 - Aucune authentification par compte Discord n'est utilisée ; seules les sources publiques et les webhooks configurés sont employés.
 - `NEWS_WEBHOOK_URL`, `SHOP_WEBHOOK_URL`, `QUEST_WEBHOOK_URL`, etc.
+- `AI_NEWS_WEBHOOK_URL` — veille IA (nouveaux modèles, fonctionnalités, retraits) ; `AI_NEWS_PING_ROLE_ID` (variable de dépôt, facultative) mentionne un rôle à chaque nouveau modèle
 
 ## Scripts npm
 
@@ -28,6 +29,8 @@ Variables d'environnement utiles :
 | `npm run shop` | Boutique |
 | `npm run news` | Actus RSS (monde, régions, foot, tech…) |
 | `npm run status` | Statut Discord (discordstatus.com) |
+| `npm run ai-news` | Veille IA : nouveaux modèles, fonctionnalités et retraits (OpenAI, Anthropic, Google, Meta, Mistral…) |
+| `npm run ai-news:preview` | Aperçu de ce que la veille IA posterait pour les 7 derniers jours (aucun envoi) |
 | `npm run phoenix` | Builds du client natif Phoenix (Rust/GPUI) : manifestes, mesures du binaire, carte Components V2 |
 | `npm test` | Tests unitaires |
 | `npm run lint` | ESLint |
@@ -44,6 +47,7 @@ Variables d'environnement utiles :
 - `src/lib/state.js` / `atomic.js` — persistance
 - `scripts/` — triggers Python, commit-state, utilitaires
 - `src/discord_status.js` — incidents Discord en quasi temps réel (discordstatus.com)
+- `src/ai_news.js` — veille IA en quasi temps réel : blogs officiels (RSS, sitemaps), journal des nouveautés Claude, catalogue OpenRouter, presse filtrée ; cartes Components V2
 - `src/phoenix_builds.js` — builds Phoenix (client natif) : manifestes officiels, mesures, carte Discord
 - `src/lib/phoenix_distro.js` / `phoenix_binary.js` — lecture des paquets `.distro` et analyse statique du binaire
 - `.github/workflows/` — jobs planifiés (scrape, news, status, shop, quests, mobile, phoenix, pages…)

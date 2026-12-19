@@ -38,6 +38,9 @@ function discordTimestamp(sec, style, now) {
   }
   if (style === 'd') return d.toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris' });
   if (style === 't') return d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' });
+  if (style === 'T') return d.toLocaleTimeString('fr-FR', { timeZone: 'Europe/Paris' });
+  if (style === 'D') return d.toLocaleDateString('fr-FR', { dateStyle: 'long', timeZone: 'Europe/Paris' });
+  if (style === 'F') return d.toLocaleString('fr-FR', { dateStyle: 'full', timeStyle: 'short', timeZone: 'Europe/Paris' });
   return FR_DATE.format(d);
 }
 
