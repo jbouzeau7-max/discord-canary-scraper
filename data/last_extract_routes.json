@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-19T04-32-32-398Z_699488_26s1w0",
-  "buildNumber": "699488",
+  "runId": "2026-12-19T05-54-28-571Z_699496_wctnaq",
+  "buildNumber": "699496",
   "extractVersion": 3,
-  "updatedAt": "2026-12-19T04:32:32.398Z",
+  "updatedAt": "2026-12-19T05:54:28.571Z",
   "count": 1122,
   "data": {
     "DEV_LANDING": "/build",
@@ -1006,15 +1006,7 @@
     "AVATAR_DECORATION_PRESETS": "/avatar-decoration-presets/:param.:param",
     "GUILD_MEMBER_BANNER": "/guilds/:param/users/:param/banners/:param.:param",
     "UPDATE_VOICE_STATE": "/guilds/:param/voice-states/:param",
-    "SUMMARIES": "/guilds/:param/discoverable-content/summaries",
-    "SUMMARY": "/guilds/:param/discoverable-content/summaries/:param",
-    "REMOVE_SUMMARY": "/guilds/:param/discoverable-content/summaries/:param/remove",
-    "DISCOVERABLE_CONTENT": "/guilds/:param/discoverable-content",
     "HOME": "/home/web_user",
-    "JSNLOG_URL": "/openvidu/elk/openvidu-browser-logs",
-    "LABS": "/users/@me/labs",
-    "AVAILABLE_LAB_IDS": "/users/@me/labs/available",
-    "LAB": "/users/@me/labs/:param",
     "PROFILE_READ_STATE": "/users/@me/profile-read-states/:param",
     "APP": "/app",
     "ACTIVITY": "/activity",
@@ -1126,6 +1118,14 @@
     "GAME_PROFILE": "/games/:param",
     "POWERUP_STORE": "/channels/:param/boosts",
     "CONFERENCE_MODE_VOICE": "/conference-mode/voice/:param/:param",
-    "QUEST_PREVIEW_TOOL_2": "/quest-home?tab=preview_tool&quest_id=:param"
+    "QUEST_PREVIEW_TOOL_2": "/quest-home?tab=preview_tool&quest_id=:param",
+    "SUMMARIES": "/guilds/:param/discoverable-content/summaries",
+    "SUMMARY": "/guilds/:param/discoverable-content/summaries/:param",
+    "REMOVE_SUMMARY": "/guilds/:param/discoverable-content/summaries/:param/remove",
+    "DISCOVERABLE_CONTENT": "/guilds/:param/discoverable-content",
+    "JSNLOG_URL": "/openvidu/elk/openvidu-browser-logs",
+    "LABS": "/users/@me/labs",
+    "AVAILABLE_LAB_IDS": "/users/@me/labs/available",
+    "LAB": "/users/@me/labs/:param"
   }
 }
