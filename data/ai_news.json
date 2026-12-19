@@ -1,0 +1,2372 @@
+{
+  "version": 1,
+  "sources": {
+    "openai": {
+      "seeded": true,
+      "etag": null,
+      "lastModified": null,
+      "hash": "e11dfaf21ccab231",
+      "at": 1797684039885,
+      "fails": 0,
+      "retryAt": 0
+    },
+    "anthropic": {
+      "seeded": true,
+      "etag": null,
+      "lastModified": null,
+      "hash": "0320b2784e815bbd",
+      "at": 1797684039885,
+      "fails": 0,
+      "retryAt": 0
+    },
+    "claude-changelog": {
+      "seeded": true,
+      "etag": null,
+      "lastModified": null,
+      "hash": "c411d8400c58455d",
+      "at": 1797684039885,
+      "fails": 0,
+      "retryAt": 0
+    },
+    "deepmind": {
+      "seeded": true,
+      "etag": "\"BgFVgQ\"",
+      "lastModified": null,
+      "hash": "c11c27fe1cde5f24",
+      "at": 1797684039885,
+      "fails": 0,
+      "retryAt": 0
+    },
+    "google-ai": {
+      "seeded": true,
+      "etag": null,
+      "lastModified": null,
+      "hash": "c90b4e624c401a08",
+      "at": 1797684039885,
+      "fails": 0,
+      "retryAt": 0
+    },
+    "mistral": {
+      "seeded": true,
+      "etag": "W/\"a819d27724ade2ca4668dce4a3b70665-ssl\"",
+      "lastModified": null,
+      "hash": "ddc903b2a0031bbf",
+      "at": 1797684039885,
+      "fails": 0,
+      "retryAt": 0
+    },
+    "meta": {
+      "seeded": true,
+      "etag": "W/\"e5966ed878fedb4775b9fe3173622bee\"",
+      "lastModified": "Fri, 18 Dec 2026 22:29:02 GMT",
+      "hash": "ed5abdce69ef6279",
+      "at": 1797684029875,
+      "fails": 0,
+      "retryAt": 0
+    },
+    "openrouter": {
+      "seeded": true,
+      "etag": null,
+      "lastModified": null,
+      "hash": "b3c786617c187856",
+      "at": 1797683989849,
+      "fails": 0,
+      "retryAt": 0
+    },
+    "huggingface": {
+      "seeded": true,
+      "etag": "W/\"7a8d-4TwuJIA+WvL8s7eCi6YUz/hfN50\"",
+      "lastModified": null,
+      "hash": "e13c2e24803e5af2",
+      "at": 1797683989849,
+      "fails": 0,
+      "retryAt": 0
+    },
+    "techcrunch": {
+      "seeded": true,
+      "etag": "W/\"27eac047047573f5cbe689c34d822579\"",
+      "lastModified": "Sat, 19 Dec 2026 05:16:44 GMT",
+      "hash": "1acec27fcf3c5960",
+      "at": 1797684019866,
+      "fails": 0,
+      "retryAt": 0
+    }
+  },
+  "seen": {
+    "openai": [
+      "7937d54a3be5daec",
+      "d7e1ba763c15f50e",
+      "3aeade938fbaf241",
+      "82e2ef08ecd121b5",
+      "d0c14dbf5a76a849",
+      "73dd2a7b8870ab58",
+      "d89c0cd582d77935",
+      "7379159793efdd5e"
+    ],
+    "anthropic": [
+      "a95e06ea0478e876",
+      "18177a36d83526b9",
+      "d40aae393b587da5",
+      "3abb146c86ee3fbc",
+      "a3bedd576e3fd8d8",
+      "9bf98ea25d4b40d1",
+      "9567d7c60449eb87",
+      "879ba832b5d6e4eb",
+      "f67d2f6a91686c2e",
+      "a7ffbad7e254855c",
+      "8fa49597c7ecca68",
+      "fbe578fe3c8a0db8",
+      "e37a6b914672903f",
+      "c517821d0281c4fa",
+      "7b4609651ac11567",
+      "81d3f5c40586497e",
+      "d370745bd01c657a",
+      "227d02ee5d0460b9",
+      "f7f4b09850be07cd",
+      "07d73fb893975909",
+      "37ae07eff81aa083",
+      "2c11517a384b93c5",
+      "1157941901246c21",
+      "5533cb102aedc5ad",
+      "c157ef7fcf0d3370",
+      "462f6e7f90008d97",
+      "afd8c7851b5489d1",
+      "f10e3177814051b5",
+      "9575a04966bf883c",
+      "174d8b001892afab",
+      "d2dde188317a2779",
+      "874fc0307950cf7f",
+      "77b3f0b977bcd0cf",
+      "156ca7b7665f1c8d",
+      "f2ca951698292a21",
+      "f8fd786ff573df5e",
+      "8c4c6398c3db90b7",
+      "3f53acf538891485",
+      "bc065c0665ed8a89",
+      "587ad5366b407a55",
+      "25e57b931f01dfd7",
+      "d445c27e79491278",
+      "3f6f84d93303b2fa",
+      "492ee938fa573cc1",
+      "70196c35cf5d38aa",
+      "f1bf20f586c2332d",
+      "9b7dbd7cdfc7ad15",
+      "25c96fa5a216b598",
+      "2837e5e24d7990fb",
+      "d7baae4d3f1744e3",
+      "b08677727d0353fc",
+      "f2e9aa11725e5d2e",
+      "77c2c16fecff9c22",
+      "d37d8084fa0c336f",
+      "b1d4138ded5c24b6",
+      "f9e80c4cbaf8d84a",
+      "0f730ff5ac3691fe",
+      "f4815a99b3101e3f",
+      "fdd7b39e42908749",
+      "8b243015906e10b4",
+      "b2f0caad3094f579",
+      "0a5ef9110aad3a72",
+      "a57e7e7069a01779",
+      "8a78d74aef0967c5",
+      "bd15bd064f1cadff",
+      "fafd852fb6f63df1",
+      "8d29101c1ff98de9",
+      "987eb5f8a9e14b59",
+      "142f89762aff6d55",
+      "a5090cfbce20a9b6",
+      "890d6dabddf3a14f",
+      "26266b785897cbc2",
+      "9465d6110af54f87",
+      "cfa76d8492620a79",
+      "fac04cd6a26e55f3",
+      "a4d82cf470b19473",
+      "0ffeefdcf1ba874e",
+      "4e4d38c11bb4c8dc",
+      "1d1e8339d6b27766",
+      "bd3ec175ba1d3397",
+      "ce210fc78d24d100",
+      "dab3c16174ed3fcc",
+      "cc32fe0c42e509f9",
+      "6594912a72fd71c8",
+      "3de8d82bd22de5d3",
+      "919b60d4c99d1c25",
+      "7ba3d7901a3a6daa",
+      "cb3d127753ecdfd4",
+      "79ed80ab85b81fc3",
+      "d2f8f42724e381e1",
+      "f5105735d1ca2084",
+      "195b64a10ce54f6a",
+      "644bc6cf02d56589",
+      "8b1baa4c5831dcb2",
+      "4c2a33aa0b3bceec",
+      "678cf57f2568974e",
+      "bc371631f4a4bebb",
+      "5cb06ab027b93e1a",
+      "368c2eab6e4e31b7",
+      "df6aeffe824bb377",
+      "8199eba17589becd",
+      "30f032c98ab3ded3",
+      "f73cba3ec0d37e29",
+      "845362fee7f3df2f",
+      "8584cd574bae70da",
+      "5281f56635298d43",
+      "ab45c3f15e8dea1b",
+      "ce2be96bdc924b5f",
+      "87d9e4cd04cc2e79",
+      "5d0f60a28a52a447",
+      "6bb878120c8d7194",
+      "356142e493b76a49",
+      "4977e5401721f355",
+      "882abb441f959c42",
+      "ac14c6622bc1d4d4",
+      "03d818d8755bbafc",
+      "8c71320492095111",
+      "3df25815bf4cfb5a",
+      "16942371b0295e5e",
+      "c65ed7c1cdb8b95e",
+      "21ea96496201b909",
+      "4fbee1675965ec4b",
+      "32c08051d14c0cf9",
+      "b1e4f3630bea366e",
+      "eb1569caa0b7d2c3",
+      "e0c9dddcb1d106cf",
+      "c60260600f8e8eec",
+      "b32e583aad7bc9ae",
+      "c76543d49cd88345",
+      "d6583036e55c7c17",
+      "9bf4aa0e3f741323",
+      "ee6ee881f1736acd",
+      "49b8f850d8668d1a",
+      "3499379d86fd437b",
+      "3c1ab42e2e54b2ae",
+      "8441dda466a0cda9",
+      "a4329cb5eb40d672",
+      "cc012b1e3b750154",
+      "40f8f37d8d12750f",
+      "a185af3deb5df46b",
+      "4ef4e47b8069ce27",
+      "3c1d014c2c05f55a",
+      "bbff2dcd871d0532",
+      "2857c8644202d9f2",
+      "1428df5fc7b21140",
+      "8283aaa23f39b73b",
+      "a648040836451baa",
+      "eae94dc05bee8b9f",
+      "3295c6f17616bae3",
+      "51aaf7bb8abfcb52",
+      "027207d45ab5a866",
+      "acdc5b3d69650892",
+      "29254881bd0da310",
+      "31f854764086b8ec",
+      "5419be6027617ea1",
+      "64dacc568130ade2",
+      "d8566decaa8e36d6",
+      "00e9d8a44be5ffc8",
+      "32c6c3db74853e73",
+      "b6a7ad93b98e6359",
+      "9afd1a5249c066fd",
+      "7843b678a2f7d4e3",
+      "b81df2644e7549c9",
+      "8a0be91e2805435a",
+      "567219486fa5d9e2",
+      "360a27564bca9bba",
+      "4f2f307742160e20",
+      "7d63d42da91483c4",
+      "9fa551f6a9040777",
+      "e06f62ad1cea12a7",
+      "7fa10ab6d50b52e9",
+      "e44e4914b99a0513",
+      "0a35825f6246687a",
+      "18e1e73b3891f7ea",
+      "79e47bfc349ae233",
+      "e93e97de5e0c3dca",
+      "0dedb6d892796a90",
+      "f69a0bdc6c671a98",
+      "661a815e8ba2f792",
+      "bae945e97adfacb4",
+      "b2d7efdae190830a",
+      "2acff47cc6a9a50f",
+      "97205b5726ddab2b",
+      "38bdcf66481f01c6",
+      "526050b53e655434",
+      "e5fe48895b70b6ff",
+      "4f57339fe99007ad",
+      "300af07e368e5d3a",
+      "70b7cf5b851ea294",
+      "2d32dcad958c06f6",
+      "f484d5599720398e",
+      "e7354365dbd85246",
+      "3b0a261379576b0f",
+      "cf520d8e4c137954",
+      "5c2ffaef248a2a11",
+      "ae9a1d909b58315e",
+      "806ca783d3b11483",
+      "cfe021f62ff06ff1",
+      "819f22112f1be3fa",
+      "efd5ebd410eeadce",
+      "367ba34c4ab4a4bb",
+      "db9490c57e3c0a3b",
+      "4734628cf39d3cee",
+      "7595d01d70f2451b",
+      "ee3da544a24acee2",
+      "b45a4907372b1658",
+      "73cb4416c8e9f444",
+      "1673cfd4c00e7608",
+      "e45ec63d6bf6546b",
+      "d9da775662ba4539",
+      "fb00818e37921463",
+      "d37d7ec81f2f1af4",
+      "e2958bff72ccbf79",
+      "5c733735a7463e90",
+      "ca928ec7d6de6277",
+      "d61934c16bb697f2",
+      "6eda137552a56aa9",
+      "705a05662c936da7",
+      "85842d7c50ccced7",
+      "8a76b9d8fc7a61fa",
+      "2c8422f2fc442d2e",
+      "6e7d97acf8ce62a5",
+      "8abc011979e3d51d",
+      "16dcdb7b10f3465d",
+      "932805ef3b32be3c",
+      "a8710bda1c0d2010",
+      "fab9e5a664bd69e1",
+      "d7c22247e11146ec",
+      "7cf1070b7a9ff17b",
+      "3b519427db83a8aa",
+      "1aedcc04fb8e5e59",
+      "773f0c2bf8346393",
+      "d8b485219841ee1d",
+      "83593154be7bf5ae",
+      "66d5720ec836838d",
+      "cba15d4e34018209",
+      "c388d7ff434f0261",
+      "0855102ac2f61ca4",
+      "e4b2f0a95227383f",
+      "bd23171b05f0eba4",
+      "29f865834c6b08d3",
+      "5db225b8ac45e137",
+      "09b062029e74b0dc",
+      "451a9577f2780700",
+      "53dcdd769bcd6b03",
+      "26b496ffaa34d818",
+      "9f01d62ab30035b0",
+      "8a77e646571ba4d5",
+      "f1be5a7a9a1b7222",
+      "ab9a4b0c55461cba",
+      "fc7f135c466fd22c",
+      "fa819d3b8f331056",
+      "2ce0bd482bd75e5e",
+      "1199bc8fefc06906",
+      "4d1ee3ca581ca8f6",
+      "35636c7d865e76fb",
+      "0be892f94e4717d5",
+      "a22a99b79337fd75",
+      "f2bde108f64c5a7a",
+      "e6a4e460ac43b1ab",
+      "1815f40d429d939e",
+      "c93b1e4410865c8a",
+      "c55bf488649c7312",
+      "8f3b0b466df55637",
+      "d0b94b4bbc80f46a",
+      "adbaa7d88c0d275b",
+      "f2851367423f7fb3",
+      "88e0e36bd168de5d",
+      "2d3eb2a59c43c107",
+      "54d20a4e93ab01e5",
+      "9bad072d1d0b12e9",
+      "9f91f09c0af95b8c",
+      "f0e7bb9b1c21b775",
+      "73bb127227d29cce",
+      "65baa67a9e4f41a7",
+      "8d20feaca2d1433d",
+      "23dfa39cc3559ae7",
+      "2f6b934e7dddcaf7",
+      "754d6a04a4094e77",
+      "c906963d1b73aa6d",
+      "a6fa4bf42101499e",
+      "a605282e5db17ad1",
+      "a3ecd0afaf2b0136",
+      "54bcdd61988c5070",
+      "2753c09f3c22c45c",
+      "e27a749f1c8ddbc6",
+      "7edb73eb9c542ef0",
+      "1fe07b41aec1b8a6",
+      "c766c98ea0af6e98"
+    ],
+    "claude-changelog": [
+      "1aa1e2d3e577f075",
+      "f2fa2a9e1c86e54d",
+      "cb491bbb99d4848d",
+      "095d464682fcf632",
+      "01046e4e130b1104",
+      "8798b75efb2f7665",
+      "de645041c93c7a14",
+      "f066f270871bda48",
+      "7fd87e5a35947409",
+      "9bbf2f0e2b34b1e6",
+      "62f708a75e269138",
+      "0c79445f793b85f5",
+      "0b182d4011cd8f03",
+      "f550b84cfeec59a3",
+      "2ed818a794ac9558",
+      "be9d74c00a39f5ec",
+      "ed8af346dc104ccb",
+      "402bba4a37906cc5",
+      "37612251e20d4642",
+      "efa5011843777751",
+      "5920de4aa702c723",
+      "1122c6dc79ecd2fd",
+      "f3f2e83a633e73f7",
+      "b8571cc3464b667d",
+      "ee005c2308b95d10",
+      "02c404902d2ec0c0",
+      "25b74236f4a28412",
+      "07eace3007572e2b",
+      "f29ed5817838c2bd",
+      "e61db7d9cd4eacfc",
+      "2bac469cf33b1dbb",
+      "45251c198b5fc66d",
+      "5fedf8e96d8ad1df",
+      "0fd8324d046cfbce",
+      "c2c3aa4b61d8ae92",
+      "5f0624de4ce97532",
+      "6b35712e7b54ab05",
+      "71dac2ea8106faf0",
+      "4c3973e0479f64f1",
+      "784bb013601446b9",
+      "e8395650c933fb31",
+      "7cd5e25b062a9e91",
+      "458a09a630f374fb",
+      "2adbf0182f5cd2ae",
+      "4eebc5da353225eb",
+      "d220bfde878f2666",
+      "22d5c83fe1ac20ae",
+      "6ecfcf8b6f4c26c1",
+      "369366fcb309158a",
+      "d63366700ced6bf5",
+      "270ca48e83250e8f",
+      "809b4dcfa965f98e",
+      "e84f0d9a52eea2ac",
+      "d6f0e4944d91c5e8",
+      "4dc9faff48fcb9a7",
+      "37b0594d42e25625",
+      "aad3354bee61fd62",
+      "6972992e855e7ce7",
+      "8a9ecdbbf0366b90",
+      "adaa66611044fd76",
+      "f9c0c7fcea2b1faf",
+      "72d05a24228c3aad",
+      "ca3d8e74859c3d68",
+      "3885c489424eb04f",
+      "8406d961df275bf1",
+      "33b2f06598aed01a",
+      "656d2be94aed5d97",
+      "b62720a3c8d89565",
+      "030fdc03a3318084",
+      "db19b21acca67859",
+      "f320a14c99dab8ca",
+      "839c60d7de092266",
+      "a4adb38aa9c3baaf",
+      "5a49fecea9fe64b1",
+      "20684910d5c0077a",
+      "5693ff4d65ee6255",
+      "0f7394caab1f3452",
+      "1e8360326c9c5ef8",
+      "e99431319120cd49",
+      "f722a2c3e301159b",
+      "95b2866964664bab",
+      "030bbffc8b0e9a5d",
+      "facb155f484712f3",
+      "10a2a5e75552bf51",
+      "9cee8819e4379d36",
+      "6c180932356a45e0",
+      "212e4ded87d5d7c3",
+      "a511db8641b0d14d",
+      "920aaff0cc0124f6",
+      "23fd2fd1e0742130",
+      "a8edf0fd2200896e",
+      "18e9e6c2bd6b5fa7",
+      "631fba168422b5b7",
+      "8f00738cac36f0dc",
+      "f58fb65723360bcc",
+      "18aa5211f65768cf",
+      "46837fc624aaa3eb",
+      "c88037ab225a536a",
+      "065f4bcc52c2f60f",
+      "28c77b5a8d938b80",
+      "f90d83c2681c5dad",
+      "e35d4dfb9a225c4f",
+      "59b921f2eae16bb0",
+      "8aef1535a139a6a2",
+      "c6bbc87be12b248e",
+      "c837f7b2d68c5c6f",
+      "18a6e89725e94a63",
+      "d48c26716d222061",
+      "0b5906a11e8c3d17",
+      "1ca716ea4b1aa531",
+      "b3cf20d6943f8030",
+      "191b24f03bf0e28f",
+      "e07639e68b10456e",
+      "6fc005000442515c",
+      "fbbdad95427044f8",
+      "7b63c305122052e5",
+      "5f56b454e0157b99",
+      "5c93a0ce92b77546",
+      "3716c3e3697ad3d3",
+      "7cc50ed0871f8242",
+      "dab96e68e2d61359",
+      "9ba7dbf9fdabd012",
+      "fb81b212be86780e",
+      "b5ead8b20925d259",
+      "f69d6585c24e4ed3",
+      "e2b220f9f5e2ce82",
+      "10cf8c466fa5a6b8",
+      "dc2961010771b089",
+      "9215409fccee4a91",
+      "f25beaaeba0e1910",
+      "529c1ed5cc2c7983",
+      "34df41d2ae3cbab0",
+      "9a857934e9bbb8bd",
+      "5c226afc2d52554b",
+      "59a4037c0930120d",
+      "873148fee045805b",
+      "ddf09cf54be32613",
+      "638a6608c41944ae",
+      "0934055b14f86aad",
+      "1cab7da877022fc8",
+      "20d62c3fca089ca3",
+      "0ec16d9ba9b7e770",
+      "d5d44818d636889c",
+      "b0f53a7969d29d4c",
+      "8f265662245ed2b4",
+      "63235c7f12c7aa0a",
+      "2e40ccf2590d8781",
+      "8ada0fe7aa6138fc",
+      "ff40a16711a8c601",
+      "abfc1a9ae712d974",
+      "1cfaec26d367c8f4",
+      "c5f1bedbb447d25a",
+      "40de07b4dfb0771d",
+      "933d091584e99544",
+      "f6aaff48cdba1599",
+      "faca7d67d86d4773",
+      "12041506da3a1e02",
+      "8d3d448a04bd7c7a",
+      "5844111bb10ae5c7",
+      "9abe06cbf0d70061",
+      "d8d3faef3788e2b6",
+      "a175c8ff10e5203c",
+      "fcfd1f6b493e33ad",
+      "f3f9948583059999",
+      "3056bafa0fd6d2c7",
+      "ecbc4eaec40fb2ac",
+      "377001e7cbecced7",
+      "8aa1607bf1c1e864",
+      "adb8de50c97de2d4",
+      "006142fc33e6ccae",
+      "167132f6f2a32803",
+      "d2920b65f9a1f705",
+      "22012662e0a973b9",
+      "c53a9753d793940a",
+      "9e807bd2834f61f0",
+      "1ab5ec0683453a0a",
+      "ee8ae0da94a95702",
+      "68031381e9f2274b",
+      "60ba3810c9322a64",
+      "84f0bea8a38d89cf",
+      "376ea7771bb0fd2b",
+      "b9b7a5d26ddc3e5e",
+      "616c22e1887e65cf",
+      "dfcbfeb706fe9ea7",
+      "8c52ca9c372dbd9d",
+      "1ceeb222f03ac015",
+      "03f1a04025f1da85",
+      "fd421217537880d3",
+      "c86f3f222c50545a",
+      "9e7bca0bf59d060d",
+      "a1dc3e8489a63e09",
+      "c2a0bb0694e1d144",
+      "ddacbafb996019dc",
+      "9e5d683e023b351b",
+      "a7302c51d69590d2",
+      "3ff8ddc303b43d66",
+      "e4fd19b0d5b6ce97",
+      "0b532a5aefda0249",
+      "d7402f3a152eb265",
+      "0c81902793cc81e7",
+      "c337d090fd2cf2f2",
+      "40b192fbb4a014d1",
+      "b744bf9abb8701a2",
+      "94dab9488dacbe37",
+      "e2142e14976562d2",
+      "7ca949fb573c0a95",
+      "051b02875f2877d3",
+      "165e6165d13e2d77",
+      "1e1ca3f7018b0534",
+      "f0e63b54fd37efe5",
+      "579c3cf5448671a8",
+      "3e32ba975cf299a7",
+      "7be5a988825bf329",
+      "5250a21f13cf9503",
+      "46f5f0a1116060ad",
+      "bc3b75d5e4213938",
+      "da5b6c904ec68a96",
+      "e57b707b36fbe298",
+      "b7b93de4737a4716",
+      "cf261a4ca015989c",
+      "a3b81f878a29f654",
+      "65e7d352ce8deff9",
+      "cfe36da69830b109",
+      "362d6d5c3d11eaa2",
+      "f0d713e235dc74e8",
+      "baee011a4a16536e",
+      "9313f2748198406c",
+      "e897bac909561586",
+      "0b883ea3f83c841e",
+      "391a40e8ab2f08ea",
+      "6d2accd6481c3a2c",
+      "e9f019f450afad0a",
+      "dac9cc7e2b76b852",
+      "118cd4195ec614ed",
+      "1583324aa2a805ab",
+      "aa16d50feadf7e0e",
+      "e9533cdf0b764e35",
+      "2e1d47f229ca4362",
+      "f12fb421c8c2469d",
+      "8c16bc08199edcb6",
+      "5f60a6009727916f",
+      "267e134dfc094d5c",
+      "2ed61bcf8f178b39",
+      "d01b84f20aa5dd7f",
+      "24f657245c391951",
+      "552227d0622eda40",
+      "3c6720c007302307",
+      "33e0cffb7c314139",
+      "1db385d6f1fa8c9c",
+      "68eaadb06aab1bc1",
+      "899d57e4a7d1c3c3",
+      "ea372589144f87b6",
+      "c7b297782d89fab7",
+      "9e513ff9d1392fd6",
+      "905ae591ed04dd34",
+      "066c0a1c8c631797",
+      "7a8199aca2436da5",
+      "73afea709e7fde73",
+      "d93df33f69d73a02",
+      "f4c70bb9ab12e601",
+      "b6d2bcd8a3ff8332",
+      "a319f733752b541b",
+      "1ebc6452be4f61d3",
+      "0e928feb7c0077f4",
+      "7f949ecf24f34012",
+      "080369bc32c3ce7c",
+      "a22efb31a2f7acd4",
+      "287674c7ca9a2910",
+      "0ba1463abef6e150",
+      "6bd2e06491f09bbd",
+      "e580c6518f8c5563",
+      "11c09c2b6f1a51b3",
+      "a14f9a7f088bb142",
+      "b1a40af7a6e737db",
+      "f162aa88b6b06071",
+      "8313a2dfcb31d668",
+      "2fb0392284aadfcb",
+      "759762350c114c34",
+      "3c50f4953fc27b17",
+      "f2656059f0fc4081",
+      "a8638e58ab66dea7",
+      "a63e7c1463cfb0e6",
+      "4c05d74e5f9e1fd2",
+      "44d3be119607ed8e",
+      "5db7e05ce06abd85",
+      "9b4e44d0a53c2169",
+      "b280cf5f07ef0c66",
+      "93fadffc2f78aab3",
+      "8d245d96df513d70",
+      "7c05917d775a5283",
+      "80c41d67bd4875db",
+      "71fb4805a3c1ceca",
+      "7281c22403697c8b",
+      "269bc48799c8ebcb",
+      "24eb554a17d009ae",
+      "d59d12a6d7a0b72f",
+      "98584d0b8e9b9cea",
+      "326e600df0a1ceb6",
+      "8bbbea2eb4b2d080",
+      "5e80856b0b76bafa",
+      "77b4c83c9334e04c",
+      "3b3f9ca7b0987d8f",
+      "106813e71107aa99",
+      "fac67ea19334eb07",
+      "f65bf7785559fb84",
+      "77db4f0d7a7427be",
+      "6f6be07a9d4468c4",
+      "bd64d19063e1a18a",
+      "93cc5a8701c84f09",
+      "0cf8f271a899f4da",
+      "5ef02c04c6e092ba",
+      "9dffe1d01d1c5181",
+      "d7e8e9af93f52376",
+      "12f9899d2358c239",
+      "12231b2c1be13931",
+      "d12cabcd1ad5a6aa",
+      "982ab3bd24846e03",
+      "3e37ab277efe9d5d",
+      "9617bd33f3c7e7fb",
+      "ec7f18a5b8487a05",
+      "94700285cc537659",
+      "d9bcb71398368397",
+      "ce397539019439b6",
+      "17a142f74128ce62",
+      "5b3d9f23fe4ca111",
+      "b1b82e2cd6c25dd4",
+      "611ed6622920d81b",
+      "bbb63d960ecd948e",
+      "d8ed724495f68005",
+      "bcf81c5d703f9e8b",
+      "b44a603dfee14ff4",
+      "d60fce0616f7f699",
+      "1958d3e4bc0a2b69",
+      "7c1c92b4713e455c",
+      "bb8596ee38826534",
+      "def422a5218972d4",
+      "590fdf386edbe11b",
+      "fedd2ca07802cf25",
+      "4faae866e0a706b7",
+      "9fd16241e4fd1aa9",
+      "ef415f358b62a01a",
+      "6ff252a859c3f21d",
+      "da62cba0b1b0389e",
+      "1f6bf300f8e5adac",
+      "cf8d4bcb53a3a660",
+      "ca2fc6d62d32f94f",
+      "6628a908c34c4cce",
+      "b0a4971a7ae691cf",
+      "3807c51d6e9fae0a",
+      "a4a10b6b71518378",
+      "f0c4852f26769f2c",
+      "97d5fdea546b9bd7",
+      "ad8dd721e4c285a8",
+      "6199c47f6e742c9c",
+      "b083c2154f36ba4b",
+      "f9511549d3c531e4",
+      "8c28229c50f77bfa",
+      "2918391c39d385ea",
+      "181cc8a75aadeaea",
+      "f344c18c851b1566",
+      "81eb854b358f5e56",
+      "36b0c53bc2d7e738",
+      "28e72d02a95cefdf",
+      "f1b6644aa570e4e5",
+      "8291dfc558571a16",
+      "b282c7ced9690308",
+      "142565eb9bfafa69",
+      "1e0fa4bd4a7b7de8",
+      "a1386048942b91a6",
+      "eccb0eb9022c7056",
+      "41b2405eaf9e96be",
+      "37b82e6ec4f87ee6",
+      "41286a2f84c89987",
+      "d0e68fa00d346212",
+      "b31ea3531d269007",
+      "bfeef3fdc6a1e7e5",
+      "1bcae0d845ff5125"
+    ],
+    "deepmind": [],
+    "google-ai": [
+      "6bce76f2428a65a8",
+      "224080d5625f3e12",
+      "5004236b2894c2ae",
+      "c4b0537d737b2e35"
+    ],
+    "mistral": [
+      "28f301ccf6e0d9b1",
+      "6e766c988a887041",
+      "662baf663f2f8a88",
+      "c4718f6f117e3994",
+      "5fc2a1424995e449",
+      "c746020f2dff4c66",
+      "1094908e0edc1048",
+      "75f401ff8fbc711a",
+      "b248b630eb5e1d66",
+      "ef0509cf3a15c72c",
+      "2eb60f56123bdacd",
+      "c2e9be949925fa77",
+      "5d3610a1381dbe8a",
+      "1184d3a025fd9d05",
+      "528c096f91c643ee",
+      "364866d8db8744d7",
+      "ccc8aa1ebd18f116",
+      "fbd2c6ca0cccaa11",
+      "7b101d96532784bb",
+      "435451114e08b7a1",
+      "2e54e22cac874bfc",
+      "99f2c9a046ec569b",
+      "53c7c01bd64da4f2",
+      "1d81f0c871f57248",
+      "fabe8f8f1dc379e7",
+      "1769df05578f4094",
+      "5245fa05dc47a163",
+      "7a06834cd28ce19f",
+      "bdc06a0f6d6a6bb2",
+      "af8ab909d11bec7e",
+      "feefa8d8203e0898",
+      "f0724e2143e5329d",
+      "e045885c18d4043c",
+      "65805b0181d4b0c6",
+      "df9eb71e35d80ebe",
+      "1211ab8c7393c95f",
+      "6f8aa98eb4274985",
+      "5fa8133bc14c5ae1",
+      "09e6567a5d5c4968",
+      "6abccdf70fceea64",
+      "fa488316fab4ae21",
+      "2c8e07e7254cfa6c",
+      "c829f7bdab40bfe5",
+      "af27a16e857c2e16",
+      "b94afa417d296221",
+      "a588653a5090fedc",
+      "8a6b5ac7cbf5b65f",
+      "329aa057841bfb64",
+      "a81b22e9c5aaad35",
+      "6c7caa13ac60b4a1",
+      "75873709488ff5e0",
+      "0950568704bd4c84",
+      "8afb9afef2e005aa",
+      "cf273d59f862eb40",
+      "deddad7f18631d6a",
+      "e6feb77fd1b322cc",
+      "8ccea7e89b703086",
+      "820bd24a41c4e68d",
+      "c5afa5b7d2b6c585",
+      "2849139d06c57ddd",
+      "55085dd14800ed83",
+      "029841ba97ae483b",
+      "8cee215bd0c9a603",
+      "4c2f3d837df99e55",
+      "e2a3b6c0ddd4edfd",
+      "82899c94557909a4",
+      "a20b0aefbb0a1ba0",
+      "fee2e15d9b395602",
+      "afe8bed101ab4505",
+      "cfe1bee0dfedeffd",
+      "0159f80140094e75",
+      "24e1d47edb549097",
+      "7037071b7b490b80",
+      "92480ce37545351d",
+      "4d5a6a4028b9668f",
+      "cbc158125a42359f",
+      "a375d062893ace3d",
+      "bc9be06b250e5cbd",
+      "0a69ac6087c4b0cf",
+      "5cf9082081aa81a1",
+      "b716390d668883b7",
+      "20567da75ede4063",
+      "5dc5e72d59e271fb",
+      "b9912cbba12bb399",
+      "a9476d93489076ff",
+      "a734d8d7fbb5ec04",
+      "9f661bf376d1efc8",
+      "392e2ba0621cc49c",
+      "526b88e7c1848435",
+      "6d7e980791db2515",
+      "3a11e60ee8cf431d",
+      "f77a5efe08df394a",
+      "6b398ac7c77d15ba",
+      "637050adece4681f",
+      "afe5d96a9d4684fb",
+      "fa83462e6745a479",
+      "df7978377c0c98a4",
+      "e04e3432fb0aa02e",
+      "b5f58495dcfa90d8",
+      "c401ee87a21955a5"
+    ],
+    "meta": [
+      "2d45cb4228140f28"
+    ],
+    "huggingface": [
+      "e86c773126ef292a",
+      "2bce7c1a02278a90",
+      "826ff95d406e8277",
+      "f4110be563fa6a85"
+    ],
+    "techcrunch": [
+      "5d21ce2fab08b703",
+      "7df8069ab82b9fd1",
+      "3b7112032653616a",
+      "d714817ae2f94085",
+      "34127d6aefbdcf02",
+      "c58dc2e61b8f4a01",
+      "65e6816bf0c9a332",
+      "309c84e12d388005",
+      "f5bb7c120a91d1c9",
+      "c235c5e15c41ff01",
+      "4c1ecd2700a0e5d4",
+      "460b149b75d27da1",
+      "c8e41075ba2c5d72",
+      "6c5f962414b29bba",
+      "b7179f5afc54b353",
+      "8a351246812d9d8b",
+      "c2e6e3b30e96f35c",
+      "dd7959584f006e0f",
+      "37aec233da59b458"
+    ]
+  },
+  "queue": [],
+  "retry": [],
+  "sent": [],
+  "openrouter": {
+    "seeded": true,
+    "total": 479,
+    "models": {
+      "meta/muse-glimmer-1.5": {
+        "c": 1797630757,
+        "e": null,
+        "n": "Muse Glimmer 1.5",
+        "l": "meta"
+      },
+      "google/gemini-helium": {
+        "c": 1797612338,
+        "e": null,
+        "n": "Gemini Helium",
+        "l": "google"
+      },
+      "mistralai/mistral-5-flash": {
+        "c": 1797522689,
+        "e": null,
+        "n": "Mistral 5 Flash",
+        "l": "mistral"
+      },
+      "mistralai/mistral-5-nano": {
+        "c": 1797522689,
+        "e": null,
+        "n": "Mistral 5 Nano",
+        "l": "mistral"
+      },
+      "google/lyria-4": {
+        "c": 1797376078,
+        "e": null,
+        "n": "Lyria 4",
+        "l": "google"
+      },
+      "deepseek/deepseek-v4.1-flash-1214": {
+        "c": 1797250980,
+        "e": null,
+        "n": "DeepSeek V4.1 Flash 1214",
+        "l": "deepseek"
+      },
+      "openai/gpt-6.3-astra": {
+        "c": 1796996550,
+        "e": null,
+        "n": "GPT-6.3 Astra",
+        "l": "openai"
+      },
+      "google/gemini-nano-banana-3": {
+        "c": 1796749366,
+        "e": null,
+        "n": "Nano Banana 3",
+        "l": "google"
+      },
+      "meta/muse-ember-1.1": {
+        "c": 1796741635,
+        "e": null,
+        "n": "Muse Ember 1.1",
+        "l": "meta"
+      },
+      "qwen/qwen4-35b-a3b": {
+        "c": 1796350868,
+        "e": null,
+        "n": "Qwen4 35B A3B",
+        "l": "alibaba"
+      },
+      "minimax/minimax-m4": {
+        "c": 1796311489,
+        "e": null,
+        "n": "MiniMax M4",
+        "l": "minimax"
+      },
+      "z-ai/glm-5.4": {
+        "c": 1796186836,
+        "e": null,
+        "n": "GLM 5.4",
+        "l": "zhipu"
+      },
+      "amazon/ergo-1.0": {
+        "c": 1796147413,
+        "e": null,
+        "n": "Amazon Ergo",
+        "l": "amazon"
+      },
+      "mistralai/pixtral-large-2502": {
+        "c": 1795135865,
+        "e": null,
+        "n": "Pixtral Large 2502",
+        "l": "mistral"
+      },
+      "google/gemini-4-neon": {
+        "c": 1795006977,
+        "e": null,
+        "n": "Gemini 4 Neon",
+        "l": "google"
+      },
+      "openai/gpt-6.2-astra-pro": {
+        "c": 1794938432,
+        "e": null,
+        "n": "GPT-6.2 Astra Pro",
+        "l": "openai"
+      },
+      "openai/gpt-6.2-astra": {
+        "c": 1794938423,
+        "e": null,
+        "n": "GPT-6.2 Astra",
+        "l": "openai"
+      },
+      "openai/gpt-6.2-sol-pro": {
+        "c": 1794938409,
+        "e": null,
+        "n": "GPT-6.2 Sol Pro",
+        "l": "openai"
+      },
+      "openai/gpt-6.2-sol": {
+        "c": 1794938371,
+        "e": null,
+        "n": "GPT-6.2 Sol",
+        "l": "openai"
+      },
+      "qwen/qwen4-max": {
+        "c": 1794795526,
+        "e": null,
+        "n": "Qwen4 Max",
+        "l": "alibaba"
+      },
+      "google/gemini-4-hydrogen": {
+        "c": 1794506460,
+        "e": null,
+        "n": "Gemini 4 Hydrogen",
+        "l": "google"
+      },
+      "google/gemini-4-carbon": {
+        "c": 1794326871,
+        "e": null,
+        "n": "Gemini 4 Carbon",
+        "l": "google"
+      },
+      "anthropic/claude-fable-5.2": {
+        "c": 1794253781,
+        "e": null,
+        "n": "Claude Fable 5.2",
+        "l": "anthropic"
+      },
+      "meta/muse-ember": {
+        "c": 1794247648,
+        "e": null,
+        "n": "Muse Ember",
+        "l": "meta"
+      },
+      "anthropic/claude-mythos-5.2": {
+        "c": 1794189415,
+        "e": null,
+        "n": "Claude Mythos 5.2",
+        "l": "anthropic"
+      },
+      "google/gemini-omni-1.2-flash": {
+        "c": 1793898961,
+        "e": null,
+        "n": "Gemini Omni 1.2 Flash",
+        "l": "google"
+      },
+      "google/gemini-omni-1.1-flash": {
+        "c": 1793825668,
+        "e": null,
+        "n": "Gemini Omni 1.1 Flash",
+        "l": "google"
+      },
+      "z-ai/glm-5.3-flashx-legal": {
+        "c": 1793626154,
+        "e": null,
+        "n": "GLM 5.3 FlashX Legal",
+        "l": "zhipu"
+      },
+      "openai/gpt-5.6-cyber": {
+        "c": 1793287256,
+        "e": null,
+        "n": "GPT-5.6 Cyber",
+        "l": "openai"
+      },
+      "anthropic/claude-mythos-5": {
+        "c": 1793287254,
+        "e": null,
+        "n": "Claude Mythos 5",
+        "l": "anthropic"
+      },
+      "anthropic/claude-mythos-5.1": {
+        "c": 1793287252,
+        "e": null,
+        "n": "Claude Mythos 5.1",
+        "l": "anthropic"
+      },
+      "openai/gpt-6.1-terra-pro": {
+        "c": 1793038556,
+        "e": null,
+        "n": "GPT-6.1 Terra Pro",
+        "l": "openai"
+      },
+      "openai/gpt-6.1-terra": {
+        "c": 1793038409,
+        "e": null,
+        "n": "GPT-6.1 Terra",
+        "l": "openai"
+      },
+      "moonshotai/kimi-k3.1-pro": {
+        "c": 1792778188,
+        "e": null,
+        "n": "Kimi K3.1 Pro",
+        "l": "moonshot"
+      },
+      "minimax/minimax-m3.1-flash": {
+        "c": 1792379569,
+        "e": null,
+        "n": "MiniMax M3.1 Flash",
+        "l": "minimax"
+      },
+      "deepseek/deepseek-v4.1-flash-1017": {
+        "c": 1792225624,
+        "e": null,
+        "n": "DeepSeek V4.1 Flash 1017",
+        "l": "deepseek"
+      },
+      "meta/muse-spark-open": {
+        "c": 1792087069,
+        "e": null,
+        "n": "Muse Spark Open",
+        "l": "meta"
+      },
+      "nvidia/nemotron-3.5-super-vl": {
+        "c": 1792076662,
+        "e": null,
+        "n": "Nemotron 3.5 Super VL",
+        "l": "nvidia"
+      },
+      "google/gemini-4-argon": {
+        "c": 1791907477,
+        "e": null,
+        "n": "Gemini 4 Argon",
+        "l": "google"
+      },
+      "meta/muse-wonder": {
+        "c": 1791807945,
+        "e": null,
+        "n": "Muse Wonder",
+        "l": "meta"
+      },
+      "anthropic/claude-haiku-5.5": {
+        "c": 1791397883,
+        "e": null,
+        "n": "Claude Haiku 5.5",
+        "l": "anthropic"
+      },
+      "google/gemini-nano-banana-2.1": {
+        "c": 1791300825,
+        "e": null,
+        "n": "Nano Banana 2.1",
+        "l": "google"
+      },
+      "mistralai/mistral-large-4-0": {
+        "c": 1791294122,
+        "e": null,
+        "n": "Mistral Large 4",
+        "l": "mistral"
+      },
+      "openai/gpt-6.1-sol-pro": {
+        "c": 1790702886,
+        "e": null,
+        "n": "GPT-6.1 Sol Pro",
+        "l": "openai"
+      },
+      "openai/gpt-6.1-sol": {
+        "c": 1790702882,
+        "e": null,
+        "n": "GPT-6.1 Sol",
+        "l": "openai"
+      },
+      "anthropic/claude-sonnet-5.5": {
+        "c": 1790618686,
+        "e": null,
+        "n": "Claude Sonnet 5.5",
+        "l": "anthropic"
+      },
+      "z-ai/glm-5.3-prime": {
+        "c": 1790199651,
+        "e": null,
+        "n": "GLM 5.3 Prime",
+        "l": "zhipu"
+      },
+      "qwen/qwen3.8-max-prime": {
+        "c": 1790191228,
+        "e": null,
+        "n": "Qwen3.8 Max Prime",
+        "l": "alibaba"
+      },
+      "openai/gpt-6-luna-pro": {
+        "c": 1790100791,
+        "e": null,
+        "n": "GPT-6 Luna Pro",
+        "l": "openai"
+      },
+      "openai/gpt-6-luna": {
+        "c": 1790100786,
+        "e": null,
+        "n": "GPT-6 Luna",
+        "l": "openai"
+      },
+      "openai/gpt-6-sol-pro": {
+        "c": 1790100781,
+        "e": null,
+        "n": "GPT-6 Sol Pro",
+        "l": "openai"
+      },
+      "openai/gpt-6-sol": {
+        "c": 1790100775,
+        "e": null,
+        "n": "GPT-6 Sol",
+        "l": "openai"
+      },
+      "anthropic/claude-opus-5.5": {
+        "c": 1790094732,
+        "e": null,
+        "n": "Claude Opus 5.5",
+        "l": "anthropic"
+      },
+      "x-ai/grok-4.7": {
+        "c": 1790007541,
+        "e": null,
+        "n": "Grok 4.7",
+        "l": "xai"
+      },
+      "qwen/qwen3.8-omni-flash": {
+        "c": 1789959954,
+        "e": null,
+        "n": "Qwen3.8 Omni Flash",
+        "l": "alibaba"
+      },
+      "z-ai/glm-5.3-flashx": {
+        "c": 1789744020,
+        "e": null,
+        "n": "GLM 5.3 FlashX",
+        "l": "zhipu"
+      },
+      "deepseek/deepseek-v4.1-flash": {
+        "c": 1789021285,
+        "e": null,
+        "n": "DeepSeek V4.1 Flash",
+        "l": "deepseek"
+      },
+      "openai/gpt-6-astra": {
+        "c": 1788552838,
+        "e": null,
+        "n": "GPT-6 Astra",
+        "l": "openai"
+      },
+      "openai/gpt-6-astra-pro": {
+        "c": 1788552835,
+        "e": null,
+        "n": "GPT-6 Astra Pro",
+        "l": "openai"
+      },
+      "qwen/qwen3.8-max-0902": {
+        "c": 1788469704,
+        "e": null,
+        "n": "Qwen3.8 Max (0902)",
+        "l": "alibaba"
+      },
+      "meta/muse-spark-1.3": {
+        "c": 1788378359,
+        "e": null,
+        "n": "Muse Spark 1.3",
+        "l": "meta"
+      },
+      "google/gemini-3.8-flash": {
+        "c": 1788362056,
+        "e": null,
+        "n": "Gemini 3.8 Flash",
+        "l": "google"
+      },
+      "anthropic/claude-fable-5.1": {
+        "c": 1788285838,
+        "e": null,
+        "n": "Claude Fable 5.1",
+        "l": "anthropic"
+      },
+      "qwen/qwen3.8-flash": {
+        "c": 1787773060,
+        "e": null,
+        "n": "Qwen3.8 Flash",
+        "l": "alibaba"
+      },
+      "z-ai/glm-5.3-flash": {
+        "c": 1787752741,
+        "e": null,
+        "n": "GLM 5.3 Flash",
+        "l": "zhipu"
+      },
+      "deepseek/deepseek-v4-flash-vision-exp": {
+        "c": 1787311563,
+        "e": null,
+        "n": "DeepSeek V4 Flash Vision Exp",
+        "l": "deepseek"
+      },
+      "z-ai/glm-5.3": {
+        "c": 1787086655,
+        "e": null,
+        "n": "GLM 5.3",
+        "l": "zhipu"
+      },
+      "qwen/qwen3.8-27b": {
+        "c": 1786722910,
+        "e": null,
+        "n": "Qwen3.8 27B",
+        "l": "alibaba"
+      },
+      "google/gemini-3.7-flash": {
+        "c": 1786640581,
+        "e": "2027-01-28",
+        "n": "Gemini 3.7 Flash",
+        "l": "google"
+      },
+      "qwen/qwen3.8-2.4t-a95b": {
+        "c": 1786551702,
+        "e": null,
+        "n": "Qwen3.8 2.4T A95B",
+        "l": "alibaba"
+      },
+      "deepseek/deepseek-v4-pro-0813": {
+        "c": 1786549364,
+        "e": null,
+        "n": "DeepSeek V4 Pro 0813",
+        "l": "deepseek"
+      },
+      "x-ai/grok-4.6": {
+        "c": 1786548957,
+        "e": null,
+        "n": "Grok 4.6",
+        "l": "xai"
+      },
+      "nvidia/nemotron-3.5-lightning": {
+        "c": 1786452751,
+        "e": null,
+        "n": "Nemotron 3.5 Lightning",
+        "l": "nvidia"
+      },
+      "meta/muse-glimmer-30b": {
+        "c": 1786302394,
+        "e": null,
+        "n": "Muse Glimmer 30B",
+        "l": "meta"
+      },
+      "meta/muse-spark-1.2": {
+        "c": 1785959287,
+        "e": null,
+        "n": "Muse Spark 1.2",
+        "l": "meta"
+      },
+      "deepseek/deepseek-v4-flash-0731": {
+        "c": 1785478908,
+        "e": null,
+        "n": "DeepSeek V4 Flash 0731",
+        "l": "deepseek"
+      },
+      "qwen/qwen3.7-flash": {
+        "c": 1785190561,
+        "e": null,
+        "n": "Qwen3.7 Flash",
+        "l": "alibaba"
+      },
+      "anthropic/claude-opus-5": {
+        "c": 1784912544,
+        "e": null,
+        "n": "Claude Opus 5",
+        "l": "anthropic"
+      },
+      "google/gemini-3.6-flash": {
+        "c": 1784646733,
+        "e": "2027-01-28",
+        "n": "Gemini 3.6 Flash",
+        "l": "google"
+      },
+      "google/gemini-3.5-flash-lite": {
+        "c": 1784646726,
+        "e": null,
+        "n": "Gemini 3.5 Flash Lite",
+        "l": "google"
+      },
+      "moonshotai/kimi-k3": {
+        "c": 1784215858,
+        "e": null,
+        "n": "Kimi K3",
+        "l": "moonshot"
+      },
+      "meta/muse-spark-1.1": {
+        "c": 1784215741,
+        "e": null,
+        "n": "Muse Spark 1.1",
+        "l": "meta"
+      },
+      "openai/gpt-5.6-luna-pro": {
+        "c": 1783590867,
+        "e": null,
+        "n": "GPT-5.6 Luna Pro",
+        "l": "openai"
+      },
+      "openai/gpt-5.6-luna": {
+        "c": 1783590864,
+        "e": null,
+        "n": "GPT-5.6 Luna",
+        "l": "openai"
+      },
+      "openai/gpt-5.6-terra-pro": {
+        "c": 1783590861,
+        "e": null,
+        "n": "GPT-5.6 Terra Pro",
+        "l": "openai"
+      },
+      "openai/gpt-5.6-terra": {
+        "c": 1783590857,
+        "e": null,
+        "n": "GPT-5.6 Terra",
+        "l": "openai"
+      },
+      "openai/gpt-5.6-sol-pro": {
+        "c": 1783590854,
+        "e": null,
+        "n": "GPT-5.6 Sol Pro",
+        "l": "openai"
+      },
+      "openai/gpt-5.6-sol": {
+        "c": 1783590850,
+        "e": null,
+        "n": "GPT-5.6 Sol",
+        "l": "openai"
+      },
+      "x-ai/grok-4.5": {
+        "c": 1783523154,
+        "e": null,
+        "n": "Grok 4.5",
+        "l": "xai"
+      },
+      "anthropic/claude-sonnet-5": {
+        "c": 1782843083,
+        "e": null,
+        "n": "Claude Sonnet 5",
+        "l": "anthropic"
+      },
+      "google/gemini-3.1-flash-lite-image": {
+        "c": 1782837225,
+        "e": null,
+        "n": "Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image)",
+        "l": "google"
+      },
+      "google/gemini-3.1-flash-image": {
+        "c": 1781754065,
+        "e": null,
+        "n": "Nano Banana 2 (Gemini 3.1 Flash Image)",
+        "l": "google"
+      },
+      "google/gemini-3-pro-image": {
+        "c": 1781754054,
+        "e": null,
+        "n": "Nano Banana Pro (Gemini 3 Pro Image)",
+        "l": "google"
+      },
+      "z-ai/glm-5.2": {
+        "c": 1781631930,
+        "e": null,
+        "n": "GLM 5.2",
+        "l": "zhipu"
+      },
+      "moonshotai/kimi-k2.7-code": {
+        "c": 1781266361,
+        "e": null,
+        "n": "Kimi K2.7 Code",
+        "l": "moonshot"
+      },
+      "anthropic/claude-fable-5": {
+        "c": 1781007515,
+        "e": null,
+        "n": "Claude Fable 5",
+        "l": "anthropic"
+      },
+      "nvidia/nemotron-3-ultra-550b-a55b": {
+        "c": 1780551208,
+        "e": null,
+        "n": "Nemotron 3 Ultra",
+        "l": "nvidia"
+      },
+      "qwen/qwen3.7-plus": {
+        "c": 1780491783,
+        "e": null,
+        "n": "Qwen3.7 Plus",
+        "l": "alibaba"
+      },
+      "minimax/minimax-m3": {
+        "c": 1780245374,
+        "e": null,
+        "n": "MiniMax M3",
+        "l": "minimax"
+      },
+      "anthropic/claude-opus-4.8": {
+        "c": 1779905091,
+        "e": null,
+        "n": "Claude Opus 4.8",
+        "l": "anthropic"
+      },
+      "qwen/qwen3.7-max": {
+        "c": 1779376861,
+        "e": null,
+        "n": "Qwen3.7 Max",
+        "l": "alibaba"
+      },
+      "google/gemini-3.5-flash": {
+        "c": 1779193800,
+        "e": null,
+        "n": "Gemini 3.5 Flash",
+        "l": "google"
+      },
+      "google/gemini-3.1-flash-lite": {
+        "c": 1778168828,
+        "e": null,
+        "n": "Gemini 3.1 Flash Lite",
+        "l": "google"
+      },
+      "openai/gpt-chat-latest": {
+        "c": 1778000212,
+        "e": null,
+        "n": "GPT Chat Latest",
+        "l": "openai"
+      },
+      "x-ai/grok-4.3": {
+        "c": 1777591821,
+        "e": null,
+        "n": "Grok 4.3",
+        "l": "xai"
+      },
+      "mistralai/mistral-medium-3-5": {
+        "c": 1777570439,
+        "e": null,
+        "n": "Mistral Medium 3.5",
+        "l": "mistral"
+      },
+      "qwen/qwen3.5-plus-20260420": {
+        "c": 1777261368,
+        "e": null,
+        "n": "Qwen3.5 Plus 2026-04-20",
+        "l": "alibaba"
+      },
+      "qwen/qwen3.6-flash": {
+        "c": 1777261362,
+        "e": null,
+        "n": "Qwen3.6 Flash",
+        "l": "alibaba"
+      },
+      "qwen/qwen3.6-35b-a3b": {
+        "c": 1777260255,
+        "e": null,
+        "n": "Qwen3.6 35B A3B",
+        "l": "alibaba"
+      },
+      "qwen/qwen3.6-27b": {
+        "c": 1777255064,
+        "e": null,
+        "n": "Qwen3.6 27B",
+        "l": "alibaba"
+      },
+      "openai/gpt-5.5-pro": {
+        "c": 1777051896,
+        "e": null,
+        "n": "GPT-5.5 Pro",
+        "l": "openai"
+      },
+      "openai/gpt-5.5": {
+        "c": 1777051893,
+        "e": null,
+        "n": "GPT-5.5",
+        "l": "openai"
+      },
+      "deepseek/deepseek-v4-pro": {
+        "c": 1777000679,
+        "e": null,
+        "n": "DeepSeek V4 Pro 0423",
+        "l": "deepseek"
+      },
+      "deepseek/deepseek-v4-flash": {
+        "c": 1777000666,
+        "e": null,
+        "n": "DeepSeek V4 Flash 0423",
+        "l": "deepseek"
+      },
+      "openai/gpt-5.4-image-2": {
+        "c": 1776797528,
+        "e": null,
+        "n": "GPT-5.4 Image 2",
+        "l": "openai"
+      },
+      "moonshotai/kimi-k2.6": {
+        "c": 1776699402,
+        "e": null,
+        "n": "Kimi K2.6",
+        "l": "moonshot"
+      },
+      "anthropic/claude-opus-4.7": {
+        "c": 1776351100,
+        "e": null,
+        "n": "Claude Opus 4.7",
+        "l": "anthropic"
+      },
+      "z-ai/glm-5.1": {
+        "c": 1775578025,
+        "e": null,
+        "n": "GLM 5.1",
+        "l": "zhipu"
+      },
+      "google/gemma-4-26b-a4b-it": {
+        "c": 1775227989,
+        "e": null,
+        "n": "Gemma 4 26B A4B",
+        "l": "google"
+      },
+      "google/gemma-4-31b-it": {
+        "c": 1775148486,
+        "e": null,
+        "n": "Gemma 4 31B",
+        "l": "google"
+      },
+      "qwen/qwen3.6-plus": {
+        "c": 1775133557,
+        "e": null,
+        "n": "Qwen3.6 Plus",
+        "l": "alibaba"
+      },
+      "z-ai/glm-5v-turbo": {
+        "c": 1775061458,
+        "e": null,
+        "n": "GLM 5V Turbo",
+        "l": "zhipu"
+      },
+      "x-ai/grok-4.20-multi-agent": {
+        "c": 1774979158,
+        "e": null,
+        "n": "Grok 4.20 Multi-Agent",
+        "l": "xai"
+      },
+      "x-ai/grok-4.20": {
+        "c": 1774979019,
+        "e": null,
+        "n": "Grok 4.20",
+        "l": "xai"
+      },
+      "google/lyria-3-pro-preview": {
+        "c": 1774907286,
+        "e": null,
+        "n": "Lyria 3 Pro Preview",
+        "l": "google"
+      },
+      "google/lyria-3-clip-preview": {
+        "c": 1774907255,
+        "e": null,
+        "n": "Lyria 3 Clip Preview",
+        "l": "google"
+      },
+      "minimax/minimax-m2.7": {
+        "c": 1773836697,
+        "e": null,
+        "n": "MiniMax M2.7",
+        "l": "minimax"
+      },
+      "openai/gpt-5.4-nano": {
+        "c": 1773748187,
+        "e": null,
+        "n": "GPT-5.4 Nano",
+        "l": "openai"
+      },
+      "openai/gpt-5.4-mini": {
+        "c": 1773748178,
+        "e": null,
+        "n": "GPT-5.4 Mini",
+        "l": "openai"
+      },
+      "mistralai/mistral-small-2603": {
+        "c": 1773695685,
+        "e": null,
+        "n": "Mistral Small 4",
+        "l": "mistral"
+      },
+      "nvidia/nemotron-3-super-120b-a12b": {
+        "c": 1773245239,
+        "e": null,
+        "n": "Nemotron 3 Super",
+        "l": "nvidia"
+      },
+      "qwen/qwen3.5-9b": {
+        "c": 1773152396,
+        "e": null,
+        "n": "Qwen3.5-9B",
+        "l": "alibaba"
+      },
+      "openai/gpt-5.4-pro": {
+        "c": 1772734366,
+        "e": null,
+        "n": "GPT-5.4 Pro",
+        "l": "openai"
+      },
+      "openai/gpt-5.4": {
+        "c": 1772734352,
+        "e": null,
+        "n": "GPT-5.4",
+        "l": "openai"
+      },
+      "google/gemini-3.1-flash-lite-preview": {
+        "c": 1772512673,
+        "e": "2026-12-28",
+        "n": "Gemini 3.1 Flash Lite Preview",
+        "l": "google"
+      },
+      "google/gemini-3.1-flash-image-preview": {
+        "c": 1772119558,
+        "e": "2026-12-28",
+        "n": "Nano Banana 2 (Gemini 3.1 Flash Image Preview)",
+        "l": "google"
+      },
+      "qwen/qwen3.5-35b-a3b": {
+        "c": 1772053822,
+        "e": null,
+        "n": "Qwen3.5-35B-A3B",
+        "l": "alibaba"
+      },
+      "qwen/qwen3.5-27b": {
+        "c": 1772053810,
+        "e": null,
+        "n": "Qwen3.5-27B",
+        "l": "alibaba"
+      },
+      "qwen/qwen3.5-122b-a10b": {
+        "c": 1772053789,
+        "e": null,
+        "n": "Qwen3.5-122B-A10B",
+        "l": "alibaba"
+      },
+      "qwen/qwen3.5-flash-02-23": {
+        "c": 1772053776,
+        "e": null,
+        "n": "Qwen3.5-Flash",
+        "l": "alibaba"
+      },
+      "google/gemini-3.1-pro-preview-customtools": {
+        "c": 1772045923,
+        "e": null,
+        "n": "Gemini 3.1 Pro Preview Custom Tools",
+        "l": "google"
+      },
+      "openai/gpt-5.3-codex": {
+        "c": 1771959164,
+        "e": null,
+        "n": "GPT-5.3-Codex",
+        "l": "openai"
+      },
+      "google/gemini-3.1-pro-preview": {
+        "c": 1771509627,
+        "e": null,
+        "n": "Gemini 3.1 Pro Preview",
+        "l": "google"
+      },
+      "anthropic/claude-sonnet-4.6": {
+        "c": 1771342990,
+        "e": null,
+        "n": "Claude Sonnet 4.6",
+        "l": "anthropic"
+      },
+      "qwen/qwen3.5-plus-02-15": {
+        "c": 1771229416,
+        "e": null,
+        "n": "Qwen3.5 Plus 2026-02-15",
+        "l": "alibaba"
+      },
+      "qwen/qwen3.5-397b-a17b": {
+        "c": 1771223018,
+        "e": null,
+        "n": "Qwen3.5 397B A17B",
+        "l": "alibaba"
+      },
+      "minimax/minimax-m2.5": {
+        "c": 1770908502,
+        "e": null,
+        "n": "MiniMax M2.5",
+        "l": "minimax"
+      },
+      "z-ai/glm-5": {
+        "c": 1770829182,
+        "e": null,
+        "n": "GLM 5",
+        "l": "zhipu"
+      },
+      "anthropic/claude-opus-4.6": {
+        "c": 1770219050,
+        "e": null,
+        "n": "Claude Opus 4.6",
+        "l": "anthropic"
+      },
+      "qwen/qwen3-coder-next": {
+        "c": 1770164101,
+        "e": null,
+        "n": "Qwen3 Coder Next",
+        "l": "alibaba"
+      },
+      "moonshotai/kimi-k2.5": {
+        "c": 1769487076,
+        "e": null,
+        "n": "Kimi K2.5",
+        "l": "moonshot"
+      },
+      "openai/gpt-audio": {
+        "c": 1768862569,
+        "e": "2027-01-20",
+        "n": "GPT Audio",
+        "l": "openai"
+      },
+      "openai/gpt-audio-mini": {
+        "c": 1768859419,
+        "e": "2027-01-20",
+        "n": "GPT Audio Mini",
+        "l": "openai"
+      },
+      "z-ai/glm-4.7-flash": {
+        "c": 1768833913,
+        "e": null,
+        "n": "GLM 4.7 Flash",
+        "l": "zhipu"
+      },
+      "openai/gpt-5.2-codex": {
+        "c": 1768409315,
+        "e": null,
+        "n": "GPT-5.2-Codex",
+        "l": "openai"
+      },
+      "z-ai/glm-4.7": {
+        "c": 1766378014,
+        "e": null,
+        "n": "GLM 4.7",
+        "l": "zhipu"
+      },
+      "google/gemini-3-flash-preview": {
+        "c": 1765987078,
+        "e": null,
+        "n": "Gemini 3 Flash Preview",
+        "l": "google"
+      },
+      "nvidia/nemotron-3-nano-30b-a3b": {
+        "c": 1765731275,
+        "e": null,
+        "n": "Nemotron 3 Nano 30B A3B",
+        "l": "nvidia"
+      },
+      "openai/gpt-5.2-chat": {
+        "c": 1765389783,
+        "e": null,
+        "n": "GPT-5.2 Chat",
+        "l": "openai"
+      },
+      "openai/gpt-5.2-pro": {
+        "c": 1765389780,
+        "e": null,
+        "n": "GPT-5.2 Pro",
+        "l": "openai"
+      },
+      "openai/gpt-5.2": {
+        "c": 1765389775,
+        "e": null,
+        "n": "GPT-5.2",
+        "l": "openai"
+      },
+      "z-ai/glm-4.6v": {
+        "c": 1765207462,
+        "e": null,
+        "n": "GLM 4.6V",
+        "l": "zhipu"
+      },
+      "openai/gpt-5.1-codex-max": {
+        "c": 1764878934,
+        "e": null,
+        "n": "GPT-5.1-Codex-Max",
+        "l": "openai"
+      },
+      "amazon/nova-2-lite-v1": {
+        "c": 1764696672,
+        "e": null,
+        "n": "Nova 2 Lite",
+        "l": "amazon"
+      },
+      "mistralai/ministral-14b-2512": {
+        "c": 1764681735,
+        "e": null,
+        "n": "Ministral 3 14B 2512",
+        "l": "mistral"
+      },
+      "mistralai/ministral-8b-2512": {
+        "c": 1764681654,
+        "e": null,
+        "n": "Ministral 3 8B 2512",
+        "l": "mistral"
+      },
+      "mistralai/ministral-3b-2512": {
+        "c": 1764681560,
+        "e": null,
+        "n": "Ministral 3 3B 2512",
+        "l": "mistral"
+      },
+      "mistralai/mistral-large-2512": {
+        "c": 1764624472,
+        "e": null,
+        "n": "Mistral Large 3 2512",
+        "l": "mistral"
+      },
+      "deepseek/deepseek-v3.2": {
+        "c": 1764594642,
+        "e": null,
+        "n": "DeepSeek V3.2",
+        "l": "deepseek"
+      },
+      "anthropic/claude-opus-4.5": {
+        "c": 1764010580,
+        "e": null,
+        "n": "Claude Opus 4.5",
+        "l": "anthropic"
+      },
+      "google/gemini-3-pro-image-preview": {
+        "c": 1763653797,
+        "e": "2026-12-28",
+        "n": "Nano Banana Pro (Gemini 3 Pro Image Preview)",
+        "l": "google"
+      },
+      "openai/gpt-5.1": {
+        "c": 1763060305,
+        "e": null,
+        "n": "GPT-5.1",
+        "l": "openai"
+      },
+      "openai/gpt-5.1-codex": {
+        "c": 1763060298,
+        "e": null,
+        "n": "GPT-5.1-Codex",
+        "l": "openai"
+      },
+      "openai/gpt-5.1-codex-mini": {
+        "c": 1763057820,
+        "e": null,
+        "n": "GPT-5.1-Codex-Mini",
+        "l": "openai"
+      },
+      "mistralai/voxtral-small-24b-2507": {
+        "c": 1761835144,
+        "e": null,
+        "n": "Voxtral Small 24B 2507",
+        "l": "mistral"
+      },
+      "openai/gpt-oss-safeguard-20b": {
+        "c": 1761752836,
+        "e": null,
+        "n": "gpt-oss-safeguard-20b",
+        "l": "openai"
+      },
+      "anthropic/claude-haiku-4.5": {
+        "c": 1760547638,
+        "e": null,
+        "n": "Claude Haiku 4.5",
+        "l": "anthropic"
+      },
+      "qwen/qwen3-vl-8b-instruct": {
+        "c": 1760463308,
+        "e": null,
+        "n": "Qwen3 VL 8B Instruct",
+        "l": "alibaba"
+      },
+      "google/gemini-2.5-flash-image": {
+        "c": 1759870431,
+        "e": "2027-03-15",
+        "n": "Nano Banana (Gemini 2.5 Flash Image)",
+        "l": "google"
+      },
+      "qwen/qwen3-vl-30b-a3b-instruct": {
+        "c": 1759794476,
+        "e": null,
+        "n": "Qwen3 VL 30B A3B Instruct",
+        "l": "alibaba"
+      },
+      "z-ai/glm-4.6": {
+        "c": 1759235576,
+        "e": null,
+        "n": "GLM 4.6",
+        "l": "zhipu"
+      },
+      "anthropic/claude-sonnet-4.5": {
+        "c": 1759161676,
+        "e": null,
+        "n": "Claude Sonnet 4.5",
+        "l": "anthropic"
+      },
+      "deepseek/deepseek-v3.2-exp": {
+        "c": 1759150481,
+        "e": null,
+        "n": "DeepSeek V3.2 Exp",
+        "l": "deepseek"
+      },
+      "qwen/qwen3-vl-235b-a22b-instruct": {
+        "c": 1758668687,
+        "e": null,
+        "n": "Qwen3 VL 235B A22B Instruct",
+        "l": "alibaba"
+      },
+      "deepseek/deepseek-v3.1-terminus": {
+        "c": 1758548275,
+        "e": null,
+        "n": "DeepSeek V3.1 Terminus",
+        "l": "deepseek"
+      },
+      "qwen/qwen3-coder-flash": {
+        "c": 1758115536,
+        "e": null,
+        "n": "Qwen3 Coder Flash",
+        "l": "alibaba"
+      },
+      "qwen/qwen3-next-80b-a3b-instruct": {
+        "c": 1757612213,
+        "e": null,
+        "n": "Qwen3 Next 80B A3B Instruct",
+        "l": "alibaba"
+      },
+      "deepseek/deepseek-chat-v3.1": {
+        "c": 1755779628,
+        "e": null,
+        "n": "DeepSeek V3.1",
+        "l": "deepseek"
+      },
+      "openai/gpt-5": {
+        "c": 1754587413,
+        "e": "2027-02-09",
+        "n": "GPT-5",
+        "l": "openai"
+      },
+      "openai/gpt-5-mini": {
+        "c": 1754587407,
+        "e": null,
+        "n": "GPT-5 Mini",
+        "l": "openai"
+      },
+      "openai/gpt-5-nano": {
+        "c": 1754587402,
+        "e": "2027-02-09",
+        "n": "GPT-5 Nano",
+        "l": "openai"
+      },
+      "openai/gpt-oss-120b": {
+        "c": 1754414231,
+        "e": null,
+        "n": "gpt-oss-120b",
+        "l": "openai"
+      },
+      "openai/gpt-oss-20b": {
+        "c": 1754414229,
+        "e": null,
+        "n": "gpt-oss-20b",
+        "l": "openai"
+      },
+      "anthropic/claude-opus-4.1": {
+        "c": 1754411591,
+        "e": "2027-01-08",
+        "n": "Claude Opus 4.1",
+        "l": "anthropic"
+      },
+      "mistralai/codestral-2508": {
+        "c": 1754079630,
+        "e": "2026-12-31",
+        "n": "Codestral 2508",
+        "l": "mistral"
+      },
+      "qwen/qwen3-coder-30b-a3b-instruct": {
+        "c": 1753972379,
+        "e": null,
+        "n": "Qwen3 Coder 30B A3B Instruct",
+        "l": "alibaba"
+      },
+      "qwen/qwen3-30b-a3b-instruct-2507": {
+        "c": 1753806965,
+        "e": null,
+        "n": "Qwen3 30B A3B Instruct 2507",
+        "l": "alibaba"
+      },
+      "z-ai/glm-4.5-air": {
+        "c": 1753471258,
+        "e": null,
+        "n": "GLM 4.5 Air",
+        "l": "zhipu"
+      },
+      "qwen/qwen3-coder": {
+        "c": 1753230546,
+        "e": null,
+        "n": "Qwen3 Coder 480B A35B",
+        "l": "alibaba"
+      },
+      "google/gemini-2.5-flash-lite": {
+        "c": 1753200276,
+        "e": null,
+        "n": "Gemini 2.5 Flash Lite",
+        "l": "google"
+      },
+      "qwen/qwen3-235b-a22b-2507": {
+        "c": 1753119555,
+        "e": null,
+        "n": "Qwen3 235B A22B Instruct 2507",
+        "l": "alibaba"
+      },
+      "mistralai/mistral-small-3.2-24b-instruct": {
+        "c": 1750443016,
+        "e": null,
+        "n": "Mistral Small 3.2 24B",
+        "l": "mistral"
+      },
+      "google/gemini-2.5-pro-preview": {
+        "c": 1749137257,
+        "e": "2026-12-28",
+        "n": "Gemini 2.5 Pro Preview 06-05",
+        "l": "google"
+      },
+      "deepseek/deepseek-r1-0528": {
+        "c": 1748455170,
+        "e": null,
+        "n": "R1 0528",
+        "l": "deepseek"
+      },
+      "meta-llama/llama-guard-4-12b": {
+        "c": 1745975193,
+        "e": null,
+        "n": "Llama Guard 4 12B",
+        "l": "meta"
+      },
+      "qwen/qwen3-30b-a3b": {
+        "c": 1745878604,
+        "e": null,
+        "n": "Qwen3 30B A3B",
+        "l": "alibaba"
+      },
+      "qwen/qwen3-14b": {
+        "c": 1745876478,
+        "e": null,
+        "n": "Qwen3 14B",
+        "l": "alibaba"
+      },
+      "qwen/qwen3-32b": {
+        "c": 1745875945,
+        "e": null,
+        "n": "Qwen3 32B",
+        "l": "alibaba"
+      },
+      "openai/gpt-4.1": {
+        "c": 1744651385,
+        "e": null,
+        "n": "GPT-4.1",
+        "l": "openai"
+      },
+      "openai/gpt-4.1-mini": {
+        "c": 1744651381,
+        "e": "2027-01-14",
+        "n": "GPT-4.1 Mini",
+        "l": "openai"
+      },
+      "openai/gpt-4.1-nano": {
+        "c": 1744651369,
+        "e": null,
+        "n": "GPT-4.1 Nano",
+        "l": "openai"
+      },
+      "meta-llama/llama-4-maverick": {
+        "c": 1743881822,
+        "e": null,
+        "n": "Llama 4 Maverick",
+        "l": "meta"
+      },
+      "meta-llama/llama-4-scout": {
+        "c": 1743881519,
+        "e": null,
+        "n": "Llama 4 Scout",
+        "l": "meta"
+      },
+      "deepseek/deepseek-chat-v3-0324": {
+        "c": 1742824755,
+        "e": null,
+        "n": "DeepSeek V3 0324",
+        "l": "deepseek"
+      },
+      "mistralai/mistral-small-3.1-24b-instruct": {
+        "c": 1742238937,
+        "e": null,
+        "n": "Mistral Small 3.1 24B",
+        "l": "mistral"
+      },
+      "google/gemma-3-4b-it": {
+        "c": 1741905510,
+        "e": null,
+        "n": "Gemma 3 4B",
+        "l": "google"
+      },
+      "google/gemma-3-12b-it": {
+        "c": 1741902625,
+        "e": null,
+        "n": "Gemma 3 12B",
+        "l": "google"
+      },
+      "google/gemma-3-27b-it": {
+        "c": 1741756359,
+        "e": null,
+        "n": "Gemma 3 27B",
+        "l": "google"
+      },
+      "qwen/qwen2.5-vl-72b-instruct": {
+        "c": 1738410311,
+        "e": null,
+        "n": "Qwen2.5 VL 72B Instruct",
+        "l": "alibaba"
+      },
+      "qwen/qwen-plus": {
+        "c": 1738409840,
+        "e": null,
+        "n": "Qwen-Plus",
+        "l": "alibaba"
+      },
+      "mistralai/mistral-small-24b-instruct-2501": {
+        "c": 1738255409,
+        "e": null,
+        "n": "Mistral Small 3",
+        "l": "mistral"
+      },
+      "microsoft/phi-4": {
+        "c": 1736489872,
+        "e": "2026-12-31",
+        "n": "Phi 4",
+        "l": "microsoft"
+      },
+      "deepseek/deepseek-chat": {
+        "c": 1735241320,
+        "e": null,
+        "n": "DeepSeek V3",
+        "l": "deepseek"
+      },
+      "meta-llama/llama-3.3-70b-instruct": {
+        "c": 1733506137,
+        "e": null,
+        "n": "Llama 3.3 70B Instruct",
+        "l": "meta"
+      },
+      "amazon/nova-lite-v1": {
+        "c": 1733437363,
+        "e": null,
+        "n": "Nova Lite 1.0",
+        "l": "amazon"
+      },
+      "amazon/nova-micro-v1": {
+        "c": 1733437237,
+        "e": null,
+        "n": "Nova Micro 1.0",
+        "l": "amazon"
+      },
+      "amazon/nova-pro-v1": {
+        "c": 1733436303,
+        "e": null,
+        "n": "Nova Pro 1.0",
+        "l": "amazon"
+      },
+      "openai/gpt-4o-2024-11-20": {
+        "c": 1732127594,
+        "e": null,
+        "n": "GPT-4o (2024-11-20)",
+        "l": "openai"
+      },
+      "qwen/qwen-2.5-coder-32b-instruct": {
+        "c": 1731368400,
+        "e": null,
+        "n": "Qwen2.5 Coder 32B Instruct",
+        "l": "alibaba"
+      },
+      "meta-llama/llama-3.2-3b-instruct": {
+        "c": 1727222400,
+        "e": null,
+        "n": "Llama 3.2 3B Instruct",
+        "l": "meta"
+      },
+      "qwen/qwen-2.5-72b-instruct": {
+        "c": 1726704000,
+        "e": null,
+        "n": "Qwen2.5 72B Instruct",
+        "l": "alibaba"
+      },
+      "openai/gpt-4o-2024-08-06": {
+        "c": 1722902400,
+        "e": null,
+        "n": "GPT-4o (2024-08-06)",
+        "l": "openai"
+      },
+      "meta-llama/llama-3.1-70b-instruct": {
+        "c": 1721692800,
+        "e": null,
+        "n": "Llama 3.1 70B Instruct",
+        "l": "meta"
+      },
+      "meta-llama/llama-3.1-8b-instruct": {
+        "c": 1721692800,
+        "e": null,
+        "n": "Llama 3.1 8B Instruct",
+        "l": "meta"
+      },
+      "mistralai/mistral-nemo": {
+        "c": 1721347200,
+        "e": null,
+        "n": "Mistral Nemo",
+        "l": "mistral"
+      },
+      "openai/gpt-4o-mini": {
+        "c": 1721260800,
+        "e": null,
+        "n": "GPT-4o-mini",
+        "l": "openai"
+      },
+      "openai/gpt-4o-mini-2024-07-18": {
+        "c": 1721260800,
+        "e": null,
+        "n": "GPT-4o-mini (2024-07-18)",
+        "l": "openai"
+      },
+      "google/gemma-2-27b-it": {
+        "c": 1720828800,
+        "e": null,
+        "n": "Gemma 2 27B",
+        "l": "google"
+      },
+      "openai/gpt-4o": {
+        "c": 1715558400,
+        "e": null,
+        "n": "GPT-4o",
+        "l": "openai"
+      },
+      "openai/gpt-4o-2024-05-13": {
+        "c": 1715558400,
+        "e": "2027-01-13",
+        "n": "GPT-4o (2024-05-13)",
+        "l": "openai"
+      },
+      "nvidia/switchyard": {
+        "c": 1790025947,
+        "e": null,
+        "n": "Switchyard",
+        "l": "nvidia"
+      }
+    },
+    "missing": {}
+  }
+}
