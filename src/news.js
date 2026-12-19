@@ -1037,4 +1037,11 @@ module.exports = {
   parseRssItems,
   normalizeTitle,
   normalizeUrl,
+  decodeXml,
+  stripHtml,
+  escapeMd,
+  clampText,
+  collapseSpace,
+  safeArticleUrl,
+  quoteBlock,
 };

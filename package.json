@@ -20,6 +20,8 @@
     "blog": "node src/blog_tracker.js",
     "news": "node src/news.js",
     "status": "node src/discord_status.js",
+    "ai-news": "node src/ai_news.js",
+    "ai-news:preview": "node src/ai_news.js --preview 7",
     "phoenix": "node src/phoenix_builds.js",
     "check": "node scripts/check.js",
     "test": "node --test --test-concurrency=1 test/*.test.js",
