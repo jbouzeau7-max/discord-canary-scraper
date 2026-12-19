@@ -292,7 +292,9 @@ test('pied de carte : date invalide → pas de timestamp', () => {
 
 test('pied de carte : aucune métadonnée → pas de ligne vide', () => {
   const comps = inner(item({ date: NaN, sourceName: '', publisher: '', alsoBy: [], image: null }));
-  assert.equal(comps.length, 4);
+  // bandeau, titre, résumé — ni séparateur ni pied vides
+  assert.equal(comps.length, 3);
+  assert.equal(comps.some((c) => c.type === 14), false);
 });
 
 test('repli no-image : résumé conservé, galerie retirée', () => {

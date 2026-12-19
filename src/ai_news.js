@@ -55,6 +55,9 @@ const {
   safeArticleUrl,
   quoteBlock,
   summarize,
+  splitSentences,
+  looksEnglish,
+  translateUrl,
 } = require('./news');
 
 const ROOT = path.join(__dirname, '..');
@@ -88,6 +91,9 @@ const OR_FLOOD_LIMIT = 12;
 const MAX_TITLE = 200;
 const MAX_SUMMARY = 320;
 const MAX_BUTTON_URL = 512;
+// Entrées datées au jour (minuit UTC) : marge pour une note publiée le soir.
+const CHANGELOG_MAX_AGE_MS = 4 * DAY;
+const HEARTBEAT_MS = 10 * MINUTE;
 
 function webhookUrl() {
   return process.env.AI_NEWS_WEBHOOK_URL || process.env.AI_WEBHOOK_URL || '';
@@ -101,11 +107,11 @@ const LABS = Object.freeze({
   meta: { name: 'Meta', color: 0x0866ff, home: 'https://ai.meta.com/blog/' },
   mistral: { name: 'Mistral AI', color: 0xfa520f, home: 'https://mistral.ai/news/' },
   xai: { name: 'xAI', color: 0xd4d4d8, home: null },
-  microsoft: { name: 'Microsoft', color: 0x00a4ef, home: null },
-  apple: { name: 'Apple', color: 0xa1a1aa, home: null },
-  amazon: { name: 'Amazon', color: 0xff9900, home: null },
-  nvidia: { name: 'NVIDIA', color: 0x76b900, home: null },
-  deepseek: { name: 'DeepSeek', color: 0x4d6bfe, home: null },
+  microsoft: { name: 'Microsoft', color: 0x00a4ef, home: 'https://news.microsoft.com/source/topics/ai/' },
+  apple: { name: 'Apple', color: 0xa1a1aa, home: 'https://www.apple.com/newsroom/' },
+  amazon: { name: 'Amazon', color: 0xff9900, home: 'https://www.aboutamazon.com/news' },
+  nvidia: { name: 'NVIDIA', color: 0x76b900, home: 'https://blogs.nvidia.com/' },
+  deepseek: { name: 'DeepSeek', color: 0x4d6bfe, home: 'https://api-docs.deepseek.com/' },
   alibaba: { name: 'Alibaba Qwen', color: 0x615ced, home: null },
   moonshot: { name: 'Moonshot AI', color: 0x8b5cf6, home: null },
   zhipu: { name: 'Z.ai', color: 0x3b82f6, home: null },
@@ -129,6 +135,8 @@ const LAB_PATTERNS = [
   ['deepseek', /\bdeepseek\b/i],
   ['alibaba', /\b(?:alibaba|qwen\d*)\b/i],
   ['moonshot', /\b(?:moonshot|kimi)\b/i],
+  ['zhipu', /\b(?:zhipu|z\.ai|glm-?\d[\w.]*)\b/i],
+  ['minimax', /\bminimax\b/i],
 ];
 
 // — Types d'annonce —
@@ -144,45 +152,91 @@ const REMOVAL_COLOR = 0xed4245;
 /**
  * Sources. everyMs : intervalle minimal entre deux sondes. official : blog
  * du labo (annonce fiable) ; press : presse tech, filtrée strictement.
+ * type changelog : notes de version officielles des API (souvent la toute
+ * première trace d'un nouveau modèle ou d'un retrait). lang : langue des
+ * articles (bouton « Lire en français »). modelsOnly : seuls les nouveaux
+ * modèles et les retraits passent (blogs très bavards).
  */
 const SOURCES = Object.freeze([
   {
     id: 'openai', type: 'rss', lab: 'openai', official: true, everyMs: 10 * SECOND,
-    url: 'https://openai.com/news/rss.xml', label: 'blog officiel OpenAI',
+    url: 'https://openai.com/news/rss.xml', label: 'blog officiel OpenAI', lang: 'en',
+  },
+  {
+    id: 'openai-api', type: 'changelog', format: 'openai', lab: 'openai', official: true, channel: 'api',
+    everyMs: 15 * SECOND, url: 'https://developers.openai.com/api/docs/changelog.md', lang: 'en',
+    label: 'changelog officiel de l’API OpenAI', home: 'https://developers.openai.com/api/docs/changelog',
+  },
+  {
+    id: 'claude-api', type: 'changelog', format: 'claude', lab: 'anthropic', labName: 'Claude', official: true,
+    channel: 'api', everyMs: 15 * SECOND, url: 'https://platform.claude.com/docs/en/release-notes/overview.md',
+    lang: 'en', label: 'notes de version officielles de l’API Claude',
+    home: 'https://platform.claude.com/docs/en/release-notes/overview',
   },
   {
     id: 'anthropic', type: 'sitemap', lab: 'anthropic', official: true, everyMs: 10 * SECOND,
-    url: 'https://www.anthropic.com/sitemap.xml', label: 'blog officiel Anthropic',
+    url: 'https://www.anthropic.com/sitemap.xml', label: 'blog officiel Anthropic', lang: 'en',
     match: /^https:\/\/www\.anthropic\.com\/news\/[a-z0-9][a-z0-9-]*$/i,
   },
   {
     id: 'claude-changelog', type: 'sitemap', lab: 'anthropic', labName: 'Claude', official: true,
-    everyMs: 10 * SECOND, url: 'https://claude.com/sitemap.xml', label: 'nouveautés Claude (claude.com)',
+    everyMs: 10 * SECOND, url: 'https://claude.com/sitemap.xml', label: 'nouveautés Claude (claude.com)', lang: 'en',
     home: 'https://claude.com/changelog',
     match: /^https:\/\/claude\.com\/changelog\/[a-z0-9][a-z0-9-]*$/i,
     // Détails d'administration (API admin, entreprise, conformité) : pas
     // des nouveautés pour les utilisateurs.
     minor: /\b(?:admin|enterprise|analytics|user management|scim|sso|audit|compliance|transparency|billing|invoices?|data residency|aaif|soc ?2|hipaa)\b/i,
+    // Changelog très détaillé : une fonctionnalité ne passe que si le titre
+    // l'annonce comme un lancement (« Introducing… », « … is now available »).
+    strictFeatures: true,
   },
   {
     id: 'deepmind', type: 'rss', lab: 'google', labName: 'Google DeepMind', official: true, everyMs: 10 * SECOND,
-    url: 'https://deepmind.google/blog/rss.xml', label: 'blog Google DeepMind',
+    url: 'https://deepmind.google/blog/rss.xml', label: 'blog Google DeepMind', lang: 'en',
     home: 'https://deepmind.google/blog/',
   },
   {
     id: 'google-ai', type: 'rss', lab: 'google', official: true, aiOnly: true, everyMs: 10 * SECOND,
-    url: 'https://blog.google/technology/ai/rss/', label: 'blog officiel Google',
+    url: 'https://blog.google/technology/ai/rss/', label: 'blog officiel Google', lang: 'en',
   },
   {
     id: 'mistral', type: 'sitemap', lab: 'mistral', official: true, everyMs: 10 * SECOND,
-    url: 'https://mistral.ai/sitemap-0.xml', label: 'blog officiel Mistral AI',
+    url: 'https://mistral.ai/sitemap-0.xml', label: 'blog officiel Mistral AI', lang: 'en',
     match: /^https:\/\/mistral\.ai\/news\/[a-z0-9][a-z0-9-]*\/?$/i,
     genericDesc: /most powerful AI platform for enterprises/i,
   },
   {
     id: 'meta', type: 'rss', lab: 'meta', official: true, aiOnly: true, everyMs: 20 * SECOND,
-    url: 'https://about.fb.com/news/feed/', label: 'newsroom officiel Meta',
+    url: 'https://about.fb.com/news/feed/', label: 'newsroom officiel Meta', lang: 'en',
     home: 'https://ai.meta.com/blog/',
+  },
+  {
+    id: 'deepseek', type: 'sitemap', lab: 'deepseek', official: true, everyMs: 20 * SECOND,
+    url: 'https://api-docs.deepseek.com/sitemap.xml', label: 'annonces officielles DeepSeek', lang: 'en',
+    match: /^https:\/\/api-docs\.deepseek\.com\/news\/news\d+\/?$/i,
+    // Pages sans date : elle est dans l'URL (news261214 = 14/12/2026 ;
+    // les toutes premières, news0802, datent de 2024).
+    urlDate: (u) => {
+      const m = String(u).match(/\/news(\d{2})?(\d{2})(\d{2})\/?$/);
+      return m ? Date.UTC(m[1] ? 2000 + Number(m[1]) : 2024, Number(m[2]) - 1, Number(m[3])) : null;
+    },
+    genericImage: /deepseek-social-card/i,
+  },
+  {
+    id: 'microsoft', type: 'rss', lab: 'microsoft', official: true, aiOnly: true, everyMs: 30 * SECOND,
+    url: 'https://news.microsoft.com/source/topics/ai/feed/', label: 'newsroom officiel Microsoft', lang: 'en',
+  },
+  {
+    id: 'apple', type: 'rss', lab: 'apple', official: true, aiOnly: true, everyMs: 30 * SECOND,
+    url: 'https://www.apple.com/newsroom/rss-feed.rss', label: 'newsroom officiel Apple', lang: 'en',
+  },
+  {
+    id: 'amazon', type: 'rss', lab: 'amazon', official: true, aiOnly: true, everyMs: 30 * SECOND,
+    url: 'https://www.aboutamazon.com/news/rss', label: 'newsroom officiel Amazon', lang: 'en',
+  },
+  {
+    id: 'nvidia', type: 'rss', lab: 'nvidia', official: true, aiOnly: true, modelsOnly: true, everyMs: 30 * SECOND,
+    url: 'https://blogs.nvidia.com/feed/', label: 'blog officiel NVIDIA', lang: 'en',
   },
   {
     id: 'openrouter', type: 'openrouter', everyMs: 60 * SECOND,
@@ -190,11 +244,15 @@ const SOURCES = Object.freeze([
   },
   {
     id: 'huggingface', type: 'rss', press: 'hf', everyMs: 60 * SECOND,
-    url: 'https://huggingface.co/blog/feed.xml', label: 'blog Hugging Face',
+    url: 'https://huggingface.co/blog/feed.xml', label: 'blog Hugging Face', lang: 'en',
   },
   {
     id: 'techcrunch', type: 'rss', press: true, everyMs: 30 * SECOND,
-    url: 'https://techcrunch.com/category/artificial-intelligence/feed/', label: 'TechCrunch',
+    url: 'https://techcrunch.com/category/artificial-intelligence/feed/', label: 'TechCrunch', lang: 'en',
+  },
+  {
+    id: 'the-decoder', type: 'rss', press: true, everyMs: 30 * SECOND,
+    url: 'https://the-decoder.com/feed/', label: 'The Decoder', lang: 'en',
   },
 ]);
 const SOURCE_BY_ID = new Map(SOURCES.map((s) => [s.id, s]));
@@ -254,7 +312,7 @@ const MODEL_ONLY_FAMILY_RE = /(?:gemma|llama|qwen\d*|mixtral|codestral|devstral|
 const NEW_MODEL_RE = /\bnew\b(?:\s+[\w.-]+){0,3}?\s+(?:models?|llms?)\b/i;
 // Sources généralistes (blog Google, newsroom Meta) : l'annonce doit parler d'IA.
 const FAMILY_NAME_RE = new RegExp('\\b(?:' + MODEL_FAMILIES + ')\\b', 'i');
-const AI_TERMS_RE = /\b(?:ai|gemini|agents?|agentic|models?|llms?|deepmind|notebooklm|gemma|veo|imagen|lyria|ai mode|ai overviews|meta ai|llama|muse|assistant|machine learning|superintelligence|generative)\b/i;
+const AI_TERMS_RE = /\b(?:ai|gemini|agents?|agentic|models?|llms?|deepmind|notebooklm|gemma|veo|imagen|lyria|ai mode|ai overviews|meta ai|llama|muse|assistant|machine learning|superintelligence|generative|apple intelligence|siri|alexa\+?|copilot|nova|nemotron|chatbot)\b/i;
 // « Lyria 4: … », « Gemini Decision 2 — … » : nom versionné en tête de titre.
 const TITLE_HEAD_RE = /^[A-Z][\w.+-]*(?:\s[\w.+-]+){0,3}\s\d+(?:\.\d+)*\s*[:–—-]\s/;
 const PRODUCT_RE = new RegExp(
@@ -398,6 +456,200 @@ function classifyOfficial(item, src) {
   return null;
 }
 
+/** Applique les restrictions de la source (modelsOnly) au classement officiel. */
+function classifyForSource(item, src) {
+  const cls = classifyOfficial(item, src);
+  if (cls && src && src.modelsOnly && cls.kind !== 'model' && cls.kind !== 'removal') return null;
+  if (cls && src && src.strictFeatures && cls.kind === 'feature') {
+    const title = normText(item.title);
+    if (!STRONG_LAUNCH_RE.test(title) && !FEATURE_DESC_RE.test(title)) return null;
+  }
+  return cls;
+}
+
+// — Notes de version des API (OpenAI, Claude) —
+const MONTHS = Object.freeze({ jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 });
+
+function monthIndex(name) {
+  const m = MONTHS[String(name || '').slice(0, 3).toLowerCase()];
+  return m == null ? null : m;
+}
+
+/** « January 22, 2027 » → timestamp UTC, sinon null. */
+function parseLongDate(text) {
+  const m = String(text || '').match(/\b([A-Z][a-z]+)\s+(\d{1,2}),\s*(\d{4})\b/);
+  if (!m) return null;
+  const mi = monthIndex(m[1]);
+  return mi == null ? null : Date.UTC(Number(m[3]), mi, Number(m[2]));
+}
+
+/** Markdown → texte : liens et gras aplatis, balises retirées, `code` conservé. */
+function mdText(s) {
+  return collapseSpace(String(s || '')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/<\/?[A-Za-z][^>]*>/g, ' ')
+    .replace(/^\s*[*-]\s+/gm, ''));
+}
+
+// Résumé affiché : les `identifiants` deviennent du texte simple (échappés,
+// les accents graves s'afficheraient tels quels dans Discord).
+function plainCode(s) {
+  return String(s || '').replace(/`([^`]*)`/g, '$1');
+}
+
+function mdLinks(s) {
+  return [...String(s || '').matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map((m) => m[1]);
+}
+
+/** Identifiant de modèle comparable entre sources : « Claude Sonnet 5.5 » = « anthropic/claude-sonnet-5.5 ». */
+function modelSlug(name) {
+  return String(name || '').toLowerCase().split('/').pop().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+function joinFr(list) {
+  const l = list.filter(Boolean);
+  if (l.length <= 1) return l.join('');
+  return l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1];
+}
+
+const MODEL_ID_RE = /^(?:gpt|o\d|chatgpt|codex|sora|whisper|tts|dall|omni|text-|computer|claude|gemini|gemma)[a-z0-9.-]*$/i;
+
+/**
+ * Changelog de l'API OpenAI (markdown) → entrées classées. Une entrée
+ * « Feature · Model: x » n'est un nouveau modèle que si x n'apparaissait dans
+ * aucune entrée plus ancienne (sinon : nouvelle option d'un modèle connu).
+ */
+function parseOpenAiChangelog(md, now = Date.now(), maxAgeMs = CHANGELOG_MAX_AGE_MS) {
+  const lines = String(md || '').split(/\r?\n/);
+  const raw = [];
+  let year = null;
+  let month = null;
+  let cur = null;
+  for (const line of lines) {
+    let m = line.match(/^##\s+([A-Za-z]+),?\s+(\d{4})\s*$/);
+    if (m) { cur = null; month = monthIndex(m[1]); year = Number(m[2]); continue; }
+    m = line.match(/^###\s+([A-Za-z]+)\.?\s+(\d{1,2})\s*$/);
+    if (m) {
+      const mi = monthIndex(m[1]);
+      cur = { date: year != null && mi != null ? Date.UTC(year, mi, Number(m[2])) : null, type: null, tags: '', body: [] };
+      if (month != null && mi != null && mi > month) cur.date = Date.UTC(year - 1, mi, Number(m[2]));
+      raw.push(cur);
+      continue;
+    }
+    if (!cur) continue;
+    if (cur.type == null) {
+      if (!line.trim()) continue;
+      const t = line.match(/^(Feature|Update|Fix|Announcement|Deprecation|Removal)\b\s*(.*)$/);
+      cur.type = t ? t[1] : '';
+      if (t) { cur.tags = t[2]; continue; }
+    }
+    cur.body.push(line);
+  }
+  const known = new Set();
+  const out = [];
+  for (const e of raw.slice().reverse()) {
+    const models = [...e.tags.matchAll(/Model:\s*([^\s·]+)/g)].map((m) => m[1]);
+    const body = e.body.join('\n').trim();
+    const text = mdText(body);
+    const first = splitSentences(text)[0] || text;
+    const fresh = models.filter((x) => !known.has(x));
+    for (const x of models) known.add(x);
+    if (!text || /\bSDK\b/.test(first)) continue;
+    let kind = null;
+    let list = [];
+    if (/\b(?:announced the deprecation|will (?:be )?(?:shut ?down|deprecated|retired|removed)|deprecat\w*)\b/i.test(text)) {
+      kind = 'deprecation';
+    } else if (/\b(?:shut down|no longer available|(?:has|have) been (?:removed|retired)|(?:is|are) now retired)\b/i.test(first)) {
+      kind = 'removal';
+    } else if (e.type === 'Feature' && fresh.length) {
+      kind = 'model';
+      list = fresh;
+    }
+    if (!kind) continue;
+    if (kind !== 'model') {
+      // Modèles de la 1re phrase seulement : la suite cite les remplaçants.
+      list = [...new Set([...first.matchAll(/`([^`\s]+)`/g)].map((m) => m[1]).filter((x) => MODEL_ID_RE.test(x)))];
+    }
+    const links = mdLinks(body);
+    const modelLink = links.find((u) => /\/docs\/models\//.test(u));
+    const url = (kind === 'model' && modelLink) || links.find((u) => /deprecations/.test(u)) ||
+      'https://developers.openai.com/api/docs/changelog';
+    let title;
+    if (kind === 'model') title = joinFr(list) + (list.length > 1 ? ' disponibles' : ' disponible') + ' sur l’API OpenAI';
+    else if (list.length && list.length <= 4) title = joinFr(list) + (kind === 'removal' ? ' retiré' : ' bientôt retiré') + (list.length > 1 ? 's' : '') + ' de l’API OpenAI';
+    else title = first;
+    if (e.date != null && now - e.date > maxAgeMs) continue;
+    out.push({
+      key: 'cl:openai:' + kind + ':' + sha(list.length ? list.slice().sort().join(',') : first),
+      url,
+      sharedUrl: url !== modelLink,
+      title,
+      desc: plainCode(text),
+      date: e.date,
+      cls: { kind },
+      models: list.map((id) => ({ id, name: id })),
+      exp: kind === 'deprecation' ? parseLongDate(text) : null,
+    });
+  }
+  return { total: raw.length, entries: out.reverse() };
+}
+
+/**
+ * Notes de version de l'API Claude (markdown) : une puce par changement.
+ * Seuls passent les lancements de modèles et leurs retraits.
+ */
+function parseClaudeNotes(md, now = Date.now(), maxAgeMs = CHANGELOG_MAX_AGE_MS) {
+  const out = [];
+  let date = null;
+  let total = 0;
+  for (const line of String(md || '').split(/\r?\n/)) {
+    const h = line.match(/^#{2,4}\s+([A-Z][a-z]+ \d{1,2},\s*\d{4})\s*$/);
+    if (h) { date = parseLongDate(h[1]); total++; continue; }
+    const b = line.match(/^\s*[*-]\s+(.+)$/);
+    if (!b || date == null) continue;
+    const bullet = b[1];
+    const text = mdText(bullet);
+    let kind = null;
+    let names = [];
+    const bold = [...bullet.matchAll(/\*\*(Claude [^*]{2,40}?)\*\*/g)].map((m) => collapseSpace(m[1]));
+    let m = text.match(/\bannounced the deprecation of (?:the )?(Claude [A-Z][\w.]*(?: [A-Z0-9][\w.]*){0,3}) models?\b/);
+    if (m) { kind = 'deprecation'; names = [m[1]]; }
+    if (!kind && (m = text.match(/\b(?:we['’]ve|we have) retired (?:the )?(Claude [A-Z][\w.]*(?: [A-Z0-9][\w.]*){0,3}) models?\b/i))) {
+      kind = 'removal';
+      names = [m[1]];
+    }
+    if (!kind && bold.length && /\b(?:launch\w*|introduc\w*|releas\w*)\b/i.test(text.split(bold[0])[0] || '')) {
+      kind = 'model';
+      names = [...new Set(bold)];
+    }
+    if (!kind) continue;
+    if (now - date > maxAgeMs) continue;
+    const ids = [...new Set([...bullet.matchAll(/`(claude-[a-z0-9-]+)`/g)].map((x) => x[1]))];
+    const links = mdLinks(bullet);
+    const modelLink = links.find((u) => /\/(?:models|about-claude\/models)\//.test(u));
+    const url = modelLink || 'https://platform.claude.com/docs/en/release-notes/overview';
+    const names2 = joinFr(names);
+    const plural = names.length > 1;
+    const title = kind === 'model'
+      ? names2 + (plural ? ' disponibles' : ' disponible') + ' sur l’API Claude'
+      : names2 + (kind === 'removal' ? ' retiré' : ' bientôt retiré') + (plural ? 's' : '') + ' de l’API Claude';
+    out.push({
+      key: 'cl:claude:' + kind + ':' + sha(names.map(modelSlug).sort().join(',')),
+      url,
+      sharedUrl: !modelLink,
+      title,
+      desc: plainCode(text),
+      date,
+      cls: { kind },
+      models: names.map((name, i) => ({ id: ids[i] || modelSlug(name), name })),
+      exp: kind === 'deprecation' ? parseLongDate((text.match(/scheduled for ([A-Z][a-z]+ \d{1,2},\s*\d{4})/) || [])[1]) : null,
+    });
+  }
+  return { total, entries: out };
+}
+
 // — Texte : mots significatifs (doublons) —
 const WORD_STOP = new Set((
   'a an the of to in on for and or is are be was were it its this that these those with from by as at into ' +
@@ -524,7 +776,7 @@ function parseSource(src, body, now = Date.now(), options = {}) {
     const cats = rssCategories(body);
     const out = [];
     for (const it of items.slice(0, 80)) {
-      const date = parseDate(it.dateRaw);
+      const date = parseDate(decodeXml(it.dateRaw || '').trim());
       if (date != null && now - date > maxAge) continue;
       const key = urlKey(it.link);
       if (!key) continue;
@@ -554,10 +806,20 @@ function parseSource(src, body, now = Date.now(), options = {}) {
       const key = urlKey(loc);
       if (!key || seen.has(key)) continue;
       seen.add(key);
-      out.push({ key, source: src.id, url: loc, title: '', desc: '', image: null, date: null, lastmod, categories: [] });
+      const date = typeof src.urlDate === 'function' ? src.urlDate(loc) : null;
+      out.push({ key, source: src.id, url: loc, title: '', desc: '', image: null, date, lastmod: lastmod || date, categories: [] });
     }
     if (!out.length) throw new Error('aucune URL d’article dans le sitemap');
     return out;
+  }
+  if (src.type === 'changelog') {
+    const age = Number(options.maxAgeMs) || CHANGELOG_MAX_AGE_MS;
+    const parsed = src.format === 'claude' ? parseClaudeNotes(body, now, age) : parseOpenAiChangelog(body, now, age);
+    if (parsed.total < 3) throw new Error('changelog vide ou illisible');
+    return parsed.entries.map((e) => ({
+      key: e.key, source: src.id, url: e.url, title: e.title, desc: e.desc, image: null, date: e.date,
+      lastmod: null, categories: [], cls: e.cls, models: e.models, sharedUrl: e.sharedUrl, exp: e.exp,
+    }));
   }
   if (src.type === 'links') {
     const out = [];
@@ -575,7 +837,7 @@ function parseSource(src, body, now = Date.now(), options = {}) {
 }
 
 // — Métadonnées de la page (og:title, og:image, date…) —
-const TITLE_SUFFIX_RE = /\s+[|\\–—-]\s+(?:OpenAI|Anthropic|Google DeepMind|Google|Meta AI|AI at Meta|Mistral AI|Mistral|The Verge|TechCrunch|Hugging Face)\s*$/i;
+const TITLE_SUFFIX_RE = /\s+[|\\–—-]\s+(?:OpenAI|Anthropic|Google DeepMind|Google|Meta AI|AI at Meta|Mistral AI|Mistral|The Verge|TechCrunch|Hugging Face|Microsoft Source|Microsoft|NVIDIA Blog|NVIDIA|Apple Newsroom(?: \([^)]*\))?|Apple|About Amazon|Amazon|DeepSeek API Docs|DeepSeek|The Decoder)\s*$/i;
 
 function parsePageMeta(html, baseUrl) {
   const head = String(html || '').slice(0, 800000);
@@ -642,7 +904,7 @@ function mergeMeta(c, meta, src) {
     if (!out.title && meta.title) out.title = meta.title;
     const genericDesc = src && src.genericDesc && meta.desc && src.genericDesc.test(meta.desc);
     if (meta.desc && !genericDesc && (!out.desc || out.desc.length < 40)) out.desc = meta.desc;
-    if (!out.image && meta.image) out.image = meta.image;
+    if (!out.image && meta.image && !(src && src.genericImage && src.genericImage.test(meta.image))) out.image = meta.image;
     if (out.date == null && meta.date != null) out.date = meta.date;
   }
   if (!out.title) out.title = titleFromSlug(out.url);
@@ -669,6 +931,11 @@ function finalizeItem(c, cls, src, now) {
     press: Boolean(src.press),
     sourceLabel: src.label,
     sourceHome: src.home && (!cls.lab || cls.lab === src.lab) ? src.home : lab.home,
+    lang: src.lang || (looksEnglish(c.title + ' ' + (c.desc || '')) ? 'en' : null),
+    channel: src.channel || undefined,
+    models: Array.isArray(c.models) && c.models.length ? c.models.slice(0, 10) : undefined,
+    sharedUrl: c.sharedUrl || undefined,
+    exp: c.exp != null ? c.exp : undefined,
     detectedAt: c.detectedAt || now,
     attempts: 0,
   };
@@ -684,6 +951,12 @@ async function prepareItems(candidates, deps = {}, now = Date.now()) {
   const results = await Promise.all((candidates || []).map(async (c) => {
     const src = sourceOf(c.source);
     if (!src) return null;
+    if (src.type === 'changelog') {
+      if (!c.cls) return null;
+      const item = finalizeItem(c, c.cls, src, now);
+      console.log('[ia]', item.kind, '·', src.id, '·', item.title.slice(0, 90));
+      return item;
+    }
     if (src.press) {
       const cls = src.press === 'hf' ? classifyHf(c) : classifyPress(c);
       if (!cls) {
@@ -702,7 +975,7 @@ async function prepareItems(candidates, deps = {}, now = Date.now()) {
       console.log('[ia] ancien article ignoré ·', src.id, '·', merged.title.slice(0, 90));
       return null;
     }
-    const cls = classifyOfficial(merged, src);
+    const cls = classifyForSource(merged, src);
     if (!cls) {
       const tries = (c.tries || 0) + 1;
       if (!meta && tries < RETRY_MAX_TRIES) return { retry: { ...c, tries } };
@@ -891,13 +1164,32 @@ function openRouterItems(diff, now = Date.now()) {
 }
 
 // — Doublons —
+/** Clés d'URL d'un item (aucune pour une page partagée : changelog, page des retraits). */
+function itemKeys(item) {
+  return [item.key, ...(item.altKeys || []), item.sharedUrl ? '' : urlKey(item.url)].filter(Boolean);
+}
+
+/** Clés « même modèle, même type d'annonce » : anthropic/claude-sonnet-5.5 = Claude Sonnet 5.5. */
+function modelKeys(item) {
+  const kind = item.kind === 'removal' || item.kind === 'deprecation' ? item.kind : item.kind === 'model' ? 'model' : null;
+  if (!kind) return [];
+  return [...new Set((item.models || []).flatMap((m) => [modelSlug(m.id), modelSlug(m.name)]).filter(Boolean))]
+    .map((slug) => 'mk:' + kind + ':' + slug);
+}
+
+function isApi(r) {
+  return r.channel === 'api' || r.source === 'openrouter';
+}
+
 function sentRecord(item, now) {
   return {
     key: item.key,
-    keys: [item.key, ...(item.altKeys || []), urlKey(item.url)].filter(Boolean),
+    keys: itemKeys(item),
+    mkeys: modelKeys(item),
     lab: item.lab,
     kind: item.kind,
     source: item.source,
+    channel: item.channel || undefined,
     official: Boolean(item.official),
     at: now,
     title: item.title,
@@ -907,13 +1199,27 @@ function sentRecord(item, now) {
 
 /** Renvoie l'envoi récent dont `item` est un doublon, sinon null. */
 function findDuplicate(item, sent, now = Date.now()) {
-  const keys = new Set([item.key, ...(item.altKeys || []), urlKey(item.url)].filter(Boolean));
+  const keys = new Set(itemKeys(item));
   const titleWords = significant(words(item.title));
+  // Même modèle déjà signalé (changelog, OpenRouter…) : doublon si TOUS ses
+  // modèles l'ont été pour le même type d'annonce.
+  const mkeys = modelKeys(item);
+  if (mkeys.length) {
+    const sentM = new Map();
+    for (const r of sent || []) {
+      if (!r || now - r.at > SENT_MEMORY_MS) continue;
+      for (const k of r.mkeys || []) if (!sentM.has(k)) sentM.set(k, r);
+    }
+    const slugsByModel = (item.models || []).map((m) => [modelSlug(m.id), modelSlug(m.name)].filter(Boolean));
+    const prefix = mkeys[0].split(':').slice(0, 2).join(':') + ':';
+    const hits = slugsByModel.map((slugs) => slugs.map((sl) => sentM.get(prefix + sl)).find(Boolean));
+    if (hits.length && hits.every(Boolean)) return hits[0];
+  }
   for (const r of sent || []) {
     if (!r || now - r.at > SENT_MEMORY_MS) continue;
     if ((r.keys || [r.key]).some((k) => keys.has(k))) return r;
-    if (item.source !== 'openrouter' && r.source !== 'openrouter' && similarity(item.title, r.title) >= 0.6) return r;
-    if (!item.lab || r.lab !== item.lab || r.source === 'openrouter') continue;
+    if (!isApi(item) && !isApi(r) && similarity(item.title, r.title) >= 0.6) return r;
+    if (!item.lab || r.lab !== item.lab || isApi(r)) continue;
     const recentWords = new Set(r.words || []);
     // Presse : article sur une annonce officielle déjà envoyée — nouveau
     // modèle du même labo (sans nom de modèle différent dans le titre), ou
@@ -926,8 +1232,9 @@ function findDuplicate(item, sent, now = Date.now()) {
       const common = titleWords.filter((w) => recentWords.has(w)).length;
       if (titleWords.length && common >= 2 && common / titleWords.length >= 0.34) return r;
     }
-    // OpenRouter : modèle déjà présenté par une annonce (tous les mots de son nom).
-    if (item.source === 'openrouter' && item.kind === 'model' && now - r.at <= OR_DUP_WINDOW_MS) {
+    // API (OpenRouter, changelog) : modèle déjà présenté par une annonce
+    // officielle (tous les mots de son nom).
+    if (isApi(item) && item.kind === 'model' && now - r.at <= OR_DUP_WINDOW_MS) {
       const models = item.models || [];
       if (models.length && models.every((m) => {
         const w = words(m.name);
@@ -1008,15 +1315,19 @@ function modelFacts(m) {
 }
 
 function expiryText(exp) {
-  const t = parseDate(exp);
+  const t = typeof exp === 'number' ? exp : parseDate(exp);
   return t != null ? ts(t, 'D') + ' (' + ts(t, 'R') + ')' : escapeMd(String(exp));
 }
 
 function itemFacts(item) {
-  const kind = KINDS[item.kind] || KINDS.announce;
-  const lines = ['**Type** · ' + kind.label + (item.channel === 'api' ? ' (API)' : '')];
+  const lines = [];
   const models = item.models || [];
-  if (item.source === 'openrouter' && models.length === 1) {
+  if (item.source !== 'openrouter' && models.length) {
+    // Changelog officiel : identifiants exacts à utiliser dans l'API.
+    const ids = models.slice(0, 6).map((m) => '`' + String(m.id).replace(/`/g, '') + '`');
+    lines.push('**' + (models.length > 1 ? 'Identifiants' : 'Identifiant') + '** · ' + ids.join(' · '));
+    if (item.kind === 'deprecation' && item.exp != null) lines.push('**Retrait prévu** · ' + expiryText(item.exp));
+  } else if (item.source === 'openrouter' && models.length === 1) {
     const m = models[0];
     lines.push(...modelFacts(m));
     if (item.kind === 'deprecation' && m.exp) lines.push('**Retrait prévu** · ' + expiryText(m.exp));
@@ -1036,11 +1347,13 @@ function itemFacts(item) {
     }
     if (models.length > 8) lines.push('-# et ' + (models.length - 8) + ' autre(s)');
   }
-  lines.push('**Source** · ' + escapeMd(item.sourceLabel || item.source) + (item.press ? ' (presse)' : ''));
+  lines.push('**Source** · ' + escapeMd(item.sourceLabel || item.source) + (item.press ? ' (presse, non officiel)' : ''));
   if (item.date != null) {
     const label = item.source === 'openrouter' ? 'Ajouté à l’API' : 'Publié';
-    lines.push('**' + label + '** · ' + ts(item.date, 'f') + ' · ' + ts(item.date, 'R'));
+    // Changelogs datés au jour : pas d'heure inventée.
+    lines.push('**' + label + '** · ' + (hasClockTime(item.date) ? ts(item.date, 'f') + ' · ' + ts(item.date, 'R') : ts(item.date, 'D')));
   }
+  if (item.lang === 'en') lines.push('**Langue** · anglais');
   return lines;
 }
 
@@ -1054,7 +1367,16 @@ function footerText(item) {
   return s;
 }
 
+function secondaryLabel(item, lab) {
+  if (item.source === 'openrouter') return 'Tous les modèles';
+  const src = sourceOf(item.source);
+  if (src && src.type === 'changelog') return 'Toutes les notes de version';
+  return 'Toutes les annonces ' + (item.labName || lab.name);
+}
+
 function primaryLabel(item) {
+  const src = sourceOf(item.source);
+  if (src && src.type === 'changelog') return item.sharedUrl ? 'Voir les notes de version' : 'Voir la documentation';
   if (item.source === 'openrouter') return 'Voir sur OpenRouter';
   return item.press ? 'Lire l’article' : 'Lire l’annonce';
 }
@@ -1072,6 +1394,8 @@ function buildCard(item, options = {}) {
   const title = clampText(collapseSpace(it.title) || 'Annonce IA', MAX_TITLE);
   const eyebrow = [String(it.labName || lab.name).toUpperCase(), kind.eyebrow];
   if (it.channel === 'api') eyebrow.push('API');
+  if (it.official) eyebrow.push('OFFICIEL');
+  else if (it.press) eyebrow.push('PRESSE');
 
   const inner = [];
   inner.push(textDisplay(
@@ -1093,12 +1417,14 @@ function buildCard(item, options = {}) {
   if (stage !== 'text-only' && url && url.length <= MAX_BUTTON_URL) {
     const row = [linkButton(primaryLabel(it), url)];
     if (stage !== 'minimal') {
+      const tr = it.lang === 'en' && it.source !== 'openrouter' ? translateUrl(url) : null;
+      if (tr) row.push(linkButton('Lire en français', tr));
       const models = it.models || [];
       const hf = models.length === 1 && models[0].hf ? 'https://huggingface.co/' + models[0].hf : null;
       const second = hf
         ? ['Hugging Face', hf]
         : it.sourceHome && canonicalUrl(it.sourceHome) !== canonicalUrl(url)
-          ? [it.source === 'openrouter' ? 'Tous les modèles' : 'Toutes les annonces ' + (it.labName || lab.name), it.sourceHome]
+          ? [secondaryLabel(it, lab), it.sourceHome]
           : null;
       const safe = second && safeArticleUrl(second[1]);
       if (safe && safe.length <= MAX_BUTTON_URL) row.push(linkButton(second[0], safe));
@@ -1314,7 +1640,9 @@ async function commitState(deps = {}) {
 }
 
 function sortQueue(queue) {
-  const rank = (it) => (it.official ? 0 : it.source === 'openrouter' ? 1 : 2);
+  // Annonce officielle (la plus riche) d'abord, puis l'API, puis la presse :
+  // dans un même tick, les suivants sont reconnus comme doublons.
+  const rank = (it) => (it.official && !isApi(it) ? 0 : isApi(it) ? 1 : 2);
   return queue.sort((a, b) => rank(a) - rank(b) || (a.detectedAt || 0) - (b.detectedAt || 0) || (a.date || 0) - (b.date || 0));
 }
 
@@ -1396,6 +1724,16 @@ async function runOnce(state, deps = {}) {
   };
 }
 
+/** Ligne d'état périodique : sources en panne, file d'attente. */
+function heartbeatLine(state, sources = SOURCES) {
+  const down = sources
+    .filter((s) => ((state.sources[s.id] || {}).fails || 0) > 0)
+    .map((s) => s.id + ' (' + state.sources[s.id].fails + ' échec' + (state.sources[s.id].fails > 1 ? 's' : '') + ')');
+  return '[ia] état · sources ' + (sources.length - down.length) + '/' + sources.length + ' OK' +
+    (down.length ? ' · en panne : ' + down.join(', ') : '') +
+    ' · en file ' + state.queue.length + ' · à relire ' + (state.retry || []).length;
+}
+
 function writeOutput(name, value) {
   const file = process.env.GITHUB_OUTPUT;
   if (!file) return;
@@ -1419,6 +1757,7 @@ async function main(options = {}) {
   let totalSent = 0;
   let ticks = 0;
   let lastError = null;
+  let lastBeat = started;
 
   for (;;) {
     const tickStart = Date.now();
@@ -1442,8 +1781,18 @@ async function main(options = {}) {
       const code = await commitState(deps);
       if (code != null && code !== 0) console.warn('[ia] commit-state code', code, '— nouvel essai en fin de run');
     }
+    if (Date.now() - lastBeat >= HEARTBEAT_MS) {
+      lastBeat = Date.now();
+      console.log(heartbeatLine(state) + ' · envoyés depuis le début ' + totalSent);
+    }
     if (Date.now() + tickMs > deadline) break;
     await sleep(Math.max(0, tickMs - (Date.now() - tickStart)));
+  }
+
+  console.log(heartbeatLine(state));
+  for (const src of SOURCES) {
+    const fails = (state.sources[src.id] || {}).fails || 0;
+    if (fails >= 5) console.log('::warning::Veille IA : la source ' + src.id + ' (' + src.label + ') est en panne (' + fails + ' échecs de suite)');
   }
 
   const full = watchMs > 0 && Date.now() - started >= watchMs * 0.9;
@@ -1525,6 +1874,7 @@ module.exports = {
   classifyPress,
   classifyHf,
   classifyOfficial,
+  classifyForSource,
   subjectLab,
   labIn,
   parseSource,
@@ -1546,6 +1896,12 @@ module.exports = {
   saveState,
   canonicalUrl,
   urlKey,
+  parseOpenAiChangelog,
+  heartbeatLine,
+  parseClaudeNotes,
+  modelSlug,
+  modelKeys,
+  looksEnglish,
   words,
   perMillion,
   fmtTokens,

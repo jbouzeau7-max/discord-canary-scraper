@@ -416,10 +416,11 @@ test('carte : eyebrow, titre lié, image, résumé, faits, pied et boutons (sans
   assert.equal(card.type, 17);
   assert.equal(card.accent_color, ai.LABS.anthropic.color);
   const text = flatText([card]);
-  assert.match(text, /^-# ANTHROPIC · NOUVEAU MODÈLE\n## \[Introducing Claude Opus 5\]\(https:\/\/www\.anthropic\.com\/news\/claude-opus-5\)/);
+  assert.match(text, /^-# ANTHROPIC · NOUVEAU MODÈLE · OFFICIEL\n## \[Introducing Claude Opus 5\]\(https:\/\/www\.anthropic\.com\/news\/claude-opus-5\)/);
   assert.ok(card.components.some((c) => c.type === 12 && c.items[0].media.url === it.image));
   assert.match(text, /^> Our most intelligent model yet/m);
-  assert.match(text, /\*\*Type\*\* · Nouveau modèle\n\*\*Source\*\* · blog officiel Anthropic\n\*\*Publié\*\* · <t:\d+:f> · <t:\d+:R>/);
+  assert.doesNotMatch(text, /\*\*Type\*\*/, 'le type est déjà dans le bandeau');
+  assert.match(text, /\*\*Source\*\* · blog officiel Anthropic\n\*\*Publié\*\* · <t:\d+:f> · <t:\d+:R>/);
   assert.match(text, /-# Veille IA · détecté <t:\d+:T> · 42 s après publication/);
   assert.equal(row.type, 1);
   assert.deepEqual(row.components.map((b) => b.label), ['Lire l’annonce', 'Toutes les annonces Anthropic']);
@@ -430,9 +431,9 @@ test('carte : eyebrow, titre lié, image, résumé, faits, pied et boutons (sans
 test('carte : retrait en rouge, presse étiquetée, paliers de repli, URL dangereuse', () => {
   const removal = ai.buildCard(item({ kind: 'removal', title: 'Retiring GPT-4o', sourceLabel: 'blog officiel OpenAI', image: 'https://x.com/i.png' }));
   assert.equal(removal[0].accent_color, 0xed4245);
-  assert.match(flatText(removal), /-# OPENAI · RETRAIT\n/);
+  assert.match(flatText(removal), /-# OPENAI · RETRAIT · OFFICIEL\n/);
   const press = ai.buildCard(item({ press: true, official: false, source: 'techcrunch', sourceLabel: 'TechCrunch', sourceHome: 'https://openai.com/news/' }));
-  assert.match(flatText(press), /\*\*Source\*\* · TechCrunch \(presse\)/);
+  assert.match(flatText(press), /\*\*Source\*\* · TechCrunch \(presse, non officiel\)/);
   assert.equal(press[1].components[0].label, 'Lire l’article');
   const withImg = item({ image: 'https://x.com/i.png', desc: 'Some description here.' });
   assert.ok(!ai.buildCard(withImg, { stage: 'no-image' })[0].components.some((c) => c.type === 12));
