@@ -27,18 +27,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
+      # ref: main et non le commit figé au déclenchement : un run mis en file
+      # (relais, cron) doit repartir de l'état poussé par le run précédent.
       - uses: actions/checkout@v7
         with:
+          ref: main
           fetch-depth: 1
 
       - uses: ./.github/actions/setup
 
       # Veille continue : toutes les sources (blogs officiels OpenAI,
-      # Anthropic, Claude, Google DeepMind, Google, Mistral, Meta, catalogue
-      # OpenRouter, presse) sondées en parallèle pendant 55 min : blogs
-      # officiels toutes les 10 s, presse toutes les 30 s, catalogue des
-      # modèles toutes les minutes. Une annonce part sur Discord ~5 s après
-      # son apparition dans la source en moyenne. L'état est poussé juste
+      # Anthropic, Claude, Google DeepMind, Google, Mistral, Meta, DeepSeek,
+      # Microsoft, Apple, Amazon, NVIDIA, notes de version des API OpenAI et
+      # Claude, catalogue OpenRouter, presse) sondées en parallèle pendant
+      # 55 min : blogs officiels toutes les 10 s, notes de version toutes les
+      # 15 s, presse toutes les 30 s, catalogue des modèles toutes les
+      # minutes. Une annonce part sur Discord ~5 s après son apparition dans
+      # la source en moyenne. L'état est poussé juste
       # après chaque envoi.
       - name: Watch AI news
         id: ai
@@ -51,7 +56,18 @@ jobs:
           AI_NEWS_COMMIT: '1'
         run: node src/ai_news.js
 
-      # Auto-relais : le run suivant démarre dès la fin de celui-ci (le cron
+      # Le fichier n'existe qu'après un premier run avec webhook configuré.
+      - name: Save AI news state
+        if: always() && (steps.ai.outcome == 'success' || steps.ai.outcome == 'failure')
+        run: |
+          if [ ! -e data/ai_news.json ] && ! git ls-files --error-unmatch data/ai_news.json >/dev/null 2>&1; then
+            echo "veille IA : aucun état à sauvegarder"
+            exit 0
+          fi
+          bash scripts/commit-state.sh "ai-news: état" data/ai_news.json
+
+      # Auto-relais, APRÈS la sauvegarde : le run suivant repart de l'état
+      # complet. Le run suivant démarre dès la fin de celui-ci (le cron
       # */5 a souvent 5 à 20 min de retard). Seulement après une veille
       # complète : sans webhook configuré, le script s'arrête tout de suite
       # et ne relance rien (pas de boucle de runs).
@@ -65,13 +81,3 @@ jobs:
             sleep $((i * 2))
           done
           echo "::warning::relais non envoyé — le cron relancera la veille"
-
-      # Le fichier n'existe qu'après un premier run avec webhook configuré.
-      - name: Save AI news state
-        if: always() && (steps.ai.outcome == 'success' || steps.ai.outcome == 'failure')
-        run: |
-          if [ ! -e data/ai_news.json ] && ! git ls-files --error-unmatch data/ai_news.json >/dev/null 2>&1; then
-            echo "veille IA : aucun état à sauvegarder"
-            exit 0
-          fi
-          bash scripts/commit-state.sh "ai-news: état" data/ai_news.json

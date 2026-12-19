@@ -27,9 +27,9 @@ Variables d'environnement utiles :
 | `npm run mobile` | Versions mobiles |
 | `npm run mirrors` | Versions beta/alpha Android depuis APKMirror (navigateur) |
 | `npm run shop` | Boutique |
-| `npm run news` | Actus RSS (monde, régions, foot, tech…) |
+| `npm run news` | Actus RSS (monde, régions, foot, tech…) : médias reconnus, rubriques/promos/guides écartés, mémoire des sujets sur 36 h, classement par nombre de médias qui reprennent l'info |
 | `npm run status` | Statut Discord (discordstatus.com) |
-| `npm run ai-news` | Veille IA : nouveaux modèles, fonctionnalités et retraits (OpenAI, Anthropic, Google, Meta, Mistral…) |
+| `npm run ai-news` | Veille IA : nouveaux modèles, fonctionnalités et retraits (OpenAI, Anthropic, Google, Meta, Mistral, DeepSeek, Microsoft, Apple, Amazon, NVIDIA…) |
 | `npm run ai-news:preview` | Aperçu de ce que la veille IA posterait pour les 7 derniers jours (aucun envoi) |
 | `npm run emojis` | Récupère tous les emojis Discord (SVG + index) du dernier build Canary dans `discord-emojis/` |
 | `npm run phoenix` | Builds du client natif Phoenix (Rust/GPUI) : manifestes, mesures du binaire, carte Components V2 |
@@ -49,7 +49,7 @@ Variables d'environnement utiles :
 - `src/lib/state.js` / `atomic.js` — persistance
 - `scripts/` — triggers Python, commit-state, utilitaires
 - `src/discord_status.js` — incidents Discord en quasi temps réel (discordstatus.com)
-- `src/ai_news.js` — veille IA en quasi temps réel : blogs officiels (RSS, sitemaps), journal des nouveautés Claude, catalogue OpenRouter, presse filtrée ; cartes Components V2
+- `src/ai_news.js` — veille IA en quasi temps réel : blogs officiels (RSS, sitemaps), notes de version des API OpenAI et Claude (nouveaux modèles, retraits avec date), catalogue OpenRouter, presse filtrée ; un même modèle n'est annoncé qu'une fois toutes sources confondues ; cartes Components V2
 - `src/phoenix_builds.js` — builds Phoenix (client natif) : manifestes officiels, mesures, carte Discord
 - `src/lib/phoenix_distro.js` / `phoenix_binary.js` — lecture des paquets `.distro` et analyse statique du binaire
 - `.github/workflows/` — jobs planifiés (scrape, news, status, shop, quests, mobile, phoenix, pages…)

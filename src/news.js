@@ -142,7 +142,8 @@ const SOURCES = [
   { id: 'gn-social-fr', cat: 'social', name: 'Google News', url: googleNews('réseaux sociaux OR Instagram OR TikTok OR Snapchat OR WhatsApp', 'fr') },
   // Football
   { id: 'bbc-foot', cat: 'foot', name: 'BBC Sport', url: 'https://feeds.bbci.co.uk/sport/football/rss.xml' },
-  { id: 'sky-foot', cat: 'foot', name: 'Sky Sports', url: 'https://www.skysports.com/rss/12040' },
+  // 11095 = football ; 12040 mélangeait cricket, hippisme et boxe.
+  { id: 'sky-foot', cat: 'foot', name: 'Sky Sports', url: 'https://www.skysports.com/rss/11095' },
   { id: 'lequipe-foot', cat: 'foot', name: "L'Équipe", url: 'https://dwh.lequipe.fr/api/edito/rss?path=/Football/' },
   { id: 'rmc-foot', cat: 'foot', name: 'RMC Sport', url: 'https://rmcsport.bfmtv.com/rss/football/' },
   { id: 'gn-foot-fr', cat: 'foot', name: 'Google News', url: googleNews('football', 'fr') },
@@ -176,11 +177,12 @@ const SOURCES = [
   // Science & espace
   { id: 'numerama-sci', cat: 'science', name: 'Numerama', url: 'https://www.numerama.com/sciences/feed/' },
   { id: 'sciav', cat: 'science', name: 'Sciences et Avenir', url: 'https://www.sciencesetavenir.fr/rss.xml' },
-  { id: 'space', cat: 'science', name: 'Space.com', url: 'https://www.space.com/feeds/all' },
+  // feeds/all redirige parfois vers http:// (refusé) : flux canonique en https.
+  { id: 'space', cat: 'science', name: 'Space.com', url: 'https://www.space.com/feeds.xml' },
   { id: 'nasa', cat: 'science', name: 'NASA', url: 'https://www.nasa.gov/news-release/feed/' },
   // Crypto
   { id: 'cointelegraph', cat: 'crypto', name: 'Cointelegraph', url: 'https://cointelegraph.com/rss' },
-  { id: 'coindesk', cat: 'crypto', name: 'CoinDesk', url: 'https://www.coindesk.com/arc/outboundfeeds/rss/' },
+  // CoinDesk retiré : HTTP 429 systématique depuis les runners GitHub.
   { id: 'journalducoin', cat: 'crypto', name: 'Journal du Coin', url: 'https://journalducoin.com/feed/' },
   { id: 'cryptoast', cat: 'crypto', name: 'Cryptoast', url: 'https://cryptoast.fr/feed/' },
   // Rap & musique
@@ -206,6 +208,125 @@ const SOURCES = [
   // Auto
   { id: 'gn-auto-fr', cat: 'auto', name: 'Google News', url: googleNews('voiture OR automobile OR Tesla', 'fr') },
 ];
+
+// Sources en anglais (bouton « Lire en français ») ; les autres sont
+// détectées sur le texte (Google News renvoie surtout des médias français).
+const ENGLISH_SOURCES = new Set([
+  'bbc-world', 'aljazeera', 'guardian-world', 'dw-world', 'euronews', 'sky-world', 'cbs-world', 'npr-world',
+  'nyt-world', 'bbc-europe', 'guardian-europe', 'bbc-us-canada', 'bbc-latam', 'guardian-americas', 'bbc-asia',
+  'guardian-asia', 'bbc-africa', 'guardian-africa', 'bbc-middle-east', 'guardian-middle-east', 'tc-social',
+  'bbc-foot', 'sky-foot', '9to5mac', '9to5google', 'spotify-newsroom', 'gn-spotify-en', 'ign', 'variety',
+  'autosport-f1', 'bbc-f1', 'space', 'nasa', 'cointelegraph', 'hiphopdx', 'verge-ai', 'tc-ai', 'ann', 'bbc-tennis',
+]);
+
+/**
+ * Google News renvoie surtout la presse régionale (matchs amateurs, faits
+ * divers locaux). On ne garde que des médias nationaux ou spécialisés
+ * reconnus. Clé = nom du média sans accents, ponctuation ni domaine.
+ */
+const TRUSTED_PUBLISHERS = new Set((
+  // généralistes FR / internationaux
+  'lemonde lefigaro liberation lesechos lepoint lexpress lobs nouvelobs leparisien franceinfo francetvinfo ' +
+  'france24 rfi tf1info lci bfmtv rmc europe1 rtl franceinter 20minutes euronews courrierinternational ' +
+  'huffpost huffingtonpost mediapart marianne challenges latribune capital lejdd slate konbini afp reuters ' +
+  'apnews associatedpress bbc bbcnews theguardian guardian cnn nytimes thenewyorktimes newyorktimes ' +
+  'bloomberg cnbc washingtonpost thewashingtonpost aljazeera skynews dw npr cbsnews abcnews politico ' +
+  'lalibre lesoir rtbf rtsinfo letemps lavenir ' +
+  // tech, IA, réseaux sociaux
+  'theverge techcrunch engadget wired arstechnica lesnumeriques numerama 01net clubic frandroid ' +
+  'journaldugeek pressecitron iphonfr macg macgeneration igeneration siecledigital blogdumoderateur zdnet ' +
+  'zdnetfr tomsguide tomsguidefr phonandroid androidpit 9to5mac 9to5google macrumors theinformation ' +
+  'usinedigitale lemondeinformatique korben begeek ' +
+  // jeux vidéo
+  'jeuxvideocom jeuxvideo gamekult millenium gamergen actugaming gameblog ign ignfrance jvfrance ' +
+  'gamespot eurogamer polygon kotaku pokemonfrancecom nintendolife ' +
+  // cinéma, séries, musique, rap
+  'allocine premiere ecranlarge telerama lesinrocks lesinrockuptibles variety hollywoodreporter ' +
+  'thehollywoodreporter deadline serieously cineseries vanityfair rollingstone billboard pitchfork ' +
+  'musicbusinessworldwide booskap raplume rapelite mouv abcdrduson generations hiphopdx ' +
+  // sport
+  'lequipe rmcsport eurosport sofoot footmercato beinsports canalplus basketusa trashtalk bebasket ' +
+  'welovetennis tennisactu tennistemple lasueur espn skysports bbcsport goal onzemondial ' +
+  'motorsport motorsportcom autosport f1i nextgenauto ' +
+  // auto, science, crypto, anime
+  'autoplus caradisiac automobilemagazine lautomobilemagazine automobilepropre largus autojournal ' +
+  'futura futurasciences sciencesetavenir scienceetvie cieletespace spacecom nasa esa cnes ' +
+  'cryptoast journalducoin cointribune coinacademy cointelegraph theblock decrypt ' +
+  'adalanews animotaku manganews crunchyroll animenewsnetwork'
+).split(/\s+/).filter(Boolean));
+
+function publisherKey(name) {
+  return String(name || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/^www\./, '')
+    .replace(/\.(?:com|fr|net|org|eu|be|ch|info|io|tv|co\.uk)$/, '')
+    .replace(/[^a-z0-9]+/g, '');
+}
+
+function isTrustedPublisher(name) {
+  return TRUSTED_PUBLISHERS.has(publisherKey(name));
+}
+
+// Requêtes Google News larges : le titre doit vraiment parler du sujet.
+const CATEGORY_TERMS = {
+  ia: /\b(?:IA|intelligence artificielle|AI|ChatGPT|OpenAI|Gemini|Claude|Anthropic|Mistral|LLM|Copilot|Grok|DeepSeek|Llama|chatbot|agents? IA|Nvidia|Sora)\b/i,
+  social: /\b(?:réseaux? sociaux?|Instagram|TikTok|Snapchat|WhatsApp|Facebook|Meta|Twitter|Threads|Bluesky|YouTube|Discord|Telegram|Reddit|Twitch|Messenger|influenceu\w+)\b/i,
+  spotify: /\bspotify\b/i,
+  auto: /\b(?:voitures?|automobiles?|auto|Tesla|électrique|constructeur|SUV|Renault|Peugeot|Citroën|Stellantis|Volkswagen|BMW|Mercedes|Toyota|BYD|Dacia|modèle|moteur|batterie)\b/i,
+  anime: /\b(?:anime|animé|animés|manga|mangas|Crunchyroll|ADN|One Piece|Naruto|Dragon Ball|Demon Slayer|Jujutsu|Chainsaw|Shonen|seinen|studio|webtoon)\b/i,
+  mma: /\b(?:UFC|MMA|boxe|boxeur|boxeuse|combat|KO|ceinture|PFL|Bellator|Ares|Ngannou|Taylor|Fury|Usyk)\b/i,
+  tennis: /\b(?:tennis|ATP|WTA|Roland-Garros|Wimbledon|US Open|Open d['’]Australie|Masters|Coupe Davis|Billie Jean King|Sinner|Alcaraz|Djokovic|Swiatek|Sabalenka)\b/i,
+  rap: /\b(?:rap|rappeu\w+|hip-hop|album|clip|freestyle|feat|featuring|concert|tournée|single|disque|morceau)\b/i,
+};
+
+// Contenus sans valeur d'info : diaporamas, guides TV, bons plans, comparatifs.
+const JUNK_TITLE_RE = /^(?:photos?|vid[ée]os?|en images|diaporama|podcast|replay|quiz|horoscope|m[ée]t[ée]o|programme tv|bon plan|bons plans|promo|soldes|code promo|vente flash|infographie|sondage|tribune|chronique|[ée]dito(?:rial)?|portrait|interview|entretien)\b\s*[:\-–|.]/iu;
+const JUNK_ANY_RE = /(?<![\p{L}\d])(?:bons? plans?|codes? promo|prix (?:cass[ée]|choc|en baisse|r[ée]duit)|black friday|cyber monday|french days|meilleures? offres?|o[uù] regarder|sur quelle cha[iî]ne|[àa] quelle heure|streaming gratuit|pronostics?|cotes? (?:et|&) pronos?|horoscope)(?![\p{L}\d])|-\d{1,2}\s?%/iu;
+const LISTING_RE = /\b(?:classement|r[ée]sultats|calendrier|scores?)\b[^.]*\b(?:classement|r[ée]sultats|calendrier|scores?)\b/iu;
+// Guides de jeu, listes « top 10 », idées cadeaux, pages de match en direct.
+const GUIDE_RE = /(?:^|[–—:|-]\s*)(?:how to|guide|astuces?|soluce|tuto(?:riel)?s?)\b|\bcomment (?:d[ée]bloquer|obtenir|trouver|r[ée]ussir|battre|affronter|regarder|jouer|participer|activer|d[ée]sactiver|installer|t[ée]l[ée]charger|changer|supprimer)\b/iu;
+const LISTICLE_RE = /\b(?:les|top|voici|nos)\s+\d{1,2}\s+(?:meilleur\w*|jeux|films|s[ée]ries|choses|astuces|raisons|applis?|id[ée]es)\b|\bles meilleur(?:e)?s\b[^.]*\b(?:[àa] voir|[àa] regarder|[àa] offrir|de l['’]ann[ée]e|de 20\d\d)\b|\b[àa] offrir\b|\bid[ée]es? cadeaux?\b|\bcalendrier de l['’]avent\b|\bnot[ée] \d+(?:[,.]\d)?\s*(?:sur|\/)\s*\d\b/iu;
+// Accroches de catalogue streaming (« cette série… », « ce chef-d'œuvre… »).
+const TEASER_RE = /\b(?:ce|cette|cet) (?:film|s[ée]rie|chef-d['’][œo]e?uvre|merveille|p[ée]pite|com[ée]die|thriller|western|saga|drame|polar|documentaire)\b/iu;
+// Promotions et prix (tech, jeux vidéo).
+const DEALS_RE = /(?<![\p{L}\d])(?:comparatif|comparer|deals?|on sale|sale price|[àa] seulement \d+|seulement \d+ ?(?:€|euros?)|[àa] \d+ ?€ seulement)(?![\p{L}])/iu;
+const LIVE_MATCH_RE = /^(?:suivez|live)\b|\ben direct\b|\blive!?\s*$/iu;
+// « Montluel. RCM Tennis : … » : dateline de la presse locale.
+const LOCAL_DATELINE_RE = /^[A-ZÀ-Ý][\p{L}'’-]+(?:[ -][\p{L}'’-]+){0,3}\.\s+\S/u;
+// Sport amateur et compétitions régionales.
+const AMATEUR_RE = /\b(?:district|r[ée]gionale? ?[123]|national [23]|division d['’]honneur|amateurs?|U1[0-9]|U2[0-3]|s[ée]niors? [AB]|coupe (?:de |du |des )?(?:bretagne|normandie|lorraine|alsace|bourgogne|provence|occitanie|picardie|champagne|auvergne|aquitaine|savoie|vend[ée]e|corse|gironde|loire|ain|allier|ard[eè]che|is[eè]re|var|vaucluse|bourgogne-franche-comt[ée]|hauts-de-france|grand est)|ligue (?:de )?(?:bretagne|normandie|occitanie|auvergne|paris [iî]le-de-france))\b/iu;
+// Faits divers routiers glissés dans « auto ».
+const ROAD_NEWS_RE = /\b(?:accident|bless[ée]s?|morts?|tu[ée]e?s?|d[ée]c[eè]s|collision|percut\w*|gendarm\w*|chauffard|alcool[ée]?|ivre|incendie|course-poursuite|refus d['’]obtemp[ée]rer|interpell\w*|fauch\w*|carambolage)\b/iu;
+
+/**
+ * Raison de rejet d'une actu (qualité), ou null si elle passe.
+ * Les filtres « Google News » ne s'appliquent qu'aux résultats de recherche.
+ */
+function qualityReject(it) {
+  const title = String((it && it.title) || '');
+  const text = title + ' ' + String((it && it.desc) || '');
+  const cat = it && it.cat;
+  if (JUNK_TITLE_RE.test(title) || /^\[[^\]]{2,24}\]/u.test(title)) return 'rubrique';
+  if (GUIDE_RE.test(title)) return 'guide';
+  if (LISTICLE_RE.test(title)) return 'liste/cadeaux';
+  if (/^APOD\b/u.test(title)) return 'photo du jour';
+  if (cat === 'cinema' && TEASER_RE.test(title)) return 'accroche streaming';
+  if (['tech', 'gaming', 'spotify', 'auto'].includes(cat) && DEALS_RE.test(title)) return 'promo/guide';
+  if (['foot', 'basket', 'tennis', 'mma', 'f1'].includes(cat) && LIVE_MATCH_RE.test(title)) return 'match en direct';
+  if (JUNK_ANY_RE.test(title)) return 'promo/guide';
+  if (LISTING_RE.test(title)) return 'classement/résultats';
+  if (['foot', 'basket', 'tennis', 'mma'].includes(cat) && AMATEUR_RE.test(text)) return 'sport amateur';
+  if (cat === 'auto' && ROAD_NEWS_RE.test(title)) return 'fait divers';
+  if (it && it.sourceName === 'Google News') {
+    if (!isTrustedPublisher(it.publisher)) return 'média non retenu';
+    if (LOCAL_DATELINE_RE.test(title)) return 'presse locale';
+    const terms = CATEGORY_TERMS[cat];
+    if (terms && !terms.test(title)) return 'hors sujet';
+  }
+  return null;
+}
 
 // — Filtre anti-politique —
 // Blocklist globale (toutes catégories). « politique de » est toléré
@@ -233,6 +354,7 @@ const POLITICS_MONDE = [
   /\b(président|president)\b/i,
   /\b(white house|élysée|downing street)\b/i,
   /\b(macron|trump|biden|poutine|putin|scholz|merkel)\b/i,
+  /\b(partis?|party|parties|sondages?|polls?|coalition|opposition|chancelier|chancellor|candidats?|candidates?|campagne électorale|electoral|voters?|électeurs?|démocrates?|républicains?|democrats?|republicans?|ambassadeurs?|ambassadors?|diplomat\w*|sanctions?|lawmakers?|législateurs?)\b/i,
 ];
 
 // Catégories « actualité du monde » : la blocklist stricte s'y applique aussi.
@@ -496,6 +618,7 @@ function buildItem(raw, src, now) {
     image: (raw && raw.image) || null,
     breaking,
     date,
+    lang: ENGLISH_SOURCES.has(src.id) || looksEnglish(finalTitle + ' ' + String((raw && raw.desc) || '')) ? 'en' : 'fr',
     keys: [key('u:' + url), key('t:' + normalizeTitle(finalTitle))],
   };
 }
@@ -547,6 +670,62 @@ function dedupeSimilar(items, threshold = SIMILAR_THRESHOLD) {
   return { kept, dropped, groups };
 }
 
+// — Mémoire inter-runs : la même info reprise par un autre média 20 min
+// plus tard ne doit pas repartir. On garde les mots des titres envoyés.
+const RECENT_MS = 36 * 3600 * 1000;
+const MAX_RECENT = 600;
+const CROSS_RUN_THRESHOLD = 0.5;
+
+function recentStories(list, now) {
+  return (Array.isArray(list) ? list : [])
+    .filter((r) => r && Array.isArray(r.w) && Number(r.at) && now - Number(r.at) <= RECENT_MS)
+    .slice(-MAX_RECENT);
+}
+
+/** Envoi récent (autre run) qui raconte la même info, sinon null. */
+function findRecentStory(it, recent) {
+  const words = titleTokens(it.title);
+  for (const r of recent || []) {
+    if (tokenSimilarity(words, new Set(r.w)) >= CROSS_RUN_THRESHOLD) return r;
+  }
+  return null;
+}
+
+function storyRecord(it, now) {
+  return { w: [...titleTokens(it.title)].slice(0, 24), at: now, c: it.cat };
+}
+
+/**
+ * Couverture : nombre de médias distincts qui publient la même info dans
+ * tous les flux lus (pas seulement les nouveautés). Sert au classement et au
+ * pied de carte « repris par N médias ».
+ */
+function annotateCoverage(kept, all, threshold = CROSS_RUN_THRESHOLD) {
+  const pool = (all || []).map((x) => ({ x, w: titleTokens(x.title) }));
+  for (const it of kept) {
+    const own = titleTokens(it.title);
+    const names = new Set();
+    const mine = collapseSpace(it.publisher) || collapseSpace(it.sourceName);
+    for (const { x, w } of pool) {
+      if (x === it || tokenSimilarity(own, w) < threshold) continue;
+      const name = collapseSpace(x.publisher) || collapseSpace(x.sourceName);
+      if (name && name !== mine && name !== 'Google News') names.add(name);
+    }
+    for (const n of it.alsoBy || []) if (n && n !== mine && n !== 'Google News') names.add(n);
+    it.alsoBy = [...names];
+    it.coverage = 1 + names.size;
+  }
+  return kept;
+}
+
+/** Ordre d'envoi : urgences, puis infos les plus reprises, puis les plus récentes. */
+function rankItems(items) {
+  return items.slice().sort((a, b) =>
+    (b.breaking ? 1 : 0) - (a.breaking ? 1 : 0) ||
+    Math.min(b.coverage || 1, 4) - Math.min(a.coverage || 1, 4) ||
+    b.date - a.date);
+}
+
 // — Plafonds anti-spam (items triés du plus récent au plus ancien) —
 function pickItems(items, opts = {}) {
   const o = {
@@ -571,22 +750,27 @@ function pickItems(items, opts = {}) {
   return picked;
 }
 
-async function loadSeen() {
+async function loadSeen(file = SEEN_FILE) {
   const set = new Set();
+  let recent = [];
   try {
-    if (await fs.pathExists(SEEN_FILE)) {
-      const d = await fs.readJson(SEEN_FILE);
+    if (await fs.pathExists(file)) {
+      const d = await fs.readJson(file);
       for (const k of d.ids || []) set.add(String(k));
+      recent = recentStories(d.recent, Date.now());
     }
   } catch (e) {
     console.warn('loadSeen fail:', e.message);
   }
+  set.recent = recent;
   return set;
 }
 
-async function saveSeen(set) {
+async function saveSeen(set, file = SEEN_FILE) {
   const ids = trimRecent(set, MAX_SEEN);
-  await writeJsonAtomic(SEEN_FILE, { updatedAt: new Date().toISOString(), count: ids.length, ids }, 2);
+  const recent = recentStories(set.recent, Date.now());
+  await fs.ensureDir(path.dirname(file));
+  await writeJsonAtomic(file, { updatedAt: new Date().toISOString(), count: ids.length, ids, recent }, 2);
 }
 
 async function fetchSource(src, now) {
@@ -815,6 +999,39 @@ function quoteBlock(text) {
     .join('\n');
 }
 
+// — Langue et traduction —
+// Mots outils très fréquents : quelques-uns suffisent à reconnaître un titre
+// + chapô anglais. Les homographes (« son », « plus », « a ») sont exclus.
+const EN_WORDS = new Set((
+  'the of and to in is for on with as at by from that this are was were will its has have had after ' +
+  'over into says said how why what who you your their than more about new could would should be been ' +
+  'not but they it he she we our out up off amid against can now just first gets launches announces adds lets let'
+).split(' '));
+const FR_WORDS = new Set((
+  'le la les des du de un une et est pour sur dans avec au aux par qui que ce cette ses sont été après ' +
+  'selon chez sa leur leurs il elle ils nous vous mais pas ne être fait face contre entre'
+).split(' '));
+
+/** Vrai si le texte est manifestement en anglais (mots outils anglais majoritaires). */
+function looksEnglish(text) {
+  const ws = String(text == null ? '' : text).toLowerCase().split(/[^a-z\u00e0-\u00ff']+/).filter(Boolean);
+  let en = 0;
+  let fr = 0;
+  for (const w of ws) {
+    if (EN_WORDS.has(w)) en++;
+    if (FR_WORDS.has(w)) fr++;
+  }
+  return en >= 2 && en > fr * 1.5;
+}
+
+/** Lien « Lire en français » (traduction automatique de la page), ou null. */
+function translateUrl(url) {
+  const safe = safeArticleUrl(url);
+  if (!safe) return null;
+  const out = 'https://translate.google.com/translate?sl=auto&tl=fr&u=' + encodeURIComponent(safe);
+  return out.length <= MAX_BUTTON_URL ? out : null;
+}
+
 /** Recherche Google News sur le titre : voir la couverture des autres médias. */
 function otherSourcesUrl(title) {
   const t = collapseSpace(title);
@@ -864,21 +1081,27 @@ function buildComponents(it, options = {}) {
     : '## ' + escapeMd(title);
   inner.push(textDisplay(heading));
 
+  // Lecture d'abord (titre puis résumé), image ensuite, repères en pied.
+  const summary = stage === 'minimal' || stage === 'text-only' ? '' : summarize(item.desc);
+  if (summary) inner.push(textDisplay(quoteBlock(escapeMd(summary))));
+
   const gallery = stage === 'full' ? imageGallery(item, title) : null;
   if (gallery) inner.push(gallery);
 
-  const summary = stage === 'minimal' || stage === 'text-only' ? '' : summarize(item.desc);
-  if (summary) {
-    inner.push(separator(true, 1));
-    inner.push(textDisplay(quoteBlock(escapeMd(summary))));
-  }
-
   const meta = [];
-  if (Number.isFinite(item.date)) meta.push('🕒 <t:' + Math.floor(item.date / 1000) + ':R>');
+  if (Number.isFinite(item.date)) meta.push('🕒 publié <t:' + Math.floor(item.date / 1000) + ':R>');
   if (sourceName && sourceName !== publisher) meta.push('📡 via ' + escapeMd(clampText(sourceName, 60)));
   const also = formatAlsoBy(item.alsoBy);
-  if (also.length) meta.push('📰 aussi : ' + also.map((n) => escapeMd(n)).join(', '));
-  if (meta.length) inner.push(textDisplay('-# ' + meta.join(' · ')));
+  if (also.length) {
+    const total = Math.max(Number(item.coverage) || 0, also.length + 1);
+    meta.push('📰 repris par ' + total + ' médias : ' + also.map((n) => escapeMd(n)).join(', ') +
+      (total - 1 > also.length ? '…' : ''));
+  }
+  if (item.lang === 'en') meta.push('article en anglais');
+  if (meta.length) {
+    if (summary) inner.push(separator(true, 1));
+    inner.push(textDisplay('-# ' + meta.join(' · ')));
+  }
 
   const cards = [container(inner, item.breaking ? 0xed4245 : cat.color)];
   // Dernier palier : sans action row. Une URL de bouton que Discord refuse
@@ -888,6 +1111,8 @@ function buildComponents(it, options = {}) {
     const row = [linkButton('📰 Lire l\'article', url)];
     const others = otherSourcesUrl(title);
     if (others) row.push(linkButton('🌐 Autres sources', others));
+    const fr = item.lang === 'en' ? translateUrl(url) : null;
+    if (fr) row.push(linkButton('Lire en français', fr));
     cards.push({ type: 1, components: row });
   }
   return cards;
@@ -936,16 +1161,21 @@ async function postWebhook(it, send) {
   return false;
 }
 
-async function main() {
+/**
+ * Un run complet. options (tests) : fetchAll(now), post(item), seenFile, now.
+ */
+async function main(options = {}) {
   console.log('=== Actus — ' + Object.keys(CATEGORY).join(' · ') + ' ===');
-  if (!WEBHOOK) {
+  const post = typeof options.post === 'function' ? options.post : postWebhook;
+  if (!WEBHOOK && !options.post) {
     console.warn('NEWS_WEBHOOK_URL manquant — soft skip');
     process.exit(0);
   }
-  await fs.ensureDir(DATA);
-  const seen = await loadSeen();
-  const now = Date.now();
-  const all = await fetchAll(now);
+  const seenFile = options.seenFile || SEEN_FILE;
+  const saveSeenTo = (set) => saveSeen(set, seenFile);
+  const seen = await loadSeen(seenFile);
+  const now = Number.isFinite(options.now) ? options.now : Date.now();
+  const all = await (typeof options.fetchAll === 'function' ? options.fetchAll(now) : fetchAll(now));
   console.log('Items:', all.length, '· vus:', seen.size);
   if (!all.length) {
     console.warn('Aucun item fetché (soft)');
@@ -956,27 +1186,38 @@ async function main() {
   const isFirstRun = seen.size === 0;
   if (isFirstRun) {
     for (const it of all) for (const k of it.keys) seen.add(k);
-    await saveSeen(seen);
+    await saveSeenTo(seen);
     console.log('Seed', seen.size, 'clés — aucun envoi au premier run');
     return { ok: true, seeded: seen.size };
   }
   console.log('Fresh:', fresh.length);
 
-  const clean = fresh.filter((it) => !isPolitical(it.title, it.desc, it.cat));
+  const rejected = new Map();
+  const reject = (why) => rejected.set(why, (rejected.get(why) || 0) + 1);
+  const recent = seen.recent || (seen.recent = []);
+  const clean = fresh.filter((it) => {
+    if (isPolitical(it.title, it.desc, it.cat)) { reject('politique'); return false; }
+    const why = qualityReject(it);
+    if (why) { reject(why); return false; }
+    if (findRecentStory(it, recent)) { reject('déjà envoyée (autre média)'); return false; }
+    return true;
+  });
+  if (rejected.size) console.log('Écartés:', [...rejected].map(([k, v]) => k + ' ' + v).join(' · '));
   // Urgences d'abord, puis du plus récent au plus ancien
   clean.sort((a, b) => (b.breaking ? 1 : 0) - (a.breaking ? 1 : 0) || b.date - a.date);
   const { kept, dropped, groups } = dedupeSimilar(clean);
   if (dropped.length) console.log('Quasi-doublons fusionnés:', dropped.length);
-  const picked = pickItems(kept);
+  const picked = pickItems(rankItems(annotateCoverage(kept, all)));
 
   let sentOk = 0;
   let sentFail = 0;
   const retryKeys = new Set();
   for (const it of picked) {
-    const ok = await postWebhook(it);
+    const ok = await post(it);
     if (ok) {
       sentOk++;
       for (const k of it.keys) seen.add(k);
+      recent.push(storyRecord(it, now));
     } else {
       sentFail++;
       for (const member of groups.get(it)) for (const k of member.keys) retryKeys.add(k);
@@ -1003,7 +1244,7 @@ async function main() {
       }
     }
   }
-  await saveSeen(seen);
+  await saveSeenTo(seen);
   console.log('Done. Fresh', fresh.length, '· envoyés', sentOk, '· échecs', sentFail);
   if (sentFail > 0 && sentOk === 0 && picked.length > 0) process.exitCode = 2;
   return { ok: sentFail === 0, fetched: all.length, fresh: fresh.length, sent: sentOk };
@@ -1044,4 +1285,14 @@ module.exports = {
   collapseSpace,
   safeArticleUrl,
   quoteBlock,
+  looksEnglish,
+  translateUrl,
+  qualityReject,
+  isTrustedPublisher,
+  publisherKey,
+  findRecentStory,
+  storyRecord,
+  recentStories,
+  annotateCoverage,
+  rankItems,
 };

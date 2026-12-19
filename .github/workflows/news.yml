@@ -26,8 +26,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      # ref: main : un run mis en file repart de l'état poussé par le précédent.
       - uses: actions/checkout@v7
         with:
+          ref: main
           fetch-depth: 1
 
       - uses: ./.github/actions/setup
