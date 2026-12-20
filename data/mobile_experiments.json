@@ -1,29 +1,29 @@
 {
   "format": 2,
-  "scrapedAt": "2026-12-19T08:01:50.505Z",
+  "scrapedAt": "2026-12-20T20:13:34.004Z",
   "sourceRepo": "https://github.com/Wumpus-Central/discord-mobile-datamining.git",
-  "sourceCommit": "6d9a2a86",
-  "sourceCommitFull": "6d9a2a8655862002c6694e453dc7c22efb304205",
-  "sourceMessage": "360.8 (360208) runtime",
-  "build": "360.8 (360208)",
+  "sourceCommit": "5bb98f0d",
+  "sourceCommitFull": "5bb98f0d2ce84fda86c575973c343fe96aebbe71",
+  "sourceMessage": "360.9 (360209) runtime",
+  "build": "360.9 (360209)",
   "experimentCount": 348,
   "stringCount": 10027,
   "routeCount": 1092,
   "lastDiff": {
     "experiments": {
       "added": 0,
-      "modified": 1,
-      "removed": 3,
+      "modified": 0,
+      "removed": 0,
       "categoryChanged": 0
     },
     "strings": {
-      "added": 3,
-      "removed": 1
+      "added": 0,
+      "removed": 0
     },
     "routes": {
       "added": 0,
       "modified": 0,
-      "removed": 6
+      "removed": 0
     }
   },
   "notifyOk": true,
@@ -713,7 +713,7 @@
       "system": "apex",
       "defaultConfig": {
         "timeoutMs": "JSON",
-        "hidden": "+95"
+        "hidden": null
       },
       "variations": {
         "1": {},
