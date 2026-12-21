@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-21T19:30:34.766Z",
+  "fetchedAt": "2026-12-21T19:37:14.442Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        66.67
+        57.14
       ],
       "confidence": "low",
-      "samples": 2,
+      "samples": 3,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 2
+        "0": 3
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 2,
+      "fpSamples": 3,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 2
+        "0": 3
       }
     },
     {
@@ -2632,16 +2632,6 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
-      "id": "2026-09-single-cpu-copy",
-      "hash": 811338196,
-      "type": "user",
-      "title": "2026-09-single-cpu-copy",
-      "percentage": null,
-      "status": "no_rollout_data",
-      "source": "client_bundle",
-      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
-    },
-    {
       "id": "2026-09-soundboard-echo",
       "hash": 1564205367,
       "type": "guild",
@@ -4433,11 +4423,11 @@
     }
   ],
   "summary": {
-    "total": 413,
+    "total": 412,
     "guild": 38,
-    "user": 375,
+    "user": 374,
     "withPercentage": 8,
-    "withoutPercentage": 405,
+    "withoutPercentage": 404,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
