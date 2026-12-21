@@ -1,20 +1,20 @@
 {
-  "scrapedAt": "2026-12-21T04:16:03.392Z",
+  "scrapedAt": "2026-12-21T04:22:36.491Z",
   "channels": [
     {
       "platform": "ios",
       "channel": "stable",
-      "version": "359.0",
+      "version": "359.1",
       "build": null,
-      "size": "218.7 MB",
+      "size": "218.8 MB",
       "requires": "iOS 16.0+",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/56/92/b8/5692b81a-5728-56f5-4329-b50c27c67c5c/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
-      "releaseDate": "2026-12-17T17:15:38Z",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8c/c4/64/8cc464b3-39ae-5fdc-6b72-3011f0305781/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+      "releaseDate": "2026-12-20T22:26:51Z",
       "releaseNotes": "We’ve been hard at work making Discord better for you. This includes bug fixes and performance enhancements. For more detailed information, go to your profile in the app and scroll down to “What’s New”.",
       "source": "itunes_lookup",
       "storeUrl": "https://apps.apple.com/app/id985746746",
       "available": true,
-      "checkedAt": "2026-12-21T04:16:03.392Z"
+      "checkedAt": "2026-12-21T04:22:36.491Z"
     },
     {
       "platform": "ios",
@@ -42,8 +42,8 @@
       "source": "discord_ota_manifest",
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
-      "checkedAt": "2026-12-21T04:16:03.392Z",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/56/92/b8/5692b81a-5728-56f5-4329-b50c27c67c5c/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
+      "checkedAt": "2026-12-21T04:22:36.491Z",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8c/c4/64/8cc464b3-39ae-5fdc-6b72-3011f0305781/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
     },
     {
       "platform": "android",
@@ -72,8 +72,8 @@
       "storeUrl": "https://play.google.com/store/apps/details?id=com.discord",
       "available": true,
       "note": "Canal indiqué par datamining_commits",
-      "checkedAt": "2026-12-21T04:16:03.392Z",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/56/92/b8/5692b81a-5728-56f5-4329-b50c27c67c5c/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
+      "checkedAt": "2026-12-21T04:22:36.491Z",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8c/c4/64/8cc464b3-39ae-5fdc-6b72-3011f0305781/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
     }
   ],
   "otaIndex": {
@@ -342,6 +342,13 @@
     "discordMinVersion": "388"
   },
   "history": [
+    {
+      "at": "2026-12-21T04:22:36.491Z",
+      "key": "ios/stable",
+      "from": "359.0",
+      "to": "359.1",
+      "build": null
+    },
     {
       "at": "2026-12-20T23:43:18.477Z",
       "key": "android/alpha",
@@ -728,7 +735,7 @@
       "build": "35301100485321"
     }
   ],
-  "previousScrapedAt": "2026-12-21T04:09:36.583Z",
+  "previousScrapedAt": "2026-12-21T04:16:03.392Z",
   "notifiedFingerprints": [
     "android|stable|353.11|35301100485321",
     "android|alpha|355.5",
@@ -784,12 +791,21 @@
     "android|alpha|360.8",
     "android|alpha|360.9",
     "ios|stable|359.0",
+    "ios|stable|359.1",
     "ios|beta|359.0",
     "android|stable|359.20",
     "android|beta|355.6",
     "android|alpha|360.10"
   ],
-  "changes": [],
+  "changes": [
+    {
+      "type": "updated",
+      "key": "ios/stable",
+      "from": "359.0",
+      "to": "359.1",
+      "build": null
+    }
+  ],
   "paused": false,
   "notifyOk": true
 }
