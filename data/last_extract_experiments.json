@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-21T22-53-15-867Z_700056_m5lbkq",
-  "buildNumber": "700056",
-  "updatedAt": "2026-12-21T22:53:15.867Z",
-  "count": 407,
+  "runId": "2026-12-21T22-59-34-169Z_700060_5ackwe",
+  "buildNumber": "700060",
+  "updatedAt": "2026-12-21T22:59:34.169Z",
+  "count": 408,
   "data": {
     "2021-02_staff_qc_debugging": {
       "id": "2021-02_staff_qc_debugging",
@@ -8792,6 +8792,28 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "e14994d7f0ec7bd1c39185d2c37d31c098c5a360e7d9206c42b932af69249b96"
+    },
+    "2026-12-labs-encouragement": {
+      "id": "2026-12-labs-encouragement",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 2,
+      "variations": {
+        "0": {
+          "showNitroTabCoachmark": false
+        },
+        "1": {
+          "showNitroTabCoachmark": true
+        }
+      },
+      "defaultConfig": {
+        "showNitroTabCoachmark": false
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "9a784c996ae925c9cf2cf17b566267a6d2f78cbd7f0043024c99568cafd0764c"
     },
     "2026-12-labs-test": {
       "id": "2026-12-labs-test",

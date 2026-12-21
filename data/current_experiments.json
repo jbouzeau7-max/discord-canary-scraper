@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-21T22-53-15-867Z_700056_m5lbkq",
-  "buildNumber": "700056",
-  "updatedAt": "2026-12-21T22:53:15.867Z",
-  "count": 407,
+  "runId": "2026-12-21T22-59-34-169Z_700060_5ackwe",
+  "buildNumber": "700060",
+  "updatedAt": "2026-12-21T22:59:34.169Z",
+  "count": 408,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -20875,6 +20875,58 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "38894ff8c47ed944e9ebc921d4a83c14f7772438546d93174479f7d14bff1574"
+    },
+    {
+      "id": "2026-12-labs-encouragement",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "showNitroTabCoachmark": false
+      },
+      "variations": {
+        "0": {
+          "showNitroTabCoachmark": false
+        },
+        "1": {
+          "showNitroTabCoachmark": true
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 2,
+      "raw": {
+        "id": "2026-12-labs-encouragement",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "showNitroTabCoachmark": false
+        },
+        "variations": {
+          "0": {
+            "showNitroTabCoachmark": false
+          },
+          "1": {
+            "showNitroTabCoachmark": true
+          }
+        },
+        "variationCount": 2,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "9a784c996ae925c9cf2cf17b566267a6d2f78cbd7f0043024c99568cafd0764c"
     },
     {
       "id": "2026-12-labs-test",

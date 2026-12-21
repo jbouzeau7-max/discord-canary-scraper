@@ -5976,6 +5976,22 @@
   },
   {
     "kind": "user",
+    "name": "2026-12-labs-encouragement",
+    "defaultConfig": {
+      "showNitroTabCoachmark": false
+    },
+    "variations": {
+      "0": {
+        "showNitroTabCoachmark": false
+      },
+      "1": {
+        "showNitroTabCoachmark": true
+      }
+    },
+    "label": null
+  },
+  {
+    "kind": "user",
     "name": "2026-12-labs-test",
     "defaultConfig": null,
     "variations": null,

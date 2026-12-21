@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-21T22-53-15-867Z_700056_m5lbkq",
-  "buildNumber": "700056",
-  "scrapedAt": "2026-12-21T22:53:15.867Z",
+  "runId": "2026-12-21T22-59-34-169Z_700060_5ackwe",
+  "buildNumber": "700060",
+  "scrapedAt": "2026-12-21T22:59:34.169Z",
   "totals": {
-    "all": 407,
+    "all": 408,
     "legacy": 23,
-    "apex": 384
+    "apex": 385
   },
   "experiments": [
     {
@@ -9510,6 +9510,26 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "38894ff8c47ed944e9ebc921d4a83c14f7772438546d93174479f7d14bff1574"
+    },
+    {
+      "id": "2026-12-labs-encouragement",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "showNitroTabCoachmark": false
+      },
+      "variations": {
+        "0": {
+          "showNitroTabCoachmark": false
+        },
+        "1": {
+          "showNitroTabCoachmark": true
+        }
+      },
+      "variationCount": 2,
+      "source": "discord"
     },
     {
       "id": "2026-12-labs-test",
