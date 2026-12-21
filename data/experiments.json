@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-21T21-20-02-834Z_699972_40cbqk",
-  "buildNumber": "699972",
-  "scrapedAt": "2026-12-21T21:20:02.834Z",
+  "runId": "2026-12-21T21-23-57-324Z_699973_cqnc4n",
+  "buildNumber": "699973",
+  "scrapedAt": "2026-12-21T21:23:57.324Z",
   "totals": {
-    "all": 408,
+    "all": 407,
     "legacy": 23,
-    "apex": 385
+    "apex": 384
   },
   "experiments": [
     {
@@ -7175,26 +7175,6 @@
       "defaultConfig": null,
       "variations": null,
       "variationCount": 0,
-      "source": "discord"
-    },
-    {
-      "id": "2026-10-video-player-playback-speed",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "0": {
-          "enabled": false
-        },
-        "1": {
-          "enabled": true
-        }
-      },
-      "variationCount": 2,
       "source": "discord"
     },
     {

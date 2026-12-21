@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-21T21-20-02-834Z_699972_40cbqk",
-  "buildNumber": "699972",
-  "updatedAt": "2026-12-21T21:20:02.834Z",
-  "count": 408,
+  "runId": "2026-12-21T21-23-57-324Z_699973_cqnc4n",
+  "buildNumber": "699973",
+  "updatedAt": "2026-12-21T21:23:57.324Z",
+  "count": 407,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -16054,58 +16054,6 @@
         "value": null
       },
       "fingerprint": "2c6cfb4b538e22d715f4686fdebc2203dd3312a653b3d48b62453fd73344355c"
-    },
-    {
-      "id": "2026-10-video-player-playback-speed",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "label": null,
-      "title": null,
-      "description": null,
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "0": {
-          "enabled": false
-        },
-        "1": {
-          "enabled": true
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 2,
-      "raw": {
-        "id": "2026-10-video-player-playback-speed",
-        "type": "user",
-        "kind": "user",
-        "label": null,
-        "system": "apex",
-        "defaultConfig": {
-          "enabled": false
-        },
-        "variations": {
-          "0": {
-            "enabled": false
-          },
-          "1": {
-            "enabled": true
-          }
-        },
-        "variationCount": 2,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "fingerprint": "e41f7f44fefa63d3af45d16e087c5aca14d24d2e2b8c81180949ef998a1fe004"
     },
     {
       "id": "2026-10-voice-quality-scoring",
