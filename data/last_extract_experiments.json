@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-21T23-50-22-913Z_700111_7o3z79",
-  "buildNumber": "700111",
-  "updatedAt": "2026-12-21T23:50:22.913Z",
-  "count": 408,
+  "runId": "2026-12-21T23-53-02-823Z_700113_lk6i8w",
+  "buildNumber": "700113",
+  "updatedAt": "2026-12-21T23:53:02.824Z",
+  "count": 409,
   "data": {
     "2021-02_staff_qc_debugging": {
       "id": "2021-02_staff_qc_debugging",
@@ -8903,6 +8903,28 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "9cfd7a1a4e60ebd97888f54c002b9e37f70ef2c1b6652df0378781b9311e590e"
+    },
+    "2026-12-per-upload-sensitive-media-feedback": {
+      "id": "2026-12-per-upload-sensitive-media-feedback",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 2,
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "defaultConfig": {
+        "enabled": false
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "9be450a52b68d8582a82b9c2d0b2d4409a213399bad6d7488ad6bbd89aa23c52"
     },
     "2026-12-phoenix-nitro-marketing": {
       "id": "2026-12-phoenix-nitro-marketing",

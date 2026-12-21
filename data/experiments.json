@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-21T23-50-22-913Z_700111_7o3z79",
-  "buildNumber": "700111",
-  "scrapedAt": "2026-12-21T23:50:22.913Z",
+  "runId": "2026-12-21T23-53-02-823Z_700113_lk6i8w",
+  "buildNumber": "700113",
+  "scrapedAt": "2026-12-21T23:53:02.824Z",
   "totals": {
-    "all": 408,
+    "all": 409,
     "legacy": 23,
-    "apex": 385
+    "apex": 386
   },
   "experiments": [
     {
@@ -9612,6 +9612,26 @@
         }
       },
       "variationCount": 11,
+      "source": "discord"
+    },
+    {
+      "id": "2026-12-per-upload-sensitive-media-feedback",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "variationCount": 2,
       "source": "discord"
     },
     {
