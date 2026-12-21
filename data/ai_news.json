@@ -6,7 +6,7 @@
       "etag": null,
       "lastModified": null,
       "hash": "ae7ba448f53c72f2",
-      "at": 1797882286733,
+      "at": 1797882296741,
       "fails": 0,
       "retryAt": 0
     },
@@ -15,7 +15,7 @@
       "etag": null,
       "lastModified": null,
       "hash": "1d6d67da0dfbce22",
-      "at": 1797882286733,
+      "at": 1797882296741,
       "fails": 0,
       "retryAt": 0
     },
@@ -23,8 +23,8 @@
       "seeded": true,
       "etag": null,
       "lastModified": null,
-      "hash": "f15fb7f989a29345",
-      "at": 1797882286733,
+      "hash": "8a7d5a1c0e568b22",
+      "at": 1797882296741,
       "fails": 0,
       "retryAt": 0
     },
@@ -33,7 +33,7 @@
       "etag": "\"g9vULw\"",
       "lastModified": null,
       "hash": "c11c27fe1cde5f24",
-      "at": 1797882286733,
+      "at": 1797882296741,
       "fails": 0,
       "retryAt": 0
     },
@@ -42,7 +42,7 @@
       "etag": null,
       "lastModified": null,
       "hash": "c90b4e624c401a08",
-      "at": 1797882286733,
+      "at": 1797882296741,
       "fails": 0,
       "retryAt": 0
     },
@@ -51,7 +51,7 @@
       "etag": "W/\"a819d27724ade2ca4668dce4a3b70665-ssl\"",
       "lastModified": null,
       "hash": "ddc903b2a0031bbf",
-      "at": 1797882286733,
+      "at": 1797882296741,
       "fails": 0,
       "retryAt": 0
     },
@@ -60,7 +60,7 @@
       "etag": "W/\"e5966ed878fedb4775b9fe3173622bee\"",
       "lastModified": "Fri, 18 Dec 2026 22:29:02 GMT",
       "hash": "ed5abdce69ef6279",
-      "at": 1797882276724,
+      "at": 1797882296741,
       "fails": 0,
       "retryAt": 0
     },
@@ -105,7 +105,7 @@
       "etag": null,
       "lastModified": null,
       "hash": "0f17cd07a8465976",
-      "at": 1797882276724,
+      "at": 1797882296741,
       "fails": 0,
       "retryAt": 0
     },
@@ -114,7 +114,7 @@
       "etag": "\"59d4cb92680b04ef6d35ef721b5b1b36\"",
       "lastModified": "Mon, 14 Dec 2026 16:51:08 GMT",
       "hash": "2ba3f4573a29493b",
-      "at": 1797882276724,
+      "at": 1797882296741,
       "fails": 0,
       "retryAt": 0
     },
@@ -850,7 +850,9 @@
       "1bcae0d845ff5125",
       "f2157f8c8a407acf",
       "a073f26adafb3b91",
-      "6787fccd119c72c7"
+      "6787fccd119c72c7",
+      "bc097bacb9c0f2f5",
+      "c8d0741b8ded768a"
     ],
     "deepmind": [],
     "google-ai": [
@@ -1250,6 +1252,63 @@
         "anthropic",
         "sur",
         "api"
+      ]
+    },
+    {
+      "key": "bc097bacb9c0f2f5",
+      "keys": [
+        "bc097bacb9c0f2f5",
+        "bc097bacb9c0f2f5"
+      ],
+      "mkeys": [],
+      "lab": "anthropic",
+      "kind": "model",
+      "source": "claude-changelog",
+      "official": true,
+      "at": 1797882296741,
+      "title": "Claude Opus 5.6 and Claude Sonnet 5.6",
+      "words": [
+        "claude",
+        "opus",
+        "5.6",
+        "sonnet",
+        "smarter",
+        "models",
+        "everyday",
+        "coding",
+        "professional",
+        "work",
+        "available"
+      ]
+    },
+    {
+      "key": "c8d0741b8ded768a",
+      "keys": [
+        "c8d0741b8ded768a",
+        "c8d0741b8ded768a"
+      ],
+      "mkeys": [],
+      "lab": "anthropic",
+      "kind": "model",
+      "source": "claude-changelog",
+      "official": true,
+      "at": 1797882296741,
+      "title": "Introducing Claude 3D Builds, now in beta",
+      "words": [
+        "introducing",
+        "claude",
+        "3d",
+        "builds",
+        "beta",
+        "describe",
+        "object",
+        "want",
+        "make",
+        "designs",
+        "model",
+        "refine",
+        "test",
+        "build"
       ]
     }
   ],
