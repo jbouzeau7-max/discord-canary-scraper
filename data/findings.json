@@ -1,9 +1,9 @@
 {
-  "runId": "2026-12-21T17-48-12-809Z_699777_l204vt",
-  "buildNumber": "699777",
-  "scrapedAt": "2026-12-21T17:48:12.809Z",
+  "runId": "2026-12-21T17-54-50-184Z_699783_chayh8",
+  "buildNumber": "699783",
+  "scrapedAt": "2026-12-21T17:54:50.184Z",
   "totals": {
-    "all": 410
+    "all": 409
   },
   "experiments": [
     {
@@ -6880,27 +6880,6 @@
       },
       "variationCount": 2,
       "source": "discord"
-    },
-    {
-      "id": "2026-10-profile-read-state",
-      "type": "user",
-      "kind": "user",
-      "label": null,
-      "system": "apex",
-      "defaultConfig": null,
-      "variations": null,
-      "variationCount": 0,
-      "source": "discord",
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 100,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "f1961581eb47d0633ac563962aa7eec2c5fd4841467a0f8068ffa769d348ed00"
     },
     {
       "id": "2026-10-request-to-stream-non-games",
