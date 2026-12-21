@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-21T19-15-21-762Z_699863_krcjci",
-  "buildNumber": "699863",
-  "updatedAt": "2026-12-21T19:15:21.763Z",
-  "count": 409,
+  "runId": "2026-12-21T19-26-41-954Z_699874_j8h7id",
+  "buildNumber": "699874",
+  "updatedAt": "2026-12-21T19:26:41.954Z",
+  "count": 408,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -11936,53 +11936,6 @@
         "source": "gist_user_rollouts"
       },
       "fingerprint": "7911279a602f8b097007224f59565b3bd49d1f27dac1382d1eee48f0f4f4e0b2"
-    },
-    {
-      "id": "2026-09-single-cpu-copy",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "label": null,
-      "title": null,
-      "description": null,
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "treatments": null,
-      "variationSource": "variations",
-      "variationCount": 1,
-      "raw": {
-        "id": "2026-09-single-cpu-copy",
-        "type": "user",
-        "kind": "user",
-        "label": null,
-        "system": "apex",
-        "defaultConfig": {
-          "enabled": false
-        },
-        "variations": {
-          "1": {
-            "enabled": true
-          }
-        },
-        "variationCount": 1,
-        "source": "discord"
-      },
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 100,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "56cb9ee7dbe075505e70f35647a6acae5d7bf8f7ff368d5b6ac989a77e34a770"
     },
     {
       "id": "2026-09-soundboard-echo",
