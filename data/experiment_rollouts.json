@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-21T21:24:44.896Z",
+  "fetchedAt": "2026-12-21T21:31:20.515Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -365,20 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        44.44
+        80
       ],
       "confidence": "low",
-      "samples": 5,
+      "samples": 1,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 5
+        "0": 1
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 5,
+      "fpSamples": 1,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 5
+        "0": 1
       }
     },
     {
@@ -3432,16 +3432,6 @@
       "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
     },
     {
-      "id": "2026-10-video-player-playback-speed",
-      "hash": 1147043352,
-      "type": "user",
-      "title": "2026-10-video-player-playback-speed",
-      "percentage": null,
-      "status": "no_rollout_data",
-      "source": "client_bundle",
-      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
-    },
-    {
       "id": "2026-10-voice-quality-scoring",
       "hash": 302786783,
       "type": "user",
@@ -4423,11 +4413,11 @@
     }
   ],
   "summary": {
-    "total": 412,
+    "total": 411,
     "guild": 38,
-    "user": 374,
+    "user": 373,
     "withPercentage": 8,
-    "withoutPercentage": 404,
+    "withoutPercentage": 403,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
