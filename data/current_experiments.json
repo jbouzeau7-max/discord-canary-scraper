@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-22T01-16-08-732Z_700171_uwpz3x",
-  "buildNumber": "700171",
-  "updatedAt": "2026-12-22T01:16:08.732Z",
-  "count": 409,
+  "runId": "2026-12-22T01-38-53-419Z_700182_cwwbn7",
+  "buildNumber": "700182",
+  "updatedAt": "2026-12-22T01:38:53.419Z",
+  "count": 410,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -13459,6 +13459,68 @@
         "value": null
       },
       "fingerprint": "40f4bbe22098a0ba3bb73b82d21795570b9b20a1e52d16c521ae4ea5e16060e9"
+    },
+    {
+      "id": "2026-10-conjure-mobile",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": false
+        },
+        "2": {
+          "enabled": true,
+          "entryPoint": "you_bar"
+        },
+        "3": {
+          "enabled": true,
+          "entryPoint": "profile"
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 3,
+      "raw": {
+        "id": "2026-10-conjure-mobile",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "enabled": false
+        },
+        "variations": {
+          "1": {
+            "enabled": false
+          },
+          "2": {
+            "enabled": true,
+            "entryPoint": "you_bar"
+          },
+          "3": {
+            "enabled": true,
+            "entryPoint": "profile"
+          }
+        },
+        "variationCount": 3,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "d7bca94579369830380f3c29713348c897def7be13a6392bb42a35349c327e96"
     },
     {
       "id": "2026-10-contextual-referrals-server-channel-member-list",

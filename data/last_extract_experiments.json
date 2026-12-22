@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-22T01-16-08-732Z_700171_uwpz3x",
-  "buildNumber": "700171",
-  "updatedAt": "2026-12-22T01:16:08.732Z",
-  "count": 409,
+  "runId": "2026-12-22T01-38-53-419Z_700182_cwwbn7",
+  "buildNumber": "700182",
+  "updatedAt": "2026-12-22T01:38:53.419Z",
+  "count": 410,
   "data": {
     "2021-02_staff_qc_debugging": {
       "id": "2021-02_staff_qc_debugging",
@@ -5652,6 +5652,33 @@
       "guildPercentage": null,
       "userPercentage": null,
       "fp": "40f4bbe22098a0ba3bb73b82d21795570b9b20a1e52d16c521ae4ea5e16060e9"
+    },
+    "2026-10-conjure-mobile": {
+      "id": "2026-10-conjure-mobile",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "variationCount": 3,
+      "variations": {
+        "1": {
+          "enabled": false
+        },
+        "2": {
+          "enabled": true,
+          "entryPoint": "you_bar"
+        },
+        "3": {
+          "enabled": true,
+          "entryPoint": "profile"
+        }
+      },
+      "defaultConfig": {
+        "enabled": false
+      },
+      "system": "apex",
+      "guildPercentage": null,
+      "userPercentage": null,
+      "fp": "d7bca94579369830380f3c29713348c897def7be13a6392bb42a35349c327e96"
     },
     "2026-10-contextual-referrals-server-channel-member-list": {
       "id": "2026-10-contextual-referrals-server-channel-member-list",

@@ -1,11 +1,11 @@
 {
-  "runId": "2026-12-22T01-16-08-732Z_700171_uwpz3x",
-  "buildNumber": "700171",
-  "scrapedAt": "2026-12-22T01:16:08.732Z",
+  "runId": "2026-12-22T01-38-53-419Z_700182_cwwbn7",
+  "buildNumber": "700182",
+  "scrapedAt": "2026-12-22T01:38:53.419Z",
   "totals": {
-    "all": 409,
+    "all": 410,
     "legacy": 23,
-    "apex": 386
+    "apex": 387
   },
   "experiments": [
     {
@@ -5997,6 +5997,31 @@
         }
       },
       "variationCount": 2,
+      "source": "discord"
+    },
+    {
+      "id": "2026-10-conjure-mobile",
+      "type": "user",
+      "kind": "user",
+      "label": null,
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": false
+        },
+        "2": {
+          "enabled": true,
+          "entryPoint": "you_bar"
+        },
+        "3": {
+          "enabled": true,
+          "entryPoint": "profile"
+        }
+      },
+      "variationCount": 3,
       "source": "discord"
     },
     {

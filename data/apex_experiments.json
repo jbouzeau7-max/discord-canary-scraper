@@ -3640,6 +3640,27 @@
   },
   {
     "kind": "user",
+    "name": "2026-10-conjure-mobile",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "1": {
+        "enabled": false
+      },
+      "2": {
+        "enabled": true,
+        "entryPoint": "you_bar"
+      },
+      "3": {
+        "enabled": true,
+        "entryPoint": "profile"
+      }
+    },
+    "label": null
+  },
+  {
+    "kind": "user",
     "name": "2026-10-contextual-referrals-server-channel-member-list",
     "defaultConfig": {
       "showEmbed": false
