@@ -106,7 +106,8 @@ test('locale exclu du lot massif (une seule requête par fichier)', async () => 
   assert.equal(chunkCall.urls.filter((u) => u.includes(LOCALE_HASH)).length, 0);
   const localeCall = calls.find((c) => c.urls.some((u) => u.includes(LOCALE_HASH)));
   assert.ok(localeCall);
-  assert.equal(localeCall.force, true, 'locale récupéré en force (plus frais)');
+  // Nom = hash du contenu : un fichier déjà vérifié (pool) n'est pas redemandé.
+  assert.equal(localeCall.force, false, 'locale reprise du pool si elle est déjà là');
 });
 
 test('un chunk de locale manquant est récupéré par une seconde passe séquentielle', async () => {

@@ -322,6 +322,18 @@ async function _sendWebhook(url, body, options, key) {
 }
 
 /**
+ * Ouvre d'avance la connexion TLS vers Discord (requête publique légère, hors
+ * quota du webhook). Ne lève jamais et n'est jamais attendue.
+ */
+function preconnectWebhook(url, fetchImpl = fetch) {
+  if (!isWebhookUrl(url) || process.env.WEBHOOK_KEEP_ALIVE === '0') return null;
+  return Promise.resolve()
+    .then(() => fetchImpl(new URL('/api/v10/gateway', url).href, { agent: webhookAgent, timeout: 5000 }))
+    .then((res) => res.text())
+    .then(() => true, () => false);
+}
+
+/**
  * Ajoute with_components=true à l'URL du webhook (requis pour Components V2).
  */
 function withComponentsUrl(url) {
@@ -443,6 +455,7 @@ module.exports = {
   sendWebhook,
   sendEmbeds,
   sendComponentsV2: sendEmbeds, // alias pour clarté
+  preconnectWebhook,
   withComponentsUrl,
   chunkEmbeds,
   plainChunks,

@@ -29,6 +29,17 @@ const httpsAgent = new https.Agent({ keepAlive: KEEP_ALIVE, maxSockets: Math.max
 const httpAgent = new http.Agent({ keepAlive: KEEP_ALIVE, maxSockets: Math.max(DOWNLOAD_CONCURRENCY, 8) });
 const pickAgent = (u) => (String(u).startsWith('http:') ? httpAgent : httpsAgent);
 
+/**
+ * Délai d'une tentative. 90 s d'emblée laissaient une seule connexion figée
+ * retenir toute la notification ; un chunk arrive normalement en ~50 ms (web.js
+ * en ~1 s). Les premières tentatives sont donc courtes, la dernière garde le
+ * délai complet pour un réseau réellement lent.
+ */
+function attemptTimeoutMs(attempt, retries = DOWNLOAD_RETRIES, full = DOWNLOAD_TIMEOUT_MS) {
+  if (attempt >= retries - 1) return full;
+  return Math.min(full, 10000 * 2 ** attempt);
+}
+
 let stats = emptyStats();
 
 function emptyStats() {
@@ -271,6 +282,77 @@ async function takeFromPool(assetsDir, name, fp) {
   return false;
 }
 
+/** Chunks immuables d'un dossier dont l'empreinte (.sha256) est présente. */
+async function listVerifiedChunks(dir) {
+  let names;
+  try {
+    names = await fs.promises.readdir(dir);
+  } catch {
+    return { names: [], ok: new Set() };
+  }
+  const all = new Set(names);
+  const ok = new Set();
+  for (const f of names) if (isImmutableName(f) && !f.endsWith('.sha256') && all.has(f + '.sha256')) ok.add(f);
+  return { names, ok };
+}
+
+/**
+ * Reprise EN BLOC du pool : entre deux builds, ~99,8 % des ~7 200 chunks sont
+ * identiques. Au lieu de les déplacer un par un (~21 000 appels système sur le
+ * chemin de la notification), on retire du pool ce que ce build n'utilise plus
+ * puis le dossier entier devient assets/ (un seul renommage).
+ *
+ * Mêmes garanties que takeFromDir : seuls des chunks au nom immuable et dont
+ * l'empreinte existe sont repris, et assets/ ne contient à la fin QUE des
+ * fichiers voulus par ce build (jamais de chunk périmé scanné).
+ *
+ * À appeler avant tout téléchargement concurrent dans assetsDir : les fichiers
+ * déjà présents (web.*) y sont conservés.
+ * @returns {Promise<Set<string>|null>} noms repris, null si rien n'a été fait
+ *   (downloadList reprend alors les chunks un par un, comme avant).
+ */
+async function adoptPool(assetsDir, wantedNames) {
+  if (!ASSET_POOL) return null;
+  const wanted = wantedNames instanceof Set ? wantedNames : new Set(wantedNames || []);
+  if (wanted.size < 200) return null;
+  const target = path.resolve(assetsDir);
+  let best = null;
+  for (const dir of [poolDirFor(assetsDir), prewarmDirFor(assetsDir)]) {
+    const { names, ok } = await listVerifiedChunks(dir);
+    let hits = 0;
+    for (const f of ok) if (wanted.has(f)) hits++;
+    if (!best || hits > best.hits) best = { dir, names, ok, hits };
+  }
+  // Peu de chunks en commun : la reprise une par une suffit.
+  if (!best || best.hits < wanted.size * 0.5) return null;
+
+  const moved = [];
+  try {
+    const keep = (f) => {
+      const base = f.endsWith('.sha256') ? f.slice(0, -'.sha256'.length) : f;
+      return best.ok.has(base) && wanted.has(base);
+    };
+    const current = await fs.promises.readdir(target);
+    await Promise.all(best.names.filter((f) => !keep(f)).map((f) => fs.remove(path.join(best.dir, f))));
+    for (const f of current) {
+      await fs.promises.rename(path.join(target, f), path.join(best.dir, f));
+      moved.push(f);
+    }
+    // rename() remplace atomiquement un dossier VIDE (POSIX).
+    await fs.promises.rename(best.dir, target);
+  } catch (e) {
+    console.warn('pool adopt impossible, reprise fichier par fichier:', e.message);
+    await fs.ensureDir(target).catch(() => {});
+    for (const f of moved) {
+      await fs.promises.rename(path.join(best.dir, f), path.join(target, f)).catch(() => {});
+    }
+    return null;
+  }
+  const present = new Set();
+  for (const f of best.ok) if (wanted.has(f)) present.add(f);
+  return present;
+}
+
 async function assertWebBundle(assetsDir) {
   const files = (await fs.readdir(assetsDir)).filter((f) => /^web\..*\.js$/i.test(f));
   if (!files.length) {
@@ -300,6 +382,9 @@ async function assertWebBundle(assetsDir) {
 
 async function downloadList(urls, assetsDir, force, opts = {}) {
   const fetchImpl = typeof opts.fetch === 'function' ? opts.fetch : fetch;
+  // Chunks déjà repris en bloc (adoptPool) : aucune vérification disque.
+  const present = opts.present instanceof Set ? opts.present : null;
+  const onBody = typeof opts.onBody === 'function' ? opts.onBody : null;
   const jobs = [];
   const seenNames = new Set();
   for (const url of urls) {
@@ -336,6 +421,11 @@ async function downloadList(urls, assetsDir, force, opts = {}) {
   let i = 0;
 
   async function downloadOne(job) {
+    if (!force && present && present.has(job.name)) {
+      skip++;
+      pooledHits++;
+      return true;
+    }
     const fp = path.join(assetsDir, job.name);
     // Suffixe unique : deux téléchargements concurrents (locale + chunks,
     // deux appels de downloadList) ne peuvent plus écrire le même .part.
@@ -379,9 +469,19 @@ async function downloadList(urls, assetsDir, force, opts = {}) {
       try {
         if (attempt > 0) retried++;
         const res = await fetchAssetResponse(fetchImpl, job.url, {
-          headers: { 'User-Agent': DEFAULT_UA, Accept: '*/*' },
-          timeout: DOWNLOAD_TIMEOUT_MS,
-          agent: pickAgent,
+          headers: {
+            'User-Agent': DEFAULT_UA,
+            Accept: '*/*',
+            // web.js (~14 Mo) non compressé : le CDN compresse à la volée et
+            // c'est lui le goulot (mesuré : 428 ms en gzip, 77 ms en direct ;
+            // absent du cache : ~1 160 ms contre ~850 ms). Une nouvelle
+            // tentative revient à la version compressée (réseau lent).
+            ...(attempt === 0 && /^web\./i.test(job.name) ? { 'Accept-Encoding': 'identity' } : {}),
+          },
+          timeout: attemptTimeoutMs(attempt),
+          // Nouvelle tentative = connexion NEUVE : une connexion réutilisée que
+          // le CDN vient de fermer échouait plusieurs fois de suite.
+          ...(attempt === 0 ? { agent: pickAgent } : {}),
         });
         if (res.status === 429) {
           http429++;
@@ -446,6 +546,7 @@ async function downloadList(urls, assetsDir, force, opts = {}) {
           await fs.remove(integrityPath(fp)).catch(() => {});
           throw error;
         }
+        if (onBody) onBody(job.name, buf);
         n++;
         if (n <= 8 || n % 500 === 0) {
           console.log(
@@ -459,7 +560,9 @@ async function downloadList(urls, assetsDir, force, opts = {}) {
       } catch (e) {
         lastErr = e.message;
         if (e && e.code === 'UNSAFE_ASSET_REDIRECT') break;
-        await pause(attempt, Math.min(15_000, 400 * 2 ** attempt));
+        // Coupure réseau : la 1re reprise est immédiate (mesuré en production :
+        // 22 coupures sur les locales d'un build → +4 s d'attentes cumulées).
+        await pause(attempt, attempt === 0 ? 25 : Math.min(15_000, 400 * 2 ** (attempt - 1)));
       }
     }
     fail++;
@@ -537,6 +640,9 @@ module.exports = {
   poolDirFor,
   prewarmDirFor,
   takeFromPool,
+  adoptPool,
+  attemptTimeoutMs,
+  pickAgent,
   readBodyWithLimit,
   looksLikeHtml,
   sha256,

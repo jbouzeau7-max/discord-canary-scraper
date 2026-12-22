@@ -1,10 +1,9 @@
 /**
- * Canary Pulse v11.11 — transactional notify + degraded extract guard + webhook partagé
+ * Canary Pulse v11.12 — transactional notify + degraded extract guard + webhook partagé
  */
 const fs = require('fs-extra');
 const path = require('path');
-const { fetchBuild } = require('./lib/canary');
-const { analyzeAssets } = require('./lib/extract');
+const { analyzeAssets, preloadExtractCaches, flushExtractCaches, warmCoreWorker } = require('./lib/extract');
 const { loadState, makeRunId } = require('./lib/state');
 const { notifyUrgent, notifyNormal } = require('./lib/notify');
 const {
@@ -19,7 +18,8 @@ const { writeJsonAtomic } = require('./lib/atomic');
 const { trimRecent } = require('./lib/utils');
 const experimentState = require('./lib/experiment_state');
 const { publishDataGeneration } = require('./lib/publish_data');
-const { awaitExpectedVersionHash, versionHashMatches } = require('./lib/expected_build');
+const { awaitExpectedVersionHash, fetchBuildExpecting, versionHashMatches } = require('./lib/expected_build');
+const { preconnectWebhook } = require('./lib/webhook');
 const ALREADY_NOTIFIED = require('./lib/already_notified');
 const {
   loadRolloutPercentageMaps,
@@ -268,22 +268,32 @@ function computeExpDiff(findingsExps, lastExp, knownExp, opts) {
   return { expDiff, nextExpSnap, coverage, rawDiff };
 }
 
-async function main() {
-  const t0 = Date.now();
-  console.log('=== Canary Pulse v11.11 ===');
-  await fs.ensureDir(DATA);
-  await fs.ensureDir(ASSETS);
-  await fs.ensureDir(BUILDS);
-  await fs.ensureDir(CACHE);
+// Fichiers lus par loadBaseline : si l'un d'eux change après la lecture (commit,
+// rebase), la référence préchargée est relue au lieu d'être utilisée périmée.
+const BASELINE_FILES = [
+  ...['build.json', 'experiments.json', 'findings.json', 'strings.json', 'routes.json', 'meta.json', 'removed_experiments.json']
+    .map((f) => path.join(DATA, f)),
+  KNOWN_EXP, KNOWN_STR, KNOWN_RT, LAST_EXTRACT_STR, LAST_EXTRACT_RT, LAST_EXTRACT_EXP,
+];
 
-  // fetchBuild ne dépend pas du state : on le lance en parallèle
-  // avec le chargement du state pour gagner ~1-2s.
-  const buildPromise = fetchBuild();
+function baselineStamp(files = BASELINE_FILES) {
+  return files.map((f) => {
+    try {
+      const st = fs.statSync(f);
+      return `${st.ino}:${st.size}:${st.mtimeMs}`;
+    } catch {
+      return '-';
+    }
+  }).join('|');
+}
 
+/** Référence du dernier build traité (lecture seule, ~150 ms de JSON). */
+async function loadBaseline() {
+  const stamp = baselineStamp();
   // Load known-removed experiment IDs to prevent re-notifying the same removed experiments
   // across builds (dedupe by build number in notify_dedupe.json is not sufficient when the
   // state commit fails or a new build comes out with the same experiments still missing).
-  let knownRemoved = new Set();
+  const knownRemoved = new Set();
   try {
     const removedData = await experimentState.loadRemovedExperiments(DATA);
     for (const e of removedData) {
@@ -294,7 +304,7 @@ async function main() {
     console.warn('loadKnownRemoved: failed -', e.message);
   }
 
-  const [prev, knownExp, knownStr, knownRt, lastStr, lastRt, lastExp] =
+  const [prev, knownExp, knownStr, knownRt, lastStr, lastRt, lastExp, strRaw, rtRaw] =
     await Promise.all([
       loadState(DATA),
       loadKnownIds(KNOWN_EXP, true),
@@ -303,7 +313,44 @@ async function main() {
       loadLastMap(LAST_EXTRACT_STR),
       loadLastMap(LAST_EXTRACT_RT),
       loadLastMap(LAST_EXTRACT_EXP),
+      fs.readJson(LAST_EXTRACT_STR).catch(() => ({})),
+      fs.readJson(LAST_EXTRACT_RT).catch(() => ({})),
     ]);
+  return {
+    stamp, knownRemoved, prev, knownExp, knownStr, knownRt, lastStr, lastRt, lastExp,
+    previousPending: strRaw && strRaw.pendingRemovals,
+    previousStringBuild: strRaw && strRaw.buildNumber,
+    strRtVersionOk:
+      Number(strRaw && strRaw.extractVersion) === STR_RT_EXTRACT_VERSION &&
+      Number(rtRaw && rtRaw.extractVersion) === STR_RT_EXTRACT_VERSION,
+  };
+}
+
+async function ensureWorkDirs() {
+  await Promise.all([DATA, ASSETS, BUILDS, CACHE].map((d) => fs.ensureDir(d)));
+}
+
+/**
+ * @param {{baseline?:object}} [opts] baseline : référence déjà chargée par le
+ *   processus en attente (runStandby), utilisée seulement si elle est à jour.
+ */
+async function main(opts = {}) {
+  const t0 = Date.now();
+  console.log('=== Canary Pulse v11.12 ===');
+  await ensureWorkDirs();
+
+  // Hash annoncé par version.canary.json (watcher) : on interroge d'emblée
+  // plusieurs serveurs /app. La lecture de la référence se fait en parallèle.
+  const expectedHash = String(process.env.EXPECTED_VERSION_HASH || '').trim();
+  const buildPromise = fetchBuildExpecting(expectedHash);
+  buildPromise.catch(() => {}); // relevé plus bas (pas de rejet non géré)
+
+  const preloaded = opts.baseline && opts.baseline.stamp === baselineStamp() ? opts.baseline : null;
+  if (opts.baseline && !preloaded) console.log('référence préchargée périmée — relecture');
+  const {
+    knownRemoved, prev, knownExp, knownStr, knownRt, lastStr, lastRt, lastExp,
+    previousPending, previousStringBuild, strRtVersionOk,
+  } = preloaded || await loadBaseline();
 
   // Une expérience présente dans le dernier extract n'est plus « supprimée » :
   // sans cette purge, sa suppression suivante n'était JAMAIS annoncée.
@@ -330,7 +377,6 @@ async function main() {
   // place (≤ EXPECTED_HASH_WAIT_MS) au lieu d'un FAST SKIP suivi d'un nouveau
   // process 4 s plus tard.
   {
-    const expectedHash = String(process.env.EXPECTED_VERSION_HASH || '').trim();
     const prevNum = prev.build && prev.build.buildNumber;
     if (
       expectedHash &&
@@ -389,20 +435,6 @@ async function main() {
     !prev.build.buildNumber ||
     String(prev.build.buildNumber) !== String(build.buildNumber);
 
-  let strRtVersionOk = false;
-  let previousPending = [];
-  let previousStringBuild;
-  try {
-    const [a, b] = await Promise.all([
-      fs.readJson(LAST_EXTRACT_STR).catch(() => ({})),
-      fs.readJson(LAST_EXTRACT_RT).catch(() => ({})),
-    ]);
-    previousPending = a.pendingRemovals;
-    previousStringBuild = a.buildNumber;
-    strRtVersionOk =
-      Number(a.extractVersion) === STR_RT_EXTRACT_VERSION &&
-      Number(b.extractVersion) === STR_RT_EXTRACT_VERSION;
-  } catch {}
   if (!strRtVersionOk) {
     console.log('STR/RT extractor changed — reseed last_extract strings/routes (no notify this run)');
   }
@@ -436,6 +468,10 @@ async function main() {
     console.log('FAST SKIP', build.buildNumber, Date.now() - t0 + 'ms');
     process.exit(0);
   }
+
+  // Connexion TLS vers Discord ouverte pendant l'extraction : le message part
+  // sur une connexion déjà prête (~50-100 ms gagnées au moment de l'envoi).
+  preconnectWebhook(process.env.DISCORD_WEBHOOK_URL);
 
   let alreadyBuild = await wasBuildAnnounced(build.buildNumber);
   if (isNewBuild && alreadyBuild) {
@@ -623,11 +659,11 @@ async function main() {
     }
   }
 
-  // Archive + chunks plats : I/O disque lourde (~10 s, 160 Mo) sans lien avec
-  // le diff ni les notifications → lancés en parallèle, en arrière-plan, et
-  // attendus seulement avant la publication de l'état (les messages Discord
-  // partent ~10 s plus tôt). Les erreurs restent non bloquantes comme avant.
-  const archiveTask = Promise.all([
+  // Archive + chunks plats : I/O disque lourde (~2 s, 170 Mo relus et hachés)
+  // sans lien avec les messages. Lancés APRÈS les notifications : en parallèle,
+  // ils leur disputaient le processeur et le disque. Attendus avant la
+  // publication de l'état. Les erreurs restent non bloquantes comme avant.
+  const archiveAssets = () => Promise.all([
     (async () => {
       const manifest = await archiveBuildChunks({
         build,
@@ -641,16 +677,17 @@ async function main() {
       repoRoot: path.join(__dirname, '..'),
       build,
     }).catch((e) => console.warn('flat chunks failed', e.message)),
+    flushExtractCaches(),
   ]);
 
-  const extractedStrings = { ...(findings.strings || {}) };
+  // Lecture seule : pas de copie des ~35 000 textes avant l'envoi.
+  const extractedStrings = findings.strings || {};
   const nextRt = { ...(findings.routes || {}) };
   const extractedStrCount = Object.keys(extractedStrings).length;
   const extractedRtCount = Object.keys(nextRt).length;
   const stringState = advanceStringSnapshot(lastStr, extractedStrings,
     strRtVersionOk ? previousPending : [], previousStringBuild, build.buildNumber,
     { known: knownStr, isCatchUp, reseed: !strRtVersionOk });
-  const nextStringsSnap = stringState.data;
   const nextRoutesSnap = selectNextMapBaseline(lastRt, nextRt, MIN_ROUTES_FOR_DIFF);
   const extractedExpCount = (findings.experiments || []).length;
 
@@ -665,7 +702,7 @@ async function main() {
 
   if (extractedExpCount < 20 && extractedStrCount < 100) {
     console.warn('empty extract — abort without state advance');
-    await archiveTask;
+    await archiveAssets();
     process.exit(1);
   }
 
@@ -726,7 +763,7 @@ async function main() {
     rtDiff.modified = {};
     rtDiff.removed = {};
     // Seul un snapshot assez complet peut servir de seed et être marqué connu.
-    for (const k of Object.keys(nextStringsSnap)) knownStr.add(k);
+    for (const k of Object.keys(stringState.data)) knownStr.add(k);
     for (const k of Object.keys(nextRoutesSnap)) knownRt.add(k);
   }
 
@@ -933,12 +970,12 @@ async function main() {
       });
     } catch {}
     // Do not advance known_* on notify failure — next run must still see new items
-    await archiveTask;
+    await archiveAssets();
     process.exit(2);
   }
 
   // --- Atomic data generation (all-or-nothing after successful notify) ---
-  await archiveTask;
+  await archiveAssets();
   const runId = makeRunId(build.buildNumber);
   const bn = String(build.buildNumber);
   const tsIso = new Date().toISOString();
@@ -1051,8 +1088,8 @@ async function main() {
       pendingRemovals: stringState.pending,
       extractVersion: STR_RT_EXTRACT_VERSION,
       updatedAt: tsIso,
-      count: Object.keys(nextStringsSnap || {}).length,
-      data: nextStringsSnap || {},
+      count: Object.keys(stringState.data || {}).length,
+      data: stringState.data || {},
     },
     'last_extract_routes.json': {
       ...stamp,
@@ -1202,20 +1239,23 @@ function computeMapDiff(last, extracted, opts = {}) {
   const modified = {};
   const removed = {};
 
-  for (const [k, v] of Object.entries(cur)) {
+  // Object.keys plutôt qu'Object.entries : pas de ~70 000 paires allouées à
+  // chaque build, juste avant l'envoi du message.
+  const curKeys = Object.keys(cur);
+  const prevKeys = Object.keys(prev);
+  for (const k of curKeys) {
+    const v = cur[k];
     if (!hasOwn(prev, k)) {
       if (opts.isCatchUp || !known.has(k)) added[k] = v;
-    } else if (String(prev[k]) !== String(v)) {
+    } else if (prev[k] !== v && String(prev[k]) !== String(v)) {
       modified[k] = v;
     }
   }
 
-  const curCount = Object.keys(cur).length;
-  const prevCount = Object.keys(prev).length;
-  const ratio = curCount / Math.max(prevCount, 1);
+  const ratio = curKeys.length / Math.max(prevKeys.length, 1);
   if (ratio >= 0.75 && ratio <= 1.35) {
-    for (const [k, v] of Object.entries(prev)) {
-      if (!hasOwn(cur, k)) removed[k] = v;
+    for (const k of prevKeys) {
+      if (!hasOwn(cur, k)) removed[k] = prev[k];
     }
     const maxRemoved = opts.maxRemoved != null ? opts.maxRemoved : Infinity;
     if (Object.keys(removed).length > maxRemoved) {
@@ -1262,16 +1302,29 @@ function advanceStringSnapshot(last, current, priorPending, priorBuild, build, o
   const diff = computeMapDiff(last, current, opts);
   const prior = new Set(Array.isArray(priorPending) ? priorPending : []);
   const newer = buildGap(priorBuild, build) > 0;
-  const data = { ...last, ...current };
   const pending = [];
+  const confirmed = [];
   for (const key of Object.keys(diff.removed)) {
-    if (newer && prior.has(key)) delete data[key];
+    if (newer && prior.has(key)) confirmed.push(key);
     else {
       pending.push(key);
       delete diff.removed[key];
     }
   }
-  return { data, pending, diff };
+  // Référence suivante (~35 000 clés) : construite à la première lecture, donc
+  // après l'envoi des messages — elle ne sert qu'à la sauvegarde.
+  let data = null;
+  return {
+    get data() {
+      if (!data) {
+        data = { ...last, ...current };
+        for (const key of confirmed) delete data[key];
+      }
+      return data;
+    },
+    pending,
+    diff,
+  };
 }
 
 async function markBuild(buildNumber, file = ANNOUNCED) {
@@ -1303,8 +1356,50 @@ async function wasBuildAnnounced(buildNumber, file = ANNOUNCED) {
   }
 }
 
+/**
+ * Mode « prêt d'avance » (SCRAPE_STANDBY=1, lancé par scrape_watch.js) : charge
+ * les modules, la référence, les caches et le worker CORE, puis attend l'ordre
+ * de départ. Le démarrage de Node et la lecture de l'état (~0,35 s mesurées en
+ * production) ne sont plus sur le chemin de la notification.
+ */
+async function runStandby(channel = process) {
+  const orphaned = () => process.exit(0); // watcher arrêté : rien à faire seul
+  channel.on('disconnect', orphaned);
+  const go = new Promise((resolve) => {
+    const onMessage = (msg) => {
+      if (!msg || msg.type !== 'go') return;
+      channel.removeListener('message', onMessage);
+      resolve(msg);
+    };
+    channel.on('message', onMessage);
+  });
+  let baseline = null;
+  try {
+    await ensureWorkDirs();
+    baseline = await loadBaseline();
+    await preloadExtractCaches(ASSETS);
+    const worker = warmCoreWorker();
+    if (worker) await worker.ready;
+  } catch (e) {
+    console.warn('standby: préchargement incomplet:', e.message); // main() relira tout
+  }
+  channel.send({ type: 'ready' });
+  const { expectedHash } = await go;
+  channel.removeListener('disconnect', orphaned);
+  if (expectedHash) process.env.EXPECTED_VERSION_HASH = String(expectedHash);
+  // Accusé de réception, puis canal fermé : le processus se termine de lui-même.
+  await new Promise((resolve) => channel.send({ type: 'started' }, () => resolve()));
+  if (channel.connected) channel.disconnect();
+  return main({ baseline });
+}
+
 if (require.main === module) {
-  main().catch((e) => {
+  const standby = process.env.SCRAPE_STANDBY === '1' && typeof process.send === 'function';
+  (standby ? runStandby() : main()).then(() => {
+    // Tout est écrit. Une requête parallèle perdante encore en cours (page /app
+    // lente) ne doit pas retarder le commit et la reprise de la détection.
+    setTimeout(() => process.exit(), 1000).unref();
+  }, (e) => {
     console.error(e);
     process.exit(1);
   });
@@ -1312,6 +1407,9 @@ if (require.main === module) {
 
 module.exports = {
   main,
+  runStandby,
+  loadBaseline,
+  baselineStamp,
   buildGap,
   computeExpDiff,
   mergeExp,

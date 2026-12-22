@@ -21,6 +21,7 @@ const {
   getDownloadStats,
   resetDownloadStats,
   isImmutableName,
+  adoptPool,
   DOWNLOAD_CONCURRENCY,
 } = require('./download');
 const { inferType } = require('./infer_type');
@@ -158,6 +159,8 @@ function parseLocalesInWorker(dir, names) {
   });
 }
 const SCAN_CACHE_VERSION = 1;
+// Au-delà, les locales nouvelles sont parsées dans un worker.
+const LOCALE_INLINE_MAX = envNumber('LOCALE_INLINE_MAX', 12, { min: 0, int: true });
 const SCAN_INLINE_MAX = envNumber('CHUNK_SCAN_INLINE_MAX', 48, { min: 0, int: true });
 
 let extractorFingerprintMemo = null;
@@ -178,8 +181,26 @@ function extractorFingerprint() {
 }
 
 const scanCacheFileFor = (dir) => path.resolve(dir) + '.scancache.json';
+const localeCacheFileFor = (dir) => path.resolve(dir) + '.localecache.json';
+
+// Caches relus à l'avance par le processus en attente (preloadExtractCaches) :
+// valables une seule fois, et seulement si le fichier n'a pas changé depuis.
+const preloadedCaches = new Map();
+const fileStamp = (file) => {
+  try {
+    const st = fs.statSync(file);
+    return `${st.ino}:${st.size}:${st.mtimeMs}`;
+  } catch {
+    return '';
+  }
+};
 
 async function loadScanCache(file) {
+  const pre = preloadedCaches.get(file);
+  if (pre) {
+    preloadedCaches.delete(file);
+    if (pre.stamp && pre.stamp === fileStamp(file)) return pre.map;
+  }
   try {
     const raw = await fs.readJson(file);
     if (!raw || raw.v !== SCAN_CACHE_VERSION || raw.fp !== extractorFingerprint()) return new Map();
@@ -188,6 +209,28 @@ async function loadScanCache(file) {
   } catch {
     return new Map();
   }
+}
+
+/** Charge les caches en mémoire avant qu'un build sorte (processus en attente). */
+async function preloadExtractCaches(assetsDir) {
+  for (const file of [scanCacheFileFor(assetsDir), localeCacheFileFor(assetsDir)]) {
+    preloadedCaches.delete(file);
+    const stamp = fileStamp(file);
+    if (stamp) preloadedCaches.set(file, { stamp, map: await loadScanCache(file) });
+  }
+}
+
+// Écritures de cache lancées pendant le scrape : inutile de les attendre avant
+// de notifier. index.js les attend (flushExtractCaches) avant de se terminer.
+const pendingCacheWrites = new Set();
+function saveCacheLater(file, entries) {
+  const p = new Promise((resolve) => setImmediate(resolve))
+    .then(() => saveScanCache(file, entries))
+    .finally(() => pendingCacheWrites.delete(p));
+  pendingCacheWrites.add(p);
+}
+async function flushExtractCaches() {
+  await Promise.allSettled([...pendingCacheWrites]);
 }
 
 async function saveScanCache(file, entries) {
@@ -323,19 +366,15 @@ async function scanChunksCached(dir, files, opts = {}) {
   const cacheFile = opts.cacheFile || scanCacheFileFor(dir);
   try {
     const cache = await loadScanCache(cacheFile);
+    // statSync : ~30 ms pour 7 200 fichiers, contre ~100 ms en asynchrone.
     const sizes = new Map();
-    let cursor = 0;
-    const statWorker = async () => {
-      while (cursor < files.length) {
-        const f = files[cursor++];
-        try {
-          sizes.set(f, (await fs.stat(path.join(dir, f))).size);
-        } catch {
-          sizes.set(f, -1);
-        }
+    for (const f of files) {
+      try {
+        sizes.set(f, fs.statSync(path.join(dir, f)).size);
+      } catch {
+        sizes.set(f, -1);
       }
-    };
-    await Promise.all(Array.from({ length: Math.min(64, files.length || 1) }, statWorker));
+    }
 
     const results = new Map();
     const misses = [];
@@ -374,7 +413,10 @@ async function scanChunksCached(dir, files, opts = {}) {
       entries[f] = rest;
     }
     if (!misses.length && Object.keys(entries).length === cache.size) changed = false;
-    if (changed) await saveScanCache(cacheFile, entries);
+    if (changed) {
+      if (opts.deferSave) saveCacheLater(cacheFile, entries);
+      else await saveScanCache(cacheFile, entries);
+    }
 
     return {
       ...merged,
@@ -385,6 +427,146 @@ async function scanChunksCached(dir, files, opts = {}) {
     console.warn('scan cache indisponible, scan complet:', e.message);
     return null;
   }
+}
+
+/**
+ * Locales en-US avec cache par fichier immuable : d'un build à l'autre, 72 à
+ * 74 fichiers sur 74 sont identiques, or ils étaient tous re-téléchargés puis
+ * re-parsés (~1,1 s mesurée en production juste avant la notification).
+ * @returns {{perFile: Array<{name:string, strings:object}>, missing: string[], cache: Map}}
+ *   perFile dans l'ordre demandé (strings = null si le fichier reste à parser).
+ */
+async function cachedLocales(dir, names, cacheFile = localeCacheFileFor(dir)) {
+  const cache = SCAN_CACHE ? await loadScanCache(cacheFile) : new Map();
+  const missing = [];
+  const perFile = names.map((name) => {
+    const hit = cache.get(name);
+    let size = -1;
+    try {
+      size = fs.statSync(path.join(dir, name)).size;
+    } catch {}
+    if (hit && isImmutableName(name) && size >= 0 && hit.size === size && hit.strings && typeof hit.strings === 'object') {
+      return { name, size, strings: hit.strings };
+    }
+    missing.push(name);
+    return { name, size, strings: null };
+  });
+  return { perFile, missing, cache };
+}
+
+/**
+ * Parse les locales (cache, puis fichiers nouveaux). Même résultat que la
+ * lecture séquentielle : une carte par fichier, appliquées dans l'ordre reçu.
+ * @returns {Promise<{ok:boolean, perFile:Array, hits:number}|null>} null → l'appelant
+ *   reprend le chemin séquentiel strict (erreurs comprises).
+ */
+async function parseLocalesCached(dir, names, opts = {}) {
+  const cacheFile = opts.cacheFile || localeCacheFileFor(dir);
+  const { perFile, missing } = await cachedLocales(dir, names, cacheFile);
+  if (missing.length) {
+    let parsed;
+    if (missing.length <= LOCALE_INLINE_MAX) {
+      parsed = [];
+      for (const name of missing) {
+        try {
+          const strings = {};
+          if (!extractLocaleStrings(fs.readFileSync(path.join(dir, name), 'utf8'), strings)) return null;
+          parsed.push({ name, strings });
+        } catch {
+          return null;
+        }
+      }
+    } else {
+      const early = await parseLocalesInWorker(dir, missing);
+      if (!early || early.perFile.length !== missing.length) return null;
+      parsed = early.perFile;
+    }
+    const byName = new Map(parsed.map((r) => [r.name, r.strings]));
+    for (const r of perFile) if (!r.strings) r.strings = byName.get(r.name);
+    if (perFile.some((r) => !r.strings)) return null;
+    if (SCAN_CACHE) {
+      const entries = {};
+      for (const r of perFile) if (isImmutableName(r.name) && r.size >= 0) entries[r.name] = { size: r.size, strings: r.strings };
+      if (opts.deferSave) saveCacheLater(cacheFile, entries);
+      else await saveScanCache(cacheFile, entries);
+    }
+  }
+  return { ok: true, perFile, hits: names.length - missing.length };
+}
+
+// ── Worker CORE (web.*) ──────────────────────────────────────────────────────
+const CORE_WORKER = process.env.CORE_WORKER !== '0';
+const CORE_WORKER_TIMEOUT_MS = envNumber('CORE_WORKER_TIMEOUT_MS', 15000, { min: 100 });
+const CORE_WORKER_MIN_BYTES = 1_000_000;
+let coreWorker = null;
+
+/** Démarre le worker CORE (idempotent) ; null si les workers sont indisponibles. */
+function warmCoreWorker() {
+  if (!CORE_WORKER) return null;
+  if (coreWorker) return coreWorker;
+  let worker;
+  try {
+    worker = new Worker(path.join(__dirname, 'core_worker.js'));
+  } catch {
+    return null;
+  }
+  const pending = new Map();
+  const self = { worker, pending, seq: 0, ready: null };
+  let markReady;
+  self.ready = new Promise((r) => { markReady = r; });
+  const fail = () => {
+    if (coreWorker === self) coreWorker = null;
+    markReady(false);
+    for (const done of pending.values()) done(null);
+    pending.clear();
+  };
+  worker.on('message', (msg) => {
+    if (msg && msg.ready) return markReady(true);
+    const done = msg && pending.get(msg.id);
+    if (!done) return undefined;
+    pending.delete(msg.id);
+    if (!pending.size) worker.unref();
+    return done(msg.ok ? msg : null);
+  });
+  worker.on('error', fail);
+  worker.on('exit', fail);
+  worker.unref(); // au repos, il ne retient jamais le processus
+  coreWorker = self;
+  return self;
+}
+
+/** Analyse web.* dans le worker ; null (échec, délai) → calcul sur place. */
+function extractCoreInWorker(buffers) {
+  // Petit bundle (tests) : démarrer un worker coûterait plus que le calcul.
+  const bytes = buffers.reduce((n, b) => n + b.length, 0);
+  if (!coreWorker && bytes < CORE_WORKER_MIN_BYTES) return Promise.resolve(null);
+  const w = warmCoreWorker();
+  if (!w) return Promise.resolve(null);
+  return new Promise((resolve) => {
+    const id = ++w.seq;
+    const timer = setTimeout(() => {
+      if (w.pending.delete(id)) resolve(null);
+    }, CORE_WORKER_TIMEOUT_MS);
+    w.pending.set(id, (v) => {
+      clearTimeout(timer);
+      resolve(v);
+    });
+    w.worker.ref();
+    try {
+      // Une seule copie, puis transfert (pas de clonage de 14 Mo).
+      const all = new Uint8Array(bytes);
+      let offset = 0;
+      for (const b of buffers) {
+        all.set(b, offset);
+        offset += b.length;
+      }
+      w.worker.postMessage({ id, bytes: all }, [all.buffer]);
+    } catch {
+      w.pending.delete(id);
+      clearTimeout(timer);
+      resolve(null);
+    }
+  });
 }
 
 /**
@@ -449,11 +631,12 @@ async function analyzeAssets(build, { forceRefresh, assetsDir, cacheDir, onCore 
   await downloadList(webAssets, assetsDir, !!forceRefresh);
   await assertWebBundle(assetsDir);
 
-  const webFiles = (await fs.readdir(assetsDir)).filter((f) => /^web\./i.test(f));
-  let webContent = '';
-  for (const f of webFiles) {
-    webContent += await fs.readFile(path.join(assetsDir, f), 'utf8');
-  }
+  const webFiles = (await fs.readdir(assetsDir)).filter((f) => /^web\.(?!.*\.sha256$)/i.test(f));
+  const webBuffers = await Promise.all(webFiles.map((f) => fs.readFile(path.join(assetsDir, f))));
+  // L'analyse part dans le worker tout de suite ; le fil principal continue
+  // (carte des chunks, téléchargements) sans être bloqué.
+  const corePromise = extractCoreInWorker(webBuffers);
+  const webContent = webBuffers.map((b) => b.toString('utf8')).join('');
 
   const strings = {};
   const routes = {};
@@ -479,9 +662,14 @@ async function analyzeAssets(build, { forceRefresh, assetsDir, cacheDir, onCore 
   // l'attente de onCore) puis re-levées après.
   let chunksError = null;
   let localeError = null;
+  const nameOf = (u) => path.basename(String(u).split('?')[0]);
+  const present = FULL_CHUNKS
+    ? await adoptPool(assetsDir, new Set([...allUrls.map(nameOf), ...localeNames]))
+    : null;
+  if (present) console.log('Pool repris en bloc:', present.size, 'chunks');
   const chunksPromise =
     FULL_CHUNKS && allUrls.length
-      ? downloadList(allUrls, assetsDir, false).catch((e) => {
+      ? downloadList(allUrls, assetsDir, false, { present }).catch((e) => {
           chunksError = e;
         })
       : Promise.resolve();
@@ -491,7 +679,9 @@ async function analyzeAssets(build, { forceRefresh, assetsDir, cacheDir, onCore 
     console.log('SCRAPE_FULL_CHUNKS=0 — skip mass chunk download');
   }
   const localePromise = localeUrls.length
-    ? downloadList(localeUrls, assetsDir, true).catch((e) => {
+    // Noms = hash du contenu : un fichier déjà vérifié n'est pas re-téléchargé
+    // (avant : 74 requêtes à chaque build, 72 à 74 pour des fichiers identiques).
+    ? downloadList(localeUrls, assetsDir, false, { present }).catch((e) => {
         localeError = e;
       })
     : Promise.resolve();
@@ -501,14 +691,21 @@ async function analyzeAssets(build, { forceRefresh, assetsDir, cacheDir, onCore 
   // (réparation + lecture stricte) reprend la main, erreurs comprises.
   const localeNamesOrdered = localeUrls.map((u) => path.basename(String(u).split('?')[0]));
   const earlyLocale = localeUrls.length && LOCALE_EARLY_PARSE
-    ? localePromise.then(() => (localeError ? null : parseLocalesInWorker(assetsDir, localeNamesOrdered))).catch(() => null)
+    ? localePromise.then(() => (localeError ? null : parseLocalesCached(assetsDir, localeNamesOrdered, { deferSave: true }))).catch(() => null)
     : Promise.resolve(null);
 
   // CORE (web.*) + notifications urgentes PENDANT les téléchargements.
   if (webContent) {
     try {
-      await extractCoreParallel(webContent, { routes, expSet, strings });
-      extractDismissibleContent(webContent, dismissibleContent);
+      const core = await corePromise;
+      if (core) {
+        Object.assign(routes, core.routes);
+        for (const [id, e] of core.experiments) expSet.set(id, e);
+        Object.assign(dismissibleContent, core.dismissible);
+      } else {
+        await extractCoreParallel(webContent, { routes, expSet, strings });
+        extractDismissibleContent(webContent, dismissibleContent);
+      }
     } catch (e) {
       console.error('web extract error', e.message);
       throw e;
@@ -549,13 +746,11 @@ async function analyzeAssets(build, { forceRefresh, assetsDir, cacheDir, onCore 
   const early = localeUrls.length ? await earlyLocale : null;
   const earlyUsable = !(stillMissingLocales.repaired > 0);
   if (localeUrls.length && earlyUsable && early && early.ok && early.perFile.length === localeUrls.length) {
-    let fromLocale = 0;
-    for (const { strings: parsed } of early.perFile) {
-      const before = Object.keys(strings).length;
-      Object.assign(strings, parsed);
-      fromLocale += Object.keys(strings).length - before;
-    }
-    console.log('Strings from en-US locales +', fromLocale, 'total', Object.keys(strings).length, '(parsed early)');
+    // (compter les clés à chaque fichier coûtait 2 × 74 parcours de ~35 000 clés)
+    const before = Object.keys(strings).length;
+    for (const { strings: parsed } of early.perFile) Object.assign(strings, parsed);
+    const total = Object.keys(strings).length;
+    console.log('Strings from en-US locales +', total - before, 'total', total, '(parsed early)', `cache ${early.hits}/${localeUrls.length}`);
   } else if (localeUrls.length) {
     let fromLocale = 0;
     for (const url of localeUrls) {
@@ -607,7 +802,7 @@ async function analyzeAssets(build, { forceRefresh, assetsDir, cacheDir, onCore 
   // Scan des chunks : plusieurs workers (le scan séquentiel de ~150 Mo coûtait
   // ~6,6 s juste avant la notification) avec repli séquentiel si un worker casse.
   const scanFiles = toScan.map((s) => s.f);
-  const parallelScan = (SCAN_CACHE ? await scanChunksCached(assetsDir, scanFiles) : null)
+  const parallelScan = (SCAN_CACHE ? await scanChunksCached(assetsDir, scanFiles, { deferSave: true }) : null)
     || await scanChunksParallel(assetsDir, scanFiles);
   if (parallelScan) {
     Object.assign(routes, parallelScan.routes);
@@ -1021,62 +1216,110 @@ function setRoute(out, key, p) {
   if (a > b || (a === b && p > cur)) out[key] = p;
 }
 
+// Classes de caractères ASCII pour createCodePositionMask (une lecture de table
+// au lieu d'une regex par caractère : 456 ms → ~50 ms sur web.js, 13,7 Mo).
+const CC_WORD_START = 1; // [A-Za-z_$]
+const CC_DIGIT = 2; // \d
+const CC_WORD = 4; // [A-Za-z0-9_$]
+const CC_NUMBER = 8; // [\w.]
+const CC_SPACE = 16; // \s
+const CHAR_CLASS = new Uint8Array(128);
+for (let c = 0; c < 128; c++) {
+  const ch = String.fromCharCode(c);
+  CHAR_CLASS[c] = (/[A-Za-z_$]/.test(ch) ? CC_WORD_START : 0)
+    | (/\d/.test(ch) ? CC_DIGIT : 0)
+    | (/[A-Za-z0-9_$]/.test(ch) ? CC_WORD : 0)
+    | (/[\w.]/.test(ch) ? CC_NUMBER : 0)
+    | (/\s/.test(ch) ? CC_SPACE : 0);
+}
+const REGEX_PREFIX_KEYWORDS = new Set(['return', 'throw', 'case', 'delete', 'void', 'typeof', 'instanceof', 'in', 'of', 'yield', 'await', 'else', 'do', 'new', 'extends']);
+const MAX_PREFIX_KEYWORD = 10;
+
+/**
+ * mask[i] = 1 si la position i est du CODE (hors chaînes, commentaires et
+ * regex). Une seule passe, sans allocation par caractère.
+ */
 function createCodePositionMask(content) {
-  const mask = new Uint8Array(content.length);
-  const prefixKeywords = new Set(['return', 'throw', 'case', 'delete', 'void', 'typeof', 'instanceof', 'in', 'of', 'yield', 'await', 'else', 'do', 'new', 'extends']);
-  let quote = null;
-  let escaped = false;
-  let lineComment = false;
-  let blockComment = false;
-  let regex = false;
-  let regexClass = false;
-  let regexEscaped = false;
+  const n = content.length;
+  const mask = new Uint8Array(n);
   let canStartRegex = true;
-  for (let i = 0; i < content.length; i++) {
-    const ch = content[i];
-    const next = content[i + 1];
-    if (regex) {
-      if (regexEscaped) { regexEscaped = false; continue; }
-      if (ch === '\\') { regexEscaped = true; continue; }
-      if (ch === '[') { regexClass = true; continue; }
-      if (ch === ']') { regexClass = false; continue; }
-      if (ch === '/' && !regexClass) { regex = false; canStartRegex = false; }
-      continue;
-    }
-    if (lineComment) {
-      if (ch === '\n' || ch === '\r') lineComment = false;
-      else continue;
-    }
-    if (blockComment) {
-      if (ch === '*' && next === '/') { blockComment = false; i++; }
-      continue;
-    }
-    if (quote) {
-      if (escaped) { escaped = false; continue; }
-      if (ch === '\\') { escaped = true; continue; }
-      if (ch === quote) quote = null;
-      continue;
-    }
+  let i = 0;
+  while (i < n) {
+    const ch = content.charCodeAt(i);
     mask[i] = 1;
-    if (ch === '/' && next === '/') { lineComment = true; mask[i] = 0; i++; continue; }
-    if (ch === '/' && next === '*') { blockComment = true; mask[i] = 0; i++; continue; }
-    if (ch === '/' && canStartRegex) { regex = true; regexClass = false; regexEscaped = false; mask[i] = 0; continue; }
-    if (ch === '"' || ch === "'" || ch === '`') { quote = ch; canStartRegex = false; continue; }
-    if (/[A-Za-z_$]/.test(ch)) {
+    const cls = ch < 128 ? CHAR_CLASS[ch] : 0;
+    if (cls & CC_WORD_START) {
       let end = i + 1;
-      while (end < content.length && /[A-Za-z0-9_$]/.test(content[end])) end++;
-      const word = content.slice(i, end);
-      canStartRegex = prefixKeywords.has(word);
-      i = end - 1;
+      while (end < n) {
+        const c = content.charCodeAt(end);
+        if (c > 127 || !(CHAR_CLASS[c] & CC_WORD)) break;
+        end++;
+      }
+      const len = end - i;
+      canStartRegex = len > 1 && len <= MAX_PREFIX_KEYWORD && REGEX_PREFIX_KEYWORDS.has(content.slice(i, end));
+      i = end;
       continue;
     }
-    if (/\d/.test(ch)) {
-      while (i + 1 < content.length && /[\w.]/.test(content[i + 1])) i++;
+    if (cls & CC_DIGIT) {
+      i++;
+      while (i < n) {
+        const c = content.charCodeAt(i);
+        if (c > 127 || !(CHAR_CLASS[c] & CC_NUMBER)) break;
+        i++;
+      }
       canStartRegex = false;
       continue;
     }
-    if (ch === ')' || ch === ']' || ch === '}' || ch === '.') canStartRegex = false;
-    else if (!/\s/.test(ch)) canStartRegex = true;
+    if (ch === 34 || ch === 39 || ch === 96) { // " ' `
+      canStartRegex = false;
+      i++;
+      while (i < n) {
+        const c = content.charCodeAt(i);
+        if (c === 92) { i += 2; continue; } // \
+        i++;
+        if (c === ch) break;
+      }
+      continue;
+    }
+    if (ch === 47) { // /
+      const next = i + 1 < n ? content.charCodeAt(i + 1) : -1;
+      if (next === 47) { // commentaire de ligne
+        mask[i] = 0;
+        i += 2;
+        while (i < n) {
+          const c = content.charCodeAt(i);
+          if (c === 10 || c === 13) break; // le saut de ligne redevient du code
+          i++;
+        }
+        continue;
+      }
+      if (next === 42) { // commentaire de bloc
+        mask[i] = 0;
+        const end = content.indexOf('*/', i + 2);
+        i = end < 0 ? n : end + 2;
+        continue;
+      }
+      if (canStartRegex) {
+        mask[i] = 0;
+        i++;
+        let inClass = false;
+        while (i < n) {
+          const c = content.charCodeAt(i);
+          if (c === 92) { i += 2; continue; }
+          i++;
+          if (c === 91) inClass = true; // [
+          else if (c === 93) inClass = false; // ]
+          else if (c === 47 && !inClass) { canStartRegex = false; break; }
+        }
+        continue;
+      }
+      canStartRegex = true; // division
+      i++;
+      continue;
+    }
+    if (ch === 41 || ch === 93 || ch === 125 || ch === 46) canStartRegex = false; // ) ] } .
+    else if (!(ch < 128 ? cls & CC_SPACE : /\s/.test(content[i]))) canStartRegex = true;
+    i++;
   }
   return mask;
 }
@@ -1525,6 +1768,13 @@ module.exports = {
   mergeSliceResults,
   mergeScanParts,
   scanCacheFileFor,
+  localeCacheFileFor,
+  loadScanCache,
+  parseLocalesCached,
+  preloadExtractCaches,
+  flushExtractCaches,
+  warmCoreWorker,
+  extractCoreInWorker,
   extractorFingerprint,
   chunkScanWorkerCount,
   MAX_CHUNK_SCAN_BYTES,
@@ -1532,6 +1782,7 @@ module.exports = {
   isGoodStringKey,
   isGoodStringVal,
   extractRoutes,
+  createCodePositionMask,
   isValidRouteKey,
   normalizePath,
   inferType,

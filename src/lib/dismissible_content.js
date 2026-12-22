@@ -146,7 +146,7 @@ async function processDismissibleContent({ dataDir, current, buildNumber, webhoo
     console.log('Dismissible Content diff', { added: nAdd, removed: nRem, modified: nMod });
     notified = await notifyDismissible({ webhookUrl, buildNumber, diff });
   } else {
-    console.log('Dismissible Content: seeding baseline', count);
+    console.log(isSeed || prevCount < 10 ? 'Dismissible Content: seeding baseline' : 'Dismissible Content: aucun changement', count);
   }
   // Échec d'envoi → on NE met PAS à jour la baseline : le run suivant réessaie
   // (la dedupe empêche tout doublon des parties déjà postées).
