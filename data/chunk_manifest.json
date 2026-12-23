@@ -1,16 +1,16 @@
 {
-  "buildNumber": "700816",
-  "versionHash": "1a36dbd7183a3fd643c1401cb74a4e4fa091728d",
-  "publishedAt": "2026-12-23T16:03:04.391Z",
+  "buildNumber": "700823",
+  "versionHash": "c13fade4356882ed575fc1a32f0b32bd7013ba9a",
+  "publishedAt": "2026-12-23T16:31:02.947Z",
   "chunkCount": 7292,
   "cssCount": 0,
-  "totalBytes": 177430871,
+  "totalBytes": 177430675,
   "chunks": [
     {
       "name": "-1.js",
-      "original": "web.9874cf21822b761a.js",
-      "size": 13778106,
-      "sha256": "f4d8e1f3b1166332",
+      "original": "web.2418315083619f59.js",
+      "size": 13778008,
+      "sha256": "10f808439a8bb32e",
       "kind": "chunk",
       "chunkId": "-1"
     },
@@ -4477,14 +4477,6 @@
       "sha256": "7cd63d51e43b3f7d",
       "kind": "chunk",
       "chunkId": "3a6b61c500d54260"
-    },
-    {
-      "name": "3a28b0d0c308613a.js",
-      "original": "3a28b0d0c308613a.js",
-      "size": 14246,
-      "sha256": "6cfe8f8e92852760",
-      "kind": "chunk",
-      "chunkId": "3a28b0d0c308613a"
     },
     {
       "name": "3a29ef83344d29fd.js",
@@ -12455,6 +12447,14 @@
       "chunkId": "8df0ec6a3addf030"
     },
     {
+      "name": "8df22aaf5a95c166.js",
+      "original": "8df22aaf5a95c166.js",
+      "size": 2353,
+      "sha256": "b04a0bd75f22b855",
+      "kind": "chunk",
+      "chunkId": "8df22aaf5a95c166"
+    },
+    {
       "name": "8df31bb31d0cb5b6.js",
       "original": "8df31bb31d0cb5b6.js",
       "size": 338,
@@ -13053,14 +13053,6 @@
       "sha256": "d186523e82329d59",
       "kind": "chunk",
       "chunkId": "9ade899e64d89217"
-    },
-    {
-      "name": "9ae0f928c307fad7.js",
-      "original": "9ae0f928c307fad7.js",
-      "size": 2249,
-      "sha256": "de7d3e02399756e2",
-      "kind": "chunk",
-      "chunkId": "9ae0f928c307fad7"
     },
     {
       "name": "9afd5bb89f993eb6.js",
@@ -20583,14 +20575,6 @@
       "chunkId": "82dc18bf853a2d1b"
     },
     {
-      "name": "82e40fffd8a0d501.js",
-      "original": "82e40fffd8a0d501.js",
-      "size": 11453,
-      "sha256": "f4832bb74455461e",
-      "kind": "chunk",
-      "chunkId": "82e40fffd8a0d501"
-    },
-    {
       "name": "82ef900c17c4c123.js",
       "original": "82ef900c17c4c123.js",
       "size": 3758,
@@ -21805,14 +21789,6 @@
       "sha256": "79cb82b80ff7752b",
       "kind": "chunk",
       "chunkId": "96b976ba7f728d72"
-    },
-    {
-      "name": "96bd73d79453c71b.js",
-      "original": "96bd73d79453c71b.js",
-      "size": 181652,
-      "sha256": "c6256e24f6f3afeb",
-      "kind": "chunk",
-      "chunkId": "96bd73d79453c71b"
     },
     {
       "name": "96bf931c57623db3.js",
@@ -34079,6 +34055,14 @@
       "chunkId": "663070d92bef1944"
     },
     {
+      "name": "0664280eab7ce49f.js",
+      "original": "0664280eab7ce49f.js",
+      "size": 11453,
+      "sha256": "e930c8187b404e8e",
+      "kind": "chunk",
+      "chunkId": "0664280eab7ce49f"
+    },
+    {
       "name": "669174.js",
       "original": "669174.57f57879174d84a7.js",
       "size": 717,
@@ -34437,6 +34421,14 @@
       "sha256": "ecdfd4b03dc2bda4",
       "kind": "chunk",
       "chunkId": "742920e7a496d1e7"
+    },
+    {
+      "name": "746494f7be7b4acf.js",
+      "original": "746494f7be7b4acf.js",
+      "size": 14246,
+      "sha256": "7a17432819dd12b7",
+      "kind": "chunk",
+      "chunkId": "746494f7be7b4acf"
     },
     {
       "name": "747400.js",
@@ -36551,6 +36543,14 @@
       "chunkId": "74023511fdcdbf0d"
     },
     {
+      "name": "75230764abbcbd61.js",
+      "original": "75230764abbcbd61.js",
+      "size": 181652,
+      "sha256": "c84f5053985b6f35",
+      "kind": "chunk",
+      "chunkId": "75230764abbcbd61"
+    },
+    {
       "name": "77947424be2fe645.js",
       "original": "77947424be2fe645.js",
       "size": 282,
@@ -37783,14 +37783,6 @@
       "chunkId": "a4deb92d2bef0ac7"
     },
     {
-      "name": "a4e6a57a37a135c8.js",
-      "original": "a4e6a57a37a135c8.js",
-      "size": 2353,
-      "sha256": "3b6e010765620336",
-      "kind": "chunk",
-      "chunkId": "a4e6a57a37a135c8"
-    },
-    {
       "name": "a4e098178a584ce0.js",
       "original": "a4e098178a584ce0.js",
       "size": 5648,
@@ -37901,6 +37893,14 @@
       "sha256": "5b889db55905f281",
       "kind": "chunk",
       "chunkId": "a5f583f9c5f3b229"
+    },
+    {
+      "name": "a5f93463c21b03c9.js",
+      "original": "a5f93463c21b03c9.js",
+      "size": 452540,
+      "sha256": "5b4c3d68aa03e793",
+      "kind": "chunk",
+      "chunkId": "a5f93463c21b03c9"
     },
     {
       "name": "a6ab3d3d6f0a9a84.js",
@@ -38277,14 +38277,6 @@
       "sha256": "2f3c9d772a3be330",
       "kind": "chunk",
       "chunkId": "a023e0cc40f6c081"
-    },
-    {
-      "name": "a25a12db5ff8441a.js",
-      "original": "a25a12db5ff8441a.js",
-      "size": 452638,
-      "sha256": "84d5f8e99818efe6",
-      "kind": "chunk",
-      "chunkId": "a25a12db5ff8441a"
     },
     {
       "name": "a25e1d45d15bedfc.js",
@@ -48423,6 +48415,14 @@
       "chunkId": "d8bcadf50e1b3fcd"
     },
     {
+      "name": "d8bf7a0e24d6c5ff.js",
+      "original": "d8bf7a0e24d6c5ff.js",
+      "size": 10309,
+      "sha256": "021b19a17d5402f4",
+      "kind": "chunk",
+      "chunkId": "d8bf7a0e24d6c5ff"
+    },
+    {
       "name": "d8c4c22befc2c409.js",
       "original": "d8c4c22befc2c409.js",
       "size": 1590,
@@ -55735,6 +55735,14 @@
       "chunkId": "f9cd5d22a2162d30"
     },
     {
+      "name": "f9da3393f7c2fb31.js",
+      "original": "f9da3393f7c2fb31.js",
+      "size": 2249,
+      "sha256": "41328a438b2ccbab",
+      "kind": "chunk",
+      "chunkId": "f9da3393f7c2fb31"
+    },
+    {
       "name": "f10d9cd84c90a5e3.js",
       "original": "f10d9cd84c90a5e3.js",
       "size": 680,
@@ -56461,14 +56469,6 @@
       "sha256": "615a5001ae861fa0",
       "kind": "chunk",
       "chunkId": "f698d1851ab6a63c"
-    },
-    {
-      "name": "f725edaa76b33ec4.js",
-      "original": "f725edaa76b33ec4.js",
-      "size": 10309,
-      "sha256": "20557f027214d948",
-      "kind": "chunk",
-      "chunkId": "f725edaa76b33ec4"
     },
     {
       "name": "f794be7ea0963aee.js",
@@ -57264,9 +57264,9 @@
     },
     {
       "name": "fast-connect.js",
-      "original": "fast-connect.03f815154c4efc12.js",
+      "original": "fast-connect.3052e430e70e4e7f.js",
       "size": 34301,
-      "sha256": "d3d1a7822510413f",
+      "sha256": "2080194d35a43315",
       "kind": "chunk",
       "chunkId": "fast-connect"
     },
@@ -58328,9 +58328,9 @@
     },
     {
       "name": "sentry.js",
-      "original": "sentry.d0d387be4daa2cd6.js",
+      "original": "sentry.f373b6d6de320103.js",
       "size": 4218,
-      "sha256": "2db2e551aa7750ad",
+      "sha256": "df26b94cb2491713",
       "kind": "chunk",
       "chunkId": "sentry"
     },
