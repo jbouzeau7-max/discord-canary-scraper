@@ -5,10 +5,10 @@
  * Assets are prioritized so web.* bundles are fetched first.
  */
 const fetch = require('node-fetch');
-const cheerio = require('cheerio');
 const { DEFAULT_UA, sleep, envNumber } = require('./utils');
 const { normalizeAssetUrl } = require('./asset_url');
 const { readResponseBody, MAX_RESPONSE_BODY_BYTES, extractRetryAfterMs } = require('./http');
+const { pickAgent } = require('./download');
 
 const CANARY_APP = 'https://canary.discord.com/app';
 const HTML_ATTEMPTS = envNumber('CANARY_HTML_ATTEMPTS', 3, { min: 1, max: 10, int: true });
@@ -85,6 +85,9 @@ async function fetchAppHtml(attempts = HTML_ATTEMPTS, fetchImpl = fetch, deps = 
           'Cache-Control': 'no-cache',
         },
         timeout: HTML_TIMEOUT_MS,
+        // Connexion gardée ouverte : web.js et les chunks la réutilisent juste
+        // après. Une nouvelle tentative part d'une connexion neuve.
+        ...(i === 0 ? { agent: pickAgent } : {}),
       });
       if (res.ok) {
         // Plafond partagé de 5 MiB; le lecteur détruit le flux si la limite
@@ -192,12 +195,13 @@ function parseGlobalEnv(html) {
 
 /**
  * Extract all JS and CSS asset URLs from the Discord Canary HTML.
- * Uses both cheerio DOM parsing and regex fallback for robustness.
+ * Chemin rapide : tous les attributs src/href entre guillemets (~1 ms). Le DOM
+ * complet (cheerio, ~50 ms par page, jusqu'à 4 pages par build) ne sert que si
+ * la page mentionne un asset que ce chemin n'a pas vu.
  * @param {string} html - raw HTML
  * @returns {{js:string[],css:string[]}} arrays of absolute asset URLs
  */
 function extractAssetUrls(html) {
-  const $ = cheerio.load(html);
   const js = new Set();
   const css = new Set();
 
@@ -207,27 +211,45 @@ function extractAssetUrls(html) {
     if (!raw.includes('/assets/')) return;
     const abs = normalizeAssetUrl(raw, CANARY_APP);
     if (!abs) return;
-    if (/\.js$/i.test(new URL(abs).pathname)) js.add(abs);
-    if (/\.css$/i.test(new URL(abs).pathname)) css.add(abs);
+    const { pathname } = new URL(abs);
+    if (/\.js$/i.test(pathname)) js.add(abs);
+    else if (/\.css$/i.test(pathname)) css.add(abs);
   };
-
-  $('script[src]').each((_, el) => add($(el).attr('src')));
-  // rel peut contenir plusieurs jetons ("stylesheet preload") et Discord
-  // précharge parfois les CSS via <link rel="preload" as="style">.
-  $('link[href]').each((_, el) => {
-    const rel = String($(el).attr('rel') || '').toLowerCase();
-    const as = String($(el).attr('as') || '').toLowerCase();
-    if (/(^|\s)stylesheet(\s|$)/.test(rel) || (/(^|\s)preload(\s|$)/.test(rel) && as === 'style')) {
-      add($(el).attr('href'));
-    }
-  });
 
   // Query/fragment éventuels inclus dans la capture (nettoyés par add()).
   const reSrc = /(?:src|href)=["']([^"']*\/assets\/[^"']+\.(?:js|css)(?:[?#][^"']*)?)["']/gi;
+  const quoted = new Set();
   let m;
-  while ((m = reSrc.exec(html))) add(m[1]);
+  while ((m = reSrc.exec(html))) {
+    quoted.add(assetBaseName(m[1]));
+    add(m[1]);
+  }
+
+  // Un asset cité ailleurs (attribut sans guillemets, entités…) → DOM complet.
+  const reAny = /\/assets\/[^"'\s<>)\\]+?\.(?:js|css)\b/gi;
+  let unseen = !js.size;
+  while (!unseen && (m = reAny.exec(html))) unseen = !quoted.has(assetBaseName(m[0]));
+  if (unseen) {
+    const $ = require('cheerio').load(html);
+    $('script[src]').each((_, el) => add($(el).attr('src')));
+    // rel peut contenir plusieurs jetons ("stylesheet preload") et Discord
+    // précharge parfois les CSS via <link rel="preload" as="style">.
+    $('link[href]').each((_, el) => {
+      const rel = String($(el).attr('rel') || '').toLowerCase();
+      const as = String($(el).attr('as') || '').toLowerCase();
+      if (/(^|\s)stylesheet(\s|$)/.test(rel) || (/(^|\s)preload(\s|$)/.test(rel) && as === 'style')) {
+        add($(el).attr('href'));
+      }
+    });
+  }
 
   return { js: [...js], css: [...css] };
+}
+
+/** Nom de fichier d'une URL d'asset, sans query ni fragment. */
+function assetBaseName(url) {
+  const clean = String(url).split(/[?#]/)[0];
+  return clean.slice(clean.lastIndexOf('/') + 1);
 }
 
 /**

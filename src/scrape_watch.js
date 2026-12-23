@@ -7,8 +7,9 @@
  * minutes avant la première notification. Ici le runner est déjà chaud :
  *  - sonde légère `version.canary.json` (≈70 octets) toutes les SCRAPE_WATCH_TICK_MS
  *    (2 s) + l'HTML /app toutes les SCRAPE_WATCH_HTML_EVERY ticks (filet de sécurité) ;
- *  - dès que le hash/BUILD_NUMBER diffère de l'état local → `node src/index.js`
- *    immédiatement (process enfant : index.js garde ses process.exit) ;
+ *  - dès que le hash/BUILD_NUMBER diffère de l'état local → le scrape part dans
+ *    un processus index.js DÉJÀ démarré, référence en mémoire (process enfant :
+ *    index.js garde ses process.exit) ; repli sur un démarrage classique ;
  *  - commit de l'état APRÈS la notification (le webhook part pendant le scrape).
  *
  * Env :
@@ -16,6 +17,10 @@
  *   SCRAPE_WATCH_TICK_MS     intervalle de sonde (défaut 2000)
  *   SCRAPE_WATCH_HTML_EVERY  sonde HTML tous les N ticks (défaut 5)
  *   SCRAPE_WATCH_COMMIT=0    désactive le commit (tests/local)
+ *   SCRAPE_WATCH_STANDBY=0   pas de processus prêt d'avance
+ *   SCRAPE_WATCH_HEDGE_MS    sonde sans réponse après ce délai → une 2e part en
+ *                            parallèle (400 ms) : une requête lente ne retarde plus
+ *                            la détection
  *   SCRAPE_WATCH_COMMIT_BUDGET_S        budget réseau d'un commit en boucle (20 s)
  *   SCRAPE_WATCH_COMMIT_FINAL_BUDGET_S  budget du push final en fin de fenêtre (150 s)
  *   SCRAPE_WATCH_COMMIT_RETRY_MS        délai avant de retenter un push en attente (30 s)
@@ -29,6 +34,7 @@
 'use strict';
 const path = require('path');
 const fs = require('fs-extra');
+const https = require('https');
 const fetch = require('node-fetch');
 const { spawn } = require('child_process');
 const { DEFAULT_UA, sleep, envNumber } = require('./lib/utils');
@@ -44,6 +50,8 @@ const TICK_MS = envNumber('SCRAPE_WATCH_TICK_MS', 2000, { min: 250 });
 const HTML_EVERY = envNumber('SCRAPE_WATCH_HTML_EVERY', 5, { min: 1, int: true });
 const SCRAPE_TIMEOUT_MS = envNumber('SCRAPE_WATCH_RUN_TIMEOUT_MS', 10 * 60 * 1000, { min: 10000 });
 const PROBE_TIMEOUT_MS = envNumber('SCRAPE_WATCH_PROBE_TIMEOUT_MS', 4000, { min: 500 });
+const HEDGE_MS = envNumber('SCRAPE_WATCH_HEDGE_MS', 400, { min: 0 });
+const STANDBY_ACK_MS = envNumber('SCRAPE_WATCH_STANDBY_ACK_MS', 2000, { min: 100 });
 const RETRYABLE_SCRAPE_CODES = new Set([2]);
 // commit-state.sh : 75 = GitHub injoignable, état commité localement (réessai sûr).
 const COMMIT_RETRYABLE_CODE = 75;
@@ -55,12 +63,23 @@ const ASSETS_DIR = path.join(ROOT, 'assets');
 const CHUNK_MANIFEST = path.join(ROOT, 'data', 'chunk_manifest.json');
 
 const HEADERS = { 'User-Agent': DEFAULT_UA, 'Cache-Control': 'no-cache', Pragma: 'no-cache' };
+// Connexion gardée ouverte : avant, chaque sonde (4 par seconde) refaisait
+// DNS + TCP + TLS, donc une réponse plus tardive et du travail inutile.
+// Pas de plafond de connexions : une réponse figée ne doit jamais faire attendre
+// les sondes suivantes derrière elle.
+const probeAgent = new https.Agent({ keepAlive: true, maxFreeSockets: 4 });
+
+/** Réponse en erreur : corps vidé, sinon la connexion resterait occupée. */
+function discardBody(res) {
+  if (res && res.body && typeof res.body.resume === 'function') res.body.resume();
+  return null;
+}
 
 /** Hash distant léger (cache-buster pour éviter un HIT Cloudflare périmé). */
 async function probeVersionHash(fetchImpl = fetch) {
   try {
-    const res = await fetchImpl(VERSION_URL + '?_=' + Date.now(), { headers: HEADERS, timeout: PROBE_TIMEOUT_MS });
-    if (!res.ok) return null;
+    const res = await fetchImpl(VERSION_URL + '?_=' + Date.now(), { headers: HEADERS, timeout: PROBE_TIMEOUT_MS, agent: probeAgent });
+    if (!res.ok) return discardBody(res);
     const j = await res.json();
     return j && typeof j.hash === 'string' && /^[a-f0-9]{7,64}$/i.test(j.hash) ? j.hash : null;
   } catch {
@@ -74,14 +93,59 @@ async function probeHtml(fetchImpl = fetch) {
     const res = await fetchImpl(CANARY_APP + '?_=' + Date.now(), {
       headers: { ...HEADERS, Accept: 'text/html' },
       timeout: PROBE_TIMEOUT_MS * 2,
+      agent: probeAgent,
     });
-    if (!res.ok) return null;
+    if (!res.ok) return discardBody(res);
     const env = parseGlobalEnv(await res.text());
     if (!env.BUILD_NUMBER || !/^\d{4,12}$/.test(String(env.BUILD_NUMBER))) return null;
     return { buildNumber: String(env.BUILD_NUMBER), versionHash: env.VERSION_HASH || null };
   } catch {
     return null;
   }
+}
+
+/**
+ * Sonde de secours : si la première n'a pas répondu après `hedgeMs`, une
+ * seconde part en parallèle et la première réponse valable gagne. Avant, une
+ * seule requête lente suspendait toute la détection jusqu'à 4 s.
+ */
+function hedged(probe, hedgeMs) {
+  if (!(hedgeMs > 0)) return probe();
+  return new Promise((resolve) => {
+    let done = false;
+    let running = 0;
+    let backupStarted = false;
+    let timer = null;
+    const start = () => {
+      running++;
+      Promise.resolve().then(probe).catch(() => null).then((v) => {
+        running--;
+        if (done) return;
+        // Réponse vide : on attend l'autre sonde si elle est déjà en route.
+        if (v == null && running > 0) return;
+        done = true;
+        clearTimeout(timer);
+        resolve(v == null ? null : v);
+      });
+    };
+    timer = setTimeout(() => {
+      if (!done && !backupStarted) {
+        backupStarted = true;
+        start();
+      }
+    }, hedgeMs);
+    start();
+  });
+}
+
+/** Résultat d'une promesse, ou undefined si elle dépasse `ms`. */
+function within(promise, ms) {
+  if (!(ms > 0)) return promise;
+  let timer;
+  return Promise.race([
+    promise,
+    new Promise((resolve) => { timer = setTimeout(resolve, ms); }),
+  ]).finally(() => clearTimeout(timer));
 }
 
 async function readLocal() {
@@ -152,6 +216,102 @@ function runChild(cmd, args, timeoutMs, extraEnv = null, { killGroup = false, qu
   });
 }
 
+// ── Processus « prêt d'avance » ──────────────────────────────────────────────
+// index.js est démarré entre deux builds (SCRAPE_STANDBY=1) : modules chargés,
+// référence et caches en mémoire. À la détection, il ne reste qu'à lui donner
+// le départ. Il sert UNE fois ; le suivant est relancé après le commit.
+let standby = null;
+
+function startStandby(spawnImpl = spawn) {
+  if (standby || process.env.SCRAPE_WATCH_STANDBY === '0') return standby;
+  let child;
+  try {
+    child = spawnImpl(process.execPath, [path.join(__dirname, 'index.js')], {
+      cwd: ROOT,
+      env: { ...process.env, SCRAPE_STANDBY: '1' },
+      stdio: ['ignore', 'inherit', 'inherit', 'ipc'],
+    });
+  } catch {
+    return null;
+  }
+  const self = { child, alive: true };
+  self.exited = new Promise((resolve) => {
+    const end = (code) => {
+      self.alive = false;
+      if (standby === self) standby = null;
+      resolve(typeof code === 'number' ? code : 1);
+    };
+    child.once('error', () => end(1));
+    child.once('exit', end); // 'close' n'est pas garanti avec un canal IPC
+  });
+  child.on('error', () => {}); // une erreur IPC tardive ne doit pas tuer le watcher
+  standby = self;
+  return self;
+}
+
+function stopStandby() {
+  const s = standby;
+  standby = null;
+  if (!s || !s.alive) return;
+  try { s.child.kill('SIGKILL'); } catch {}
+}
+
+/**
+ * Lance le scrape dans le processus en attente.
+ * @returns {Promise<number|null>} code de sortie, ou null si le processus n'a
+ *   PAS démarré le scrape (l'appelant utilise alors un processus neuf). Une fois
+ *   l'accusé reçu, jamais null : le scrape ne peut pas tourner deux fois.
+ */
+async function runInStandby({ expectedHash = '', timeoutMs = SCRAPE_TIMEOUT_MS, ackMs = STANDBY_ACK_MS } = {}) {
+  const s = standby;
+  standby = null;
+  if (!s || !s.alive) return null;
+  const kill = () => { try { s.child.kill('SIGKILL'); } catch {} };
+  const started = new Promise((resolve) => {
+    s.child.on('message', (msg) => { if (msg && msg.type === 'started') resolve(true); });
+    s.exited.then(() => resolve(false));
+  });
+  try {
+    s.child.send({ type: 'go', expectedHash }, () => {});
+  } catch {
+    kill();
+    return null;
+  }
+  if (!(await within(started, ackMs))) {
+    kill();
+    await s.exited;
+    return null;
+  }
+  const code = await within(s.exited, timeoutMs);
+  if (code !== undefined) return code;
+  kill();
+  return 124;
+}
+
+// ── Préparation des caches (src/lib/cache_warm.js), après le pré-chauffage ───
+let warmer = null;
+function startCacheWarm() {
+  if (warmer || process.env.SCRAPE_WATCH_PREWARM === '0') return;
+  try {
+    const child = spawn(process.execPath, [path.join(__dirname, 'lib', 'cache_warm.js'), ASSETS_DIR], { cwd: ROOT, stdio: 'inherit' });
+    warmer = { child, done: new Promise((resolve) => { child.once('error', resolve); child.once('close', resolve); }) };
+    warmer.done.then((code) => {
+      warmer = null;
+      // Le processus en attente a lu les caches AVANT leur préparation : on le
+      // remplace (relancé au tick suivant) pour qu'il les ait en mémoire.
+      if (code === 0) stopStandby();
+    });
+  } catch {
+    warmer = null;
+  }
+}
+async function haltCacheWarm() {
+  const w = warmer;
+  if (!w) return;
+  try { w.child.kill('SIGKILL'); } catch {}
+  await w.done;
+}
+
 // Pré-chauffage du pool (voir src/lib/pool_prewarm.js) : un seul par run,
 // interrompu dès qu'un scrape démarre.
 let prewarm = null;
@@ -161,12 +321,16 @@ function beginPrewarm(start = startPrewarm) {
   prewarm = start({ assetsDir: ASSETS_DIR, manifestFile: CHUNK_MANIFEST });
   prewarm.done.then((r) => {
     console.log('[watch] prewarm', r && r.error ? 'error ' + r.error : JSON.stringify(r), `(${Date.now() - t}ms)`);
+    // Runner neuf seulement : ensuite, chaque scrape tient ses caches à jour.
+    if (start === startPrewarm && r && !r.error && !r.aborted && r.downloaded > 0) startCacheWarm();
   });
   return prewarm;
 }
 async function haltPrewarm() {
   if (!prewarm) return null;
-  return prewarm.stop();
+  const stats = await prewarm.stop();
+  await haltCacheWarm();
+  return stats;
 }
 
 let commitChain = Promise.resolve();
@@ -276,6 +440,18 @@ async function flushPendingCommit({ pushOnly = false } = {}) {
   await commitState({ budgetS: COMMIT_FINAL_BUDGET_S, pushOnly });
 }
 
+/** Processus prêt d'avance s'il existe, sinon démarrage classique. */
+async function runScrapeProcess(expectedHash) {
+  const code = await runInStandby({ expectedHash });
+  if (code !== null) return code;
+  return runChild(
+    process.execPath,
+    [path.join(__dirname, 'index.js')],
+    SCRAPE_TIMEOUT_MS,
+    expectedHash ? { EXPECTED_VERSION_HASH: expectedHash } : null,
+  );
+}
+
 /**
  * @param {string} reason
  * @param {object} [deps] injections (tests)
@@ -293,12 +469,7 @@ async function scrapeOnce(reason, deps = {}, hint = {}) {
   const expectedHash = hint && typeof hint.expectedHash === 'string' ? hint.expectedHash : '';
   const code = deps.runScrape
     ? await deps.runScrape(reason, { expectedHash })
-    : await runChild(
-      process.execPath,
-      [path.join(__dirname, 'index.js')],
-      SCRAPE_TIMEOUT_MS,
-      expectedHash ? { EXPECTED_VERSION_HASH: expectedHash } : null,
-    );
+    : await runScrapeProcess(expectedHash);
   console.log(`[watch] scrape exit=${code} en ${Date.now() - t}ms`);
   if (code === 0) {
     // commit en arrière-plan : la sonde reprend tout de suite
@@ -311,7 +482,16 @@ async function scrapeOnce(reason, deps = {}, hint = {}) {
   return code;
 }
 
-async function main({
+async function main(opts = {}) {
+  try {
+    return await watch(opts);
+  } finally {
+    stopStandby(); // jamais de processus orphelin en fin de fenêtre
+    await haltCacheWarm();
+  }
+}
+
+async function watch({
   fetchImpl = fetch,
   scrape = scrapeOnce,
   watchMs = WATCH_MS,
@@ -320,6 +500,8 @@ async function main({
   commit = null,
   probeRemote = null,
   commitRetryMs = COMMIT_RETRY_MS,
+  standby: useStandby = false,
+  hedgeMs = fetchImpl === fetch ? HEDGE_MS : 0,
 } = {}) {
   const t0 = Date.now();
   resetCommitState({ commit, probeRemote, retryMs: commitRetryMs });
@@ -341,15 +523,27 @@ async function main({
   let refreshAt = 0;
   let lastAttemptKey = null;
   let lastAttemptAt = 0;
+  let htmlProbe = null; // sonde /app en cours : { promise, done, value }
   while (Date.now() - t0 < watchMs) {
     const started = Date.now();
     tick++;
     maybeRetryCommit();
-    const withHtml = tick % HTML_EVERY === 0;
-    const [hash, html] = await Promise.all([
-      probeVersionHash(fetchImpl),
-      withHtml ? probeHtml(fetchImpl) : Promise.resolve(null),
-    ]);
+    // Relancé une fois le commit terminé : il lit alors l'état définitif.
+    if (useStandby && !standby && !commitInFlight) startStandby();
+    // La page /app (67 Ko) ne retarde jamais la sonde légère : si elle tarde,
+    // son résultat est pris en compte au tick suivant.
+    if (tick % HTML_EVERY === 0 && !htmlProbe) {
+      const probe = { done: false, value: null };
+      probe.promise = probeHtml(fetchImpl).then((v) => { probe.value = v; probe.done = true; });
+      htmlProbe = probe;
+    }
+    const hash = await hedged(() => probeVersionHash(fetchImpl), hedgeMs);
+    if (htmlProbe) await within(htmlProbe.promise, hedgeMs ? 1 : 0);
+    let html = null;
+    if (htmlProbe && htmlProbe.done) {
+      html = htmlProbe.value;
+      htmlProbe = null;
+    }
     const remote = html || (hash ? { versionHash: hash, buildNumber: null } : null);
     if (remote && hash && !remote.versionHash) remote.versionHash = hash;
     if (remote && (!local || Date.now() >= refreshAt)) {
@@ -382,6 +576,7 @@ async function main({
           { expectedHash: remote.versionHash || '' },
         );
         local = null; // relire après chaque scrape, même si le hash est identique
+        htmlProbe = null; // une page demandée AVANT ce scrape ne vaut plus rien
         if (code !== 0) {
           if (!isRetryableScrapeCode(code)) {
             await haltPrewarm();
@@ -414,7 +609,7 @@ async function main({
 }
 
 if (require.main === module) {
-  main({ prewarm: true })
+  main({ prewarm: true, standby: true })
     .then((result) => {
       if (result && result.ok === false) process.exitCode = 1;
     })
@@ -434,6 +629,11 @@ module.exports = {
   isRetryableScrapeCode,
   probeVersionHash,
   probeHtml,
+  hedged,
+  within,
+  startStandby,
+  stopStandby,
+  runInStandby,
   VERSION_URL,
   COMMIT_RETRYABLE_CODE,
 };

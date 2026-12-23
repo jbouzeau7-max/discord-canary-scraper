@@ -43,6 +43,55 @@ function versionHashMatches(a, b) {
 }
 
 /**
+ * Attend des requêtes parallèles, mais rend la main DÈS que l'une sert le hash
+ * attendu (avant : la plus lente des trois retardait tout le tour).
+ * @returns {Promise<{match:object|null, builds:object[], retryAfterTooLong:boolean}>}
+ */
+function raceForHash(promises, expectedHash) {
+  return new Promise((resolve) => {
+    const out = { match: null, builds: [], retryAfterTooLong: false };
+    let left = promises.length;
+    if (!left) resolve(out);
+    const settle = () => { if (--left === 0) resolve(out); };
+    for (const p of promises) {
+      Promise.resolve(p).then((b) => {
+        if (b && b.buildNumber) {
+          out.builds.push(b);
+          if (!out.match && versionHashMatches(b.versionHash, expectedHash)) {
+            out.match = b;
+            resolve(out);
+          }
+        }
+        settle();
+      }, (e) => {
+        if (e && e.retryAfterTooLong) out.retryAfterTooLong = true;
+        settle();
+      });
+    }
+  });
+}
+
+/**
+ * Première lecture de /app quand le hash du nouveau build est déjà connu :
+ * plusieurs requêtes d'emblée (Discord déploie serveur par serveur). Si aucune
+ * ne le sert encore, rend le build le plus récent vu ; awaitExpectedVersionHash
+ * prend la suite. Tout échoue → fetchBuild classique, avec ses reprises.
+ */
+async function fetchBuildExpecting(expectedHash, opts = {}) {
+  const canary = () => require('./canary');
+  const classic = opts.fetchBuildClassic || (() => canary().fetchBuild());
+  if (!expectedHash) return classic();
+  const fetcher = opts.fetchBuild || (() => canary().fetchBuild({ quiet: true, attempts: 1 }));
+  const hedge = Math.max(1, Math.min(8, Math.floor(opts.hedge ?? 3)));
+  const { match, builds } = await raceForHash(Array.from({ length: hedge }, () => fetcher()), expectedHash);
+  const num = (v) => (/^\d+$/.test(String(v)) ? Number(v) : 0);
+  const best = match || builds.sort((a, b) => num(b.buildNumber) - num(a.buildNumber))[0];
+  if (!best) return classic();
+  console.log('BUILD_NUMBER:', best.buildNumber, '| js:', (best.assets || []).length, '| css:', (best.cssAssets || []).length, match ? '| hash attendu servi' : '| hash attendu pas encore servi');
+  return best;
+}
+
+/**
  * Le watcher a vu un NOUVEAU hash dans version.canary.json, mais /app renvoie
  * encore l'ancien build (mesuré en production : médiane 1 s, p90 4,9 s,
  * jusqu'à 6,6 s). Pendant ce temps Discord déploie progressivement : des
@@ -73,29 +122,29 @@ async function awaitExpectedVersionHash(build, expectedHash, opts = {}) {
     }
     first = false;
     rounds++;
-    const settled = await Promise.allSettled(Array.from({ length: hedge }, () => fetcher()));
-    if (settled.some((r) => r.status === 'rejected' && r.reason && r.reason.retryAfterTooLong)) break;
-    const ok = settled
-      .filter((r) => r.status === 'fulfilled' && r.value && r.value.buildNumber)
-      .map((r) => r.value);
-    const match = ok.find((b) => versionHashMatches(b.versionHash, expectedHash))
-      || ok.filter((b) => num(b.buildNumber) > num(cur.buildNumber))
+    const { match, builds, retryAfterTooLong } = await raceForHash(
+      Array.from({ length: hedge }, () => fetcher()),
+      expectedHash,
+    );
+    if (!match && retryAfterTooLong) break;
+    const found = match
+      || builds.filter((b) => num(b.buildNumber) > num(cur.buildNumber))
         .sort((a, b) => num(b.buildNumber) - num(a.buildNumber))[0];
-    if (match) {
-      console.log('EXPECTED_HASH served after', rounds, 'round(s) ×', hedge, match.buildNumber);
+    if (found) {
+      console.log('EXPECTED_HASH served after', rounds, 'round(s) ×', hedge, found.buildNumber);
       console.log(
-        'BUILD_NUMBER:', match.buildNumber,
-        '| js:', (match.assets || []).length,
-        '| css:', (match.cssAssets || []).length,
+        'BUILD_NUMBER:', found.buildNumber,
+        '| js:', (found.assets || []).length,
+        '| css:', (found.cssAssets || []).length,
       );
-      return match;
+      return found;
     }
   }
   console.log('EXPECTED_HASH not served yet after', rounds, 'round(s) ×', hedge, '— continue with', cur.buildNumber);
   return cur;
 }
 
-module.exports = { awaitExpectedBuild, awaitExpectedVersionHash, versionHashMatches };
+module.exports = { awaitExpectedBuild, awaitExpectedVersionHash, fetchBuildExpecting, raceForHash, versionHashMatches };
 
 if (require.main === module) {
   awaitExpectedBuild(null, process.env.EXPECTED_BUILD)
