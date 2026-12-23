@@ -1,24 +1,24 @@
 {
   "format": 2,
-  "scrapedAt": "2026-12-23T02:00:49.901Z",
+  "scrapedAt": "2026-12-23T08:11:13.879Z",
   "sourceRepo": "https://github.com/Wumpus-Central/discord-mobile-datamining.git",
-  "sourceCommit": "878e8c87",
-  "sourceCommitFull": "878e8c87d2654d6cfd262f9c876675c641307315",
-  "sourceMessage": "361.2 (361202) runtime",
-  "build": "361.2 (361202)",
+  "sourceCommit": "0fe3dbab",
+  "sourceCommitFull": "0fe3dbab8d2bd1d1f1c7278870ef20857c9fa0a6",
+  "sourceMessage": "361.3 (361203) runtime",
+  "build": "361.3 (361203)",
   "experimentCount": 350,
   "stringCount": 10035,
   "routeCount": 1092,
   "lastDiff": {
     "experiments": {
-      "added": 5,
+      "added": 0,
       "modified": 0,
-      "removed": 3,
+      "removed": 0,
       "categoryChanged": 0
     },
     "strings": {
-      "added": 10,
-      "removed": 2
+      "added": 0,
+      "removed": 0
     },
     "routes": {
       "added": 0,
@@ -379,7 +379,7 @@
       "variations": {
         "0": {
           "enabled": false,
-          "sortType": "isArray"
+          "sortType": "t"
         },
         "1": {
           "enabled": true,
