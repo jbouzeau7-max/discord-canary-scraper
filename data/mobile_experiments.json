@@ -1,24 +1,24 @@
 {
   "format": 2,
-  "scrapedAt": "2026-12-21T09:54:24.861Z",
+  "scrapedAt": "2026-12-23T02:00:49.901Z",
   "sourceRepo": "https://github.com/Wumpus-Central/discord-mobile-datamining.git",
-  "sourceCommit": "a591a1bb",
-  "sourceCommitFull": "a591a1bb59af15092ba874f919e799b4fb3ba89a",
-  "sourceMessage": "360.11 (360211) runtime",
-  "build": "360.11 (360211)",
-  "experimentCount": 348,
-  "stringCount": 10027,
+  "sourceCommit": "878e8c87",
+  "sourceCommitFull": "878e8c87d2654d6cfd262f9c876675c641307315",
+  "sourceMessage": "361.2 (361202) runtime",
+  "build": "361.2 (361202)",
+  "experimentCount": 350,
+  "stringCount": 10035,
   "routeCount": 1092,
   "lastDiff": {
     "experiments": {
-      "added": 0,
+      "added": 5,
       "modified": 0,
-      "removed": 0,
+      "removed": 3,
       "categoryChanged": 0
     },
     "strings": {
-      "added": 0,
-      "removed": 0
+      "added": 10,
+      "removed": 2
     },
     "routes": {
       "added": 0,
@@ -70,7 +70,9 @@
     "2026-09-mobile-roadblock-offer-cta",
     "2026-09-profile-frame-layer-preload-mobile",
     "2026-09-profile-link-fetch",
+    "2026-09-single-cpu-copy",
     "2026-09-voice-server-update-immediate-mobile",
+    "2026-10-app-store-consent-reinstate-endpoint",
     "2026-10-badge-directory-updates",
     "2026-10-conjure-mcp-ui",
     "2026-10-fractional-nitro-pricing",
@@ -80,6 +82,7 @@
     "2026-10-media-viewer-improvements",
     "2026-10-nitro-gift-acom",
     "2026-10-nitro-home-badge-directory",
+    "2026-10-profile-read-state",
     "2026-10-recurring-referral-reminder",
     "2026-10-user-profile-mobile-save-prompt",
     "2026-11-mobile-orb-redemption-thru-orders",
@@ -3644,22 +3647,6 @@
       "source": "mobile_files"
     },
     {
-      "id": "2026-09-single-cpu-copy",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "1": {
-          "enabled": true
-        }
-      },
-      "file": "discord_app/modules/media_engine/SingleCpuCopyExperiment.tsx",
-      "source": "mobile_files"
-    },
-    {
       "id": "2026-09-update-email-settings-copy-subtext",
       "kind": "user",
       "type": "user",
@@ -3831,25 +3818,6 @@
       "type": "user",
       "system": "unknown",
       "source": "mobile_files_ref"
-    },
-    {
-      "id": "2026-10-app-store-consent-reinstate-endpoint",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "variations": {
-        "0": {
-          "enabled": false
-        },
-        "1": {
-          "enabled": true
-        }
-      },
-      "file": "discord_app/modules/safety_flows/experiments/AppStoreConsentReinstateEndpointExperiment.tsx",
-      "source": "mobile_files"
     },
     {
       "id": "2026-10-avx512-entropy-histogram",
@@ -4655,17 +4623,6 @@
       "source": "mobile_files"
     },
     {
-      "id": "2026-10-profile-read-state",
-      "kind": "user",
-      "type": "user",
-      "system": "apex",
-      "defaultConfig": {
-        "enabled": false
-      },
-      "file": "discord_app/modules/user_profile/experiments/ProfileReadStateExperiment.tsx",
-      "source": "mobile_files"
-    },
-    {
       "id": "2026-10-request-to-stream-non-games",
       "kind": "guild",
       "type": "guild",
@@ -5217,6 +5174,44 @@
         }
       },
       "file": "discord_app/modules/parent_tools/ParentAgeAssuranceExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
+      "id": "2026-11-generic-user-offers",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": true
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/premium/experiments/GenericUserOffersExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
+      "id": "2026-11-generic-user-offers-android",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": true
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/premium/experiments/GenericUserOffersAndroidExperiment.tsx",
       "source": "mobile_files"
     },
     {
@@ -5996,6 +5991,22 @@
       "source": "mobile_files"
     },
     {
+      "id": "2026-12-app-store-age-signal-local-skip",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/age_assurance/native/AppStoreAgeSignalLocalSkipExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
       "id": "2026-12-call-live-reporting-v1",
       "kind": "user",
       "type": "user",
@@ -6112,6 +6123,13 @@
       },
       "file": "discord_app/modules/game_invite_channels/GameInvitesListViewExperiment.tsx",
       "source": "mobile_files"
+    },
+    {
+      "id": "2026-12-ios-skip-image-paste-check",
+      "kind": "user",
+      "type": "user",
+      "system": "unknown",
+      "source": "mobile_files_ref"
     },
     {
       "id": "2026-12-labs-test",
@@ -6237,6 +6255,25 @@
         }
       },
       "file": "discord_app/modules/collectibles/experiments/MobileShopSearchExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
+      "id": "2026-12-per-upload-sensitive-media-feedback",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "0": {
+          "enabled": false
+        },
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/explicit_media_redaction/experiments/PerUploadSensitiveMediaFeedbackExperiment.tsx",
       "source": "mobile_files"
     },
     {
@@ -7650,7 +7687,7 @@
     "5prvKe": "Search installed apps",
     "5q17w5": "Stream Paused",
     "5qZv9E": "Need help?",
-    "5qdUrO": "**Pressing \"{buyButtonLabel}\" on an item from the Shop means you’re claiming a limited license to use this item on Discord. Learn more in the “Virtual Goods” section [here]({virtualGoodsURL})**. By redeeming using Orbs, you agree to the [Paid Services Terms]({paidServiceTermURL}). Orbs redemptions are non-refundable.",
+    "5qdUrO": "**Pressing \"{buyButtonLabel}\" on an item from the Shop means you’re claiming a limited license to use this item on Discord. Learn more in the [“Virtual Goods” section]({virtualGoodsURL})**. By redeeming using Orbs, you agree to the [Paid Services Terms]({paidServiceTermURL}). Orbs redemptions are non-refundable.",
     "5qyruI": "Server",
     "5s9jl+": "{count, plural, one {# Mutual Friend} other {# Mutual Friends}}",
     "5sHHoy": "You have to join the community before you can use polls.",
@@ -7994,6 +8031,7 @@
     "84S6+Z": "[Learn more about finding your friends]({learnMoreUrl})",
     "84qx9r": "The listening party is over!",
     "84yeoz": "Verification code sent.",
+    "85X13U": "No avatar decoration set",
     "85YWlY": "Reset Message Request (Experimental)",
     "86rWJp": "amanda",
     "89ihS8": "{count, plural, one {# file} other {# files}}",
@@ -8378,6 +8416,7 @@
     "AbcgTx": "Make it look cool.",
     "AbxKtv": "Create Role",
     "Ac2OZA": "ALPHA",
+    "Ac5fm1": "Available in Shop",
     "AdXVhI": "Allows members to use stickers from other servers, if they’re a Discord Nitro member.",
     "AdyOTw": "{badge_names}{overflow_count, plural, =0 {} other {, and # more}}",
     "Ae8tRi": "Add Games in Rotation Widget",
@@ -9578,6 +9617,7 @@
     "I5gL2H": "GIF",
     "I6JG46": "Watch",
     "I6PFLB": "Preview spam message request",
+    "I73pIg": "Linked to {chatName}",
     "I7imec": "Not a valid user or role.",
     "I7mNcA": "Reacted $[](emojiHook) to your image",
     "I7rYev": "Looks like you're on cooldown. Please wait **{minutes, plural, one {# minute} other {# minutes}}** before trying again",
@@ -10043,7 +10083,6 @@
     "LLBnNk": "Take a break with some lofi beats",
     "LLF2DJ": "You cannot send messages in this channel",
     "LLS19o": "Current Device",
-    "LLWaxQ": "Remove channel link",
     "LLpxJ5": "Play on YouTube",
     "LMSo+F": "Phibi",
     "LN/K3x": "Allows members to pin or unpin any message.",
@@ -10262,6 +10301,7 @@
     "Mm07Yc": "Remove Widget",
     "MmBKoa": "Couldn't load pinned messages",
     "MmIrpf": "WOAH THERE. WAY TOO SPICY",
+    "MmStmB": "Reset to your main profile avatar decoration",
     "Mmf63F": "Server Boosts start at **{price}**.",
     "MmpqMC": "Cannot delete rule",
     "Mn3elp": "Unusual join activity detected",
@@ -10510,7 +10550,6 @@
     "OIWSJe": "View Help Article",
     "OIgYlQ": "Messages",
     "OIhm0M": "Permissions not synced with category: **{categoryName}**",
-    "OJknhi": "Edit Channel Link",
     "OJkrro": "Allows members to be more easily heard in voice channels. When activated, the volume of others without this permission will be automatically lowered.",
     "OJmNR9": "The latest announcements and updates about what's new at Discord, straight to your inbox! Nice to see ya! 👋",
     "OK7B8E": "Changed the name from **{oldValue}** to **{newValue}**",
@@ -10533,6 +10572,7 @@
     "OQDadc": "removed regex patterns **{newValue}**",
     "OQFlFD": "Discard Application",
     "ORK94p": "Unlimited Super Reactions!",
+    "ORd590": "Avatar decoration updated",
     "ORlUdL": "Custom emoji and stickers anywhere",
     "OS9KPu": "Offer",
     "OSvW5+": "Add requirement",
@@ -10721,6 +10761,7 @@
     "PWZOn4": "Embeds and Link Previews",
     "PWaKme": "Must have a verified phone on their Discord account.",
     "PWq8TL": "Are you sure you want to cancel?",
+    "PX425m": "Messages stop syncing right away, but the channel and its history stay.",
     "PXMZ/+": "Video disabled by you",
     "PXjA0b": "Add to Wishlist with one tap",
     "PXq9f1": "Video Uploads",
@@ -11744,6 +11785,7 @@
     "Vzc4+8": "Drag to reorder. Long press to hide.",
     "VzqqFC": "Surprise Me!",
     "VzuITC": "What's your server about? What do people do there?",
+    "W+b0pu": "Unlink Channel",
     "W+cPjG": "Use a global right to left gesture to activate Launch Pad that you activate from the right edge (on Android this may conflict with system gestures if you have them enabled and while this keeps swipe to reply enabled, there may be conflicts we still need to fix).",
     "W/A4Qp": "View Channel",
     "W/HkLO": "Watch the video to unlock **{rewardNameWithArticle}** for {duration}.",
@@ -11916,6 +11958,7 @@
     "X2L3Oa": "You cannot add or remove reactions in archived threads.",
     "X2hJL7": "Not speaking",
     "X2x0MF": "Actions available",
+    "X3Ekj8": "Nitro exclusive",
     "X3Qd8c": "{years, plural, one {# year} other {# years}}, {months, plural, one {# month} other {# months}}",
     "X4JMt1": "Receive emails with recommended servers and suggested events.",
     "X4NtYb": "{username} muted",
@@ -13116,6 +13159,7 @@
     "emlT91": "Other",
     "emx3lN": "Disable Sync",
     "en1Gkz": "Ignored",
+    "enMskr": "$[{channelName}](channelHook) is linked to $[{chatName}](chatHook)",
     "eo8b3e": "Slash {commandName}. {commandDescription}. From {applicationName}",
     "eoXe0r": "Sort by: Newest",
     "eontIh": "Unlock every sticker with [{nitroTierName}]({onClick})",
@@ -13539,6 +13583,7 @@
     "hO7PgW": "Are you sure you want to remove the \"{ruleName}\" AutoMod rule?",
     "hOMXOv": "Allows members to change this channel’s permissions.",
     "hP0B3A": "Oh no, Discord failed to install the stuff the game needs. {name} failed.",
+    "hP4wbN": "Select media that was flagged incorrectly",
     "hP6+07": "Hold to record",
     "hPBScv": "Dismiss popup window",
     "hPVEQG": "You do not have permission to view the message history of **#{channelName}**.",
