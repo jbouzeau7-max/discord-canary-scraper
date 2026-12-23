@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-23T20:06:02.891Z",
+ "generatedAt": "2026-12-23T20:53:02.716Z",
  "semantics": "couverture de l'espace de buckets (gist agnonotdev) — ni une proportion d'utilisateurs, ni une mesure d'accès réel ; multi-populations = couverture projetée non pondérée",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "updatedAt": "2026-12-20T23:05:17Z",
-  "revision": "39ae7e5aea88986a5da9bb686f463da694286a3e"
+  "updatedAt": "2026-12-23T20:52:09Z",
+  "revision": "6b8bfe0f87bf61176576f1ddf3572adf680de58e"
  },
  "stats": {
-  "total": 1151,
-  "user": 418,
-  "userData": 238,
+  "total": 1157,
+  "user": 424,
+  "userData": 242,
   "guild": 39,
   "unclassified": 694,
-  "noData": 269
+  "noData": 271
  },
  "experiments": [
   {
@@ -96,18 +96,18 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 10,
+   "treatmentPct": 50,
    "projectedTreatmentPct": null,
-   "controlPct": 10,
+   "controlPct": 50,
    "notEligiblePct": 0,
-   "unassignedPct": 80,
+   "unassignedPct": 0,
    "byVariant": {
     "0": {
-     "pct": 10,
+     "pct": 50,
      "role": "control"
     },
     "1": {
-     "pct": 10,
+     "pct": 50,
      "role": "treatment"
     }
    }
@@ -202,6 +202,24 @@
    "byVariant": {}
   },
   {
+   "id": "2026-12-mana-global-banner-promotion",
+   "title": "2026-12-mana-global-banner-promotion",
+   "type": "user",
+   "hasData": false,
+   "totalsAvailable": false,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [
+    "no_data"
+   ],
+   "treatmentPct": null,
+   "projectedTreatmentPct": null,
+   "controlPct": null,
+   "notEligiblePct": null,
+   "unassignedPct": null,
+   "byVariant": {}
+  },
+  {
    "id": "2026-12-holiday-gift-card-marketing",
    "title": "2026-12-holiday-gift-card-marketing",
    "type": "user",
@@ -210,15 +228,15 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 100,
+   "treatmentPct": 0,
    "projectedTreatmentPct": null,
-   "controlPct": 0,
+   "controlPct": 100,
    "notEligiblePct": 0,
    "unassignedPct": 0,
    "byVariant": {
-    "1": {
+    "0": {
      "pct": 100,
-     "role": "treatment"
+     "role": "control"
     }
    }
   },
@@ -398,14 +416,14 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 25,
+   "treatmentPct": 50,
    "projectedTreatmentPct": null,
    "controlPct": 0,
    "notEligiblePct": 0,
-   "unassignedPct": 75,
+   "unassignedPct": 50,
    "byVariant": {
     "1": {
-     "pct": 25,
+     "pct": 50,
      "role": "treatment"
     }
    }
@@ -465,6 +483,31 @@
    }
   },
   {
+   "id": "2026-12-3p-reward-countdown",
+   "title": "2026-12-3p-reward-countdown",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 10,
+   "projectedTreatmentPct": null,
+   "controlPct": 10,
+   "notEligiblePct": 0,
+   "unassignedPct": 80,
+   "byVariant": {
+    "0": {
+     "pct": 10,
+     "role": "control"
+    },
+    "1": {
+     "pct": 10,
+     "role": "treatment"
+    }
+   }
+  },
+  {
    "id": "2026-11-wishlist-countdown",
    "title": "2026-11-wishlist-countdown",
    "type": "user",
@@ -502,18 +545,18 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 0.5,
+   "treatmentPct": 15,
    "projectedTreatmentPct": null,
-   "controlPct": 0.5,
+   "controlPct": 15,
    "notEligiblePct": 0,
-   "unassignedPct": 99,
+   "unassignedPct": 70,
    "byVariant": {
     "0": {
-     "pct": 0.5,
+     "pct": 15,
      "role": "control"
     },
     "1": {
-     "pct": 0.5,
+     "pct": 15,
      "role": "treatment"
     }
    }
@@ -685,26 +728,19 @@
    "id": "2026-11-shop-this-look-full-profile-button",
    "title": "2026-11-shop-this-look-full-profile-button",
    "type": "user",
-   "hasData": true,
-   "totalsAvailable": true,
+   "hasData": false,
+   "totalsAvailable": false,
    "ambiguous": false,
    "projected": false,
-   "flags": [],
-   "treatmentPct": 50,
+   "flags": [
+    "no_data"
+   ],
+   "treatmentPct": null,
    "projectedTreatmentPct": null,
-   "controlPct": 50,
-   "notEligiblePct": 0,
-   "unassignedPct": 0,
-   "byVariant": {
-    "0": {
-     "pct": 50,
-     "role": "control"
-    },
-    "1": {
-     "pct": 50,
-     "role": "treatment"
-    }
-   }
+   "controlPct": null,
+   "notEligiblePct": null,
+   "unassignedPct": null,
+   "byVariant": {}
   },
   {
    "id": "2026-11-shop-promotion-expiry-refetch",
@@ -812,6 +848,35 @@
    "notEligiblePct": null,
    "unassignedPct": null,
    "byVariant": {}
+  },
+  {
+   "id": "2026-11-reaction-menu-redesign",
+   "title": "2026-11-reaction-menu-redesign",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 14,
+   "projectedTreatmentPct": null,
+   "controlPct": 7,
+   "notEligiblePct": 0,
+   "unassignedPct": 79,
+   "byVariant": {
+    "0": {
+     "pct": 7,
+     "role": "control"
+    },
+    "1": {
+     "pct": 7,
+     "role": "treatment"
+    },
+    "2": {
+     "pct": 7,
+     "role": "treatment"
+    }
+   }
   },
   {
    "id": "2026-11-quest-home-tile-single-elements",
@@ -1131,18 +1196,14 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 9,
+   "treatmentPct": 100,
    "projectedTreatmentPct": null,
-   "controlPct": 1,
+   "controlPct": 0,
    "notEligiblePct": 0,
-   "unassignedPct": 90,
+   "unassignedPct": 0,
    "byVariant": {
-    "0": {
-     "pct": 1,
-     "role": "control"
-    },
     "1": {
-     "pct": 9,
+     "pct": 100,
      "role": "treatment"
     }
    }
@@ -1419,18 +1480,18 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 25,
+   "treatmentPct": 50,
    "projectedTreatmentPct": null,
-   "controlPct": 25,
+   "controlPct": 50,
    "notEligiblePct": 0,
-   "unassignedPct": 50,
+   "unassignedPct": 0,
    "byVariant": {
     "0": {
-     "pct": 25,
+     "pct": 50,
      "role": "control"
     },
     "1": {
-     "pct": 25,
+     "pct": 50,
      "role": "treatment"
     }
    }
@@ -1477,6 +1538,31 @@
     },
     "1": {
      "pct": 50,
+     "role": "treatment"
+    }
+   }
+  },
+  {
+   "id": "2026-11-cuj-survey-card",
+   "title": "2026-11-cuj-survey-card",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 10,
+   "projectedTreatmentPct": null,
+   "controlPct": 10,
+   "notEligiblePct": 0,
+   "unassignedPct": 80,
+   "byVariant": {
+    "0": {
+     "pct": 10,
+     "role": "control"
+    },
+    "1": {
+     "pct": 10,
      "role": "treatment"
     }
    }
@@ -1540,18 +1626,14 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 90,
+   "treatmentPct": 100,
    "projectedTreatmentPct": null,
-   "controlPct": 10,
+   "controlPct": 0,
    "notEligiblePct": 0,
    "unassignedPct": 0,
    "byVariant": {
-    "0": {
-     "pct": 10,
-     "role": "control"
-    },
     "1": {
-     "pct": 90,
+     "pct": 100,
      "role": "treatment"
     }
    }
@@ -1746,6 +1828,27 @@
   {
    "id": "2026-10-user-profile-mobile-save-prompt",
    "title": "2026-10-user-profile-mobile-save-prompt",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 100,
+   "projectedTreatmentPct": null,
+   "controlPct": 0,
+   "notEligiblePct": 0,
+   "unassignedPct": 0,
+   "byVariant": {
+    "1": {
+     "pct": 100,
+     "role": "treatment"
+    }
+   }
+  },
+  {
+   "id": "2026-10-timestamp-editor",
+   "title": "2026-10-timestamp-editor",
    "type": "user",
    "hasData": true,
    "totalsAvailable": true,
@@ -2169,18 +2272,43 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 10,
+   "treatmentPct": 25.25,
    "projectedTreatmentPct": null,
-   "controlPct": 10,
+   "controlPct": 25.25,
    "notEligiblePct": 0,
-   "unassignedPct": 80,
+   "unassignedPct": 49.5,
    "byVariant": {
     "0": {
-     "pct": 10,
+     "pct": 25.25,
      "role": "control"
     },
     "1": {
-     "pct": 10,
+     "pct": 25.25,
+     "role": "treatment"
+    }
+   }
+  },
+  {
+   "id": "2026-10-open-in-favorites-guild",
+   "title": "2026-10-open-in-favorites-guild",
+   "type": "user",
+   "hasData": true,
+   "totalsAvailable": true,
+   "ambiguous": false,
+   "projected": false,
+   "flags": [],
+   "treatmentPct": 5,
+   "projectedTreatmentPct": null,
+   "controlPct": 5,
+   "notEligiblePct": 0,
+   "unassignedPct": 90,
+   "byVariant": {
+    "0": {
+     "pct": 5,
+     "role": "control"
+    },
+    "1": {
+     "pct": 5,
      "role": "treatment"
     }
    }
@@ -3471,18 +3599,18 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 5,
+   "treatmentPct": 15,
    "projectedTreatmentPct": null,
-   "controlPct": 5,
+   "controlPct": 15,
    "notEligiblePct": 0,
-   "unassignedPct": 90,
+   "unassignedPct": 70,
    "byVariant": {
     "0": {
-     "pct": 5,
+     "pct": 15,
      "role": "control"
     },
     "1": {
-     "pct": 5,
+     "pct": 15,
      "role": "treatment"
     }
    }

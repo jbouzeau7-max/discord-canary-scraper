@@ -1,25 +1,25 @@
 # Rollouts user — couverture gist (v1)
 
-> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-23 20:35 UTC
+> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-23 20:53 UTC
 
 **Sémantique** : couvertures calculées exactement à partir des plages fournies par la source (0-10000), à 0,01 point près. Totaux par rôle = UNION des plages (un bucket appartient à un rôle s'il tombe dans l'union de ses plages). Quand la structure révèle plusieurs populations aplaties (drapeau `multi_population`) ou des rôles conflictuels/inconnus, l'agrégation est indéterminée (poids des populations absents du gist) : totaux principaux indisponibles, l'union est montrée en métrique secondaire étiquetée « projetée » (non pondérée). L'absence du drapeau ne prouve PAS une population unique — le gist n'en garde pas les frontières. Cohérent avec notre décodage wire apex (mêmes plages → mêmes nombres). Ce n'est ni une estimation statistique, ni la proportion de vrais utilisateurs éligibles, ni une mesure d'accès réel. Les expériences `guild` sont exclues (mesurées à part par le décodage wire apex).
 
-**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision 39ae7e5a · MAJ 2026-12-20T23:05:17Z · 1151 expériences au catalogue (418 user dont 238 avec données, 39 guild, 694 type inconnu, 269 sans données)
+**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision 6b8bfe0f · MAJ 2026-12-23T20:52:09Z · 1157 expériences au catalogue (424 user dont 242 avec données, 39 guild, 694 type inconnu, 271 sans données)
 
-⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-krisp-bf16-sgemv, 2026-12-soundboard-mobile-nux, 2026-12-holiday-gift-card-marketing, 2026-12-custom-typing-indicator-desktop, 2026-12-clear-fetching-offer-cache, 2026-12-call-live-reporting-v1, 2026-12-amp-up-your-profile-negative-test, 2026-12-game-invites-channels-list-view, 2026-12-eea-uk-immediate-delivery-checkbox, 2026-12-soundboard-new-sounds-badge-mobile…
+⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-soundboard-new-sounds-badge-mobile, 2026-12-krisp-bf16-sgemv, 2026-12-mana-global-banner-promotion, 2026-12-holiday-gift-card-marketing, 2026-12-call-live-reporting-v1, 2026-12-3p-reward-countdown, 2026-12-soundboard-mobile-nux, 2026-12-custom-typing-indicator-desktop, 2026-12-clear-fetching-offer-cache, 2026-12-amp-up-your-profile-negative-test…
 
-## Expériences user avec données (238)
+## Expériences user avec données (242)
 
 | Expérience | Treatment | Control | Non éligible | Espace non décrit | Particularités |
 |---|---:|---:|---:|---:|---|
 | 2026-12-word-count-upsell-brand-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-12-super-lettuce | **0,00 %** | 100,00 % | 0,00 % | 0,00 % | — |
 | 2026-12-steam-streaming-audio-device-warning | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
-| 2026-12-soundboard-new-sounds-badge-mobile | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
+| 2026-12-soundboard-new-sounds-badge-mobile | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-12-soundboard-mobile-nux | **5,00 %** | 5,00 % | 0,00 % | 90,00 % | — |
 | 2026-12-phoenix-nitro-marketing | **95,00 %** | 5,00 % | 0,00 % | 0,00 % | — |
 | 2026-12-otp-server-order-summary | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
-| 2026-12-holiday-gift-card-marketing | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
+| 2026-12-holiday-gift-card-marketing | **0,00 %** | 100,00 % | 0,00 % | 0,00 % | — |
 | 2026-12-gift-nitro-expiration-winback | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-12-game-invites-channels-list-view | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-12-eea-uk-immediate-delivery-checkbox | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -27,11 +27,12 @@
 | 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-12-custom-typing-indicator-desktop | **89,90 %** | 10,10 % | 0,00 % | 0,00 % | — |
 | 2026-12-clear-fetching-offer-cache | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
-| 2026-12-call-live-reporting-v1 | **25,00 %** | 0,00 % | 0,00 % | 75,00 % | — |
+| 2026-12-call-live-reporting-v1 | **50,00 %** | 0,00 % | 0,00 % | 50,00 % | — |
 | 2026-12-amp-up-your-profile-negative-test | **5,00 %** | 5,00 % | 0,00 % | 90,00 % | — |
 | 2026-12-account-popout-cleanup | **50,00 %** | 25,00 % | 0,00 % | 25,00 % | — |
+| 2026-12-3p-reward-countdown | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
 | 2026-11-wishlist-countdown | **66,66 %** | 33,33 % | 0,00 % | 0,01 % | — |
-| 2026-11-waterwheels-discover | **0,50 %** | 0,50 % | 0,00 % | 99,00 % | — |
+| 2026-11-waterwheels-discover | **15,00 %** | 15,00 % | 0,00 % | 70,00 % | — |
 | 2026-11-voicemod-non-sub-marketing | **94,00 %** | 6,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-voicemod-3p | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-video-background-tile-brand-refresh | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -39,10 +40,10 @@
 | 2026-11-super-react-upsell-brand-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-subscription-management-settings-brand-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-soundboard-upsells-brand-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
-| 2026-11-shop-this-look-full-profile-button | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-shop-promotion-expiry-refetch | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-shop-pdp-similar-items | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-server-cap-upsell-brand-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
+| 2026-11-reaction-menu-redesign | **14,00 %** | 7,00 % | 0,00 % | 79,00 % | — |
 | 2026-11-quest-home-tile-single-elements | **12,50 %** | 2,50 % | 0,00 % | 85,00 % | — |
 | 2026-11-quest-bar-start-quest-on-click | **20,00 %** | 20,00 % | 0,00 % | 60,00 % | — |
 | 2026-11-quest-bar-expand-rate-asset-cta | **20,00 %** | 4,00 % | 0,00 % | 76,00 % | — |
@@ -54,7 +55,7 @@
 | 2026-11-phoenix-app-access | **2,00 %** | 0,00 % | 0,00 % | 98,00 % | — |
 | 2026-11-payment-element-accordion-layout | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
 | 2026-11-notify-friends-on-custom-status-update | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
-| 2026-11-norbs-2 | **9,00 %** | 1,00 % | 0,00 % | 90,00 % | — |
+| 2026-11-norbs-2 | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-norbs | **69,90 %** | 0,10 % | 0,00 % | 30,00 % | — |
 | 2026-11-nitro-upload-badge | **15,00 %** | 15,00 % | 0,00 % | 70,00 % | — |
 | 2026-11-nitro-trials-brand-refresh | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -66,12 +67,13 @@
 | 2026-11-mana-global-banner | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
 | [STAFF] Test Guild Report | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-holiday-ringtone | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
-| 2026-11-gifting-post-purchase-modal | **25,00 %** | 25,00 % | 0,00 % | 50,00 % | — |
+| 2026-11-gifting-post-purchase-modal | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-generic-user-offers | **0,00 %** | 100,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-game-stats-widget-skip-connect-modal | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
+| 2026-11-cuj-survey-card | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
 | 2026-11-cti-new-presets | **20,00 %** | 20,00 % | 0,00 % | 60,00 % | — |
 | 2026-11-copy-refresh-v2 | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
-| 2026-11-clips-live-ranking | **90,00 %** | 10,00 % | 0,00 % | 0,00 % | — |
+| 2026-11-clips-live-ranking | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-badge-social-comparison-mobile | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-badge-social-comparison | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-11-android-nitro-gift-orders | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -80,6 +82,7 @@
 | 2026-10-voice-quality-scoring | **15,00 %** | 15,00 % | 0,00 % | 70,00 % | — |
 | 2026-10-user-profile-widget-suggestions | **64,50 %** | 33,50 % | 0,00 % | 2,00 % | — |
 | 2026-10-user-profile-mobile-save-prompt | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
+| 2026-10-timestamp-editor | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-summary-reminder-notif-re-revival | **80,00 %** | 0,00 % | 0,00 % | 20,00 % | — |
 | 2026-10-soundboard-new-sounds-badge | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-soundboard-mute-indicator | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
@@ -94,7 +97,8 @@
 | 2026-10-profile-default-tab-with-content | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-pinot-member | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-orbchievements-mobile | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
-| 2026-10-orb-void | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
+| 2026-10-orb-void | **25,25 %** | 25,25 % | 0,00 % | 49,50 % | — |
+| 2026-10-open-in-favorites-guild | **5,00 %** | 5,00 % | 0,00 % | 90,00 % | — |
 | 2026-10-nitro-tab-remove-account-age-restriction | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-nitro-settings-marketing-page-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-nitro-home-badge-directory | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -138,7 +142,7 @@
 | 2026-10-android-stop-and-pause-video | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-android-seamless-pip | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-android-call-wifi-lock | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
-| 2026-10-add-server-join-first | **5,00 %** | 5,00 % | 0,00 % | 90,00 % | — |
+| 2026-10-add-server-join-first | **15,00 %** | 15,00 % | 0,00 % | 70,00 % | — |
 | 2026-09-youtube-3p-nagbar | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-09-youtube-3p | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-09-web-sticker-picker-upsell-restyle | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
@@ -259,7 +263,7 @@
 | hash:1765194502 | 100,00 % | 0,00 % | — |
 | hash:1443876045 | 100,00 % | 0,00 % | — |
 | 2026-12-phoenix-app-access-desktop | 1,00 % | 99,00 % | — |
-| 2026-12-krisp-bf16-sgemv | 25,00 % | 50,00 % | — |
+| 2026-12-krisp-bf16-sgemv | 50,00 % | 0,00 % | — |
 | 2026-11-phoenix-public-bug-reporter | 100,00 % | 0,00 % | — |
 | 2026-10-purchase-history | 100,00 % | 0,00 % | — |
 | 2026-10-game-profile-mobile-reviews | 100,00 % | 0,00 % | — |
@@ -506,8 +510,8 @@
 - Variant 1 (treatment) : 50,00 % · plages 500 – 1000 , 5500 – 10000
 
 ### 2026-12-soundboard-new-sounds-badge-mobile
-- Variant 0 (control) : 10,00 % · plages 0 – 100 , 200 – 1100
-- Variant 1 (treatment) : 10,00 % · plages 100 – 200 , 1100 – 2000
+- Variant 0 (control) : 50,00 % · plages 0 – 100 , 200 – 1100 , 2000 – 3500 , 5000 – 7500
+- Variant 1 (treatment) : 50,00 % · plages 100 – 200 , 1100 – 2000 , 3500 – 5000 , 7500 – 10000
 
 ### 2026-12-soundboard-mobile-nux
 - Variant 0 (control) : 5,00 % · plages 0 – 100 , 200 – 600
@@ -521,7 +525,7 @@
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-12-holiday-gift-card-marketing
-- Variant 1 (treatment) : 100,00 % · plages 0 – 10000
+- Variant 0 (control) : 100,00 % · plages 0 – 10000
 
 ### 2026-12-gift-nitro-expiration-winback
 - Variant 0 (control) : 50,00 % · plages 0 – 100 , 200 – 600 , 1000 – 1500 , 2000 – 3500 , 5000 – 7500
@@ -550,7 +554,7 @@
 - Variant 1 (treatment) : 50,00 % · plages 500 – 1000 , 1750 – 2500 , 3750 – 5000 , 6250 – 7500 , 8750 – 10000
 
 ### 2026-12-call-live-reporting-v1
-- Variant 1 (treatment) : 25,00 % · plages 0 – 2500
+- Variant 1 (treatment) : 50,00 % · plages 0 – 5000
 
 ### 2026-12-amp-up-your-profile-negative-test
 - Variant 0 (control) : 5,00 % · plages 0 – 100 , 200 – 600
@@ -561,14 +565,18 @@
 - Variant 1 (treatment) : 25,00 % · plages 500 – 1000 , 2000 – 2500 , 4500 – 6000
 - Variant 2 (treatment) : 25,00 % · plages 1000 – 1500 , 2500 – 3000 , 6000 – 7500
 
+### 2026-12-3p-reward-countdown
+- Variant 0 (control) : 10,00 % · plages 0 – 100 , 200 – 600 , 1000 – 1500
+- Variant 1 (treatment) : 10,00 % · plages 100 – 200 , 600 – 1000 , 1500 – 2000
+
 ### 2026-11-wishlist-countdown
 - Variant 0 (control) : 33,33 % · plages 0 – 1000 , 3000 – 5333
 - Variant 1 (treatment) : 33,33 % · plages 1000 – 2000 , 5333 – 7666
 - Variant 2 (treatment) : 33,33 % · plages 2000 – 3000 , 7666 – 9999
 
 ### 2026-11-waterwheels-discover
-- Variant 0 (control) : 0,50 % · plages 0 – 50
-- Variant 1 (treatment) : 0,50 % · plages 50 – 100
+- Variant 0 (control) : 15,00 % · plages 0 – 50 , 100 – 550 , 1000 – 2000
+- Variant 1 (treatment) : 15,00 % · plages 50 – 100 , 550 – 1000 , 2000 – 3000
 
 ### 2026-11-voicemod-non-sub-marketing
 - Variant 0 (control) : 6,00 % · plages 0 – 150 , 3000 – 3100 , 5000 – 5150 , 7500 – 7700
@@ -595,10 +603,6 @@
 - Variant 0 (control) : 50,00 % · plages 0 – 500 , 1000 – 1500 , 2000 – 3500 , 5000 – 7500
 - Variant 1 (treatment) : 50,00 % · plages 500 – 1000 , 1500 – 2000 , 3500 – 5000 , 7500 – 10000
 
-### 2026-11-shop-this-look-full-profile-button
-- Variant 0 (control) : 50,00 % · plages 0 – 1000 , 2000 – 3500 , 5000 – 7500
-- Variant 1 (treatment) : 50,00 % · plages 1000 – 2000 , 3500 – 5000 , 7500 – 10000
-
 ### 2026-11-shop-promotion-expiry-refetch
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
@@ -609,6 +613,11 @@
 ### 2026-11-server-cap-upsell-brand-refresh
 - Variant 0 (control) : 50,00 % · plages 0 – 250 , 500 – 1250 , 2000 – 3500 , 5000 – 7500
 - Variant 1 (treatment) : 50,00 % · plages 250 – 500 , 1250 – 2000 , 3500 – 5000 , 7500 – 10000
+
+### 2026-11-reaction-menu-redesign
+- Variant 0 (control) : 7,00 % · plages 0 – 200 , 600 – 1100
+- Variant 1 (treatment) : 7,00 % · plages 200 – 400 , 1100 – 1600
+- Variant 2 (treatment) : 7,00 % · plages 400 – 600 , 1600 – 2100
 
 ### 2026-11-quest-home-tile-single-elements
 - Variant 0 (control) : 2,50 % · plages 0 – 250
@@ -659,8 +668,7 @@
 - Variant 1 (treatment) : 50,00 % · plages 100 – 200 , 1100 – 2000 , 3500 – 5000 , 7500 – 10000
 
 ### 2026-11-norbs-2
-- Variant 0 (control) : 1,00 % · plages 500 – 600
-- Variant 1 (treatment) : 9,00 % · plages 0 – 500 , 600 – 1000
+- Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-11-norbs
 - Variant 0 (control) : 0,10 % · plages 500 – 510
@@ -704,8 +712,8 @@
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-11-gifting-post-purchase-modal
-- Variant 0 (control) : 25,00 % · plages 0 – 500 , 1000 – 3000
-- Variant 1 (treatment) : 25,00 % · plages 500 – 1000 , 5500 – 7500
+- Variant 0 (control) : 50,00 % · plages 0 – 500 , 1000 – 5500
+- Variant 1 (treatment) : 50,00 % · plages 500 – 1000 , 5500 – 10000
 
 ### 2026-11-generic-user-offers
 - Variant 0 (control) : 100,00 % · plages 0 – 10000
@@ -713,6 +721,10 @@
 ### 2026-11-game-stats-widget-skip-connect-modal
 - Variant 0 (control) : 50,00 % · plages 0 – 1000 , 2000 – 3500 , 5000 – 7500
 - Variant 1 (treatment) : 50,00 % · plages 1000 – 2000 , 3500 – 5000 , 7500 – 10000
+
+### 2026-11-cuj-survey-card
+- Variant 0 (control) : 10,00 % · plages 0 – 1000
+- Variant 1 (treatment) : 10,00 % · plages 1000 – 2000
 
 ### 2026-11-cti-new-presets
 - Variant 0 (control) : 20,00 % · plages 0 – 100 , 200 – 600 , 1000 – 2000 , 3000 – 3500
@@ -723,8 +735,7 @@
 - Variant 3 (treatment) : 10,00 % · plages 100 – 200 , 1100 – 2000
 
 ### 2026-11-clips-live-ranking
-- Variant 0 (control) : 10,00 % · plages 0 – 100 , 1000 – 1200 , 3000 – 3200 , 5000 – 5500
-- Variant 1 (treatment) : 90,00 % · plages 100 – 1000 , 1200 – 3000 , 3200 – 5000 , 5500 – 10000
+- Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-11-badge-social-comparison-mobile
 - Variant 0 (control) : 50,00 % · plages 0 – 100 , 200 – 600 , 1000 – 5500
@@ -758,6 +769,9 @@
 - Variant 2 (treatment) : 31,25 % · plages 200 – 300 , 1100 – 1500 , 2500 – 2800 , 4200 – 4800 , 8275 – 10000
 
 ### 2026-10-user-profile-mobile-save-prompt
+- Variant 1 (treatment) : 100,00 % · plages 0 – 10000
+
+### 2026-10-timestamp-editor
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-10-summary-reminder-notif-re-revival
@@ -806,8 +820,12 @@
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-10-orb-void
-- Variant 0 (control) : 10,00 % · plages 0 – 50 , 100 – 150 , 200 – 600 , 1000 – 1500
-- Variant 1 (treatment) : 10,00 % · plages 50 – 100 , 150 – 200 , 600 – 1000 , 1500 – 2000
+- Variant 0 (control) : 25,25 % · plages 0 – 50 , 100 – 600 , 1000 – 1475 , 2000 – 3500
+- Variant 1 (treatment) : 25,25 % · plages 50 – 100 , 600 – 1000 , 1475 – 2000 , 3500 – 5050
+
+### 2026-10-open-in-favorites-guild
+- Variant 0 (control) : 5,00 % · plages 0 – 500
+- Variant 1 (treatment) : 5,00 % · plages 500 – 1000
 
 ### 2026-10-nitro-tab-remove-account-age-restriction
 - Variant 0 (control) : 50,00 % · plages 0 – 1250 , 2500 – 3750 , 5000 – 6500 , 8000 – 9000
@@ -965,8 +983,8 @@
 - Variant 1 (treatment) : 10,00 % · plages 1000 – 2000
 
 ### 2026-10-add-server-join-first
-- Variant 0 (control) : 5,00 % · plages 0 – 500
-- Variant 1 (treatment) : 5,00 % · plages 500 – 1000
+- Variant 0 (control) : 15,00 % · plages 0 – 500 , 1000 – 2000
+- Variant 1 (treatment) : 15,00 % · plages 500 – 1000 , 2000 – 3000
 
 ### 2026-09-youtube-3p-nagbar
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
