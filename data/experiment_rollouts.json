@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-23T01:23:52.873Z",
+  "fetchedAt": "2026-12-23T01:27:54.184Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -287,23 +287,23 @@
       "type": "user",
       "title": "hash_3013881204",
       "percentage": 100,
-      "status": "insufficient_data",
+      "status": "full_rollout",
       "ci95": [
-        20,
+        92.59,
         100
       ],
-      "confidence": "low",
-      "samples": 1,
-      "enrolled": 1,
+      "confidence": "high",
+      "samples": 50,
+      "enrolled": 50,
       "treatmentDistribution": {
-        "1": 1
+        "1": 50
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 1,
-      "fpEnrolled": 1,
+      "fpSamples": 50,
+      "fpEnrolled": 50,
       "fpTreatmentDist": {
-        "1": 1
+        "1": 50
       }
     },
     {
@@ -312,23 +312,48 @@
       "type": "user",
       "title": "Safety Experience IAR User Reporting",
       "percentage": 100,
-      "status": "insufficient_data",
+      "status": "full_rollout",
       "ci95": [
-        20,
+        92.59,
         100
       ],
-      "confidence": "low",
-      "samples": 1,
-      "enrolled": 1,
+      "confidence": "high",
+      "samples": 50,
+      "enrolled": 50,
       "treatmentDistribution": {
-        "4": 1
+        "4": 50
       },
       "source": "fingerprint_sampling",
       "note": null,
-      "fpSamples": 1,
-      "fpEnrolled": 1,
+      "fpSamples": 50,
+      "fpEnrolled": 50,
       "fpTreatmentDist": {
-        "4": 1
+        "4": 50
+      }
+    },
+    {
+      "hash": 4055210228,
+      "id": null,
+      "type": "user",
+      "title": "hash_4055210228",
+      "percentage": 0,
+      "status": "not_started",
+      "ci95": [
+        0,
+        7.41
+      ],
+      "confidence": "high",
+      "samples": 50,
+      "enrolled": 0,
+      "treatmentDistribution": {
+        "0": 50
+      },
+      "source": "fingerprint_sampling",
+      "note": "No local experiment ID match for this hash",
+      "fpSamples": 50,
+      "fpEnrolled": 0,
+      "fpTreatmentDist": {
+        "0": 50
       }
     },
     {
@@ -340,45 +365,20 @@
       "status": "insufficient_data",
       "ci95": [
         0,
-        80
+        44.44
       ],
       "confidence": "low",
-      "samples": 1,
+      "samples": 5,
       "enrolled": 0,
       "treatmentDistribution": {
-        "0": 1
+        "0": 5
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 1,
+      "fpSamples": 5,
       "fpEnrolled": 0,
       "fpTreatmentDist": {
-        "0": 1
-      }
-    },
-    {
-      "hash": 4055210228,
-      "id": null,
-      "type": "user",
-      "title": "hash_4055210228",
-      "percentage": 0,
-      "status": "insufficient_data",
-      "ci95": [
-        0,
-        80
-      ],
-      "confidence": "low",
-      "samples": 1,
-      "enrolled": 0,
-      "treatmentDistribution": {
-        "0": 1
-      },
-      "source": "fingerprint_sampling",
-      "note": "No local experiment ID match for this hash",
-      "fpSamples": 1,
-      "fpEnrolled": 0,
-      "fpTreatmentDist": {
-        "0": 1
+        "0": 5
       }
     },
     {
@@ -4448,10 +4448,10 @@
     "user": 376,
     "withPercentage": 8,
     "withoutPercentage": 406,
-    "fullRollout": 4,
+    "fullRollout": 6,
     "partial": 0,
-    "notStarted": 0,
-    "insufficientData": 4,
+    "notStarted": 1,
+    "insufficientData": 1,
     "fpSampled": 4
   }
 }
