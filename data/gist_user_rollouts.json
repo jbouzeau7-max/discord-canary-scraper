@@ -3,17 +3,17 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261223T205302_gist",
- "scrapedAt": "2026-12-23T20:53:02.705Z",
+ "runId": "20261223T210449_gist",
+ "scrapedAt": "2026-12-23T21:04:49.121Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/9176e4e2abae4ebeba2af5d1bccefc757f7606fb/rollouts-tag.json",
-  "updatedAt": "2026-12-23T20:52:09Z",
-  "revision": "6b8bfe0f87bf61176576f1ddf3572adf680de58e",
-  "fetchedAt": "2026-12-23T20:53:02.705Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw",
+  "updatedAt": null,
+  "revision": null,
+  "fetchedAt": "2026-12-23T21:04:49.121Z",
   "fallback": false,
-  "rawFallback": false,
+  "rawFallback": true,
   "canonicalId": null
  },
  "mirror": {
@@ -23960,19 +23960,13 @@
   }
  },
  "lastRun": {
-  "changes": 16,
-  "delivered": 16,
+  "changes": 0,
+  "delivered": 0,
   "firstRun": false,
   "semanticsMigrated": 0,
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-22T21:07:37.750Z",
-   "revision": "39ae7e5aea88986a5da9bb686f463da694286a3e",
-   "changes": 0,
-   "delivered": 0
-  },
   {
    "at": "2026-12-22T21:36:50.644Z",
    "revision": "39ae7e5aea88986a5da9bb686f463da694286a3e",
@@ -24266,6 +24260,12 @@
    "revision": "6b8bfe0f87bf61176576f1ddf3572adf680de58e",
    "changes": 16,
    "delivered": 16
+  },
+  {
+   "at": "2026-12-23T21:04:49.121Z",
+   "revision": null,
+   "changes": 0,
+   "delivered": 0
   }
  ]
 }
