@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-23T01:18:49.982Z",
+  "fetchedAt": "2026-12-23T01:23:52.873Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -289,21 +289,21 @@
       "percentage": 100,
       "status": "insufficient_data",
       "ci95": [
-        87.1,
+        20,
         100
       ],
-      "confidence": "medium",
-      "samples": 27,
-      "enrolled": 27,
+      "confidence": "low",
+      "samples": 1,
+      "enrolled": 1,
       "treatmentDistribution": {
-        "1": 27
+        "1": 1
       },
       "source": "fingerprint_sampling",
       "note": "No local experiment ID match for this hash",
-      "fpSamples": 27,
-      "fpEnrolled": 27,
+      "fpSamples": 1,
+      "fpEnrolled": 1,
       "fpTreatmentDist": {
-        "1": 27
+        "1": 1
       }
     },
     {
@@ -314,46 +314,21 @@
       "percentage": 100,
       "status": "insufficient_data",
       "ci95": [
-        87.1,
+        20,
         100
       ],
-      "confidence": "medium",
-      "samples": 27,
-      "enrolled": 27,
+      "confidence": "low",
+      "samples": 1,
+      "enrolled": 1,
       "treatmentDistribution": {
-        "4": 27
+        "4": 1
       },
       "source": "fingerprint_sampling",
       "note": null,
-      "fpSamples": 27,
-      "fpEnrolled": 27,
+      "fpSamples": 1,
+      "fpEnrolled": 1,
       "fpTreatmentDist": {
-        "4": 27
-      }
-    },
-    {
-      "hash": 4055210228,
-      "id": null,
-      "type": "user",
-      "title": "hash_4055210228",
-      "percentage": 0,
-      "status": "insufficient_data",
-      "ci95": [
-        0,
-        12.9
-      ],
-      "confidence": "medium",
-      "samples": 27,
-      "enrolled": 0,
-      "treatmentDistribution": {
-        "0": 27
-      },
-      "source": "fingerprint_sampling",
-      "note": "No local experiment ID match for this hash",
-      "fpSamples": 27,
-      "fpEnrolled": 0,
-      "fpTreatmentDist": {
-        "0": 27
+        "4": 1
       }
     },
     {
@@ -361,6 +336,31 @@
       "id": null,
       "type": "user",
       "title": "hash_704914099",
+      "percentage": 0,
+      "status": "insufficient_data",
+      "ci95": [
+        0,
+        80
+      ],
+      "confidence": "low",
+      "samples": 1,
+      "enrolled": 0,
+      "treatmentDistribution": {
+        "0": 1
+      },
+      "source": "fingerprint_sampling",
+      "note": "No local experiment ID match for this hash",
+      "fpSamples": 1,
+      "fpEnrolled": 0,
+      "fpTreatmentDist": {
+        "0": 1
+      }
+    },
+    {
+      "hash": 4055210228,
+      "id": null,
+      "type": "user",
+      "title": "hash_4055210228",
       "percentage": 0,
       "status": "insufficient_data",
       "ci95": [
