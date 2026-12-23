@@ -1,7 +1,7 @@
 {
-  "runId": "2026-12-23T20-56-12-255Z_701018_4uwrng",
-  "buildNumber": "701018",
-  "scrapedAt": "2026-12-23T20:56:12.255Z",
+  "runId": "2026-12-23T21-05-59-245Z_701030_y3piuo",
+  "buildNumber": "701030",
+  "scrapedAt": "2026-12-23T21:05:59.245Z",
   "totals": {
     "all": 410
   },
@@ -5492,10 +5492,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 5,
+        "value": 15,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "bf286dcdea274870df0f4e1a063a554457445edace751f14c7e823f36f5e81c0"
+      "fingerprint": "4ca7d136b60dd1e8ee7bc2f32581803d4d749715310c83f4e9ddce9669bdfe3b"
     },
     {
       "id": "2026-10-android-chat-preinflation",
@@ -6687,7 +6687,17 @@
         }
       },
       "variationCount": 1,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 5,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "56245418e62d022851468b101b459c85cc1164c491205d8bcadc8bbc8250a239"
     },
     {
       "id": "2026-10-orb-void",
@@ -6714,10 +6724,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 10,
+        "value": 25.25,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "027297b222613b10851e1d13052083fdad7246f9151d6067e1f9044a1ee80a7f"
+      "fingerprint": "97fed6dc40669e3900478451e0feaa257fcfaccda9595fd60ffafc6fc6ba3630"
     },
     {
       "id": "2026-10-orbchievements-mobile",
@@ -7187,7 +7197,17 @@
         }
       },
       "variationCount": 1,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 100,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "7795a5cb756246ff02fd0fbf10313eaefa2b72ff078e1ba823eaf31f176ee51f"
     },
     {
       "id": "2026-10-uimanager-experiments",
@@ -7543,10 +7563,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 90,
+        "value": 100,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "6c45d7a9a72c55ae983f0c60465b1e0b6576aa3fc2354c38dc6e8e127f8fb39c"
+      "fingerprint": "11c760704a0a6a10e7fc23a958614a0e6008b62eb46c1d2fba7b5f1b0e247bc3"
     },
     {
       "id": "2026-11-console-connection-coachmark",
@@ -7686,7 +7706,17 @@
         }
       },
       "variationCount": 2,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 10,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "d04cbf6c8594395a57803988bba3f86f77befa6e0e8bf096baa9b2449623eb75"
     },
     {
       "id": "2026-11-discord-labs",
@@ -7864,10 +7894,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 25,
+        "value": 50,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "3abc4ceb8a3cfad5eabec7973f51a4c59266db65cde4e3298d19eb5e0a9eb310"
+      "fingerprint": "8de0634d9556ed6b025a530976c278acc401f457dd9ca5efd88401c5c127ef65"
     },
     {
       "id": "2026-11-holiday-ringtone",
@@ -8087,10 +8117,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 9,
+        "value": 100,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "d7f47f799fbe47c20b6f1c2493c3c4de8848c7a51ff4c966eb608401c1c365cb"
+      "fingerprint": "de4544a42ba48b942240a5d31b7925769ed3ff6e449d55b06be8623133b180b7"
     },
     {
       "id": "2026-11-notify-friends-on-custom-status-update",
@@ -8532,7 +8562,17 @@
         }
       },
       "variationCount": 2,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 14,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "7d97773731a01f7c2cf39d59b6b2704b2c5996e7adc5ca49e5e876793055c33b"
     },
     {
       "id": "2026-11-redeemed-discount-from-api",
@@ -8757,17 +8797,7 @@
         }
       },
       "variationCount": 2,
-      "source": "discord",
-      "guildPercentage": {
-        "status": "unknown",
-        "value": null
-      },
-      "userPercentage": {
-        "status": "provided",
-        "value": 50,
-        "source": "gist_user_rollouts"
-      },
-      "fingerprint": "e3c054ee42a00d018b3981c61f263eb22a8e854d760dfef2c1a754172ab6e562"
+      "source": "discord"
     },
     {
       "id": "2026-11-stream-drawing",
@@ -9025,10 +9055,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 0.5,
+        "value": 15,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "109cdf69a757e9f86c447681342aef34320fdb40f416a98ddcfa8203bd7e190e"
+      "fingerprint": "249a544c08ac3ec5ee4a5c0286fbc8d55fbcbc89eb84cc640bc6e0dd69931b46"
     },
     {
       "id": "2026-11-wishlist-countdown",
@@ -9081,7 +9111,17 @@
         }
       },
       "variationCount": 2,
-      "source": "discord"
+      "source": "discord",
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "provided",
+        "value": 10,
+        "source": "gist_user_rollouts"
+      },
+      "fingerprint": "ed66ee831769d7df5069878ffa9d32d50935a92e5c6ccdfec7a99b4c7ae8225a"
     },
     {
       "id": "2026-12-account-popout-cleanup",
@@ -9229,10 +9269,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 25,
+        "value": 50,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "e49ba95b45ccf26f961386032741daf6c43d055a25e06a9814a7924d285ad2cb"
+      "fingerprint": "9cd8413e904847fb2e5dc44f81a00d871003f7b93236cefb2506989545afa5e6"
     },
     {
       "id": "2026-12-clear-fetching-offer-cache",
@@ -9529,10 +9569,10 @@
       },
       "userPercentage": {
         "status": "provided",
-        "value": 100,
+        "value": 0,
         "source": "gist_user_rollouts"
       },
-      "fingerprint": "38894ff8c47ed944e9ebc921d4a83c14f7772438546d93174479f7d14bff1574"
+      "fingerprint": "2d20664b711d59a0f9ee8a47181debf1d3e4972ed3d6bf235f6674791ccdadc6"
     },
     {
       "id": "2026-12-labs-encouragement",
