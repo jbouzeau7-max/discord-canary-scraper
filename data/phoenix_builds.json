@@ -3,52 +3,374 @@
   "seeded": true,
   "targets": {
     "canary/win/arm64": {
-      "version": "2.0.102196",
-      "sha256": "4031da3e3a7f997fef844f4db65e94af6f189d39e120f6f6fc7e94d024b1ee18",
-      "size": 229553417,
-      "seenAt": "2026-12-24T02:33:32.852Z",
-      "firstSeenAt": "2026-12-24T02:33:32.852Z",
-      "deltaFrom": "2.0.102191",
-      "deltaSize": 29835306
+      "version": "2.0.102200",
+      "sha256": "11c58bb6accd6b452bea9a6d63db163ee53a80aa1e168cdb0fcc3760002c4759",
+      "size": 229862702,
+      "seenAt": "2026-12-24T09:18:31.076Z",
+      "firstSeenAt": "2026-12-24T09:18:31.076Z",
+      "deltaFrom": "2.0.102198",
+      "deltaSize": 32336646
     },
     "canary/linux/x64": {
-      "version": "2.0.102196",
-      "sha256": "903730aab3fd5d1b4d36ac24d4da71e1d805ebfd4e623d17e9ba0e561b70f370",
-      "size": 356391092,
-      "seenAt": "2026-12-24T02:33:32.852Z",
-      "firstSeenAt": "2026-12-24T02:33:32.852Z",
-      "deltaFrom": "2.0.102191",
-      "deltaSize": 24773340
+      "version": "2.0.102200",
+      "sha256": "3121641b72779f36b7bcf1a4b38e31c7b58fcbef06749b8c81faeb0afa3134de",
+      "size": 356571229,
+      "seenAt": "2026-12-24T09:18:31.076Z",
+      "firstSeenAt": "2026-12-24T09:18:31.076Z",
+      "deltaFrom": "2.0.102198",
+      "deltaSize": 25978304
     },
     "canary/win/x64": {
-      "version": "2.0.102196",
-      "sha256": "b0fe40adde178bcec1898dd328933d3aac4835874afd388f6a5a677cd3de811b",
-      "size": 247186621,
-      "seenAt": "2026-12-24T02:33:32.852Z",
-      "firstSeenAt": "2026-12-24T02:33:32.852Z",
-      "deltaFrom": "2.0.102191",
-      "deltaSize": 39382540
+      "version": "2.0.102200",
+      "sha256": "1f725f78d273eceafd4bada9930154e66a6dc6be3a6ee246a989d190b08f0cff",
+      "size": 247703782,
+      "seenAt": "2026-12-24T09:18:31.076Z",
+      "firstSeenAt": "2026-12-24T09:18:31.076Z",
+      "deltaFrom": "2.0.102198",
+      "deltaSize": 42342384
     },
     "canary/osx/x64": {
-      "version": "2.0.102196",
-      "sha256": "a84605e8ab87e6da0926b43fb1f779f42c9e3aec56defc6472f3cad65f42c0d1",
-      "size": 352052936,
-      "seenAt": "2026-12-24T02:33:32.852Z",
-      "firstSeenAt": "2026-12-24T02:33:32.852Z",
-      "deltaFrom": "2.0.102191",
-      "deltaSize": 32168641
+      "version": "2.0.102200",
+      "sha256": "316126a16337c83109d9272d0aef909b8cb0a1c6bb916728e60ea83bdc5bd957",
+      "size": 352527006,
+      "seenAt": "2026-12-24T09:18:31.076Z",
+      "firstSeenAt": "2026-12-24T09:18:31.076Z",
+      "deltaFrom": "2.0.102198",
+      "deltaSize": 35630107
     },
     "canary/osx/arm64": {
-      "version": "2.0.102196",
-      "sha256": "f685c3e0eafa2bcc3ad08336412be9eabfa1b126e8f9ee73475fdb6674c8dd10",
-      "size": 326413958,
-      "seenAt": "2026-12-24T02:33:32.852Z",
-      "firstSeenAt": "2026-12-24T02:33:32.852Z",
-      "deltaFrom": "2.0.102191",
-      "deltaSize": 25165018
+      "version": "2.0.102200",
+      "sha256": "22ff3e1ac5c9ff4457fc8ae2a60968341757d494cea220aa4e807adba4f9ca16",
+      "size": 326522776,
+      "seenAt": "2026-12-24T09:18:31.076Z",
+      "firstSeenAt": "2026-12-24T09:18:31.076Z",
+      "deltaFrom": "2.0.102198",
+      "deltaSize": 28600683
     }
   },
   "metrics": {
+    "canary|2.0.102200|win/x64": {
+      "at": "2026-12-24T09:18:31.076Z",
+      "files": [
+        {
+          "name": "Discord Canary Helper (Crash Handler).exe",
+          "size": 8511928
+        },
+        {
+          "name": "DiscordCanary.exe",
+          "size": 584059832
+        },
+        {
+          "name": "DiscordHook.dll",
+          "size": 2170808
+        },
+        {
+          "name": "DiscordHook64.dll",
+          "size": 2539960
+        },
+        {
+          "name": "DiscordHookHelper.exe",
+          "size": 509880
+        },
+        {
+          "name": "DiscordHookHelper64.exe",
+          "size": 607160
+        },
+        {
+          "name": "DiscordSystemHelper.exe",
+          "size": 2247552
+        },
+        {
+          "name": "ThirdPartyNotices.html",
+          "size": 1574690
+        },
+        {
+          "name": "app.ico",
+          "size": 285478
+        },
+        {
+          "name": "discord-packaging.json",
+          "size": 1385
+        },
+        {
+          "name": "discord_media.exe",
+          "size": 2103736
+        },
+        {
+          "name": "discord_media_core.dll",
+          "size": 91580344
+        },
+        {
+          "name": "discord_wer.dll",
+          "size": 244152
+        },
+        {
+          "name": "krisp-bvc-o-pro-v3.kef",
+          "size": 15122004
+        },
+        {
+          "name": "krisp-nc-o-lite-v1.kef",
+          "size": 2895574
+        },
+        {
+          "name": "krisp-nc-o-med-v7.kef",
+          "size": 5880640
+        },
+        {
+          "name": "krisp-nc-o-nb-v2.kef",
+          "size": 2822586
+        },
+        {
+          "name": "krisp-vad-o-v2.kef",
+          "size": 592233
+        },
+        {
+          "name": "modules/discord_clips-0/discord_clips/discord_clips.exe",
+          "size": 17116600
+        },
+        {
+          "name": "modules/discord_clips-0/discord_clips/discord_clips_wer.dll",
+          "size": 245176
+        },
+        {
+          "name": "modules/discord_clips-0/discord_clips/msvcp140.dll",
+          "size": 557728
+        },
+        {
+          "name": "modules/discord_clips-0/discord_clips/msvcp140_1.dll",
+          "size": 35952
+        },
+        {
+          "name": "modules/discord_clips-0/discord_clips/onnxruntime.dll",
+          "size": 17253176
+        },
+        {
+          "name": "modules/discord_clips-0/discord_clips/vcruntime140.dll",
+          "size": 124544
+        },
+        {
+          "name": "modules/discord_clips-0/discord_clips/vcruntime140_1.dll",
+          "size": 49792
+        },
+        {
+          "name": "video-codec-probe.exe",
+          "size": 4618168
+        }
+      ],
+      "fileCount": 27,
+      "installSize": 763754189,
+      "hashes": {
+        "Discord Canary Helper (Crash Handler).exe": "371f9f4223ab7e2b7fd4cbecf6888d20ef32d357a1f3546e856f0f46bcbf1d32",
+        "DiscordCanary.exe": "4ede6a715a22176cb5d61c4d69bb812d42b1c9fb9c1266f63c2faeed2a09521d",
+        "DiscordHook.dll": "1fd5543553a2e701ee3e119cb6f03a4a43e74a129c0afaf6e9d43c700fdc643f",
+        "DiscordHook64.dll": "87ec4b4fdcef76daac62c68bfec10c7f0dbb9c6b78c7324a876f88ecbc449480",
+        "DiscordHookHelper.exe": "d56a068ed5522623d45238afac4b6b702b656cd666c3c351fb36d778d524e055",
+        "DiscordHookHelper64.exe": "6618450f1eb275b9a4f01a79298333ec35695a1dad795b1584fd6b1bd973621e",
+        "DiscordSystemHelper.exe": "e8192a5370052db40f545f83fb87088c662cbd816812231df525a6cea4551322",
+        "ThirdPartyNotices.html": "52834ce69b780faeadec1da6338e0847a9d01af23d4483e9c37d5cd4110d5154",
+        "app.ico": "2dcb94cc54982584dd3137bf32c0757ae246757a66e8b45b9ac27829de729ea2",
+        "discord-packaging.json": "c37a2de179a57131739177dc8d698d4c5064ff35ed10696139ab374edab2597b",
+        "discord_media.exe": "b23731a440b728e8ad16dc195ef0c4d28ddce415be2c515363db86ef2437c282",
+        "discord_media_core.dll": "11b620ce6a8f18d73d41c58fcd47205173c6a6efc42255cbdeeaf2ba3ec9a679",
+        "discord_wer.dll": "2c869d3035d07e66cc3850f4e96b0763004190c49144d263739445d639621e4b",
+        "krisp-bvc-o-pro-v3.kef": "3f65d975ee4487931aff462e71e740a37b581817f9bad860590b194409688859",
+        "krisp-nc-o-lite-v1.kef": "7fdff67057090f402fb7688b29bf0afbd65cb1ed6a6956d2e304b5f3d84afa48",
+        "krisp-nc-o-med-v7.kef": "1b421bd27f892c6aef041496c939da4f31360fda36d55b83e48435cae89d246f",
+        "krisp-nc-o-nb-v2.kef": "b3d2737fae2e6f900f7efb33aa17a3b6e6548e48ebcfbf5bd2f0746eec04c086",
+        "krisp-vad-o-v2.kef": "092c397f12443e5f2bdd07428b9e193ce359f6a08bfb403807c540f18647b3f3",
+        "modules/discord_clips-0/discord_clips/discord_clips.exe": "74a37e269ddc388a31f11eabf621fa96e5532df51ba62852ae15eaff4a0982fe",
+        "modules/discord_clips-0/discord_clips/discord_clips_wer.dll": "b90f2cb6f6ec6cafb66bb540e8a5337a6a99e5523645a30af2e45a481b8c0412",
+        "modules/discord_clips-0/discord_clips/msvcp140.dll": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9",
+        "modules/discord_clips-0/discord_clips/msvcp140_1.dll": "bfad5aef4c63a669e3c140655cdfdf395b6c979b400a447bd5dcb65ed8826c3d",
+        "modules/discord_clips-0/discord_clips/onnxruntime.dll": "0c42dc4e278f0968fdf9ebf1b1e54a74c657a9942e70803e453c91993451cf4c",
+        "modules/discord_clips-0/discord_clips/vcruntime140.dll": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+        "modules/discord_clips-0/discord_clips/vcruntime140_1.dll": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f",
+        "video-codec-probe.exe": "bc746bdd5542238d281c86a91425e63841530e27f768ebfe177785d74a23af63"
+      },
+      "binary": {
+        "devVersion": "0.1.0-dev.20261224065055.g9e9639d3536",
+        "commit": "9e9639d3536",
+        "branch": "release/phoenix_desktop",
+        "builtAt": "2026-12-24T06:50:55Z",
+        "sourcePaths": 7459,
+        "crates": 152,
+        "crateNames": [
+          "analytics",
+          "annotate",
+          "api",
+          "app-chrome",
+          "app-state",
+          "apps-model",
+          "assets",
+          "async-state",
+          "auth",
+          "boosting-model",
+          "channels",
+          "chat-model",
+          "chrono-node",
+          "client",
+          "client-integrity",
+          "clips",
+          "cloudsync",
+          "conjure",
+          "conjure-model",
+          "cpu-sampler",
+          "crash",
+          "crash-outbox",
+          "crash-reporter",
+          "crash-wer",
+          "dcf",
+          "dev",
+          "devtools-model",
+          "disk",
+          "dispatch",
+          "emoji-data",
+          "errmon",
+          "exediff",
+          "experiments",
+          "expressions",
+          "feature-registry",
+          "gamepad",
+          "games",
+          "games-scan",
+          "gateway",
+          "guild-admin",
+          "guild-discovery-model",
+          "guild-settings-model",
+          "hdr",
+          "highlight",
+          "hook-inject",
+          "hook-ipc",
+          "host-rt",
+          "html-text",
+          "http",
+          "identity",
+          "image-sizes",
+          "inbox-model",
+          "intl",
+          "log",
+          "lossless-jpeg",
+          "lottie",
+          "markup",
+          "matching",
+          "math",
+          "media",
+          "members",
+          "messaging",
+          "motion-math",
+          "mux-data",
+          "net",
+          "net-seam",
+          "net-trace",
+          "nexus-hub",
+          "nexus-notify",
+          "nexus-router",
+          "onboarding-model",
+          "ops-activity-frame",
+          "ops-analytics",
+          "ops-app-channels",
+          "ops-apps",
+          "ops-auth",
+          "ops-boosting",
+          "ops-chat",
+          "ops-clips",
+          "ops-conjure",
+          "ops-devtools",
+          "ops-discovery",
+          "ops-expressions",
+          "ops-external-reports",
+          "ops-family-center",
+          "ops-feedback",
+          "ops-forums",
+          "ops-friends",
+          "ops-game-profile",
+          "ops-guild-events",
+          "ops-guild-settings",
+          "ops-guild-space",
+          "ops-in-app-feedback",
+          "ops-inbox",
+          "ops-interactions",
+          "ops-invites",
+          "ops-onboarding",
+          "ops-overlay",
+          "ops-pinot",
+          "ops-premium",
+          "ops-profile",
+          "ops-quests",
+          "ops-safety",
+          "ops-search",
+          "ops-shop",
+          "ops-spotify",
+          "ops-store",
+          "ops-surfaces",
+          "ops-uploads",
+          "ops-user-settings",
+          "ops-voice",
+          "overlay-model",
+          "overlay-proto",
+          "perf",
+          "phoenix-access",
+          "png",
+          "premium-model",
+          "process",
+          "profile-model",
+          "proto",
+          "push",
+          "qr",
+          "quests-model",
+          "reducers",
+          "reporting",
+          "resource",
+          "rive-files",
+          "rn-strings",
+          "runtime-modules",
+          "safety-model",
+          "search",
+          "search-query",
+          "shop-model",
+          "spellcheck",
+          "state",
+          "state-core",
+          "state-model",
+          "task",
+          "timeline",
+          "tls",
+          "types",
+          "types-foundation",
+          "types-models",
+          "ui-state-contract",
+          "user-settings",
+          "view-rules",
+          "views",
+          "voice",
+          "voice-device",
+          "voice-session",
+          "ws",
+          "xxh64"
+        ],
+        "peImports": 796,
+        "peDlls": 45,
+        "topDlls": [
+          {
+            "name": "KERNEL32.dll",
+            "functions": 311
+          },
+          {
+            "name": "user32.dll",
+            "functions": 181
+          },
+          {
+            "name": "advapi32.dll",
+            "functions": 47
+          },
+          {
+            "name": "ws2_32.dll",
+            "functions": 27
+          }
+        ],
+        "exeSize": 584059832
+      }
+    },
     "canary|2.0.102196|win/x64": {
       "at": "2026-12-24T02:33:32.852Z",
       "files": [
@@ -4954,1707 +5276,6 @@
         ],
         "exeSize": 576133048
       }
-    },
-    "canary|2.0.102046|osx/arm64": {
-      "at": "2026-12-21T07:11:27.285Z",
-      "files": [
-        {
-          "name": "Discord Canary.app/Contents/CodeResources",
-          "size": 1989
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Chromium Embedded Framework",
-          "size": 235260384
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Libraries/libcef_sandbox.dylib",
-          "size": 87072
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Libraries/libffmpeg.dylib",
-          "size": 1305344
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Libraries/libvk_swiftshader.dylib",
-          "size": 16299152
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Libraries/libvulkan.dylib",
-          "size": 514880
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Libraries/vk_swiftshader_icd.json",
-          "size": 110
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/Info.plist",
-          "size": 1062
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/af.lproj/locale.pak",
-          "size": 649490
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/af_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/af_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/af_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/am.lproj/locale.pak",
-          "size": 1050423
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/am_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/am_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/am_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ar.lproj/locale.pak",
-          "size": 1163716
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ar_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ar_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ar_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/bg.lproj/locale.pak",
-          "size": 1204716
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/bg_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/bg_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/bg_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/bn.lproj/locale.pak",
-          "size": 1539983
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/bn_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/bn_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/bn_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ca.lproj/locale.pak",
-          "size": 741484
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ca_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ca_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ca_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/cef-manifest.json",
-          "size": 50555
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/chrome_100_percent.pak",
-          "size": 525675
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/chrome_200_percent.pak",
-          "size": 1013307
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/cs.lproj/locale.pak",
-          "size": 762960
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/cs_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/cs_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/cs_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/da.lproj/locale.pak",
-          "size": 686250
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/da_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/da_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/da_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/de.lproj/locale.pak",
-          "size": 745056
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/de_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/de_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/de_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/el.lproj/locale.pak",
-          "size": 1323108
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/el_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/el_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/el_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/en.lproj/locale.pak",
-          "size": 601923
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/en_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/en_GB.lproj/locale.pak",
-          "size": 593379
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/en_GB_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/en_GB_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/en_GB_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/en_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/en_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/es.lproj/locale.pak",
-          "size": 721138
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/es_419.lproj/locale.pak",
-          "size": 726299
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/es_419_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/es_419_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/es_419_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/es_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/es_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/es_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/et.lproj/locale.pak",
-          "size": 661419
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/et_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/et_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/et_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fa.lproj/locale.pak",
-          "size": 1088550
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fa_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fa_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fa_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fi.lproj/locale.pak",
-          "size": 672491
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fi_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fi_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fi_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fil.lproj/locale.pak",
-          "size": 760104
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fil_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fil_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fil_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fr.lproj/locale.pak",
-          "size": 788833
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fr_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fr_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fr_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/gpu_shader_cache.bin",
-          "size": 968826
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/gu.lproj/locale.pak",
-          "size": 1525609
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/gu_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/gu_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/gu_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/he.lproj/locale.pak",
-          "size": 955161
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/he_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/he_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/he_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/hi.lproj/locale.pak",
-          "size": 1628097
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/hi_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/hi_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/hi_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/hr.lproj/locale.pak",
-          "size": 733877
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/hr_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/hr_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/hr_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/hu.lproj/locale.pak",
-          "size": 784995
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/hu_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/hu_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/hu_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/icudtl.dat",
-          "size": 10824576
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/id.lproj/locale.pak",
-          "size": 653736
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/id_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/id_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/id_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/it.lproj/locale.pak",
-          "size": 716863
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/it_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/it_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/it_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ja.lproj/locale.pak",
-          "size": 867634
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ja_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ja_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ja_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/kn.lproj/locale.pak",
-          "size": 1752154
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/kn_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/kn_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/kn_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ko.lproj/locale.pak",
-          "size": 739443
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ko_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ko_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ko_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/licenses/cef/LICENSE.txt",
-          "size": 1662
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/licenses/chromium/about_credits.html",
-          "size": 5333015
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/licenses/ffmpeg/COPYING.LGPLv2.1",
-          "size": 26517
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/licenses/ffmpeg/CREDITS.chromium",
-          "size": 52392
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/lt.lproj/locale.pak",
-          "size": 797778
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/lt_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/lt_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/lt_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/lv.lproj/locale.pak",
-          "size": 794938
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/lv_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/lv_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/lv_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ml.lproj/locale.pak",
-          "size": 1802536
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ml_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ml_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ml_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/mr.lproj/locale.pak",
-          "size": 1493595
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/mr_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/mr_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/mr_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ms.lproj/locale.pak",
-          "size": 688076
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ms_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ms_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ms_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/nb.lproj/locale.pak",
-          "size": 651802
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/nb_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/nb_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/nb_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/nl.lproj/locale.pak",
-          "size": 680890
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/nl_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/nl_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/nl_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/pl.lproj/locale.pak",
-          "size": 763265
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/pl_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/pl_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/pl_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/pt_BR.lproj/locale.pak",
-          "size": 715082
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/pt_BR_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/pt_BR_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/pt_BR_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/pt_PT.lproj/locale.pak",
-          "size": 718642
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/pt_PT_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/pt_PT_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/pt_PT_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/resources.pak",
-          "size": 20884247
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ro.lproj/locale.pak",
-          "size": 743487
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ro_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ro_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ro_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ru.lproj/locale.pak",
-          "size": 1228384
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ru_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ru_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ru_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sk.lproj/locale.pak",
-          "size": 775599
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sk_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sk_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sk_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sl.lproj/locale.pak",
-          "size": 739438
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sl_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sl_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sl_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sr.lproj/locale.pak",
-          "size": 1136421
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sr_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sr_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sr_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sv.lproj/locale.pak",
-          "size": 663568
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sv_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sv_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sv_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sw.lproj/locale.pak",
-          "size": 704560
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sw_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sw_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sw_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ta.lproj/locale.pak",
-          "size": 1793662
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ta_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ta_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ta_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/te.lproj/locale.pak",
-          "size": 1663953
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/te_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/te_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/te_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/th.lproj/locale.pak",
-          "size": 1389714
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/th_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/th_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/th_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/tr.lproj/locale.pak",
-          "size": 718031
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/tr_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/tr_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/tr_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/uk.lproj/locale.pak",
-          "size": 1238480
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/uk_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/uk_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/uk_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ur.lproj/locale.pak",
-          "size": 1067524
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ur_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ur_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ur_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/v8_context_snapshot.arm64.bin",
-          "size": 753352
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/vi.lproj/locale.pak",
-          "size": 850110
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/vi_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/vi_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/vi_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/zh_CN.lproj/locale.pak",
-          "size": 609139
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/zh_CN_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/zh_CN_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/zh_CN_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/zh_TW.lproj/locale.pak",
-          "size": 603023
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/zh_TW_FEMININE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/zh_TW_MASCULINE.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/zh_TW_NEUTER.lproj/locale.pak",
-          "size": 18
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/_CodeSignature/CodeResources",
-          "size": 86658
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Discord Canary Helper (GPU).app/Contents/Info.plist",
-          "size": 937
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Discord Canary Helper (GPU).app/Contents/MacOS/Discord Canary Helper (GPU)",
-          "size": 1046832
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Discord Canary Helper (GPU).app/Contents/PkgInfo",
-          "size": 8
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Discord Canary Helper (GPU).app/Contents/_CodeSignature/CodeResources",
-          "size": 2200
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Discord Canary Helper (Plugin).app/Contents/Info.plist",
-          "size": 949
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Discord Canary Helper (Plugin).app/Contents/MacOS/Discord Canary Helper (Plugin)",
-          "size": 1047040
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Discord Canary Helper (Plugin).app/Contents/PkgInfo",
-          "size": 8
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Discord Canary Helper (Plugin).app/Contents/_CodeSignature/CodeResources",
-          "size": 2200
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Discord Canary Helper (Renderer).app/Contents/Info.plist",
-          "size": 957
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Discord Canary Helper (Renderer).app/Contents/MacOS/Discord Canary Helper (Renderer)",
-          "size": 1046800
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Discord Canary Helper (Renderer).app/Contents/PkgInfo",
-          "size": 8
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Discord Canary Helper (Renderer).app/Contents/_CodeSignature/CodeResources",
-          "size": 2200
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Discord Canary Helper.app/Contents/Info.plist",
-          "size": 915
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Discord Canary Helper.app/Contents/MacOS/Discord Canary Helper",
-          "size": 1046880
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Discord Canary Helper.app/Contents/PkgInfo",
-          "size": 8
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/Discord Canary Helper.app/Contents/_CodeSignature/CodeResources",
-          "size": 2200
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/libdiscord_app_intents.dylib",
-          "size": 144512
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/libdiscord_media_core.dylib",
-          "size": 54853792
-        },
-        {
-          "name": "Discord Canary.app/Contents/Frameworks/libdiscord_webauthn_signals.dylib",
-          "size": 75088
-        },
-        {
-          "name": "Discord Canary.app/Contents/Helpers/Discord Canary Helper (Crash Handler).app/Contents/Info.plist",
-          "size": 912
-        },
-        {
-          "name": "Discord Canary.app/Contents/Helpers/Discord Canary Helper (Crash Handler).app/Contents/MacOS/Discord Canary Helper (Crash Handler)",
-          "size": 8672480
-        },
-        {
-          "name": "Discord Canary.app/Contents/Helpers/Discord Canary Helper (Crash Handler).app/Contents/PkgInfo",
-          "size": 8
-        },
-        {
-          "name": "Discord Canary.app/Contents/Helpers/Discord Canary Helper (Crash Handler).app/Contents/_CodeSignature/CodeResources",
-          "size": 2200
-        },
-        {
-          "name": "Discord Canary.app/Contents/Helpers/Discord Canary Helper (Media Engine).app/Contents/Info.plist",
-          "size": 909
-        },
-        {
-          "name": "Discord Canary.app/Contents/Helpers/Discord Canary Helper (Media Engine).app/Contents/MacOS/Discord Canary Helper (Media Engine)",
-          "size": 1563808
-        },
-        {
-          "name": "Discord Canary.app/Contents/Helpers/Discord Canary Helper (Media Engine).app/Contents/PkgInfo",
-          "size": 8
-        },
-        {
-          "name": "Discord Canary.app/Contents/Helpers/Discord Canary Helper (Media Engine).app/Contents/_CodeSignature/CodeResources",
-          "size": 2200
-        },
-        {
-          "name": "Discord Canary.app/Contents/Info.plist",
-          "size": 3118
-        },
-        {
-          "name": "Discord Canary.app/Contents/MacOS/Discord Canary",
-          "size": 454088064
-        },
-        {
-          "name": "Discord Canary.app/Contents/MacOS/modules/discord_clips-0/discord_clips/discord_clips",
-          "size": 19075056
-        },
-        {
-          "name": "Discord Canary.app/Contents/MacOS/modules/discord_clips-0/discord_clips/libonnxruntime.dylib",
-          "size": 44555072
-        },
-        {
-          "name": "Discord Canary.app/Contents/PkgInfo",
-          "size": 8
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/Assets.car",
-          "size": 1825608
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/Discord.icns",
-          "size": 1326428
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/Krisp/krisp-bvc-o-pro-v3.kef",
-          "size": 7732977
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/Krisp/krisp-nc-o-lite-v1.kef",
-          "size": 2895574
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/Krisp/krisp-nc-o-med-v7.kef",
-          "size": 5880640
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/Krisp/krisp-nc-o-nb-v2.kef",
-          "size": 2822586
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/Krisp/krisp-vad-o-v2.kef",
-          "size": 592233
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/Metadata.appintents/extract.actionsdata",
-          "size": 13137
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/Metadata.appintents/version.json",
-          "size": 53
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/ThirdPartyNotices.html",
-          "size": 1574861
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/build_info.json",
-          "size": 53
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/discord_asmr_message1.caf",
-          "size": 54892
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/discord_asmr_message1.m4a",
-          "size": 15785
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/discord_bit_message1.caf",
-          "size": 35240
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/discord_bit_message1.m4a",
-          "size": 13844
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/discord_bop_message1.caf",
-          "size": 21164
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/discord_bop_message1.m4a",
-          "size": 9448
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/discord_discodo.caf",
-          "size": 58972
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/discord_discodo.m4a",
-          "size": 20397
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/discord_ducky_message1.caf",
-          "size": 21164
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/discord_ducky_message1.m4a",
-          "size": 9649
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/discord_halloween_message1.caf",
-          "size": 53124
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/discord_halloween_message1.m4a",
-          "size": 14844
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/discord_lofi_message1.caf",
-          "size": 44216
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/discord_lofi_message1.m4a",
-          "size": 12100
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/discord_message1.caf",
-          "size": 21164
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/discord_message1.m4a",
-          "size": 9735
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/discord_message2.caf",
-          "size": 34628
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/discord_message2.m4a",
-          "size": 17107
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/discord_message3.caf",
-          "size": 35852
-        },
-        {
-          "name": "Discord Canary.app/Contents/Resources/discord_message3.m4a",
-          "size": 15637
-        },
-        {
-          "name": "Discord Canary.app/Contents/_CodeSignature/CodeResources",
-          "size": 15518
-        },
-        {
-          "name": "Discord Canary.app/Contents/embedded.provisionprofile",
-          "size": 12899
-        },
-        {
-          "name": "discord-packaging.json",
-          "size": 2858
-        }
-      ],
-      "fileCount": 307,
-      "installSize": 958375295,
-      "hashes": {
-        "Discord Canary.app/Contents/CodeResources": "107238eefbada092d6e9ec22e5e7c87f837b801fbf43c927e5b8bf85317eb494",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Chromium Embedded Framework": "e5cab34cc38b6744a200687c2412228defb5b240041046fa3da0b0b52bd3df83",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Libraries/libcef_sandbox.dylib": "2574b2fe76369a722c3eb2aee7f9bbd2c6506a4322ae1949586faa73731ec01c",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Libraries/libffmpeg.dylib": "32425334a7250cfc6b02ce0622cb128fe77d5d568d6e89d3863953ca16ba6e89",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Libraries/libvk_swiftshader.dylib": "8d4b848dd9419b038b36a766495e12744fca6ecbc5520d0c1c2d6b91e4d11e36",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Libraries/libvulkan.dylib": "3734abbfb0467f6de2a065d19095b4be4ccffdc0aa5591062418ded9e6accece",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Libraries/vk_swiftshader_icd.json": "d717d915e31e7c27948b80b36ab34e2d897888114c5c7d0af835f93eb53e58f5",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/Info.plist": "470721ce6657011a58908612a2d7f066bd718ff6dbd8c25ca7659830c95a9735",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/af.lproj/locale.pak": "63917e5c17336a33e4387042a7bc0c4a27112108552454b57a694192fb7299f7",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/af_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/af_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/af_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/am.lproj/locale.pak": "40476b05fb20c2a5fa56b2ea6d04652ebf75e3eaa03c29a88d5f974ce0d46f28",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/am_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/am_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/am_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ar.lproj/locale.pak": "005d8188bb76f54cce203a0e1ed04d6a75f1b15878b462edf9eeccada4239424",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ar_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ar_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ar_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/bg.lproj/locale.pak": "5901ad68eb6baa83b145be1567e45182a6ae7ac124bb3448d80ad185b19d0705",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/bg_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/bg_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/bg_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/bn.lproj/locale.pak": "06c52ca156b00e1cf719efe3063ccc15bd669650b23d276d80595450813c9166",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/bn_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/bn_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/bn_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ca.lproj/locale.pak": "f24338743ff37965470b60acf4b026aad55a19bf4957204860ff68a1850d3dfd",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ca_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ca_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ca_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/cef-manifest.json": "2255989de75c69fe21c4173ab327a6ef8dd6a87fb0f969707b9815745b7b2a2b",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/chrome_100_percent.pak": "2161142808a1181cc69a6f830cdac662e34b49cb2010dcde5ca91d9cd8c7f429",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/chrome_200_percent.pak": "d2cd67e768bee90614a7e832c9fffa895135a998164d84fb8e0f976136c20d41",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/cs.lproj/locale.pak": "648881ea8c22553fe6095789c2d6865c1cca82fad182b71a54aabe17a0b3d688",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/cs_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/cs_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/cs_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/da.lproj/locale.pak": "e3fa025e01b9c435d65d66c6087d4ee62ff82b1c8ea926f29c891db8f07faf99",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/da_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/da_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/da_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/de.lproj/locale.pak": "e971ad6f8c4f6195dfcc485abd217610c12a442ab3243562d08b52ae4faaa723",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/de_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/de_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/de_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/el.lproj/locale.pak": "6e4418cfdc9457597eaab2a9d1243841b207df82a456e6e685d1e13ace439374",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/el_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/el_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/el_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/en.lproj/locale.pak": "848a3d4822bda15006ecdbd42f291dc7e62adb20dac7a70fd67cd4e948fc6520",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/en_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/en_GB.lproj/locale.pak": "1e0b0e572da79c780add9406296d110f6e129dea9b818ab3a3341fc2c7895eb3",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/en_GB_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/en_GB_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/en_GB_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/en_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/en_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/es.lproj/locale.pak": "60bb893950d149b2d9df8defa9f51d88ad0cb7d22336c133f4531359c7e0ff65",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/es_419.lproj/locale.pak": "f0d9dd28be2b4a271852a2e4e0cfedcceb539522fb786f077b0bfbe181deaca1",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/es_419_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/es_419_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/es_419_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/es_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/es_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/es_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/et.lproj/locale.pak": "29aa38578a6e3978e6e06afbeada5cc2fc0a0616c2d9bbbad28eb09cac969921",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/et_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/et_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/et_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fa.lproj/locale.pak": "34dcb1b4230de041681fbcf533d566f2b9c53ea16bb25764e9d2119edd236e05",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fa_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fa_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fa_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fi.lproj/locale.pak": "211d468dadf2f24daf1575064cfe8c0401c63e7510b4fd1d324c641395e119d2",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fi_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fi_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fi_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fil.lproj/locale.pak": "22e56ce41e93557c572e6a2ef58bb64a9039cd66ad21f4fa4383239c5b6076b4",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fil_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fil_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fil_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fr.lproj/locale.pak": "c39726a5b2f90d6e11116eccf2a50d33ea2c0b5046a1dbe73cc2bfae57c8f8c9",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fr_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fr_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/fr_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/gpu_shader_cache.bin": "d3fc3a27c1d9a651f5d470e0f6ef2e06094ec5ad58c68b497b22b312442fdb8d",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/gu.lproj/locale.pak": "9473dc8f47b88589aa6fe194031d70205ef578b9df960072b32268f3e1db6de0",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/gu_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/gu_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/gu_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/he.lproj/locale.pak": "81667eca7659d7e1b20bebb8d5dbfead4cf5e2db5976992447de993ad2f2ed30",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/he_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/he_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/he_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/hi.lproj/locale.pak": "54de534ad99d4ffe154c2df55c4f0ff451453146f1d4b6d3e8fcd0523641a866",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/hi_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/hi_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/hi_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/hr.lproj/locale.pak": "de2f9cd06976d52dedeb284015fb085f42342eb096930baffd26f81145ebf88c",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/hr_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/hr_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/hr_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/hu.lproj/locale.pak": "ca3a0de3ced70c29b20d18a2f3b096e369cade5d75e28343b5b7b136c648f1a6",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/hu_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/hu_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/hu_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/icudtl.dat": "e1ed8f674bb8449731b79cae956042da59f9ecbd37c8d3f86586a22b4836e5b2",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/id.lproj/locale.pak": "1ada7132c60dfbfce2bff564009873ec4b6ff839f8326cef1687cf08830501cb",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/id_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/id_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/id_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/it.lproj/locale.pak": "097a6ff73df9e231740181116b42c1682654ace90c8453080c574078276dcf20",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/it_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/it_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/it_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ja.lproj/locale.pak": "0bbc69e912d69524d1a6d30f70c03114025eae314fc7269bf5061126c82728ef",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ja_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ja_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ja_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/kn.lproj/locale.pak": "feddd38a7909e4feae7533f74ad493ca49ba63338b3f36dabbee5215f63c1090",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/kn_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/kn_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/kn_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ko.lproj/locale.pak": "92cb1dec0500dc381b56df2139cf13b82f6afb0875a9698dd9f36b1071aced92",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ko_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ko_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ko_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/licenses/cef/LICENSE.txt": "058c3827ffb827ff3edda471ae7e1bb1d1aa5931985f0126043ccd33409e792f",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/licenses/chromium/about_credits.html": "81e906a9844a0a8321feefe9f34a403b0e45ecdd0b3bb55ace704ae9fc16d2e4",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/licenses/ffmpeg/COPYING.LGPLv2.1": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/licenses/ffmpeg/CREDITS.chromium": "e554a019cedfebb79aaca99937761e77e73a07045d35ebbbb7e2f543ab4fbf06",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/lt.lproj/locale.pak": "76a45204a44b5b9702c950731c69e153138c4adeedb27eb2bbd460e698a99619",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/lt_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/lt_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/lt_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/lv.lproj/locale.pak": "88cac6acc749c4c778bbfb27114fd1e5728d19e44c2779b0e3621c417c2b1285",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/lv_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/lv_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/lv_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ml.lproj/locale.pak": "74781e2665c3547bb64b62513d66b46bcecbb9c062480af4624ecbc034b1eedf",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ml_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ml_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ml_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/mr.lproj/locale.pak": "cf4c68057af5dc588f142ea60afe5ed338b4a3ce0cbd8f75e9fc614528106104",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/mr_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/mr_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/mr_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ms.lproj/locale.pak": "4296d022d417d0a574660553b0d5407ac7ec90aa948f41cf126002dad7bd5458",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ms_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ms_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ms_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/nb.lproj/locale.pak": "8cb501b5bea0d1c638984f1949f9798d26504c8532fbcc61545d472ef60d9aa0",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/nb_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/nb_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/nb_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/nl.lproj/locale.pak": "24c58ea64c781036151b65fd25349c12e25687fbeb2147c06159eead3cd09557",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/nl_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/nl_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/nl_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/pl.lproj/locale.pak": "d62544e64d33e521d97eea488d3e1a4d2c2e50e010025b9d0f70605a5484a79f",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/pl_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/pl_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/pl_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/pt_BR.lproj/locale.pak": "6f86b00fd518600953ac1fa071a4d7efeb1c674abf8d1c69294f06dbb8fc1e4d",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/pt_BR_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/pt_BR_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/pt_BR_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/pt_PT.lproj/locale.pak": "bfbd68717d3c59964d8080060d0a0bf64609f7f2ead50b39eeac821ba79e30a2",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/pt_PT_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/pt_PT_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/pt_PT_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/resources.pak": "cb39c980c20d8819d318ed8b84963702d1124be10471d74326d9b0e024a7e5eb",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ro.lproj/locale.pak": "e5c2b037c24944e6d00fa81eda5911f857a3ad16b1c4941a50f78d2fcad68fdc",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ro_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ro_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ro_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ru.lproj/locale.pak": "a30070f9b46cc7c362938655c07cb25c3fb6f9e384b6f55b12cdf2f0075c1b4d",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ru_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ru_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ru_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sk.lproj/locale.pak": "44ae2c4d71d2025b6b2bcf49f5d1dba9617a2886aef8f9b035e708ede46b1e31",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sk_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sk_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sk_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sl.lproj/locale.pak": "f0ae0351c7d6d08978741ec624f603a46d792a4e3006797ab1c52bbf30eb060c",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sl_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sl_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sl_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sr.lproj/locale.pak": "11e70e785c7f12de93795bdf45c856f35cfd4bfaf6b3b99e91ae58414f3618e2",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sr_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sr_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sr_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sv.lproj/locale.pak": "4d001ae78da4c0f18148043e266833bd1bbadac325073c41429d0f834ea5fced",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sv_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sv_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sv_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sw.lproj/locale.pak": "d6556358e8a0f5d2e66f1b4c52e796e7124facdc448a476250a1be2f8d81458b",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sw_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sw_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/sw_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ta.lproj/locale.pak": "5333c43334f2d7f08f1b475dc02c1c71f1e9dc0ec6c73c2af38c7614d8b19f26",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ta_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ta_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ta_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/te.lproj/locale.pak": "c41ef55ed5ad114de85a025e7554a3b3be5f59dc2456ae30779d24bdea5d7b46",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/te_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/te_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/te_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/th.lproj/locale.pak": "a8836428e928442f8e3677b1c25ba755583bf8122ca5fcc700e43f80df4a0fff",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/th_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/th_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/th_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/tr.lproj/locale.pak": "d78bb1565c5fa248a8fbbd256a8c3e549c9eaa8c532a3cd106fe6fae0239767e",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/tr_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/tr_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/tr_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/uk.lproj/locale.pak": "418d8c5c787940c3fc801c35a2547563b208c7839f14848b892063ded9f6406b",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/uk_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/uk_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/uk_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ur.lproj/locale.pak": "6b18daf7e867d40d1b18a325d6e7ff1d9371d3cab80612a1b84bfb9ee10cca7a",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ur_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ur_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/ur_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/v8_context_snapshot.arm64.bin": "b23dce93daca345d2982af2813021d417d154cf665a9f9cd2dd41a4c5eeba398",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/vi.lproj/locale.pak": "d16020308d73e0caf975e549b038c1a8740014fadea4c285c3aa504db6a4ddc8",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/vi_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/vi_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/vi_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/zh_CN.lproj/locale.pak": "67c7e1dcc94bc966742d21bdb2cce56e1d365fa22d733cdf8fba674b869d1669",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/zh_CN_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/zh_CN_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/zh_CN_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/zh_TW.lproj/locale.pak": "4e70481d61474eb88839233105f76b102f2dda4888428be6e6143df198f95427",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/zh_TW_FEMININE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/zh_TW_MASCULINE.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/Resources/zh_TW_NEUTER.lproj/locale.pak": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51",
-        "Discord Canary.app/Contents/Frameworks/Chromium Embedded Framework.framework/_CodeSignature/CodeResources": "1bf1ba00b18fc7ecde00c479d0ec376fafeb564ad646c1e6fbf1e899d181544a",
-        "Discord Canary.app/Contents/Frameworks/Discord Canary Helper (GPU).app/Contents/Info.plist": "f464f655e3aacf7bf5bb8c515fea66e1545c51e9ddfd238ac36dc51eda896294",
-        "Discord Canary.app/Contents/Frameworks/Discord Canary Helper (GPU).app/Contents/MacOS/Discord Canary Helper (GPU)": "754e08e6b474f1735c0bf6fa6eb3230b2421293a3cde23f80068ce956eb83d04",
-        "Discord Canary.app/Contents/Frameworks/Discord Canary Helper (GPU).app/Contents/PkgInfo": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0",
-        "Discord Canary.app/Contents/Frameworks/Discord Canary Helper (GPU).app/Contents/_CodeSignature/CodeResources": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
-        "Discord Canary.app/Contents/Frameworks/Discord Canary Helper (Plugin).app/Contents/Info.plist": "1035df86e8f23c92daa2e60202e1bd59f79257bda8eb471210f9a4eaccdb8667",
-        "Discord Canary.app/Contents/Frameworks/Discord Canary Helper (Plugin).app/Contents/MacOS/Discord Canary Helper (Plugin)": "c7ca8ecfb1af063d9aa1c3dd2832718523f884674b8f31eb5b392163600606fc",
-        "Discord Canary.app/Contents/Frameworks/Discord Canary Helper (Plugin).app/Contents/PkgInfo": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0",
-        "Discord Canary.app/Contents/Frameworks/Discord Canary Helper (Plugin).app/Contents/_CodeSignature/CodeResources": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
-        "Discord Canary.app/Contents/Frameworks/Discord Canary Helper (Renderer).app/Contents/Info.plist": "6cdbd68215e401b834bad6fb7d6c96f54e92a0ce0dee1063b0a360ef1b748bb0",
-        "Discord Canary.app/Contents/Frameworks/Discord Canary Helper (Renderer).app/Contents/MacOS/Discord Canary Helper (Renderer)": "dde23832e5ca5bbeb9f9531c079073d5dd96c944ccaf5c9cd6ce778071a8ed93",
-        "Discord Canary.app/Contents/Frameworks/Discord Canary Helper (Renderer).app/Contents/PkgInfo": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0",
-        "Discord Canary.app/Contents/Frameworks/Discord Canary Helper (Renderer).app/Contents/_CodeSignature/CodeResources": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
-        "Discord Canary.app/Contents/Frameworks/Discord Canary Helper.app/Contents/Info.plist": "ae98f7be15362e3e36b7894e31de1211b33664c099237f0111f75e2907a56983",
-        "Discord Canary.app/Contents/Frameworks/Discord Canary Helper.app/Contents/MacOS/Discord Canary Helper": "e2c3f32c3a195f825a1d9a69fccd357bd509f44232bd175d4cc084bf8ac82f7b",
-        "Discord Canary.app/Contents/Frameworks/Discord Canary Helper.app/Contents/PkgInfo": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0",
-        "Discord Canary.app/Contents/Frameworks/Discord Canary Helper.app/Contents/_CodeSignature/CodeResources": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
-        "Discord Canary.app/Contents/Frameworks/libdiscord_app_intents.dylib": "daffdd81b256d8607cacc5d9f0f49484474250c71f24316fae32672bcc33a518",
-        "Discord Canary.app/Contents/Frameworks/libdiscord_media_core.dylib": "e773c79d33db16f9c1e933e7b681acaf1e1b4262939b6e93c50b5473a218b938",
-        "Discord Canary.app/Contents/Frameworks/libdiscord_webauthn_signals.dylib": "f3b092bb2d9abb3c7921e2c1d4082a5bcc59fc22ee524c03cad678736b7f2293",
-        "Discord Canary.app/Contents/Helpers/Discord Canary Helper (Crash Handler).app/Contents/Info.plist": "36abd49df1d4bc999cca79b3d3ec9ed309ad93f3b2ebfa578bde37d4b1bea9a8",
-        "Discord Canary.app/Contents/Helpers/Discord Canary Helper (Crash Handler).app/Contents/MacOS/Discord Canary Helper (Crash Handler)": "bdb0e375b52a40e031127e9e140c460823171a871e709c89261c0229ff0fde1c",
-        "Discord Canary.app/Contents/Helpers/Discord Canary Helper (Crash Handler).app/Contents/PkgInfo": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0",
-        "Discord Canary.app/Contents/Helpers/Discord Canary Helper (Crash Handler).app/Contents/_CodeSignature/CodeResources": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
-        "Discord Canary.app/Contents/Helpers/Discord Canary Helper (Media Engine).app/Contents/Info.plist": "527661497df6c5d55d6f3bc605caa9abc6050b4ec515d60eb406ed69a906fd03",
-        "Discord Canary.app/Contents/Helpers/Discord Canary Helper (Media Engine).app/Contents/MacOS/Discord Canary Helper (Media Engine)": "1906cf2cde96a0f59ddc7a9e1a8e32ad514ae1d661cb84b152538009eb6acb12",
-        "Discord Canary.app/Contents/Helpers/Discord Canary Helper (Media Engine).app/Contents/PkgInfo": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0",
-        "Discord Canary.app/Contents/Helpers/Discord Canary Helper (Media Engine).app/Contents/_CodeSignature/CodeResources": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
-        "Discord Canary.app/Contents/Info.plist": "3b09a4809d953096b263f78aed4b22e8075d7274fdd8c1c717ea00112ef9dcc0",
-        "Discord Canary.app/Contents/MacOS/Discord Canary": "b5f4f9cb7a52d853588ce035c3ee1116131a8fa431487e3c2d3328f84e2f1bcd",
-        "Discord Canary.app/Contents/MacOS/modules/discord_clips-0/discord_clips/discord_clips": "5b6da23bb73bfbad4ea99cae5be042edcd1bb3fdd40dfd5bc88ba6481ecc698d",
-        "Discord Canary.app/Contents/MacOS/modules/discord_clips-0/discord_clips/libonnxruntime.dylib": "c9f16e099bbc01252959c378f5477692651c516d83cf30ccd668e6faf58d4cb5",
-        "Discord Canary.app/Contents/PkgInfo": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0",
-        "Discord Canary.app/Contents/Resources/Assets.car": "0bb6b779ce6ddb7debbcf8fbeba0dbd5f476fd46a41475582e319269274292df",
-        "Discord Canary.app/Contents/Resources/Discord.icns": "da2691fa633ee4aa342bbadc8ec3cd4189ee969161e080a4087bd7786c72ac82",
-        "Discord Canary.app/Contents/Resources/Krisp/krisp-bvc-o-pro-v3.kef": "b9e29fb9b45b4069460bb1d664bf4112268f03e516ce6a98e09f86a7a0f4a7c3",
-        "Discord Canary.app/Contents/Resources/Krisp/krisp-nc-o-lite-v1.kef": "7fdff67057090f402fb7688b29bf0afbd65cb1ed6a6956d2e304b5f3d84afa48",
-        "Discord Canary.app/Contents/Resources/Krisp/krisp-nc-o-med-v7.kef": "1b421bd27f892c6aef041496c939da4f31360fda36d55b83e48435cae89d246f",
-        "Discord Canary.app/Contents/Resources/Krisp/krisp-nc-o-nb-v2.kef": "b3d2737fae2e6f900f7efb33aa17a3b6e6548e48ebcfbf5bd2f0746eec04c086",
-        "Discord Canary.app/Contents/Resources/Krisp/krisp-vad-o-v2.kef": "092c397f12443e5f2bdd07428b9e193ce359f6a08bfb403807c540f18647b3f3",
-        "Discord Canary.app/Contents/Resources/Metadata.appintents/extract.actionsdata": "d2ef8674106848a489143141a795b98af9cb9e1f621b58ec120be6d1ee6535e1",
-        "Discord Canary.app/Contents/Resources/Metadata.appintents/version.json": "9734d5bb42c949505a719cbca76baa9736fb9678e638b43ff527c200d3d9dea1",
-        "Discord Canary.app/Contents/Resources/ThirdPartyNotices.html": "3542deabba0ec7d62783bc809a392b71e96569d32e07e10e848630d04200072b",
-        "Discord Canary.app/Contents/Resources/build_info.json": "3487e4478dac5ccb79811e036c759f6f0a60cb4c2dbb906b9c2223a87a7fd461",
-        "Discord Canary.app/Contents/Resources/discord_asmr_message1.caf": "90371feb5a3e2a8f81d76afa2fa92e4ebab8a914e39651803630090985e78c34",
-        "Discord Canary.app/Contents/Resources/discord_asmr_message1.m4a": "40db318ad51e39d696cc819c4ac24d9ac8c74411fae0f585dd15da9ad3e9a9c6",
-        "Discord Canary.app/Contents/Resources/discord_bit_message1.caf": "05b15d8e77ef05065a7e200c54f831e28a564e44fb072027d3dd0e967051568a",
-        "Discord Canary.app/Contents/Resources/discord_bit_message1.m4a": "614dd30b49501d32ea66c93c5d392cff7d0988807500dadaed182760f1dfbab6",
-        "Discord Canary.app/Contents/Resources/discord_bop_message1.caf": "83eb3499844039382ff1f9a5ed1c2ab53a67b7b118d5f68bbc7935a323422160",
-        "Discord Canary.app/Contents/Resources/discord_bop_message1.m4a": "e16cbf6dd62a35ad5fd49a48fffc4ced3fc85dc4a430fc9960d59e831d1b45be",
-        "Discord Canary.app/Contents/Resources/discord_discodo.caf": "e89046cf0650cf6319f2db0e60a1e1b5834f2b17f61f598e16fba547f356a9da",
-        "Discord Canary.app/Contents/Resources/discord_discodo.m4a": "cf4926cea6ef6a5371a5fdbe326959aacddb0585da12cc308cb71f7afebc5654",
-        "Discord Canary.app/Contents/Resources/discord_ducky_message1.caf": "88a73f8ebf76435a8a0049598355112721a4a29303b574f108fd1ccd81c55d61",
-        "Discord Canary.app/Contents/Resources/discord_ducky_message1.m4a": "4082739f21a67c15442158a3e20cc754de4bb450f067e257e680d328099e55e6",
-        "Discord Canary.app/Contents/Resources/discord_halloween_message1.caf": "7978f9246de5e6b40af7adf06f5ac821bec19a25a3270addd89ae64f82b9a18e",
-        "Discord Canary.app/Contents/Resources/discord_halloween_message1.m4a": "94807921ccf9b53e2c109d6330a599329fc21c95a0b71503c67d292090131dae",
-        "Discord Canary.app/Contents/Resources/discord_lofi_message1.caf": "281b507e72413f98ced401cc164ef7173ecbfffefc72619a0d2c19249a5dce32",
-        "Discord Canary.app/Contents/Resources/discord_lofi_message1.m4a": "152c9154d3dc162eb899790192d98c5121d2be209f8be31445b4d41af202fd48",
-        "Discord Canary.app/Contents/Resources/discord_message1.caf": "9e512cf40a45a6b7a694e6a44fe07ace79d24562d011682375d8c1cab6fb6461",
-        "Discord Canary.app/Contents/Resources/discord_message1.m4a": "795962a0b7dc1fdab3085fc68682a17a384d58e490995935b0c4ade8662a39ec",
-        "Discord Canary.app/Contents/Resources/discord_message2.caf": "66630bf3cb9612dc1230a88d3341d30000681ba22a6dd6566bbb30eb21242491",
-        "Discord Canary.app/Contents/Resources/discord_message2.m4a": "d12ffdc115c1eac5f58ce5f63854806c694a242cd20472a64bb6c1b51be97cc8",
-        "Discord Canary.app/Contents/Resources/discord_message3.caf": "1587e2eedd5eabc7dde7d6aa930f37abb4b33f37d8a842d4ee58ff7392e063c0",
-        "Discord Canary.app/Contents/Resources/discord_message3.m4a": "1308b154d3185376a8a2a842a34c77a95a762eaa4bb5903410f4864c1a6a54ac",
-        "Discord Canary.app/Contents/_CodeSignature/CodeResources": "8417b016221bba63bb5d0abc64a1c13b847adda0231f8b24ab436fd1cffd7b02",
-        "Discord Canary.app/Contents/embedded.provisionprofile": "8c7f33b4bd541b7b6b0d364da874f69689b570736c3b6f5bf0f66777b22f7700",
-        "discord-packaging.json": "efc0929c49440a78aec025d90b5dd141f8f6b3b3494757d3668237fd52b54c28"
-      },
-      "binary": {
-        "devVersion": "0.1.0-dev.20261221043157.gf1225d0",
-        "commit": "f1225d0",
-        "branch": "release/phoenix_desktop",
-        "builtAt": "2026-12-21T04:31:57Z",
-        "sourcePaths": 7618,
-        "crates": 148,
-        "crateNames": [
-          "analytics",
-          "annotate",
-          "api",
-          "app-chrome",
-          "app-state",
-          "apps-model",
-          "assets",
-          "async-state",
-          "auth",
-          "boosting-model",
-          "channels",
-          "chat-model",
-          "chrono-node",
-          "client",
-          "client-integrity",
-          "clips",
-          "cloudsync",
-          "conjure",
-          "conjure-model",
-          "cpu-sampler",
-          "crash",
-          "crash-outbox",
-          "crash-reporter",
-          "crash-wer",
-          "dcf",
-          "dev",
-          "devtools-model",
-          "disk",
-          "dispatch",
-          "emoji-data",
-          "errmon",
-          "exediff",
-          "experiments",
-          "expressions",
-          "feature-registry",
-          "gamepad",
-          "games",
-          "games-scan",
-          "gateway",
-          "guild-admin",
-          "guild-discovery-model",
-          "guild-settings-model",
-          "hash",
-          "hdr",
-          "highlight",
-          "host-rt",
-          "html-text",
-          "http",
-          "identity",
-          "image-sizes",
-          "inbox-model",
-          "intl",
-          "log",
-          "lossless-jpeg",
-          "lottie",
-          "markup",
-          "matching",
-          "math",
-          "media",
-          "members",
-          "messaging",
-          "motion-math",
-          "mux-data",
-          "net",
-          "net-seam",
-          "net-trace",
-          "nexus-hub",
-          "nexus-notify",
-          "nexus-router",
-          "onboarding-model",
-          "ops-activity-frame",
-          "ops-analytics",
-          "ops-app-channels",
-          "ops-apps",
-          "ops-auth",
-          "ops-boosting",
-          "ops-chat",
-          "ops-clips",
-          "ops-conjure",
-          "ops-devtools",
-          "ops-discovery",
-          "ops-expressions",
-          "ops-external-reports",
-          "ops-family-center",
-          "ops-feedback",
-          "ops-forums",
-          "ops-friends",
-          "ops-game-profile",
-          "ops-guild-events",
-          "ops-guild-settings",
-          "ops-guild-space",
-          "ops-in-app-feedback",
-          "ops-inbox",
-          "ops-interactions",
-          "ops-invites",
-          "ops-onboarding",
-          "ops-overlay",
-          "ops-pinot",
-          "ops-premium",
-          "ops-profile",
-          "ops-quests",
-          "ops-safety",
-          "ops-search",
-          "ops-shop",
-          "ops-spotify",
-          "ops-store",
-          "ops-surfaces",
-          "ops-uploads",
-          "ops-user-settings",
-          "ops-voice",
-          "overlay-model",
-          "perf",
-          "phoenix-access",
-          "png",
-          "premium-model",
-          "process",
-          "profile-model",
-          "proto",
-          "push",
-          "qr",
-          "quests-model",
-          "reducers",
-          "reporting",
-          "resource",
-          "rive-files",
-          "rn-strings",
-          "runtime-modules",
-          "safety-model",
-          "search",
-          "search-query",
-          "shop-model",
-          "spellcheck",
-          "state",
-          "state-core",
-          "state-model",
-          "task",
-          "timeline",
-          "tls",
-          "types",
-          "types-foundation",
-          "types-models",
-          "ui-state-contract",
-          "user-settings",
-          "view-rules",
-          "views",
-          "voice",
-          "voice-device",
-          "ws"
-        ],
-        "peImports": null,
-        "peDlls": null,
-        "topDlls": null,
-        "exeSize": 454088064
-      }
     }
   },
   "builds": [
@@ -6867,6 +5488,11 @@
       "channel": "canary",
       "version": "2.0.102196",
       "at": "2026-12-24T02:33:32.852Z"
+    },
+    {
+      "channel": "canary",
+      "version": "2.0.102200",
+      "at": "2026-12-24T09:18:31.076Z"
     }
   ]
 }
