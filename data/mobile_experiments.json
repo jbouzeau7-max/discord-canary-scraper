@@ -1,13 +1,13 @@
 {
   "format": 2,
-  "scrapedAt": "2026-12-23T08:11:13.879Z",
+  "scrapedAt": "2026-12-24T15:55:47.325Z",
   "sourceRepo": "https://github.com/Wumpus-Central/discord-mobile-datamining.git",
-  "sourceCommit": "0fe3dbab",
-  "sourceCommitFull": "0fe3dbab8d2bd1d1f1c7278870ef20857c9fa0a6",
-  "sourceMessage": "361.3 (361203) runtime",
-  "build": "361.3 (361203)",
+  "sourceCommit": "699109f6",
+  "sourceCommitFull": "699109f63c6dc2b461e42ef12bfc5dd1d8a0d140",
+  "sourceMessage": "361.4 (361204) runtime",
+  "build": "361.4 (361204)",
   "experimentCount": 350,
-  "stringCount": 10035,
+  "stringCount": 10036,
   "routeCount": 1092,
   "lastDiff": {
     "experiments": {
@@ -17,8 +17,8 @@
       "categoryChanged": 0
     },
     "strings": {
-      "added": 0,
-      "removed": 0
+      "added": 3,
+      "removed": 2
     },
     "routes": {
       "added": 0,
@@ -379,7 +379,7 @@
       "variations": {
         "0": {
           "enabled": false,
-          "sortType": "t"
+          "sortType": "isArray"
         },
         "1": {
           "enabled": true,
@@ -1466,7 +1466,7 @@
       "type": "user",
       "system": "apex",
       "defaultConfig": {
-        "keybindOverride": "isArray"
+        "keybindOverride": "useEffect"
       },
       "variations": {
         "1": {},
@@ -7160,7 +7160,6 @@
     "2TXHQd": "Display the Crunchyroll show you’re watching on Discord.",
     "2TbM/G": "Playing a game",
     "2Tf+c4": "Gaming",
-    "2US872": "Undeafen",
     "2VLV0d": "This application was approved! Welcome!",
     "2VN4N9": "You've been gifted {skuName}",
     "2VjPTw": "{itemName} has been sent to {giftRecipient}.",
@@ -10748,6 +10747,7 @@
     "PSfeIj": "Changed the description from **{oldValue}** to **{newValue}**",
     "PSh0CV": "Surfing/Wakeboarding",
     "PSsy4t": "$[**{user}**](userHook) made changes to the thread $[**{target}**](targetHook)",
+    "PTPbjx": "Unable to copy image",
     "PTebCR": "Scheduled for {startTime}",
     "PThBel": "You can't start new direct messages right now. [Did we make a mistake? Regain access here]({appealLink}).",
     "PTtxi9": "Status Notifications",
@@ -12694,6 +12694,7 @@
     "bgO6M4": "Word",
     "bguoEH": "thermal state:",
     "bhSYbc": "link, embed or file",
+    "bhUpvC": "Image Copied!",
     "bhfaCW": "fortnite",
     "bhujGc": "$[**{user}**](userHook) updated the sticker $[**{target}**](targetHook)",
     "biJvYG": "Disallowed non-moderators from adding members to the thread",
@@ -13304,7 +13305,6 @@
     "fZSejy": "+ Tags",
     "fZSi1D": "8-digit backup code",
     "fZgLpA": "View Audit Log",
-    "faHmO3": "This will remove this attachment from this message permanently.",
     "fbKwSs": "You can use emoji and special characters.",
     "fc+8uy": "Access the best sounds from Soundboard across any of your Discord servers. Available with {nitroTierName}.",
     "fcXlhe": "Joined Threads - {count}",
@@ -15515,6 +15515,7 @@
     "tuL9TW": "No members were found.",
     "tumMRx": "A network SSL error has occurred.  Please ensure your system clock is synced.",
     "tuwPcC": "It wasn’t relevant to me",
+    "tvUqWn": "Copy Image",
     "tw/SSq": "Make some noise with [{nitroTierName}]({onClick})",
     "twB3fz": "Remove Avatar",
     "tx08s+": "This user has a provisional account and is not on Discord yet. Some features, such as Voice Calls, are not supported. [Learn more]({helpdeskArticle})",
