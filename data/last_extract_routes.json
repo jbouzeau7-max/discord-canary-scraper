@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-25T07-06-44-053Z_701344_xm6om9",
-  "buildNumber": "701344",
+  "runId": "2026-12-25T13-32-02-606Z_701347_nylhmt",
+  "buildNumber": "701347",
   "extractVersion": 3,
-  "updatedAt": "2026-12-25T07:06:44.053Z",
+  "updatedAt": "2026-12-25T13:32:02.606Z",
   "count": 1122,
   "data": {
     "DEV_LANDING": "/build",
@@ -1006,11 +1006,8 @@
     "AVATAR_DECORATION_PRESETS": "/avatar-decoration-presets/:param.:param",
     "GUILD_MEMBER_BANNER": "/guilds/:param/users/:param/banners/:param.:param",
     "UPDATE_VOICE_STATE": "/guilds/:param/voice-states/:param",
+    "PROFILE_READ_STATE": "/users/@me/profile-read-states/:param",
     "HOME": "/home/web_user",
-    "SUMMARIES": "/guilds/:param/discoverable-content/summaries",
-    "SUMMARY": "/guilds/:param/discoverable-content/summaries/:param",
-    "REMOVE_SUMMARY": "/guilds/:param/discoverable-content/summaries/:param/remove",
-    "DISCOVERABLE_CONTENT": "/guilds/:param/discoverable-content",
     "JSNLOG_URL": "/openvidu/elk/openvidu-browser-logs",
     "APP": "/app",
     "ACTIVITY": "/activity",
@@ -1123,9 +1120,12 @@
     "POWERUP_STORE": "/channels/:param/boosts",
     "CONFERENCE_MODE_VOICE": "/conference-mode/voice/:param/:param",
     "QUEST_PREVIEW_TOOL_2": "/quest-home?tab=preview_tool&quest_id=:param",
+    "SUMMARIES": "/guilds/:param/discoverable-content/summaries",
+    "SUMMARY": "/guilds/:param/discoverable-content/summaries/:param",
+    "REMOVE_SUMMARY": "/guilds/:param/discoverable-content/summaries/:param/remove",
+    "DISCOVERABLE_CONTENT": "/guilds/:param/discoverable-content",
     "LABS": "/users/@me/labs",
     "AVAILABLE_LAB_IDS": "/users/@me/labs/available",
-    "LAB": "/users/@me/labs/:param",
-    "PROFILE_READ_STATE": "/users/@me/profile-read-states/:param"
+    "LAB": "/users/@me/labs/:param"
   }
 }
