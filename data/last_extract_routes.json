@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-25T01-32-33-108Z_701321_q9svy4",
-  "buildNumber": "701321",
+  "runId": "2026-12-25T02-19-34-230Z_701331_sb9o0m",
+  "buildNumber": "701331",
   "extractVersion": 3,
-  "updatedAt": "2026-12-25T01:32:33.108Z",
+  "updatedAt": "2026-12-25T02:19:34.230Z",
   "count": 1122,
   "data": {
     "DEV_LANDING": "/build",
@@ -1007,10 +1007,6 @@
     "GUILD_MEMBER_BANNER": "/guilds/:param/users/:param/banners/:param.:param",
     "UPDATE_VOICE_STATE": "/guilds/:param/voice-states/:param",
     "HOME": "/home/web_user",
-    "SUMMARIES": "/guilds/:param/discoverable-content/summaries",
-    "SUMMARY": "/guilds/:param/discoverable-content/summaries/:param",
-    "REMOVE_SUMMARY": "/guilds/:param/discoverable-content/summaries/:param/remove",
-    "DISCOVERABLE_CONTENT": "/guilds/:param/discoverable-content",
     "APP": "/app",
     "ACTIVITY": "/activity",
     "ACTIVITIES_HAPPENING_NOW": "/activities/happening-now",
@@ -1123,9 +1119,13 @@
     "CONFERENCE_MODE_VOICE": "/conference-mode/voice/:param/:param",
     "QUEST_PREVIEW_TOOL_2": "/quest-home?tab=preview_tool&quest_id=:param",
     "JSNLOG_URL": "/openvidu/elk/openvidu-browser-logs",
-    "PROFILE_READ_STATE": "/users/@me/profile-read-states/:param",
+    "SUMMARIES": "/guilds/:param/discoverable-content/summaries",
+    "SUMMARY": "/guilds/:param/discoverable-content/summaries/:param",
+    "REMOVE_SUMMARY": "/guilds/:param/discoverable-content/summaries/:param/remove",
+    "DISCOVERABLE_CONTENT": "/guilds/:param/discoverable-content",
     "LABS": "/users/@me/labs",
     "AVAILABLE_LAB_IDS": "/users/@me/labs/available",
-    "LAB": "/users/@me/labs/:param"
+    "LAB": "/users/@me/labs/:param",
+    "PROFILE_READ_STATE": "/users/@me/profile-read-states/:param"
   }
 }
