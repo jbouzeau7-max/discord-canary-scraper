@@ -21,10 +21,15 @@ const { writeJsonAtomic } = require('./lib/atomic');
 const { murmur3 } = require('./lib/murmur3');
 const { extractRetryAfterMs, MAX_RESPONSE_BODY_BYTES } = require('./lib/http');
 const P = require('./lib/position_bounds');
+const V = require('./lib/own_measure');
 
 const DATA = path.join(__dirname, '..', 'data');
 const URL_EXPERIMENTS = 'https://canary.discord.com/api/v9/experiments';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36';
+// Contradictions dans UN lot à partir desquelles les plages ont réellement bougé.
+const MIN_CONFLICTS = 3;
+// Au-delà, présences et absences sont mélangées au hasard : ce ne sont plus des plages.
+const MAX_RUNS = 12;
 const num = (v, d) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : d);
 
 async function readJson(file, fallback) {
@@ -48,7 +53,7 @@ function parseSample(j) {
 function processSamples(prev, samples, names) {
   const next = {};
   for (const [k, v] of Object.entries(prev || {})) {
-    next[k] = { hash: v && v.hash, ...P.normalize(v) };
+    next[k] = { hash: v && v.hash, ...P.normalize(v), ...V.carry(v) };
   }
   const diagnostics = [];
   const seen = new Set();
@@ -77,7 +82,7 @@ function processSamples(prev, samples, names) {
     const bad = present.filter((r) => Number.isInteger(r.a[5]) && r.a[5] !== r.pos).length;
     if (bad > 0) { diagnostics.push({ name, code: 'position_mismatch', count: bad }); continue; }
     if (!cur && !present.length) continue; // jamais vue : pas de suivi
-    let state = cur ? P.normalize(cur) : P.emptyState(revision);
+    let state = cur ? { ...P.normalize(cur), ...V.carry(cur) } : P.emptyState(revision);
     if (cur && revision != null && state.revision != null && state.revision !== revision) {
       diagnostics.push({ name, code: 'revision_reset', from: state.revision, to: revision });
       state = P.emptyState(revision);
@@ -88,10 +93,33 @@ function processSamples(prev, samples, names) {
     // on n'enregistre aucun « dehors » (indistinguable d'un rollout vraiment réduit).
     const skipOut = !present.length && known && known.inPositions > 0;
     if (skipOut) diagnostics.push({ name, code: 'absent_whole_batch' });
-    for (const r of rows) {
-      if (r.a) P.addPoint(state, r.pos, true);
-      else if (!skipOut) P.addPoint(state, r.pos, false);
-    }
+    const apply = (target) => {
+      for (const r of rows) {
+        if (r.a) {
+          P.addPoint(target, r.pos, true);
+          V.markBucket(target, r.pos, r.a[2]);
+        } else if (!skipOut) P.addPoint(target, r.pos, false);
+      }
+      return target;
+    };
+    const conflictsBefore = state.conflicts;
+    const pointsBefore = state.points;
+    const candidate = apply({ ...state });
+    const conflicts = candidate.conflicts - conflictsBefore;
+    if (pointsBefore > 0 && conflicts >= MIN_CONFLICTS) {
+      // Plusieurs positions ont changé de camp sans nouvelle révision : les
+      // plages ont bougé, on repart de ce lot seul. Mais si ses présences et
+      // absences sont entremêlées, ce ne sont pas des plages (panne partielle
+      // de l'API) : lot ignoré, l'historique reste intact.
+      const fresh = apply(P.emptyState(revision ?? state.revision));
+      const runs = P.runsOf(fresh).length;
+      if (runs > MAX_RUNS) {
+        diagnostics.push({ name, code: 'inconsistent_batch', conflicts, runs });
+        continue;
+      }
+      diagnostics.push({ name, code: 'ranges_changed', conflicts });
+      state = fresh;
+    } else state = candidate;
     next[name] = { hash, ...state };
   }
   return { state: next, diagnostics };
@@ -148,6 +176,9 @@ async function knownNames() {
   const out = new Set();
   const docs = await readJson(path.join(DATA, 'gist_user_rollouts_docs.json'), {});
   for (const e of Array.isArray(docs && docs.experiments) ? docs.experiments : []) if (e && e.id && e.type === 'user') out.add(e.id);
+  // Registre maison : tous les noms déjà vus dans le client, même retirés depuis.
+  const reg = await readJson(path.join(DATA, 'experiment_types.json'), {});
+  for (const [id, t] of Object.entries((reg && reg.types) || {})) if (t && t.type === 'user') out.add(id);
   for (const f of ['experiments.json', 'mobile_experiments.json']) {
     const j = await readJson(path.join(DATA, f), {});
     for (const e of Array.isArray(j && j.experiments) ? j.experiments : []) if (e && (e.id || e.name) && (e.type === 'user' || e.kind === 'user')) out.add(e.id || e.name);
@@ -173,7 +204,10 @@ async function main(deps = {}) {
   const known = deps.knownNames || await knownNames();
   const count = deps.samples ?? num(process.env.POSITIONS_SAMPLES, 150);
   const minOk = deps.minOk ?? num(process.env.POSITIONS_MIN_OK, 20);
-  const { samples, fail } = await sample(count, deps);
+  // Échantillons déjà récoltés par la sonde des rollouts (aucune requête en plus).
+  const given = Array.isArray(deps.extraSamples) ? deps.extraSamples : [];
+  const { samples: sampled, fail } = count > 0 ? await sample(count, deps) : { samples: [], fail: 0 };
+  const samples = [...given, ...sampled];
   const run = { at: new Date(deps.now ?? Date.now()).toISOString(), requested: count, ok: samples.length, fail };
   if (samples.length < minOk) {
     console.warn(`Positions: seulement ${samples.length} échantillons (min ${minOk}), état inchangé.`);
@@ -199,4 +233,4 @@ async function main(deps = {}) {
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { main, processSamples, parseSample, trackedNames };
+module.exports = { main, sample, processSamples, parseSample, trackedNames, knownNames };

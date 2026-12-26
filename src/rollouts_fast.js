@@ -12,7 +12,10 @@
  *     Empreinte changée → apex_rollouts.js (décodage exact + notif) + commit.
  *   - % user  : GET gist.githubusercontent.com (CDN raw) en requête
  *     CONDITIONNELLE (If-None-Match → 304, hors quota API) → contenu changé →
- *     gist_user_rollouts.js (+ positions + comparaison) + commit.
+ *     gist_user_rollouts.js (+ comparaison) + commit.
+ *   - % user MAISON : chaque réponse de la sonde guild contient aussi
+ *     l'affectation d'un visiteur anonyme → notre propre mesure, sans requête
+ *     en plus (lib/own_collector.js → own_rollouts.js). Elle passe avant le gist.
  *
  * Premier tick = passe complète des deux trackers (couvre le trou entre deux
  * jobs). Échec d'un tracker (webhook KO = exit 2, dégradé = exit 1) →
@@ -38,7 +41,11 @@ const path = require('path');
 const fs = require('fs-extra');
 const fetch = require('node-fetch');
 const { execFileSync, spawn: spawnAsync } = require('child_process');
+const os = require('os');
 const { DEFAULT_UA, sleep } = require('./lib/utils');
+const { createCollector } = require('./lib/own_collector');
+const positions = require('./user_rollout_positions');
+const own = require('./own_rollouts');
 
 const ROOT = path.join(__dirname, '..');
 const GIST_STATE = path.join(ROOT, 'data', 'gist_user_rollouts.json');
@@ -68,19 +75,21 @@ const TRACKERS = {
   },
   user: {
     steps: [{ script: 'src/gist_user_rollouts.js', env: { GIST_ROLLOUT_MIN_PCT_DELTA: process.env.GIST_ROLLOUT_MIN_PCT_DELTA || '0.05' } }],
-    post: [
-      { script: 'src/user_rollout_positions.js', optional: true },
-      { script: 'src/user_rollout_comparison.js', optional: true },
-    ],
+    post: [{ script: 'src/user_rollout_comparison.js', optional: true }],
     files: [
       'data/gist_user_rollouts.json',
       'data/gist_user_rollouts.md',
       'data/gist_user_rollouts_docs.json',
-      'data/user_rollout_positions.json',
       'data/user_rollout_comparison.json',
       'data/experiment_types.json',
     ],
     msg: 'data: gist user rollouts',
+  },
+  own: {
+    steps: [{ script: 'src/own_rollouts.js' }],
+    post: [],
+    files: ['data/own_rollouts.json', 'data/user_rollout_positions.json'],
+    msg: 'rollouts maison: état',
   },
 };
 
@@ -105,7 +114,9 @@ async function probeGuild(fetchImpl = fetch) {
       const data = await res.json();
       const experiments = data && data.guild_experiments;
       const sig = guildSignature(experiments);
-      if (sig) return { sig, count: experiments.length, authed: false };
+      // La même réponse porte l'affectation d'un visiteur anonyme : gardée
+      // pour notre mesure des rollouts utilisateurs.
+      if (sig) return { sig, count: experiments.length, authed: false, sample: positions.parseSample(data) };
     } catch (_) { /* URL suivante */ }
   }
   return null;
@@ -303,7 +314,8 @@ async function runTracker(name, deps = {}) {
   while (committing) await committing;
   mainStart();
   try {
-    for (const step of t.steps) {
+    for (const base of t.steps) {
+      const step = deps.env ? { ...base, env: { ...(base.env || {}), ...deps.env } } : base;
       const code = await runStep(step);
       console.log(`  [${name}] ${step.script} → exit ${code} (${Date.now() - t0} ms)`);
       if (code !== 0 && !step.optional) { ok = false; if (code !== 2) break; }
@@ -338,6 +350,29 @@ async function runTracker(name, deps = {}) {
 const pending = new Set();
 const tails = new Map();
 
+/** Mesure maison : échantillons transmis au tracker par un fichier temporaire. */
+async function runOwn(samples, deps = {}) {
+  const file = path.join(os.tmpdir(), `own-samples-${process.pid}-${crypto.randomBytes(4).toString('hex')}.json`);
+  await fs.writeJson(file, samples);
+  let ok = false;
+  try {
+    ok = await runTracker('own', { ...deps, env: { OWN_SAMPLES_FILE: file } });
+  } finally {
+    await fs.remove(file).catch(() => {});
+  }
+  const state = (await own.readState().catch(() => null)) || {};
+  return { pending: state.pending || [], failed: !ok };
+}
+
+function defaultCollector() {
+  return createCollector({
+    loadStates: async () => (await fs.readJson(own.POSITIONS).catch(() => ({}))).experiments,
+    loadNames: positions.knownNames,
+    burst: async () => (await positions.sample(num(process.env.POSITIONS_SAMPLES, 150), {})).samples,
+    run: runOwn,
+  });
+}
+
 async function readGistId() {
   try {
     const s = await fs.readJson(GIST_STATE);
@@ -361,6 +396,7 @@ async function main(deps = {}) {
   const maxTicks = deps.maxTicks != null ? deps.maxTicks : MAX_TICKS;
   const gistId = deps.gistId || (await readGistId());
   const deadline = now() + watchMs;
+  const collector = deps.collector !== undefined ? deps.collector : defaultCollector();
   const st = { guild: { okSig: null, lastFailAt: 0 }, user: { okSig: null, lastFailAt: 0, etag: null, rev: null, gistBackoffUntil: 0 } };
   const log = [];
   let ticks = 0;
@@ -399,6 +435,10 @@ async function main(deps = {}) {
       gistDue ? pGist(gistId, st.user.etag) : Promise.resolve(null),
     ]);
 
+    if (collector && g && g.sample) {
+      await collector.push(g.sample).catch((e) => console.warn('[maison]', String((e && e.message) || e).slice(0, 120)));
+    }
+
     const gCur = g && g.sig;
     const gd = shouldRun({ first, cur: gCur, okSig: st.guild.okSig, lastFailAt: st.guild.lastFailAt, now: t0, retryMs });
 
@@ -424,6 +464,7 @@ async function main(deps = {}) {
     if (remaining <= 0 || (maxTicks > 0 && ticks >= maxTicks)) break;
     await wait(Math.max(0, Math.min(tickMs - (now() - t0), remaining)));
   }
+  if (collector) await collector.stop();
   // Laisse finir les étapes annexes + commits en arrière-plan.
   if (pending.size) await Promise.allSettled([...pending]);
   await commitChain;
@@ -451,6 +492,7 @@ module.exports = {
   probeGuild,
   probeGist,
   runTracker,
+  runOwn,
   queueCommit,
   spawnStep,
   COMMIT_RETRYABLE_CODE,
