@@ -59,6 +59,7 @@ const {
   round2,
 } = require('./lib/gist_rollouts');
 const { envNumber, DEFAULT_AVATAR_URL } = require('./lib/utils');
+const { ownedIds, readState: readOwnState } = require('./own_rollouts');
 
 const DATA = path.join(__dirname, '..', 'data');
 // v2 : totaux par UNION des plages par rôle à travers les populations.
@@ -868,9 +869,16 @@ async function main(deps = {}) {
     }
     log('Périmètre v' + NOTIFY_SCOPE_VERSION + ' (types inconnus notifiés) :', scopeBaselined, 'expérience(s) acquittée(s) en silence.');
   }
-  const changes = isFirst
+  const allChanges = isFirst
     ? []
     : diffExperiments(acknowledged || {}, notifiable, MIN_DELTA_PCT, allCurIds);
+  // Notre mesure passe avant le gist : ces expériences sont annoncées par
+  // own_rollouts.js. Ici on acquitte en silence, sinon chaque changement
+  // partirait deux fois, parfois avec deux pourcentages différents.
+  const ownIds = deps.ownIds || ownedIds(await readOwnState().catch(() => null));
+  const changes = allChanges.filter((c) => !ownIds.has(c.id));
+  const ceded = allChanges.filter((c) => ownIds.has(c.id));
+  if (ceded.length) log('Laissées à la mesure maison:', ceded.map((c) => c.id).join(', '));
 
   // 6) Notifications : lots compatibles Discord. L'acquittement avance
   //    uniquement après confirmation de tout le lot, sinon il sera retenté.
@@ -904,6 +912,10 @@ async function main(deps = {}) {
     newAcknowledged = { ...(acknowledged || {}) };
     for (let i = 0; i < delivered && i < changes.length; i++) {
       const c = changes[i];
+      if (c.kind === 'removed') delete newAcknowledged[c.id];
+      else newAcknowledged[c.id] = ackEntry(c.after);
+    }
+    for (const c of ceded) {
       if (c.kind === 'removed') delete newAcknowledged[c.id];
       else newAcknowledged[c.id] = ackEntry(c.after);
     }

@@ -1,0 +1,107 @@
+{
+ "schemaVersion": 1,
+ "updatedAt": "2026-12-26T14:39:34.554Z",
+ "semantics": "Part des positions (0-9999) qui reçoivent un traitement, mesurée par nos requêtes anonymes. Dernier état annoncé.",
+ "pending": [],
+ "missing": {
+  "2025-06_client_heartbeat_skipped": {
+   "since": 1798295974554,
+   "proofs": 11
+  }
+ },
+ "experiments": {
+  "2023-09_iar_user_reporting": {
+   "pct": 100,
+   "min": 100,
+   "max": 100,
+   "width": 0,
+   "positions": 10000,
+   "revision": 0,
+   "variants": [
+    {
+     "bucket": 1,
+     "min": 100,
+     "max": 100,
+     "pct": 100,
+     "ranges": [
+      [
+       0,
+       10000
+      ]
+     ]
+    }
+   ],
+   "at": 1798295974554
+  },
+  "2024-10_quests_dismissal_survey": {
+   "pct": 5,
+   "min": 5,
+   "max": 5,
+   "width": 0,
+   "positions": 10000,
+   "revision": 3,
+   "variants": [
+    {
+     "bucket": 1,
+     "min": 5,
+     "max": 5,
+     "pct": 5,
+     "ranges": [
+      [
+       9500,
+       10000
+      ]
+     ]
+    }
+   ],
+   "at": 1798295974554
+  },
+  "2025-06_client_heartbeat_skipped": {
+   "pct": 5,
+   "min": 5,
+   "max": 5,
+   "width": 0,
+   "positions": 9987,
+   "revision": 0,
+   "variants": [
+    {
+     "bucket": null,
+     "min": 5,
+     "max": 5,
+     "pct": 5,
+     "ranges": [
+      [
+       0,
+       500
+      ]
+     ]
+    }
+   ],
+   "at": 1798295974554,
+   "retired": true
+  },
+  "2025-11_tida_webform": {
+   "pct": 100,
+   "min": 100,
+   "max": 100,
+   "width": 0,
+   "positions": 10000,
+   "revision": 0,
+   "variants": [
+    {
+     "bucket": 1,
+     "min": 100,
+     "max": 100,
+     "pct": 100,
+     "ranges": [
+      [
+       0,
+       10000
+      ]
+     ]
+    }
+   ],
+   "at": 1798295974554
+  }
+ }
+}

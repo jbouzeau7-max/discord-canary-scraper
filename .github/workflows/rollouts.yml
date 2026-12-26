@@ -5,7 +5,9 @@ name: Rollouts %
 # - Mode « fast » (cron + dispatch, défaut) : src/rollouts_fast.js sonde
 #   toutes les 5 s pendant ~29 min, sondes guild + gist en parallèle :
 #     % serveurs     → wire Discord /experiments (requête anonyme) → apex_rollouts.js
-#     % utilisateurs → gist agnonotdev (CDN raw, hors quota)   → gist_user_rollouts.js
+#     % utilisateurs → mesure MAISON d'abord (own_rollouts.js, mêmes requêtes)
+#                    + gist pour ce que Discord ne montre pas sans compte :
+#                      gist agnonotdev (CDN raw, hors quota)   → gist_user_rollouts.js
 #   Notification envoyée AVANT le commit (positions/comparaison/commit en
 #   arrière-plan). cron */5 + garde/concurrency → un run attend toujours en relais.
 # - Mode « diagnostic » (dispatch manuel uniquement) : échantillonnage
@@ -105,7 +107,7 @@ jobs:
       - name: Syntax check
         run: |
           for f in src/rollouts_fast.js src/apex_rollouts.js src/gist_user_rollouts.js \
-                   src/user_rollout_positions.js src/user_rollout_comparison.js; do
+                   src/own_rollouts.js src/user_rollout_positions.js src/user_rollout_comparison.js; do
             node --check "$f"
           done
 
