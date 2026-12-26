@@ -3,52 +3,374 @@
   "seeded": true,
   "targets": {
     "canary/win/arm64": {
-      "version": "2.0.102228",
-      "sha256": "ddfdd7e870a0cd8f7e0a9ca704735961ae1db36d790b8d878328ab1667092ebe",
-      "size": 233514540,
-      "seenAt": "2026-12-26T18:50:19.873Z",
-      "firstSeenAt": "2026-12-26T18:50:19.873Z",
-      "deltaFrom": "2.0.102227",
-      "deltaSize": 29266044
+      "version": "2.0.102230",
+      "sha256": "f39e7beb45c3c5f03c889665586019b64582a47ac5cf30f90375793504207861",
+      "size": 233548392,
+      "seenAt": "2026-12-26T22:37:43.882Z",
+      "firstSeenAt": "2026-12-26T22:37:43.882Z",
+      "deltaFrom": "2.0.102229",
+      "deltaSize": 28916916
     },
     "canary/linux/x64": {
-      "version": "2.0.102228",
-      "sha256": "328659ab761f55600641100739a99e4089b1c419a8c81326fcdbc3df055e5520",
-      "size": 360232563,
-      "seenAt": "2026-12-26T18:50:19.873Z",
-      "firstSeenAt": "2026-12-26T18:50:19.873Z",
-      "deltaFrom": "2.0.102227",
-      "deltaSize": 22677077
+      "version": "2.0.102230",
+      "sha256": "a99831692a665e591f0beb2ddacc383e2a20efec2e8a4828d0abdf0683f38e50",
+      "size": 360447428,
+      "seenAt": "2026-12-26T22:37:43.882Z",
+      "firstSeenAt": "2026-12-26T22:37:43.882Z",
+      "deltaFrom": "2.0.102229",
+      "deltaSize": 22487506
     },
     "canary/win/x64": {
-      "version": "2.0.102228",
-      "sha256": "469e56745153dc62786736480c5d8e01c74ab21641a5f47557f165b0ab9c5002",
-      "size": 252179675,
-      "seenAt": "2026-12-26T18:50:19.873Z",
-      "firstSeenAt": "2026-12-26T18:50:19.873Z",
-      "deltaFrom": "2.0.102227",
-      "deltaSize": 37473974
+      "version": "2.0.102230",
+      "sha256": "0c46e35295d7f597b3fe8a0736fd5613c234273afbc97459ea2cdb07333d0e7c",
+      "size": 252223417,
+      "seenAt": "2026-12-26T22:37:43.882Z",
+      "firstSeenAt": "2026-12-26T22:37:43.882Z",
+      "deltaFrom": "2.0.102229",
+      "deltaSize": 36880606
     },
     "canary/osx/x64": {
-      "version": "2.0.102228",
-      "sha256": "a6b24ac8ceac52ef68fed3457ae606941772e2448d0a868f3c51324dabed85c4",
-      "size": 356530913,
-      "seenAt": "2026-12-26T18:50:19.873Z",
-      "firstSeenAt": "2026-12-26T18:50:19.873Z",
-      "deltaFrom": "2.0.102227",
-      "deltaSize": 31388522
+      "version": "2.0.102230",
+      "sha256": "bf16322ac82dc7bab4d8612d190f4a3c20a20ba4728fb412d17baacfbe7145fc",
+      "size": 356578161,
+      "seenAt": "2026-12-26T22:37:43.882Z",
+      "firstSeenAt": "2026-12-26T22:37:43.882Z",
+      "deltaFrom": "2.0.102229",
+      "deltaSize": 31496026
     },
     "canary/osx/arm64": {
-      "version": "2.0.102228",
-      "sha256": "1fb35ad8308356216163d17235d3345a5703a2511042ee5b9fc121c9ec56894d",
-      "size": 329936026,
-      "seenAt": "2026-12-26T18:50:19.873Z",
-      "firstSeenAt": "2026-12-26T18:50:19.873Z",
-      "deltaFrom": "2.0.102227",
-      "deltaSize": 25218057
+      "version": "2.0.102230",
+      "sha256": "95920ddd116c29bc3ef9d00b6745692545a98d67bfb7c061026008ddd1aa7b33",
+      "size": 330080282,
+      "seenAt": "2026-12-26T22:37:43.882Z",
+      "firstSeenAt": "2026-12-26T22:37:43.882Z",
+      "deltaFrom": "2.0.102229",
+      "deltaSize": 24596427
     }
   },
   "metrics": {
+    "canary|2.0.102230|win/x64": {
+      "at": "2026-12-26T22:37:43.882Z",
+      "files": [
+        {
+          "name": "Discord Canary Helper (Crash Handler).exe",
+          "size": 8497080
+        },
+        {
+          "name": "DiscordCanary.exe",
+          "size": 604620216
+        },
+        {
+          "name": "DiscordHook.dll",
+          "size": 2170808
+        },
+        {
+          "name": "DiscordHook64.dll",
+          "size": 2539960
+        },
+        {
+          "name": "DiscordHookHelper.exe",
+          "size": 509880
+        },
+        {
+          "name": "DiscordHookHelper64.exe",
+          "size": 607160
+        },
+        {
+          "name": "DiscordSystemHelper.exe",
+          "size": 2247552
+        },
+        {
+          "name": "ThirdPartyNotices.html",
+          "size": 1574690
+        },
+        {
+          "name": "app.ico",
+          "size": 285478
+        },
+        {
+          "name": "discord-packaging.json",
+          "size": 1385
+        },
+        {
+          "name": "discord_media.exe",
+          "size": 2071480
+        },
+        {
+          "name": "discord_media_core.dll",
+          "size": 91584440
+        },
+        {
+          "name": "discord_wer.dll",
+          "size": 244152
+        },
+        {
+          "name": "krisp-bvc-o-pro-v3.kef",
+          "size": 15122004
+        },
+        {
+          "name": "krisp-nc-o-lite-v1.kef",
+          "size": 2895574
+        },
+        {
+          "name": "krisp-nc-o-med-v7.kef",
+          "size": 5880640
+        },
+        {
+          "name": "krisp-nc-o-nb-v2.kef",
+          "size": 2822586
+        },
+        {
+          "name": "krisp-vad-o-v2.kef",
+          "size": 592233
+        },
+        {
+          "name": "modules/discord_clips-0/discord_clips/discord_clips.exe",
+          "size": 17095608
+        },
+        {
+          "name": "modules/discord_clips-0/discord_clips/discord_clips_wer.dll",
+          "size": 245176
+        },
+        {
+          "name": "modules/discord_clips-0/discord_clips/msvcp140.dll",
+          "size": 557728
+        },
+        {
+          "name": "modules/discord_clips-0/discord_clips/msvcp140_1.dll",
+          "size": 35952
+        },
+        {
+          "name": "modules/discord_clips-0/discord_clips/onnxruntime.dll",
+          "size": 17253176
+        },
+        {
+          "name": "modules/discord_clips-0/discord_clips/vcruntime140.dll",
+          "size": 124544
+        },
+        {
+          "name": "modules/discord_clips-0/discord_clips/vcruntime140_1.dll",
+          "size": 49792
+        },
+        {
+          "name": "video-codec-probe.exe",
+          "size": 4618168
+        }
+      ],
+      "fileCount": 27,
+      "installSize": 784250573,
+      "hashes": {
+        "Discord Canary Helper (Crash Handler).exe": "5f0438a1357c39a04fa8b4ad826a87e04ed1077f43e60de224995dd07136922e",
+        "DiscordCanary.exe": "3e2cba1ca2301e72112afbc502e80ccb66bb8057affad40605815b5fb7708372",
+        "DiscordHook.dll": "1f094e9ae0addae39ca2be2816ca6e1b4ac72ed6f8e50c1af6d1c42b6e18df1d",
+        "DiscordHook64.dll": "746dfa6d71c249408c2cec5203f4b0dbe2a7fcd46519797f883fb01c480d5773",
+        "DiscordHookHelper.exe": "c69e3895d2da5806c59379d1d28c2023dc54bc53ceca6fe4ece23be571185704",
+        "DiscordHookHelper64.exe": "114847f934b67e71f42395702289e490d357b22feb3ffce980f8f431349b3a52",
+        "DiscordSystemHelper.exe": "e8192a5370052db40f545f83fb87088c662cbd816812231df525a6cea4551322",
+        "ThirdPartyNotices.html": "52834ce69b780faeadec1da6338e0847a9d01af23d4483e9c37d5cd4110d5154",
+        "app.ico": "2dcb94cc54982584dd3137bf32c0757ae246757a66e8b45b9ac27829de729ea2",
+        "discord-packaging.json": "c37a2de179a57131739177dc8d698d4c5064ff35ed10696139ab374edab2597b",
+        "discord_media.exe": "f46916a476fe7e85e6c990dfb8dbf7232aeff09a56409600cd05fad2f48629b0",
+        "discord_media_core.dll": "875b49cc8ac36ab06fd9f40d5fce5422f80d4eae11f2df1492b9ec93e6cd8326",
+        "discord_wer.dll": "ccf3aa65be1ae740f1670ff77ac489ca762e850d4197700ea68a06c390cf6c38",
+        "krisp-bvc-o-pro-v3.kef": "3f65d975ee4487931aff462e71e740a37b581817f9bad860590b194409688859",
+        "krisp-nc-o-lite-v1.kef": "7fdff67057090f402fb7688b29bf0afbd65cb1ed6a6956d2e304b5f3d84afa48",
+        "krisp-nc-o-med-v7.kef": "1b421bd27f892c6aef041496c939da4f31360fda36d55b83e48435cae89d246f",
+        "krisp-nc-o-nb-v2.kef": "b3d2737fae2e6f900f7efb33aa17a3b6e6548e48ebcfbf5bd2f0746eec04c086",
+        "krisp-vad-o-v2.kef": "092c397f12443e5f2bdd07428b9e193ce359f6a08bfb403807c540f18647b3f3",
+        "modules/discord_clips-0/discord_clips/discord_clips.exe": "1ea7db03297917ab6cdba61085f71fbe86501d601d79b4b0417188038ea8ab9b",
+        "modules/discord_clips-0/discord_clips/discord_clips_wer.dll": "41e2fce2bcf889d7e58fec634987f7c069da427f3c787885154490ad59a940ea",
+        "modules/discord_clips-0/discord_clips/msvcp140.dll": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9",
+        "modules/discord_clips-0/discord_clips/msvcp140_1.dll": "bfad5aef4c63a669e3c140655cdfdf395b6c979b400a447bd5dcb65ed8826c3d",
+        "modules/discord_clips-0/discord_clips/onnxruntime.dll": "0c42dc4e278f0968fdf9ebf1b1e54a74c657a9942e70803e453c91993451cf4c",
+        "modules/discord_clips-0/discord_clips/vcruntime140.dll": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+        "modules/discord_clips-0/discord_clips/vcruntime140_1.dll": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f",
+        "video-codec-probe.exe": "4fc57e41852a118b538549aeb2ad3cabb440179d02f9da34ff46a93f92bd3203"
+      },
+      "binary": {
+        "devVersion": "0.1.0-dev.20261226202310.gda303e43675",
+        "commit": "da303e43675",
+        "branch": "release/phoenix_desktop",
+        "builtAt": "2026-12-26T20:23:10Z",
+        "sourcePaths": 7497,
+        "crates": 152,
+        "crateNames": [
+          "analytics",
+          "annotate",
+          "api",
+          "app-chrome",
+          "app-state",
+          "apps-model",
+          "assets",
+          "async-state",
+          "auth",
+          "boosting-model",
+          "channels",
+          "chat-model",
+          "chrono-node",
+          "client",
+          "client-integrity",
+          "clips",
+          "cloudsync",
+          "conjure",
+          "conjure-model",
+          "cpu-sampler",
+          "crash",
+          "crash-outbox",
+          "crash-reporter",
+          "crash-wer",
+          "dcf",
+          "dev",
+          "devtools-model",
+          "disk",
+          "dispatch",
+          "emoji-data",
+          "errmon",
+          "exediff",
+          "experiments",
+          "expressions",
+          "feature-registry",
+          "gamepad",
+          "games",
+          "games-scan",
+          "gateway",
+          "guild-admin",
+          "guild-discovery-model",
+          "guild-settings-model",
+          "hdr",
+          "highlight",
+          "hook-inject",
+          "hook-ipc",
+          "host-rt",
+          "html-text",
+          "http",
+          "identity",
+          "image-sizes",
+          "inbox-model",
+          "intl",
+          "log",
+          "lossless-jpeg",
+          "lottie",
+          "markup",
+          "matching",
+          "math",
+          "media",
+          "members",
+          "messaging",
+          "motion-math",
+          "mux-data",
+          "net",
+          "net-seam",
+          "net-trace",
+          "nexus-hub",
+          "nexus-notify",
+          "nexus-router",
+          "onboarding-model",
+          "ops-activity-frame",
+          "ops-analytics",
+          "ops-app-channels",
+          "ops-apps",
+          "ops-auth",
+          "ops-boosting",
+          "ops-chat",
+          "ops-clips",
+          "ops-conference-mode",
+          "ops-conjure",
+          "ops-devtools",
+          "ops-discovery",
+          "ops-expressions",
+          "ops-external-reports",
+          "ops-family-center",
+          "ops-feedback",
+          "ops-forums",
+          "ops-friends",
+          "ops-game-profile",
+          "ops-guild-events",
+          "ops-guild-settings",
+          "ops-guild-space",
+          "ops-in-app-feedback",
+          "ops-inbox",
+          "ops-interactions",
+          "ops-invites",
+          "ops-onboarding",
+          "ops-overlay",
+          "ops-pinot",
+          "ops-premium",
+          "ops-profile",
+          "ops-quests",
+          "ops-safety",
+          "ops-search",
+          "ops-shop",
+          "ops-spotify",
+          "ops-store",
+          "ops-surfaces",
+          "ops-uploads",
+          "ops-user-settings",
+          "ops-voice",
+          "overlay-model",
+          "overlay-proto",
+          "perf",
+          "phoenix-access",
+          "png",
+          "premium-model",
+          "process",
+          "profile-model",
+          "proto",
+          "push",
+          "qr",
+          "quests-model",
+          "reducers",
+          "reporting",
+          "resource",
+          "rive-files",
+          "rn-strings",
+          "runtime-modules",
+          "safety-model",
+          "search",
+          "search-query",
+          "shop-model",
+          "spellcheck",
+          "state",
+          "state-core",
+          "state-model",
+          "task",
+          "timeline",
+          "tls",
+          "types",
+          "types-foundation",
+          "types-models",
+          "ui-state-contract",
+          "user-settings",
+          "view-rules",
+          "views",
+          "voice",
+          "voice-device",
+          "voice-session",
+          "ws"
+        ],
+        "peImports": 796,
+        "peDlls": 45,
+        "topDlls": [
+          {
+            "name": "KERNEL32.dll",
+            "functions": 311
+          },
+          {
+            "name": "user32.dll",
+            "functions": 181
+          },
+          {
+            "name": "advapi32.dll",
+            "functions": 47
+          },
+          {
+            "name": "ws2_32.dll",
+            "functions": 27
+          }
+        ],
+        "exeSize": 604620216
+      }
+    },
     "canary|2.0.102228|win/x64": {
       "at": "2026-12-26T18:50:19.873Z",
       "files": [
@@ -3578,328 +3900,6 @@
         ],
         "exeSize": 584799672
       }
-    },
-    "canary|2.0.102200|win/x64": {
-      "at": "2026-12-24T09:18:31.076Z",
-      "files": [
-        {
-          "name": "Discord Canary Helper (Crash Handler).exe",
-          "size": 8511928
-        },
-        {
-          "name": "DiscordCanary.exe",
-          "size": 584059832
-        },
-        {
-          "name": "DiscordHook.dll",
-          "size": 2170808
-        },
-        {
-          "name": "DiscordHook64.dll",
-          "size": 2539960
-        },
-        {
-          "name": "DiscordHookHelper.exe",
-          "size": 509880
-        },
-        {
-          "name": "DiscordHookHelper64.exe",
-          "size": 607160
-        },
-        {
-          "name": "DiscordSystemHelper.exe",
-          "size": 2247552
-        },
-        {
-          "name": "ThirdPartyNotices.html",
-          "size": 1574690
-        },
-        {
-          "name": "app.ico",
-          "size": 285478
-        },
-        {
-          "name": "discord-packaging.json",
-          "size": 1385
-        },
-        {
-          "name": "discord_media.exe",
-          "size": 2103736
-        },
-        {
-          "name": "discord_media_core.dll",
-          "size": 91580344
-        },
-        {
-          "name": "discord_wer.dll",
-          "size": 244152
-        },
-        {
-          "name": "krisp-bvc-o-pro-v3.kef",
-          "size": 15122004
-        },
-        {
-          "name": "krisp-nc-o-lite-v1.kef",
-          "size": 2895574
-        },
-        {
-          "name": "krisp-nc-o-med-v7.kef",
-          "size": 5880640
-        },
-        {
-          "name": "krisp-nc-o-nb-v2.kef",
-          "size": 2822586
-        },
-        {
-          "name": "krisp-vad-o-v2.kef",
-          "size": 592233
-        },
-        {
-          "name": "modules/discord_clips-0/discord_clips/discord_clips.exe",
-          "size": 17116600
-        },
-        {
-          "name": "modules/discord_clips-0/discord_clips/discord_clips_wer.dll",
-          "size": 245176
-        },
-        {
-          "name": "modules/discord_clips-0/discord_clips/msvcp140.dll",
-          "size": 557728
-        },
-        {
-          "name": "modules/discord_clips-0/discord_clips/msvcp140_1.dll",
-          "size": 35952
-        },
-        {
-          "name": "modules/discord_clips-0/discord_clips/onnxruntime.dll",
-          "size": 17253176
-        },
-        {
-          "name": "modules/discord_clips-0/discord_clips/vcruntime140.dll",
-          "size": 124544
-        },
-        {
-          "name": "modules/discord_clips-0/discord_clips/vcruntime140_1.dll",
-          "size": 49792
-        },
-        {
-          "name": "video-codec-probe.exe",
-          "size": 4618168
-        }
-      ],
-      "fileCount": 27,
-      "installSize": 763754189,
-      "hashes": {
-        "Discord Canary Helper (Crash Handler).exe": "371f9f4223ab7e2b7fd4cbecf6888d20ef32d357a1f3546e856f0f46bcbf1d32",
-        "DiscordCanary.exe": "4ede6a715a22176cb5d61c4d69bb812d42b1c9fb9c1266f63c2faeed2a09521d",
-        "DiscordHook.dll": "1fd5543553a2e701ee3e119cb6f03a4a43e74a129c0afaf6e9d43c700fdc643f",
-        "DiscordHook64.dll": "87ec4b4fdcef76daac62c68bfec10c7f0dbb9c6b78c7324a876f88ecbc449480",
-        "DiscordHookHelper.exe": "d56a068ed5522623d45238afac4b6b702b656cd666c3c351fb36d778d524e055",
-        "DiscordHookHelper64.exe": "6618450f1eb275b9a4f01a79298333ec35695a1dad795b1584fd6b1bd973621e",
-        "DiscordSystemHelper.exe": "e8192a5370052db40f545f83fb87088c662cbd816812231df525a6cea4551322",
-        "ThirdPartyNotices.html": "52834ce69b780faeadec1da6338e0847a9d01af23d4483e9c37d5cd4110d5154",
-        "app.ico": "2dcb94cc54982584dd3137bf32c0757ae246757a66e8b45b9ac27829de729ea2",
-        "discord-packaging.json": "c37a2de179a57131739177dc8d698d4c5064ff35ed10696139ab374edab2597b",
-        "discord_media.exe": "b23731a440b728e8ad16dc195ef0c4d28ddce415be2c515363db86ef2437c282",
-        "discord_media_core.dll": "11b620ce6a8f18d73d41c58fcd47205173c6a6efc42255cbdeeaf2ba3ec9a679",
-        "discord_wer.dll": "2c869d3035d07e66cc3850f4e96b0763004190c49144d263739445d639621e4b",
-        "krisp-bvc-o-pro-v3.kef": "3f65d975ee4487931aff462e71e740a37b581817f9bad860590b194409688859",
-        "krisp-nc-o-lite-v1.kef": "7fdff67057090f402fb7688b29bf0afbd65cb1ed6a6956d2e304b5f3d84afa48",
-        "krisp-nc-o-med-v7.kef": "1b421bd27f892c6aef041496c939da4f31360fda36d55b83e48435cae89d246f",
-        "krisp-nc-o-nb-v2.kef": "b3d2737fae2e6f900f7efb33aa17a3b6e6548e48ebcfbf5bd2f0746eec04c086",
-        "krisp-vad-o-v2.kef": "092c397f12443e5f2bdd07428b9e193ce359f6a08bfb403807c540f18647b3f3",
-        "modules/discord_clips-0/discord_clips/discord_clips.exe": "74a37e269ddc388a31f11eabf621fa96e5532df51ba62852ae15eaff4a0982fe",
-        "modules/discord_clips-0/discord_clips/discord_clips_wer.dll": "b90f2cb6f6ec6cafb66bb540e8a5337a6a99e5523645a30af2e45a481b8c0412",
-        "modules/discord_clips-0/discord_clips/msvcp140.dll": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9",
-        "modules/discord_clips-0/discord_clips/msvcp140_1.dll": "bfad5aef4c63a669e3c140655cdfdf395b6c979b400a447bd5dcb65ed8826c3d",
-        "modules/discord_clips-0/discord_clips/onnxruntime.dll": "0c42dc4e278f0968fdf9ebf1b1e54a74c657a9942e70803e453c91993451cf4c",
-        "modules/discord_clips-0/discord_clips/vcruntime140.dll": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
-        "modules/discord_clips-0/discord_clips/vcruntime140_1.dll": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f",
-        "video-codec-probe.exe": "bc746bdd5542238d281c86a91425e63841530e27f768ebfe177785d74a23af63"
-      },
-      "binary": {
-        "devVersion": "0.1.0-dev.20261224065055.g9e9639d3536",
-        "commit": "9e9639d3536",
-        "branch": "release/phoenix_desktop",
-        "builtAt": "2026-12-24T06:50:55Z",
-        "sourcePaths": 7459,
-        "crates": 152,
-        "crateNames": [
-          "analytics",
-          "annotate",
-          "api",
-          "app-chrome",
-          "app-state",
-          "apps-model",
-          "assets",
-          "async-state",
-          "auth",
-          "boosting-model",
-          "channels",
-          "chat-model",
-          "chrono-node",
-          "client",
-          "client-integrity",
-          "clips",
-          "cloudsync",
-          "conjure",
-          "conjure-model",
-          "cpu-sampler",
-          "crash",
-          "crash-outbox",
-          "crash-reporter",
-          "crash-wer",
-          "dcf",
-          "dev",
-          "devtools-model",
-          "disk",
-          "dispatch",
-          "emoji-data",
-          "errmon",
-          "exediff",
-          "experiments",
-          "expressions",
-          "feature-registry",
-          "gamepad",
-          "games",
-          "games-scan",
-          "gateway",
-          "guild-admin",
-          "guild-discovery-model",
-          "guild-settings-model",
-          "hdr",
-          "highlight",
-          "hook-inject",
-          "hook-ipc",
-          "host-rt",
-          "html-text",
-          "http",
-          "identity",
-          "image-sizes",
-          "inbox-model",
-          "intl",
-          "log",
-          "lossless-jpeg",
-          "lottie",
-          "markup",
-          "matching",
-          "math",
-          "media",
-          "members",
-          "messaging",
-          "motion-math",
-          "mux-data",
-          "net",
-          "net-seam",
-          "net-trace",
-          "nexus-hub",
-          "nexus-notify",
-          "nexus-router",
-          "onboarding-model",
-          "ops-activity-frame",
-          "ops-analytics",
-          "ops-app-channels",
-          "ops-apps",
-          "ops-auth",
-          "ops-boosting",
-          "ops-chat",
-          "ops-clips",
-          "ops-conjure",
-          "ops-devtools",
-          "ops-discovery",
-          "ops-expressions",
-          "ops-external-reports",
-          "ops-family-center",
-          "ops-feedback",
-          "ops-forums",
-          "ops-friends",
-          "ops-game-profile",
-          "ops-guild-events",
-          "ops-guild-settings",
-          "ops-guild-space",
-          "ops-in-app-feedback",
-          "ops-inbox",
-          "ops-interactions",
-          "ops-invites",
-          "ops-onboarding",
-          "ops-overlay",
-          "ops-pinot",
-          "ops-premium",
-          "ops-profile",
-          "ops-quests",
-          "ops-safety",
-          "ops-search",
-          "ops-shop",
-          "ops-spotify",
-          "ops-store",
-          "ops-surfaces",
-          "ops-uploads",
-          "ops-user-settings",
-          "ops-voice",
-          "overlay-model",
-          "overlay-proto",
-          "perf",
-          "phoenix-access",
-          "png",
-          "premium-model",
-          "process",
-          "profile-model",
-          "proto",
-          "push",
-          "qr",
-          "quests-model",
-          "reducers",
-          "reporting",
-          "resource",
-          "rive-files",
-          "rn-strings",
-          "runtime-modules",
-          "safety-model",
-          "search",
-          "search-query",
-          "shop-model",
-          "spellcheck",
-          "state",
-          "state-core",
-          "state-model",
-          "task",
-          "timeline",
-          "tls",
-          "types",
-          "types-foundation",
-          "types-models",
-          "ui-state-contract",
-          "user-settings",
-          "view-rules",
-          "views",
-          "voice",
-          "voice-device",
-          "voice-session",
-          "ws",
-          "xxh64"
-        ],
-        "peImports": 796,
-        "peDlls": 45,
-        "topDlls": [
-          {
-            "name": "KERNEL32.dll",
-            "functions": 311
-          },
-          {
-            "name": "user32.dll",
-            "functions": 181
-          },
-          {
-            "name": "advapi32.dll",
-            "functions": 47
-          },
-          {
-            "name": "ws2_32.dll",
-            "functions": 27
-          }
-        ],
-        "exeSize": 584059832
-      }
     }
   },
   "builds": [
@@ -4172,6 +4172,11 @@
       "channel": "canary",
       "version": "2.0.102228",
       "at": "2026-12-26T18:50:19.873Z"
+    },
+    {
+      "channel": "canary",
+      "version": "2.0.102230",
+      "at": "2026-12-26T22:37:43.882Z"
     }
   ]
 }
