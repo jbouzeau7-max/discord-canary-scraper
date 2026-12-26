@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261226T004826_gist",
- "scrapedAt": "2026-12-26T00:48:26.852Z",
+ "runId": "20261226T005637_gist",
+ "scrapedAt": "2026-12-26T00:56:37.042Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/9176e4e2abae4ebeba2af5d1bccefc757f7606fb/rollouts-tag.json",
-  "updatedAt": "2026-12-23T20:52:09Z",
-  "revision": "6b8bfe0f87bf61176576f1ddf3572adf680de58e",
-  "fetchedAt": "2026-12-26T00:48:26.853Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/7c6e73b964c7d3ff9eb38700efd195fe97b378ab/rollouts-tag.json",
+  "updatedAt": "2026-12-26T00:56:33Z",
+  "revision": "53ec4b5491e1622a0b89ef45839359322cf154fe",
+  "fetchedAt": "2026-12-26T00:56:37.042Z",
   "fallback": false,
   "rawFallback": false,
   "canonicalId": null
@@ -20,11 +20,11 @@
   "gistId": "192b2ce20539ce1021b5c8cb01b17ff0",
   "diverged": true,
   "divergingIds": [
+   "2026-12-call-live-reporting-v1",
    "2026-12-soundboard-new-sounds-badge-mobile",
    "2026-12-krisp-bf16-sgemv",
    "2026-12-mana-global-banner-promotion",
    "2026-12-holiday-gift-card-marketing",
-   "2026-12-call-live-reporting-v1",
    "2026-12-3p-reward-countdown",
    "2026-12-soundboard-mobile-nux",
    "2026-12-custom-typing-indicator-desktop",
@@ -95,8 +95,8 @@
    "2026-11-premium-group-continuation-40",
    "2026-11-soundboard-upsells-brand-refresh",
    "2026-11-mobile-did-background-app-native",
-   "2026-10-timestamp-editor",
    "2026-10-orb-void",
+   "2026-10-timestamp-editor",
    "2026-10-open-in-favorites-guild",
    "2026-10-add-server-join-first",
    "2026-10-mobile-media-playback",
@@ -23647,17 +23647,17 @@
    "variantsCount": 1
   },
   "2026-12-call-live-reporting-v1": {
-   "key": "6dc35c17c61f3cb7",
+   "key": "a00b7c6a9964c102",
    "hasData": true,
    "sig": "1:treatment",
    "byVariant": {
     "1": {
-     "pct": 50,
+     "pct": 75,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 50
+    "pct": 75
    },
    "control": {
     "pct": 0
@@ -23747,24 +23747,24 @@
    "variantsCount": 2
   },
   "2026-10-orb-void": {
-   "key": "d223bae0d6bba6fa",
+   "key": "68a20886c11615f1",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 25.25,
+     "pct": 50,
      "role": "control"
     },
     "1": {
-     "pct": 25.25,
+     "pct": 50,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 25.25
+    "pct": 50
    },
    "control": {
-    "pct": 25.25
+    "pct": 50
    },
    "notEligible": {
     "pct": 0
@@ -23960,19 +23960,13 @@
   }
  },
  "lastRun": {
-  "changes": 0,
-  "delivered": 0,
+  "changes": 2,
+  "delivered": 2,
   "firstRun": false,
   "semanticsMigrated": 0,
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-25T00:53:42.795Z",
-   "revision": "6b8bfe0f87bf61176576f1ddf3572adf680de58e",
-   "changes": 0,
-   "delivered": 0
-  },
   {
    "at": "2026-12-25T01:23:20.402Z",
    "revision": "6b8bfe0f87bf61176576f1ddf3572adf680de58e",
@@ -24266,6 +24260,12 @@
    "revision": "6b8bfe0f87bf61176576f1ddf3572adf680de58e",
    "changes": 0,
    "delivered": 0
+  },
+  {
+   "at": "2026-12-26T00:56:37.042Z",
+   "revision": "53ec4b5491e1622a0b89ef45839359322cf154fe",
+   "changes": 2,
+   "delivered": 2
   }
  ]
 }

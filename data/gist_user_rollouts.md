@@ -1,12 +1,12 @@
 # Rollouts user — couverture gist (v1)
 
-> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-26 00:48 UTC
+> Source : gist communautaire agnonotdev (copie réduite de rollouts.json, tag Assyst) · Généré le 2026-12-26 00:56 UTC
 
 **Sémantique** : couvertures calculées exactement à partir des plages fournies par la source (0-10000), à 0,01 point près. Totaux par rôle = UNION des plages (un bucket appartient à un rôle s'il tombe dans l'union de ses plages). Quand la structure révèle plusieurs populations aplaties (drapeau `multi_population`) ou des rôles conflictuels/inconnus, l'agrégation est indéterminée (poids des populations absents du gist) : totaux principaux indisponibles, l'union est montrée en métrique secondaire étiquetée « projetée » (non pondérée). L'absence du drapeau ne prouve PAS une population unique — le gist n'en garde pas les frontières. Cohérent avec notre décodage wire apex (mêmes plages → mêmes nombres). Ce n'est ni une estimation statistique, ni la proportion de vrais utilisateurs éligibles, ni une mesure d'accès réel. Les expériences `guild` sont exclues (mesurées à part par le décodage wire apex).
 
-**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision 6b8bfe0f · MAJ 2026-12-23T20:52:09Z · 1157 expériences au catalogue (424 user dont 242 avec données, 39 guild, 694 type inconnu, 271 sans données)
+**Gist** : [e3e99062983e6bd0feaef833f14fd931](https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931) · révision 53ec4b54 · MAJ 2026-12-26T00:56:33Z · 1157 expériences au catalogue (424 user dont 242 avec données, 39 guild, 694 type inconnu, 271 sans données)
 
-⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-soundboard-new-sounds-badge-mobile, 2026-12-krisp-bf16-sgemv, 2026-12-mana-global-banner-promotion, 2026-12-holiday-gift-card-marketing, 2026-12-call-live-reporting-v1, 2026-12-3p-reward-countdown, 2026-12-soundboard-mobile-nux, 2026-12-custom-typing-indicator-desktop, 2026-12-clear-fetching-offer-cache, 2026-12-amp-up-your-profile-negative-test…
+⚠️ Miroir divergent (192b2ce20539ce1021b5c8cb01b17ff0) sur : 2026-12-call-live-reporting-v1, 2026-12-soundboard-new-sounds-badge-mobile, 2026-12-krisp-bf16-sgemv, 2026-12-mana-global-banner-promotion, 2026-12-holiday-gift-card-marketing, 2026-12-3p-reward-countdown, 2026-12-soundboard-mobile-nux, 2026-12-custom-typing-indicator-desktop, 2026-12-clear-fetching-offer-cache, 2026-12-amp-up-your-profile-negative-test…
 
 ## Expériences user avec données (242)
 
@@ -27,7 +27,7 @@
 | 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-12-custom-typing-indicator-desktop | **89,90 %** | 10,10 % | 0,00 % | 0,00 % | — |
 | 2026-12-clear-fetching-offer-cache | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
-| 2026-12-call-live-reporting-v1 | **50,00 %** | 0,00 % | 0,00 % | 50,00 % | — |
+| 2026-12-call-live-reporting-v1 | **75,00 %** | 0,00 % | 0,00 % | 25,00 % | — |
 | 2026-12-amp-up-your-profile-negative-test | **5,00 %** | 5,00 % | 0,00 % | 90,00 % | — |
 | 2026-12-account-popout-cleanup | **50,00 %** | 25,00 % | 0,00 % | 25,00 % | — |
 | 2026-12-3p-reward-countdown | **10,00 %** | 10,00 % | 0,00 % | 80,00 % | — |
@@ -97,7 +97,7 @@
 | 2026-10-profile-default-tab-with-content | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-pinot-member | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-orbchievements-mobile | **100,00 %** | 0,00 % | 0,00 % | 0,00 % | — |
-| 2026-10-orb-void | **25,25 %** | 25,25 % | 0,00 % | 49,50 % | — |
+| 2026-10-orb-void | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-open-in-favorites-guild | **5,00 %** | 5,00 % | 0,00 % | 90,00 % | — |
 | 2026-10-nitro-tab-remove-account-age-restriction | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
 | 2026-10-nitro-settings-marketing-page-refresh | **50,00 %** | 50,00 % | 0,00 % | 0,00 % | — |
@@ -554,7 +554,7 @@
 - Variant 1 (treatment) : 50,00 % · plages 500 – 1000 , 1750 – 2500 , 3750 – 5000 , 6250 – 7500 , 8750 – 10000
 
 ### 2026-12-call-live-reporting-v1
-- Variant 1 (treatment) : 50,00 % · plages 0 – 5000
+- Variant 1 (treatment) : 75,00 % · plages 0 – 7500
 
 ### 2026-12-amp-up-your-profile-negative-test
 - Variant 0 (control) : 5,00 % · plages 0 – 100 , 200 – 600
@@ -820,8 +820,8 @@
 - Variant 1 (treatment) : 100,00 % · plages 0 – 10000
 
 ### 2026-10-orb-void
-- Variant 0 (control) : 25,25 % · plages 0 – 50 , 100 – 600 , 1000 – 1475 , 2000 – 3500
-- Variant 1 (treatment) : 25,25 % · plages 50 – 100 , 600 – 1000 , 1475 – 2000 , 3500 – 5050
+- Variant 0 (control) : 50,00 % · plages 0 – 50 , 100 – 150 , 200 – 600 , 1000 – 1500 , 2000 – 3500 , 5000 – 7500
+- Variant 1 (treatment) : 50,00 % · plages 50 – 100 , 150 – 200 , 600 – 1000 , 1500 – 2000 , 3500 – 5000 , 7500 – 10000
 
 ### 2026-10-open-in-favorites-guild
 - Variant 0 (control) : 5,00 % · plages 0 – 500
