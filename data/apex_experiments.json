@@ -5841,6 +5841,19 @@
   },
   {
     "kind": "user",
+    "name": "2026-12-conjure-connected-apps-panel",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "1": {
+        "enabled": true
+      }
+    },
+    "label": null
+  },
+  {
+    "kind": "user",
     "name": "2026-12-contextual-mention-badge-colors",
     "defaultConfig": {
       "enabled": false,

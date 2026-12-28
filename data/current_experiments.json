@@ -1,8 +1,8 @@
 {
-  "runId": "2026-12-28T22-59-56-036Z_701587_ok91q1",
-  "buildNumber": "701587",
-  "updatedAt": "2026-12-28T22:59:56.036Z",
-  "count": 410,
+  "runId": "2026-12-28T23-01-47-500Z_701588_3l63nb",
+  "buildNumber": "701588",
+  "updatedAt": "2026-12-28T23:01:47.500Z",
+  "count": 411,
   "experiments": [
     {
       "id": "2021-02_staff_qc_debugging",
@@ -20443,6 +20443,52 @@
         "value": null
       },
       "fingerprint": "2ea3dc4530ec4bf3b6e677ec76964e8b36b2a1ed5bfb885d89140787361ca9b9"
+    },
+    {
+      "id": "2026-12-conjure-connected-apps-panel",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "label": null,
+      "title": null,
+      "description": null,
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "treatments": null,
+      "variationSource": "variations",
+      "variationCount": 1,
+      "raw": {
+        "id": "2026-12-conjure-connected-apps-panel",
+        "type": "user",
+        "kind": "user",
+        "label": null,
+        "system": "apex",
+        "defaultConfig": {
+          "enabled": false
+        },
+        "variations": {
+          "1": {
+            "enabled": true
+          }
+        },
+        "variationCount": 1,
+        "source": "discord"
+      },
+      "guildPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "userPercentage": {
+        "status": "unknown",
+        "value": null
+      },
+      "fingerprint": "91ea8af0cb3da1ad0fffb3729fb688fbd7f04abc87b03d51f0c35c9fe9b90227"
     },
     {
       "id": "2026-12-contextual-mention-badge-colors",
