@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-28T23:03:06.423Z",
+  "fetchedAt": "2026-12-28T23:09:49.075Z",
   "sources": {
     "discordApi": {
       "url": "https://discord.com/api/v9/experiments",
@@ -4167,6 +4167,16 @@
       "note": "No rollout data found in the Discord API."
     },
     {
+      "id": "2026-12-conjure-connected-apps-panel",
+      "hash": 3690343252,
+      "type": "user",
+      "title": "2026-12-conjure-connected-apps-panel",
+      "percentage": null,
+      "status": "no_rollout_data",
+      "source": "client_bundle",
+      "note": "User experiment — rollout percentage not publicly available. Use user_rollouts.js with tokens for estimation."
+    },
+    {
       "id": "2026-12-contextual-mention-badge-colors",
       "hash": 4061630322,
       "type": "user",
@@ -4418,11 +4428,11 @@
     }
   ],
   "summary": {
-    "total": 413,
+    "total": 414,
     "guild": 38,
-    "user": 375,
+    "user": 376,
     "withPercentage": 7,
-    "withoutPercentage": 406,
+    "withoutPercentage": 407,
     "fullRollout": 6,
     "partial": 0,
     "notStarted": 1,
