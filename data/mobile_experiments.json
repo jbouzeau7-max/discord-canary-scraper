@@ -1,23 +1,23 @@
 {
   "format": 2,
-  "scrapedAt": "2026-12-28T16:40:53.704Z",
+  "scrapedAt": "2026-12-29T08:29:48.495Z",
   "sourceRepo": "https://github.com/Wumpus-Central/discord-mobile-datamining.git",
-  "sourceCommit": "964c7ac5",
-  "sourceCommitFull": "964c7ac5ec228d5d14ecc24a4c951265034dbfdb",
-  "sourceMessage": "361.8 (361208) runtime",
-  "build": "361.8 (361208)",
-  "experimentCount": 350,
+  "sourceCommit": "0b07b094",
+  "sourceCommitFull": "0b07b094d9bf174fe8a4553b2da906234ad8b0a6",
+  "sourceMessage": "361.9 (361209) runtime",
+  "build": "361.9 (361209)",
+  "experimentCount": 351,
   "stringCount": 10037,
   "routeCount": 1092,
   "lastDiff": {
     "experiments": {
-      "added": 0,
+      "added": 1,
       "modified": 0,
       "removed": 0,
       "categoryChanged": 0
     },
     "strings": {
-      "added": 1,
+      "added": 0,
       "removed": 0
     },
     "routes": {
@@ -379,7 +379,7 @@
       "variations": {
         "0": {
           "enabled": false,
-          "sortType": "t"
+          "sortType": "isArray"
         },
         "1": {
           "enabled": true,
@@ -6035,6 +6035,22 @@
         "1": {}
       },
       "file": "discord_app/modules/premium/experiments/ClearFetchingOfferCacheExperiment.tsx",
+      "source": "mobile_files"
+    },
+    {
+      "id": "2026-12-conjure-connected-apps-panel",
+      "kind": "user",
+      "type": "user",
+      "system": "apex",
+      "defaultConfig": {
+        "enabled": false
+      },
+      "variations": {
+        "1": {
+          "enabled": true
+        }
+      },
+      "file": "discord_app/modules/conjure/experiments/ConjureConnectedAppsPanelExperiment.tsx",
       "source": "mobile_files"
     },
     {
