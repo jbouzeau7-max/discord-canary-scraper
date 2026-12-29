@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-29T10:25:40.366Z",
+ "generatedAt": "2026-12-29T16:18:29.553Z",
  "semantics": "couverture de l'espace de buckets (gist agnonotdev) — ni une proportion d'utilisateurs, ni une mesure d'accès réel ; multi-populations = couverture projetée non pondérée",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "updatedAt": "2026-12-26T00:56:33Z",
-  "revision": "53ec4b5491e1622a0b89ef45839359322cf154fe"
+  "updatedAt": "2026-12-29T16:18:03Z",
+  "revision": "a43c0ad9a8c906792f13a48f094a376deec8e45e"
  },
  "stats": {
   "total": 1157,
   "user": 424,
-  "userData": 242,
+  "userData": 241,
   "guild": 39,
   "unclassified": 694,
-  "noData": 271
+  "noData": 272
  },
  "experiments": [
   {
@@ -3512,22 +3512,19 @@
    "id": "2026-10-android-seamless-pip",
    "title": "2026-10-android-seamless-pip",
    "type": "user",
-   "hasData": true,
-   "totalsAvailable": true,
+   "hasData": false,
+   "totalsAvailable": false,
    "ambiguous": false,
    "projected": false,
-   "flags": [],
-   "treatmentPct": 100,
+   "flags": [
+    "no_data"
+   ],
+   "treatmentPct": null,
    "projectedTreatmentPct": null,
-   "controlPct": 0,
-   "notEligiblePct": 0,
-   "unassignedPct": 0,
-   "byVariant": {
-    "1": {
-     "pct": 100,
-     "role": "treatment"
-    }
-   }
+   "controlPct": null,
+   "notEligiblePct": null,
+   "unassignedPct": null,
+   "byVariant": {}
   },
   {
    "id": "2026-10-android-nitro-fetch",
@@ -6024,18 +6021,18 @@
    "ambiguous": false,
    "projected": false,
    "flags": [],
-   "treatmentPct": 5,
+   "treatmentPct": 20,
    "projectedTreatmentPct": null,
-   "controlPct": 5,
+   "controlPct": 20,
    "notEligiblePct": 0,
-   "unassignedPct": 90,
+   "unassignedPct": 60,
    "byVariant": {
     "0": {
-     "pct": 5,
+     "pct": 20,
      "role": "control"
     },
     "1": {
-     "pct": 5,
+     "pct": 20,
      "role": "treatment"
     }
    }

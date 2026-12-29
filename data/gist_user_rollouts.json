@@ -3,15 +3,15 @@
  "schemaVersion": 1,
  "semanticsVersion": 2,
  "notifyScopeVersion": 2,
- "runId": "20261229T161639_gist",
- "scrapedAt": "2026-12-29T16:16:39.744Z",
+ "runId": "20261229T161829_gist",
+ "scrapedAt": "2026-12-29T16:18:29.544Z",
  "source": {
   "gistId": "e3e99062983e6bd0feaef833f14fd931",
   "htmlUrl": "https://gist.github.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931",
-  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/7c6e73b964c7d3ff9eb38700efd195fe97b378ab/rollouts-tag.json",
-  "updatedAt": "2026-12-26T00:56:33Z",
-  "revision": "53ec4b5491e1622a0b89ef45839359322cf154fe",
-  "fetchedAt": "2026-12-29T16:16:39.745Z",
+  "rawUrl": "https://gist.githubusercontent.com/agnonotdev/e3e99062983e6bd0feaef833f14fd931/raw/9afa5d6edf521ad2fbb0e42a33d3f95a7927dd93/rollouts-tag.json",
+  "updatedAt": "2026-12-29T16:18:03Z",
+  "revision": "a43c0ad9a8c906792f13a48f094a376deec8e45e",
+  "fetchedAt": "2026-12-29T16:18:29.544Z",
   "fallback": false,
   "rawFallback": false,
   "canonicalId": null
@@ -95,6 +95,7 @@
    "2026-11-premium-group-continuation-40",
    "2026-11-soundboard-upsells-brand-refresh",
    "2026-11-mobile-did-background-app-native",
+   "2026-10-android-seamless-pip",
    "2026-10-orb-void",
    "2026-10-timestamp-editor",
    "2026-10-open-in-favorites-guild",
@@ -139,7 +140,6 @@
    "2026-10-mobile-rtc-v2",
    "2026-10-fix-soundboard-muting-iconography",
    "2026-10-express-checkout",
-   "2026-10-android-seamless-pip",
    "2026-10-android-nitro-fetch",
    "2026-10-profile-default-tab-with-content",
    "2026-10-collectibles-storefront-pricing-integration",
@@ -205,9 +205,9 @@
    "2026-08-mark-channel-unread",
    "2026-08-find-coded-links-regex",
    "2026-08-split-payments",
+   "2026-07-custom-app-store-overlay",
    "2026-07-clips-on-profile-setter",
    "2026-07-clips-on-profile-viewer",
-   "2026-07-custom-app-store-overlay",
    "2026-07-autoclipping-default-override",
    "2026-07-quest-home-default-banner-removal",
    "2026-06-mobile-media-viewer-share",
@@ -229,10 +229,10 @@
  "stats": {
   "total": 1157,
   "user": 424,
-  "userData": 242,
+  "userData": 241,
   "guild": 39,
   "unclassified": 694,
-  "noData": 271
+  "noData": 272
  },
  "acknowledged": {
   "2026-11-soundboard-upsells-brand-refresh": {
@@ -2785,24 +2785,24 @@
    }
   },
   "2026-07-custom-app-store-overlay": {
-   "key": "b3b9adcf2eca826f",
+   "key": "0856cd439fd362d4",
    "hasData": true,
    "sig": "0:control|1:treatment",
    "byVariant": {
     "0": {
-     "pct": 5,
+     "pct": 20,
      "role": "control"
     },
     "1": {
-     "pct": 5,
+     "pct": 20,
      "role": "treatment"
     }
    },
    "treatment": {
-    "pct": 5
+    "pct": 20
    },
    "control": {
-    "pct": 5
+    "pct": 20
    },
    "notEligible": {
     "pct": 0
@@ -4831,27 +4831,12 @@
    "variantsCount": 1
   },
   "2026-10-android-seamless-pip": {
-   "key": "95f46bfc73a52751",
-   "hasData": true,
-   "sig": "1:treatment",
-   "byVariant": {
-    "1": {
-     "pct": 100,
-     "role": "treatment"
-    }
-   },
+   "key": "no_data",
+   "hasData": false,
+   "sig": "",
    "treatment": {
-    "pct": 100
-   },
-   "control": {
-    "pct": 0
-   },
-   "notEligible": {
-    "pct": 0
-   },
-   "projectedCoverage": null,
-   "projected": false,
-   "variantsCount": 1
+    "pct": null
+   }
   },
   "2026-10-android-mobile-onboarding-friction-negative-test": {
    "key": "no_data",
@@ -23960,19 +23945,13 @@
   }
  },
  "lastRun": {
-  "changes": 0,
-  "delivered": 0,
+  "changes": 2,
+  "delivered": 2,
   "firstRun": false,
   "semanticsMigrated": 0,
   "scopeBaselined": 0
  },
  "history": [
-  {
-   "at": "2026-12-28T16:19:45.858Z",
-   "revision": "53ec4b5491e1622a0b89ef45839359322cf154fe",
-   "changes": 0,
-   "delivered": 0
-  },
   {
    "at": "2026-12-28T16:49:00.862Z",
    "revision": "53ec4b5491e1622a0b89ef45839359322cf154fe",
@@ -24266,6 +24245,12 @@
    "revision": "53ec4b5491e1622a0b89ef45839359322cf154fe",
    "changes": 0,
    "delivered": 0
+  },
+  {
+   "at": "2026-12-29T16:18:29.544Z",
+   "revision": "a43c0ad9a8c906792f13a48f094a376deec8e45e",
+   "changes": 2,
+   "delivered": 2
   }
  ]
 }
