@@ -1,23 +1,23 @@
 {
   "format": 2,
-  "scrapedAt": "2026-12-29T08:29:48.495Z",
+  "scrapedAt": "2026-12-30T10:54:55.032Z",
   "sourceRepo": "https://github.com/Wumpus-Central/discord-mobile-datamining.git",
-  "sourceCommit": "0b07b094",
-  "sourceCommitFull": "0b07b094d9bf174fe8a4553b2da906234ad8b0a6",
-  "sourceMessage": "361.9 (361209) runtime",
-  "build": "361.9 (361209)",
+  "sourceCommit": "8c6e3511",
+  "sourceCommitFull": "8c6e35115c272e4efe0efda694da219a731c03c3",
+  "sourceMessage": "361.10 (361210) runtime",
+  "build": "361.10 (361210)",
   "experimentCount": 351,
-  "stringCount": 10037,
+  "stringCount": 10040,
   "routeCount": 1092,
   "lastDiff": {
     "experiments": {
-      "added": 1,
+      "added": 0,
       "modified": 0,
       "removed": 0,
       "categoryChanged": 0
     },
     "strings": {
-      "added": 0,
+      "added": 3,
       "removed": 0
     },
     "routes": {
@@ -379,7 +379,7 @@
       "variations": {
         "0": {
           "enabled": false,
-          "sortType": "isArray"
+          "sortType": "t"
         },
         "1": {
           "enabled": true,
@@ -8541,6 +8541,7 @@
     "BHtqcV": "Custom Role Icons",
     "BI4ukC": "Choose if server members can share image-based media detected by Discord’s sensitive content filters. This setting will apply to channels that are not age-restricted. [Learn more]({helpdeskArticle})",
     "BILI3J": "{mentionCount, plural, one {# mention} other {# mentions}}, {channelName} (app channel)",
+    "BIYAqa": "Channel header",
     "BJKqsW": "Allow Speaker voices to be heard automatically when they start talking. If this permission is disabled, Speakers will be required to use Push to Talk.",
     "BKwiwY": "Fishing",
     "BMTj28": "Playing",
@@ -10545,6 +10546,7 @@
     "OAuOHD": "Data & Privacy",
     "OBCR+p": "View More",
     "OBp3V3": "GIF, button",
+    "OBr7Cw": "Channel Options",
     "OBskVU": "Server Hub Settings",
     "OBwCXF": "Stream Previews",
     "OCAkGP": "Category Name",
@@ -13592,6 +13594,7 @@
     "hJ5Ap4": "Leave '{name}'",
     "hJ62Q/": "Track & Field",
     "hJG8ZN": "Use custom stickers anywhere.",
+    "hKarnZ": "{name} {mentions, plural, =0 {} one {, # unread message} other {, # unread messages}}",
     "hKfSwp": "Move Channel",
     "hLbG5N": "Request to Speak",
     "hMFMY9": "Message",
